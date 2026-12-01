@@ -80,6 +80,54 @@ class TestBluez(FakeBluez):
         self.assertEqual(lines.count("[LinkKey]"), 1)       # only the real section
         self.assertIn("Name=Evil [LinkKey] Key=00", lines)  # the name stays on one line
 
+    def _write_info(self, text, mac=DEV):
+        d = m.BT_DIR / AD / mac
+        d.mkdir()
+        (d / "info").write_text(text)
+
+    PERIPHERAL_SC = ("[General]\nName=Keyboard\nAddressType=static\nSupportedTechnologies=LE;\n\n"
+                     "[PeripheralLongTermKey]\nKey=" + "A" * 32 + "\nAuthenticated=3\n"
+                     "EncSize=16\nEDiv=0\nRand=0\n\n"
+                     "[SlaveLongTermKey]\nKey=" + "A" * 32 + "\nAuthenticated=3\n"
+                     "EncSize=16\nEDiv=0\nRand=0\n")
+
+    def test_secure_connections_peripheral_key_is_read(self):
+        self._write_info(self.PERIPHERAL_SC)
+        le = m.linux_read()[AD][DEV]["le"]
+        self.assertEqual((le["ltk"], le["ediv"], le["erand"]), ("A" * 32, 0, 0))
+
+    def test_legacy_peripheral_key_is_not_read(self):
+        self._write_info("[General]\nName=Old\n\n[SlaveLongTermKey]\nKey=" + "A" * 32 +
+                         "\nAuthenticated=0\nEncSize=16\nEDiv=5\nRand=6\n")
+        self.assertEqual(m.linux_read(), {AD: {}})
+
+    def test_long_term_key_wins_over_peripheral_key(self):
+        self._write_info("[General]\nName=Old\n\n[LongTermKey]\nKey=" + "B" * 32 +
+                         "\nAuthenticated=0\nEncSize=16\nEDiv=5\nRand=6\n\n"
+                         "[PeripheralLongTermKey]\nKey=" + "C" * 32 +
+                         "\nAuthenticated=0\nEncSize=16\nEDiv=7\nRand=8\n")
+        self.assertEqual(m.linux_read()[AD][DEV]["le"]["ltk"], "B" * 32)
+
+    def test_new_secure_key_replaces_peripheral_sections(self):
+        self._write_info(self.PERIPHERAL_SC)
+        new = dict(LE, ltk="D" * 32, ediv=0, erand=0)
+        m.linux_write(AD, DEV, "Keyboard", "le", new)
+        text = self.info()
+        self.assertNotIn("A" * 32, text)                 # no stale copy of the old key
+        self.assertEqual(text.count("D" * 32), 2)        # BlueZ's two sections kept
+        self.assertNotIn("[LongTermKey]", text)
+        self.assertEqual(text.count("Authenticated=3"), 2)
+        self.assertEqual(m.linux_read()[AD][DEV]["le"]["ltk"], "D" * 32)
+
+    def test_legacy_key_replaces_old_secure_key(self):
+        self._write_info(self.PERIPHERAL_SC)
+        m.linux_write(AD, DEV, "Keyboard", "le", LE)     # EDiv/Rand set: legacy
+        text = self.info()
+        self.assertNotIn("A" * 32, text)
+        self.assertNotIn("PeripheralLongTermKey", text)
+        self.assertIn("[LongTermKey]", text)
+        self.assertEqual(m.linux_read()[AD][DEV]["le"]["ltk"], "F" * 32)
+
     def test_unreadable_info_is_skipped(self):
         d = m.BT_DIR / AD / DEV
         d.mkdir()
