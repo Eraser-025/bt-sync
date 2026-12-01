@@ -1,0 +1,97 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Eraser-025
+#
+# bt-sync-update: install or update bt-sync from GitHub (Eraser-025/bt-sync)
+# for installations from source (no .deb/.rpm package).
+#
+# First run: downloads the repository to ~/.local/src/bt-sync and installs
+# bt-sync to /usr/local.  Next runs: downloads only the new commits and
+# reinstalls.  The tray app runs it with --graphical when you click
+# "Install and restart".
+#
+#   bt-sync-update              update to the latest commit on main
+#   bt-sync-update --force      reinstall even if nothing changed
+#   bt-sync-update --graphical  ask the password with the system dialog
+#                               (pkexec) and leave restarting the tray app
+#                               to the caller
+set -eu
+
+REPO_URL="https://github.com/Eraser-025/bt-sync.git"
+SRC="${BT_SYNC_SRC:-$HOME/.local/src/bt-sync}"
+STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/bt-sync-installed-commit"
+FORCE=0
+GRAPHICAL=0
+for arg in "$@"; do
+    case "$arg" in
+        --force) FORCE=1 ;;
+        --graphical) GRAPHICAL=1 ;;
+        *) echo "usage: bt-sync-update [--force] [--graphical]" >&2; exit 2 ;;
+    esac
+done
+
+say() { printf '%s\n' "==> $*"; }
+
+# 1. download / update the source code
+if [ -d "$SRC/.git" ]; then
+    say "Checking GitHub for updates…"
+    git -C "$SRC" pull --ff-only --quiet
+else
+    say "Downloading bt-sync to $SRC…"
+    mkdir -p "$(dirname "$SRC")"
+    git clone --quiet "$REPO_URL" "$SRC"
+fi
+
+head=$(git -C "$SRC" rev-parse HEAD)
+installed=$(cat "$STAMP" 2>/dev/null || true)
+if [ "$installed" = "$head" ] && [ "$FORCE" = 0 ]; then
+    say "Already up to date ($(bt-sync --version 2>/dev/null || echo bt-sync)). Use --force to reinstall."
+    exit 0
+fi
+if [ -n "$installed" ] && git -C "$SRC" cat-file -e "$installed" 2>/dev/null; then
+    say "New changes:"
+    git -C "$SRC" --no-pager log --oneline "$installed..$head" | sed 's/^/    /'
+fi
+old=$(bt-sync --version 2>/dev/null || echo "old version")
+
+# 2. build as the normal user
+say "Building…"
+make -s -C "$SRC"
+
+# 3. install as root, with a single password request.  Files of the old
+#    hand-made installation (bt-sync.py install) would leave a second menu
+#    entry and a system-wide autostart, so they are removed.
+ROOT_STEPS='
+set -e
+src=$1
+for f in /usr/share/polkit-1/actions/org.btsync.policy \
+         /usr/share/applications/bt-sync.desktop \
+         /etc/xdg/autostart/bt-sync-gui.desktop \
+         /etc/xdg/autostart/bt-sync-notify.desktop \
+         /var/lib/bt-sync/pending.json; do
+    if [ -e "$f" ]; then echo "    removing old file $f"; rm -f "$f"; fi
+done
+if [ -d /var/lib/bt-sync/backups ]; then chmod -R go-rwx /var/lib/bt-sync/backups; fi
+make -s -C "$src" PREFIX=/usr/local install
+/usr/local/bin/bt-sync setup >/dev/null
+'
+say "Installing to /usr/local (administrator password needed)…"
+if [ "$GRAPHICAL" = 1 ] && command -v pkexec >/dev/null 2>&1; then
+    pkexec /bin/sh -c "$ROOT_STEPS" sh "$SRC"
+else
+    sudo /bin/sh -c "$ROOT_STEPS" sh "$SRC"
+fi
+say "Background scan enabled."
+
+mkdir -p "$(dirname "$STAMP")"
+echo "$head" > "$STAMP"
+
+# 4. restart the tray app if it was running (the app restarts itself when it
+#    is the one asking for the update)
+if [ "$GRAPHICAL" = 0 ] && pkill -f "bin/bt-sync-gui" 2>/dev/null; then
+    sleep 1
+    setsid -f bt-sync-gui --tray >/dev/null 2>&1 < /dev/null
+    say "Tray app restarted."
+fi
+
+say "Done: $old -> $(bt-sync --version 2>/dev/null || echo "$head")"

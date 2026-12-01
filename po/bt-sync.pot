@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: bt-sync 1.0.3\n"
+"Project-Id-Version: bt-sync 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-11-09 15:21+0100\n"
+"POT-Creation-Date: 2026-12-01 02:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -338,6 +338,23 @@ msgid "Show desktop notifications"
 msgstr ""
 
 #: btsync/gui.py
+msgid "Updates"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Check for updates when the app starts"
+msgstr ""
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Installed version: {version}"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Check for updates"
+msgstr ""
+
+#: btsync/gui.py
 msgid "Pairing keys backup"
 msgstr ""
 
@@ -441,6 +458,10 @@ msgid "Settings…"
 msgstr ""
 
 #: btsync/gui.py
+msgid "Check for updates…"
+msgstr ""
+
+#: btsync/gui.py
 msgid "Quit"
 msgstr ""
 
@@ -451,6 +472,55 @@ msgstr ""
 
 #: btsync/gui.py
 msgid "Cannot change the login autostart:"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Checking GitHub for updates…"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Cannot check for updates:"
+msgstr ""
+
+#: btsync/gui.py btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync is up to date (version {version})."
+msgstr ""
+
+#: btsync/gui.py
+msgid "Update available"
+msgstr ""
+
+#: btsync/gui.py btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync {latest} is available (installed: {installed})."
+msgstr ""
+
+#: btsync/gui.py
+msgid ""
+"Update now? The system will ask for the administrator password, then bt-sync "
+"restarts."
+msgstr ""
+
+#: btsync/gui.py
+msgid "Update"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Open GitHub"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Downloading and installing the update…"
+msgstr ""
+
+#: btsync/gui.py
+msgid "The update was not installed:"
+msgstr ""
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Updated to bt-sync {version}: restarting…"
 msgstr ""
 
 #: btsync/gui.py
@@ -699,4 +769,109 @@ msgstr ""
 
 #: btsync/gui.py
 msgid "Import and overwrite"
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "bt-sync runs from a source tree: update it with git pull."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "Update it with your AUR helper (for example: yay -Syu bt-sync)."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid ""
+"Download the new .rpm from GitHub and install it with 'sudo rpm-ostree "
+"install --apply-live ./bt-sync-*.noarch.rpm'."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "Download the new version from GitHub and install it."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "No version of bt-sync has been published on GitHub yet."
+msgstr ""
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "GitHub answered with error {code}."
+msgstr ""
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Cannot reach GitHub: {error}"
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "GitHub did not answer in time."
+msgstr ""
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Cannot run git: {error}"
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "The latest release has no package for this system."
+msgstr ""
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "{name} is not listed in SHA256SUMS: update cancelled."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "The downloaded package has the wrong checksum: update cancelled."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "pkexec or sudo is needed to install the update."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "Update cancelled: the administrator password was not entered."
+msgstr ""
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "The update failed (code {code}):"
+msgstr ""
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Download failed: {error}"
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid ""
+"The latest release has no SHA256SUMS file: download it from GitHub and "
+"install it by hand."
+msgstr ""
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync-update is missing in {path}."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "The update did not finish in 15 minutes."
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "To install it: bt-sync-gui --update"
+msgstr ""
+
+#: btsync/selfupdate.py
+msgid "Install it now? The administrator password is needed. [y/N] "
+msgstr ""
+
+#. TRANSLATORS: the one-letter answer "yes" to the [y/N] question above
+#: btsync/selfupdate.py
+msgid "y"
+msgstr ""
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Updated to bt-sync {version}."
 msgstr ""

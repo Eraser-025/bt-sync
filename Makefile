@@ -52,6 +52,7 @@ update-po: pot
 check: all
 	python3 -m py_compile btsync/*.py && rm -rf btsync/__pycache__
 	desktop-file-validate data/bt-sync.desktop
+	sh -n bt-sync-update
 
 install: all
 	install -Dm755 bt-sync     $(DESTDIR)$(BINDIR)/bt-sync

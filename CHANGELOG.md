@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0
+
+- **Updates from inside the app.** Every time bt-sync starts it checks GitHub
+  for a newer version and asks whether to install it (can be turned off in
+  the settings). *Check for updates…* is also in the tray menu and in the
+  settings, and `bt-sync-gui --check-update` / `--update` work in a terminal.
+  `.deb` and `.rpm` packages are downloaded from the latest release, checked
+  against its `SHA256SUMS` file and installed with the system password
+  dialog; source installations are updated with `bt-sync-update`.
+- `bt-sync-update` is now part of the repository: it installs or updates
+  bt-sync from source to `/usr/local`, and with `--graphical` asks for the
+  password only once, with the system dialog.
+- Releases now include a `SHA256SUMS` file.
+
 ## 1.0.4
 
 - LE devices paired with Secure Connections (for example recent Logitech

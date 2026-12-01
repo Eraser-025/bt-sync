@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-11-02 04:03+0100\n"
+"POT-Creation-Date: 2026-12-01 02:13+0100\n"
 "PO-Revision-Date: 2026-11-02 04:03+0100\n"
 "Last-Translator: Eraser-025\n"
 "Language-Team: Japanese\n"
@@ -358,6 +358,23 @@ msgid "Show desktop notifications"
 msgstr "デスクトップ通知を表示"
 
 #: btsync/gui.py
+msgid "Updates"
+msgstr "アップデート"
+
+#: btsync/gui.py
+msgid "Check for updates when the app starts"
+msgstr "アプリの起動時にアップデートを確認する"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Installed version: {version}"
+msgstr "インストール済みのバージョン: {version}"
+
+#: btsync/gui.py
+msgid "Check for updates"
+msgstr "アップデートを確認"
+
+#: btsync/gui.py
 msgid "Pairing keys backup"
 msgstr "ペアリングキーのバックアップ"
 
@@ -465,6 +482,10 @@ msgid "Settings…"
 msgstr "設定…"
 
 #: btsync/gui.py
+msgid "Check for updates…"
+msgstr "アップデートを確認…"
+
+#: btsync/gui.py
 msgid "Quit"
 msgstr "終了"
 
@@ -478,6 +499,57 @@ msgstr ""
 #: btsync/gui.py
 msgid "Cannot change the login autostart:"
 msgstr "ログイン時の自動起動を変更できません:"
+
+#: btsync/gui.py
+msgid "Checking GitHub for updates…"
+msgstr "GitHub でアップデートを確認しています…"
+
+#: btsync/gui.py
+msgid "Cannot check for updates:"
+msgstr "アップデートを確認できません:"
+
+#: btsync/gui.py btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync is up to date (version {version})."
+msgstr "bt-sync は最新です (バージョン {version})。"
+
+#: btsync/gui.py
+msgid "Update available"
+msgstr "アップデートがあります"
+
+#: btsync/gui.py btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync {latest} is available (installed: {installed})."
+msgstr "bt-sync {latest} が利用できます (インストール済み: {installed})。"
+
+#: btsync/gui.py
+msgid ""
+"Update now? The system will ask for the administrator password, then bt-sync "
+"restarts."
+msgstr ""
+"今すぐアップデートしますか？システムが管理者パスワードを求め、その後 bt-sync "
+"が再起動します。"
+
+#: btsync/gui.py
+msgid "Update"
+msgstr "アップデート"
+
+#: btsync/gui.py
+msgid "Open GitHub"
+msgstr "GitHub を開く"
+
+#: btsync/gui.py
+msgid "Downloading and installing the update…"
+msgstr "アップデートをダウンロードしてインストールしています…"
+
+#: btsync/gui.py
+msgid "The update was not installed:"
+msgstr "アップデートはインストールされませんでした:"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Updated to bt-sync {version}: restarting…"
+msgstr "bt-sync {version} にアップデートしました: 再起動しています…"
 
 #: btsync/gui.py
 #, python-brace-format
@@ -742,3 +814,118 @@ msgstr "新しいキーのみインポート"
 #: btsync/gui.py
 msgid "Import and overwrite"
 msgstr "インポートして上書き"
+
+#: btsync/selfupdate.py
+msgid "bt-sync runs from a source tree: update it with git pull."
+msgstr ""
+"bt-sync はソースツリーから実行されています: git pull でアップデートしてくださ"
+"い。"
+
+#: btsync/selfupdate.py
+msgid "Update it with your AUR helper (for example: yay -Syu bt-sync)."
+msgstr "AUR ヘルパーでアップデートしてください (例: yay -Syu bt-sync)。"
+
+#: btsync/selfupdate.py
+msgid ""
+"Download the new .rpm from GitHub and install it with 'sudo rpm-ostree "
+"install --apply-live ./bt-sync-*.noarch.rpm'."
+msgstr ""
+"GitHub から新しい .rpm をダウンロードし、'sudo rpm-ostree install --apply-"
+"live ./bt-sync-*.noarch.rpm' でインストールしてください。"
+
+#: btsync/selfupdate.py
+msgid "Download the new version from GitHub and install it."
+msgstr ""
+"GitHub から新しいバージョンをダウンロードしてインストールしてください。"
+
+#: btsync/selfupdate.py
+msgid "No version of bt-sync has been published on GitHub yet."
+msgstr "bt-sync のバージョンはまだ GitHub で公開されていません。"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "GitHub answered with error {code}."
+msgstr "GitHub がエラー {code} を返しました。"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Cannot reach GitHub: {error}"
+msgstr "GitHub に接続できません: {error}"
+
+#: btsync/selfupdate.py
+msgid "GitHub did not answer in time."
+msgstr "GitHub が時間内に応答しませんでした。"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Cannot run git: {error}"
+msgstr "git を実行できません: {error}"
+
+#: btsync/selfupdate.py
+msgid "The latest release has no package for this system."
+msgstr "最新のリリースにはこのシステム用のパッケージがありません。"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "{name} is not listed in SHA256SUMS: update cancelled."
+msgstr ""
+"{name} が SHA256SUMS に記載されていません: アップデートを中止しました。"
+
+#: btsync/selfupdate.py
+msgid "The downloaded package has the wrong checksum: update cancelled."
+msgstr ""
+"ダウンロードしたパッケージのチェックサムが一致しません: アップデートを中止し"
+"ました。"
+
+#: btsync/selfupdate.py
+msgid "pkexec or sudo is needed to install the update."
+msgstr "アップデートのインストールには pkexec または sudo が必要です。"
+
+#: btsync/selfupdate.py
+msgid "Update cancelled: the administrator password was not entered."
+msgstr "アップデートを中止しました: 管理者パスワードが入力されませんでした。"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "The update failed (code {code}):"
+msgstr "アップデートに失敗しました (コード {code}):"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Download failed: {error}"
+msgstr "ダウンロードに失敗しました: {error}"
+
+#: btsync/selfupdate.py
+msgid ""
+"The latest release has no SHA256SUMS file: download it from GitHub and "
+"install it by hand."
+msgstr ""
+"最新のリリースには SHA256SUMS ファイルがありません: GitHub からダウンロードし"
+"て手動でインストールしてください。"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync-update is missing in {path}."
+msgstr "{path} に bt-sync-update がありません。"
+
+#: btsync/selfupdate.py
+msgid "The update did not finish in 15 minutes."
+msgstr "アップデートが 15 分以内に終わりませんでした。"
+
+#: btsync/selfupdate.py
+msgid "To install it: bt-sync-gui --update"
+msgstr "インストールするには: bt-sync-gui --update"
+
+#: btsync/selfupdate.py
+msgid "Install it now? The administrator password is needed. [y/N] "
+msgstr "今すぐインストールしますか？管理者パスワードが必要です。[y/N] "
+
+#. TRANSLATORS: the one-letter answer "yes" to the [y/N] question above
+#: btsync/selfupdate.py
+msgid "y"
+msgstr "y"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Updated to bt-sync {version}."
+msgstr "bt-sync {version} にアップデートしました。"

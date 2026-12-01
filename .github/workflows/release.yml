@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds the .deb and .rpm packages and attaches them to every published release.
+# Builds the .deb and .rpm packages and attaches them, with SHA256SUMS, to every
+# published release.
 name: Release packages
 
 on:
@@ -33,3 +34,19 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*.noarch.rpm
+
+  # SHA256SUMS lets the in-app updater check the downloaded package.
+  checksums:
+    needs: [deb, rpm]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Attach SHA256SUMS
+        run: |
+          mkdir assets && cd assets
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.deb' --pattern '*.rpm'
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+          gh release upload "$TAG" SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
