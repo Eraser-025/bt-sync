@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4
+
+- LE devices paired with Secure Connections (for example recent Logitech
+  keyboards) are now seen on the Linux side: BlueZ stores their key as a
+  peripheral key (`PeripheralLongTermKey` / `SlaveLongTermKey`) instead of
+  `LongTermKey`, and bt-sync ignored it.
+- Copying a key to such a device now replaces the key in those sections,
+  with no stale copy of the old key left behind.
+
 ## 1.0.3
 
 - When the Qt bindings for Python are missing or broken, `bt-sync-gui` now

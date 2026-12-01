@@ -51,6 +51,15 @@ HIVE_PATH = "Windows/System32/config/SYSTEM"
 KEYFILE_FORMAT = "bt-sync-keys"
 NEWER_THRESHOLD = 120       # seconds: closer timestamps give no suggestion
 
+# BlueZ keeps the long term key of a Secure Connections pairing (an
+# "Authenticated" value of 2, 3 or 4: a P-256 key, the same in both roles) as
+# a peripheral key, written twice: "PeripheralLongTermKey" and the old name
+# "SlaveLongTermKey".  The peripheral key of a legacy pairing is a different
+# key from the one Windows keeps, so it is never used.
+LTK_SECTION = "LongTermKey"
+PERIPHERAL_LTK_SECTIONS = ("PeripheralLongTermKey", "SlaveLongTermKey")
+P256_AUTH = ("2", "3", "4")
+
 REG_BINARY, REG_DWORD, REG_QWORD = 3, 4, 11
 HEX12 = re.compile(r"^[0-9a-fA-F]{12}$")
 HEX32 = re.compile(r"^[0-9A-F]{32}$")
@@ -467,6 +476,27 @@ def _cp():
     return cp
 
 
+def _is_p256(section):
+    return section.get("Authenticated", "").strip() in P256_AUTH
+
+
+def _p256_sections(cp):
+    """Sections holding a Secure Connections long term key, in file order."""
+    return [s for s in (LTK_SECTION,) + PERIPHERAL_LTK_SECTIONS
+            if cp.has_section(s) and _is_p256(cp[s])]
+
+
+def _ltk_section(cp):
+    """The section with the LE key Windows also uses: LongTermKey, or else a
+    peripheral key from a Secure Connections pairing."""
+    if cp.has_section(LTK_SECTION):
+        return cp[LTK_SECTION]
+    for name in PERIPHERAL_LTK_SECTIONS:
+        if cp.has_section(name) and _is_p256(cp[name]):
+            return cp[name]
+    return None
+
+
 def _read_info(name, info):
     cp = _cp()
     cp.read(info)
@@ -475,8 +505,8 @@ def _read_info(name, info):
              "classic": None, "le": None, "times": {"classic": mtime, "le": mtime}}
     if cp.has_section("LinkKey"):
         entry["classic"] = cp.get("LinkKey", "Key", fallback="").upper() or None
-    if cp.has_section("LongTermKey"):
-        s = cp["LongTermKey"]
+    s = _ltk_section(cp)
+    if s is not None and s.get("Key", ""):
         entry["le"] = {
             "ltk": s.get("Key", "").upper(),
             "key_length": int(s.get("EncSize", 16)),
@@ -539,13 +569,26 @@ def linux_write(adapter, mac, name, kind, data):
     else:
         g["AddressType"] = data["addr_type"]
         secure_conn = data["ediv"] == 0 and data["erand"] == 0
-        cp["LongTermKey"] = {
-            "Key": data["ltk"],
-            "Authenticated": "2" if secure_conn else "0",
-            "EncSize": str(data["key_length"]),
-            "EDiv": str(data["ediv"]),
-            "Rand": str(data["erand"]),
-        }
+        p256 = _p256_sections(cp)
+        old_auth = cp[p256[0]].get("Authenticated").strip() if p256 else None
+        if secure_conn:
+            auth = old_auth or "2"
+        else:
+            old = cp[LTK_SECTION] if cp.has_section(LTK_SECTION) else {}
+            auth = old.get("Authenticated", "0").strip()
+            auth = auth if auth in ("0", "1") else "0"
+        # Old Secure Connections keys are replaced everywhere they are; a new
+        # Secure Connections key keeps BlueZ's own layout of the file.
+        for s in p256:
+            cp.remove_section(s)
+        for s in (p256 if secure_conn and p256 else [LTK_SECTION]):
+            cp[s] = {
+                "Key": data["ltk"],
+                "Authenticated": auth,
+                "EncSize": str(data["key_length"]),
+                "EDiv": str(data["ediv"]),
+                "Rand": str(data["erand"]),
+            }
         if data.get("irk"):
             cp["IdentityResolvingKey"] = {"Key": data["irk"]}
     tmp = info.with_name("info.tmp")
