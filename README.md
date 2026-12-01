@@ -116,6 +116,17 @@ sudo bt-sync setup
 
 Uninstall with `sudo make PREFIX=/usr/local uninstall`.
 
+To install from source *and* keep bt-sync up to date with a single command,
+use `bt-sync-update` instead: it clones the repository to
+`~/.local/src/bt-sync`, builds it and installs it to `/usr/local`; the next
+runs download only the new commits. The app's update check (see
+[Updates](#updates)) also works with this kind of installation.
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/Eraser-025/bt-sync/main/bt-sync-update
+sh bt-sync-update
+```
+
 ## Usage
 
 ### Recommended workflow
@@ -176,6 +187,26 @@ a moment.
 > A key backup contains the secret pairing keys of your devices. Keep it
 > private.
 
+### Updates
+
+Every time the app starts it checks GitHub for a newer version (you can turn
+this off in the settings) and, if there is one, asks whether to update now.
+You can also check by hand with **Check for updates…** in the tray menu or in
+the settings.
+
+- `.deb` and `.rpm` packages: the new package is downloaded from the latest
+  GitHub release, checked against the release's `SHA256SUMS` file and
+  installed with `apt-get` or `dnf`; the system asks for the administrator
+  password, then bt-sync restarts.
+- Installed with `bt-sync-update` (source, `/usr/local`): the app runs
+  `bt-sync-update` from `~/.local/src/bt-sync`.
+- AUR, Fedora Atomic and manual installations: the app tells you that a new
+  version is out and how to install it.
+
+In a terminal: `bt-sync-gui --check-update`, or `bt-sync-gui --update` to
+install it. The update check runs as your user; only the installation itself
+needs the administrator password.
+
 ### Command line
 
 ```sh
@@ -187,6 +218,8 @@ sudo bt-sync delete windows AA:BB:CC:DD:EE:FF  # ... or from Windows
 sudo bt-sync export-keys > keys.json      # back up the Linux pairing keys
 sudo bt-sync import-keys --dry-run < keys.json
 sudo bt-sync import-keys [--overwrite] < keys.json
+bt-sync-gui --check-update                # is there a newer version?
+bt-sync-gui --update                      # install it (asks first)
 ```
 
 ## Configuration

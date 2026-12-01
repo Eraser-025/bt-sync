@@ -13,18 +13,22 @@ Runs as a normal user. It reads /var/lib/bt-sync/state.json (written
 periodically by the root scan service) and runs "pkexec bt-sync ..." to copy,
 export or import keys.
 
-Usage:  bt-sync-gui          open the window
-        bt-sync-gui --tray   start hidden in the system tray
+Usage:  bt-sync-gui                  open the window
+        bt-sync-gui --tray           start hidden in the system tray
+        bt-sync-gui --check-update   check GitHub for a newer version
+        bt-sync-gui --update         install the newer version (asks first)
 """
 import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
 try:
-    from PyQt6.QtCore import QLibraryInfo, QProcess, Qt, QTimer, QTranslator, QUrl
+    from PyQt6.QtCore import (QLibraryInfo, QObject, QProcess, Qt, QTimer, QTranslator,
+                              QUrl, pyqtSignal)
     from PyQt6.QtGui import QBrush, QColor, QDesktopServices, QIcon, QPainter, QPixmap
     from PyQt6.QtNetwork import QLocalServer, QLocalSocket
     from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox,
@@ -35,7 +39,8 @@ try:
                                  QWidget)
     QT6 = True
 except ImportError:   # e.g. Ubuntu 22.04 / Linux Mint 21 have no PyQt6
-    from PyQt5.QtCore import QLibraryInfo, QProcess, Qt, QTimer, QTranslator, QUrl
+    from PyQt5.QtCore import (QLibraryInfo, QObject, QProcess, Qt, QTimer, QTranslator,
+                              QUrl, pyqtSignal)
     from PyQt5.QtGui import QBrush, QColor, QDesktopServices, QIcon, QPainter, QPixmap
     from PyQt5.QtNetwork import QLocalServer, QLocalSocket
     from PyQt5.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox,
@@ -46,7 +51,7 @@ except ImportError:   # e.g. Ubuntu 22.04 / Linux Mint 21 have no PyQt6
                                  QWidget)
     QT6 = False
 
-from . import KOFI_URL, PROJECT_URL, __version__, i18n, os_name
+from . import KOFI_URL, PROJECT_URL, __version__, i18n, os_name, selfupdate
 from .i18n import LANGUAGES, _, ngettext
 
 # BT_SYNC_STATE lets developers point the GUI at a fake state file.
@@ -75,6 +80,8 @@ POLL_MS = 10_000  # a plain stat() of the state file every 10 s: negligible cost
 ENABLE_CMD = "sudo systemctl enable --now bt-sync-scan.timer bt-sync-scan.path"
 KEYFILE_FORMAT = "bt-sync-keys"
 MAX_KEYFILE = 4 * 1024 * 1024
+UPDATE_CHECK_DELAY_MS = 10_000   # at startup, after the network is likely up
+LAUNCHER = os.path.abspath(sys.argv[0]) if sys.argv and sys.argv[0] else "bt-sync-gui"
 
 AUTOSTART_ENTRY = """[Desktop Entry]
 Type=Application
@@ -105,6 +112,7 @@ def load_cfg():
     cfg.setdefault("notified", [])   # signatures of items already notified
     cfg.setdefault("notify", True)
     cfg.setdefault("language", None)  # None = system language
+    cfg.setdefault("check_updates", True)   # look for a new version at startup
     return cfg
 
 
@@ -202,6 +210,34 @@ def bullets(lines):
     return "\n".join("• " + line for line in lines)
 
 
+class _Worker(QObject):
+    done = pyqtSignal(object, object)   # result, error message
+
+
+_workers = set()
+
+
+def run_in_thread(func, callback):
+    """Run func() in a thread, then callback(result, error) in the GUI thread."""
+    worker = _Worker()
+    _workers.add(worker)
+
+    def finished(result, error):
+        _workers.discard(worker)
+        callback(result, error)
+
+    worker.done.connect(finished)
+
+    def body():
+        try:
+            result, error = func(), None
+        except Exception as e:   # noqa: BLE001 - shown to the user
+            result, error = None, str(e) or e.__class__.__name__
+        worker.done.emit(result, error)
+
+    threading.Thread(target=body, daemon=True).start()
+
+
 # ------------------------------------------------------------ settings
 class SettingsDialog(QDialog):
     def __init__(self, win):
@@ -236,6 +272,22 @@ class SettingsDialog(QDialog):
         form.addRow(self.chk_autostart)
         form.addRow(self.chk_notify)
         lay.addWidget(general)
+
+        updates = QGroupBox(_("Updates"))
+        ul = QVBoxLayout(updates)
+        self.chk_updates = QCheckBox(_("Check for updates when the app starts"))
+        self.chk_updates.setChecked(bool(win.cfg["check_updates"]))
+        self.chk_updates.toggled.connect(win.set_check_updates)
+        ul.addWidget(self.chk_updates)
+        row = QHBoxLayout()
+        row.addWidget(QLabel(_("Installed version: {version}").format(version=__version__)))
+        row.addStretch(1)
+        btn_check = QPushButton(QIcon.fromTheme("system-software-update"),
+                                _("Check for updates"))
+        btn_check.clicked.connect(lambda: win.check_updates(quiet=False))
+        row.addWidget(btn_check)
+        ul.addLayout(row)
+        lay.addWidget(updates)
 
         keys = QGroupBox(_("Pairing keys backup"))
         kl = QVBoxLayout(keys)
@@ -310,6 +362,9 @@ class MainWindow(QMainWindow):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.poll)
         self.timer.start(POLL_MS)
+        self._update_busy = False
+        if self.cfg["check_updates"]:
+            QTimer.singleShot(UPDATE_CHECK_DELAY_MS, lambda: self.check_updates(quiet=True))
 
     # ---- language
     def apply_language(self):
@@ -488,6 +543,8 @@ class MainWindow(QMainWindow):
             .triggered.connect(self.request_refresh)
         menu.addAction(QIcon.fromTheme("configure"), _("Settings…")) \
             .triggered.connect(self.open_settings)
+        menu.addAction(QIcon.fromTheme("system-software-update"), _("Check for updates…")) \
+            .triggered.connect(lambda: self.check_updates(quiet=False))
         menu.addSeparator()
         menu.addAction(QIcon.fromTheme("application-exit"), _("Quit")) \
             .triggered.connect(self.quit_app)
@@ -561,6 +618,83 @@ class MainWindow(QMainWindow):
     def set_notify(self, on):
         self.cfg["notify"] = bool(on)
         save_cfg(self.cfg)
+
+    def set_check_updates(self, on):
+        self.cfg["check_updates"] = bool(on)
+        save_cfg(self.cfg)
+
+    # ---- updates
+    def check_updates(self, quiet):
+        """Look for a new version on GitHub; quiet = automatic check at startup,
+        which says nothing when there is no update or no network."""
+        if self._update_busy:
+            return
+        self._update_busy = True
+        if not quiet:
+            self.status.setText(_("Checking GitHub for updates…"))
+        run_in_thread(selfupdate.check, lambda res, err: self._update_checked(res, err, quiet))
+
+    def _update_checked(self, info, error, quiet):
+        self._update_busy = False
+        if quiet and (error or not info["available"]):
+            return
+        if not quiet:
+            self.status.setText("")
+            self.show_window()
+        title = _("Updates")
+        if error:
+            QMessageBox.warning(self, title, _("Cannot check for updates:") + "\n" + error)
+            return
+        if not info["available"]:
+            QMessageBox.information(self, title, _("bt-sync is up to date (version {version}).")
+                                    .format(version=info["installed"]))
+            return
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Information)
+        box.setWindowTitle(_("Update available"))
+        box.setText(_("bt-sync {latest} is available (installed: {installed}).")
+                    .format(latest=info["latest"], installed=info["installed"]))
+        if info["notes"]:
+            box.setDetailedText(bullets(info["notes"]))
+        if info["can_install"]:
+            box.setInformativeText(_("Update now? The system will ask for the administrator "
+                                     "password, then bt-sync restarts."))
+            b_go = box.addButton(_("Update"), QMessageBox.ButtonRole.AcceptRole)
+        else:
+            box.setInformativeText(info["hint"])
+            b_go = box.addButton(_("Open GitHub"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(QMessageBox.StandardButton.Cancel)
+        box.setDefaultButton(b_go)
+        box.exec()
+        if box.clickedButton() is not b_go:
+            return
+        if not info["can_install"]:
+            QDesktopServices.openUrl(QUrl(info["url"] or PROJECT_URL))
+            return
+        self._update_busy = True
+        self.status.setText(_("Downloading and installing the update…"))
+        run_in_thread(lambda: selfupdate.update(graphical=True), self._update_installed)
+
+    def _update_installed(self, res, error):
+        self._update_busy = False
+        self.status.setText("")
+        if error:
+            QMessageBox.warning(self, _("Updates"), _("The update was not installed:")
+                                + "\n" + error)
+            return
+        if not res["updated"]:
+            return
+        self.status.setText(_("Updated to bt-sync {version}: restarting…")
+                            .format(version=res["latest"]))
+        self.restart_app()
+
+    def restart_app(self):
+        """Start the new version once this one has quit (the single-instance
+        socket must be free), in the tray if the window is hidden."""
+        args = [] if self.isVisible() or not self.tray else ["--tray"]
+        QProcess.startDetached("/bin/sh", ["-c", 'sleep 2; exec "$0" "$@" >/dev/null 2>&1',
+                                           LAUNCHER] + args)
+        QTimer.singleShot(500, self.quit_app)
 
     def open_support(self):
         if QDesktopServices.openUrl(QUrl(KOFI_URL)):

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-11-02 04:03+0100\n"
+"POT-Creation-Date: 2026-12-01 02:13+0100\n"
 "PO-Revision-Date: 2026-11-02 04:03+0100\n"
 "Last-Translator: Eraser-025\n"
 "Language-Team: German\n"
@@ -361,6 +361,23 @@ msgid "Show desktop notifications"
 msgstr "Desktop-Benachrichtigungen anzeigen"
 
 #: btsync/gui.py
+msgid "Updates"
+msgstr "Aktualisierungen"
+
+#: btsync/gui.py
+msgid "Check for updates when the app starts"
+msgstr "Beim Start der App nach Aktualisierungen suchen"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Installed version: {version}"
+msgstr "Installierte Version: {version}"
+
+#: btsync/gui.py
+msgid "Check for updates"
+msgstr "Nach Aktualisierungen suchen"
+
+#: btsync/gui.py
 msgid "Pairing keys backup"
 msgstr "Sicherung der Kopplungsschlüssel"
 
@@ -469,6 +486,10 @@ msgid "Settings…"
 msgstr "Einstellungen…"
 
 #: btsync/gui.py
+msgid "Check for updates…"
+msgstr "Nach Aktualisierungen suchen…"
+
+#: btsync/gui.py
 msgid "Quit"
 msgstr "Beenden"
 
@@ -482,6 +503,57 @@ msgstr ""
 #: btsync/gui.py
 msgid "Cannot change the login autostart:"
 msgstr "Der Autostart bei der Anmeldung kann nicht geändert werden:"
+
+#: btsync/gui.py
+msgid "Checking GitHub for updates…"
+msgstr "Suche auf GitHub nach Aktualisierungen…"
+
+#: btsync/gui.py
+msgid "Cannot check for updates:"
+msgstr "Suche nach Aktualisierungen nicht möglich:"
+
+#: btsync/gui.py btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync is up to date (version {version})."
+msgstr "bt-sync ist aktuell (Version {version})."
+
+#: btsync/gui.py
+msgid "Update available"
+msgstr "Aktualisierung verfügbar"
+
+#: btsync/gui.py btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync {latest} is available (installed: {installed})."
+msgstr "bt-sync {latest} ist verfügbar (installiert: {installed})."
+
+#: btsync/gui.py
+msgid ""
+"Update now? The system will ask for the administrator password, then bt-sync "
+"restarts."
+msgstr ""
+"Jetzt aktualisieren? Das System fragt nach dem Administratorpasswort, danach "
+"startet bt-sync neu."
+
+#: btsync/gui.py
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: btsync/gui.py
+msgid "Open GitHub"
+msgstr "GitHub öffnen"
+
+#: btsync/gui.py
+msgid "Downloading and installing the update…"
+msgstr "Aktualisierung wird heruntergeladen und installiert…"
+
+#: btsync/gui.py
+msgid "The update was not installed:"
+msgstr "Die Aktualisierung wurde nicht installiert:"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Updated to bt-sync {version}: restarting…"
+msgstr "Auf bt-sync {version} aktualisiert: Neustart…"
 
 #: btsync/gui.py
 #, python-brace-format
@@ -757,3 +829,119 @@ msgstr "Nur neue Schlüssel importieren"
 #: btsync/gui.py
 msgid "Import and overwrite"
 msgstr "Importieren und überschreiben"
+
+#: btsync/selfupdate.py
+msgid "bt-sync runs from a source tree: update it with git pull."
+msgstr ""
+"bt-sync läuft aus einem Quellcodeverzeichnis: aktualisieren Sie es mit git "
+"pull."
+
+#: btsync/selfupdate.py
+msgid "Update it with your AUR helper (for example: yay -Syu bt-sync)."
+msgstr ""
+"Aktualisieren Sie es mit Ihrem AUR-Helfer (zum Beispiel: yay -Syu bt-sync)."
+
+#: btsync/selfupdate.py
+msgid ""
+"Download the new .rpm from GitHub and install it with 'sudo rpm-ostree "
+"install --apply-live ./bt-sync-*.noarch.rpm'."
+msgstr ""
+"Laden Sie das neue .rpm von GitHub herunter und installieren Sie es mit "
+"'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
+
+#: btsync/selfupdate.py
+msgid "Download the new version from GitHub and install it."
+msgstr ""
+"Laden Sie die neue Version von GitHub herunter und installieren Sie sie."
+
+#: btsync/selfupdate.py
+msgid "No version of bt-sync has been published on GitHub yet."
+msgstr "Auf GitHub wurde noch keine Version von bt-sync veröffentlicht."
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "GitHub answered with error {code}."
+msgstr "GitHub antwortete mit Fehler {code}."
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Cannot reach GitHub: {error}"
+msgstr "GitHub nicht erreichbar: {error}"
+
+#: btsync/selfupdate.py
+msgid "GitHub did not answer in time."
+msgstr "GitHub hat nicht rechtzeitig geantwortet."
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Cannot run git: {error}"
+msgstr "git kann nicht ausgeführt werden: {error}"
+
+#: btsync/selfupdate.py
+msgid "The latest release has no package for this system."
+msgstr "Das neueste Release enthält kein Paket für dieses System."
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "{name} is not listed in SHA256SUMS: update cancelled."
+msgstr "{name} ist nicht in SHA256SUMS aufgeführt: Aktualisierung abgebrochen."
+
+#: btsync/selfupdate.py
+msgid "The downloaded package has the wrong checksum: update cancelled."
+msgstr ""
+"Das heruntergeladene Paket hat eine falsche Prüfsumme: Aktualisierung "
+"abgebrochen."
+
+#: btsync/selfupdate.py
+msgid "pkexec or sudo is needed to install the update."
+msgstr "Zum Installieren der Aktualisierung wird pkexec oder sudo benötigt."
+
+#: btsync/selfupdate.py
+msgid "Update cancelled: the administrator password was not entered."
+msgstr ""
+"Aktualisierung abgebrochen: Das Administratorpasswort wurde nicht eingegeben."
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "The update failed (code {code}):"
+msgstr "Die Aktualisierung ist fehlgeschlagen (Code {code}):"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Download failed: {error}"
+msgstr "Download fehlgeschlagen: {error}"
+
+#: btsync/selfupdate.py
+msgid ""
+"The latest release has no SHA256SUMS file: download it from GitHub and "
+"install it by hand."
+msgstr ""
+"Das neueste Release enthält keine SHA256SUMS-Datei: Laden Sie es von GitHub "
+"herunter und installieren Sie es manuell."
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "bt-sync-update is missing in {path}."
+msgstr "bt-sync-update fehlt in {path}."
+
+#: btsync/selfupdate.py
+msgid "The update did not finish in 15 minutes."
+msgstr "Die Aktualisierung wurde nicht innerhalb von 15 Minuten abgeschlossen."
+
+#: btsync/selfupdate.py
+msgid "To install it: bt-sync-gui --update"
+msgstr "Zum Installieren: bt-sync-gui --update"
+
+#: btsync/selfupdate.py
+msgid "Install it now? The administrator password is needed. [y/N] "
+msgstr "Jetzt installieren? Das Administratorpasswort wird benötigt. [j/N] "
+
+#. TRANSLATORS: the one-letter answer "yes" to the [y/N] question above
+#: btsync/selfupdate.py
+msgid "y"
+msgstr "j"
+
+#: btsync/selfupdate.py
+#, python-brace-format
+msgid "Updated to bt-sync {version}."
+msgstr "Auf bt-sync {version} aktualisiert."

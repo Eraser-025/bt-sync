@@ -13,6 +13,10 @@ for _lib in (_here.parent / "lib" / "bt-sync", _here):   # installed, source tre
         sys.path.insert(0, str(_lib))
         break
 
+if "--check-update" in sys.argv or "--update" in sys.argv:   # terminal, no Qt needed
+    from btsync.selfupdate import main as update_main  # noqa: E402
+    sys.exit(update_main(sys.argv[1:]))
+
 try:
     from btsync.gui import main  # noqa: E402
 except ImportError as e:   # launched from the menu there is no terminal: say it
