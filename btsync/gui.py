@@ -214,7 +214,7 @@ class _Worker(QObject):
     done = pyqtSignal(object, object)   # result, error message
 
 
-_workers = set()
+_workers: set = set()
 
 
 def run_in_thread(func, callback):

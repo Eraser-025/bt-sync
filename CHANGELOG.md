@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Internal clean-up and settings for the code checkers; nothing changes in use.
+
 ## 1.1.1
 
 - Message boxes with a short text are no longer narrower than their title, and

@@ -1,0 +1,2 @@
+# the single quotes are intended: the text is run later by another shell
+disable=SC2016
