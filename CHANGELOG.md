@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Message boxes with a short text are no longer narrower than their title, and
+  dialogs can no longer get smaller than the texts they contain.
+
 ## 1.1.0
 
 - **Updates from inside the app.** Every time bt-sync starts it checks GitHub

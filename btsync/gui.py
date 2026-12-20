@@ -51,7 +51,7 @@ except ImportError:   # e.g. Ubuntu 22.04 / Linux Mint 21 have no PyQt6
                                  QWidget)
     QT6 = False
 
-from . import KOFI_URL, PROJECT_URL, __version__, i18n, os_name, selfupdate
+from . import KOFI_URL, PROJECT_URL, __version__, i18n, os_name, selfupdate, sizes
 from .i18n import LANGUAGES, _, ngettext
 
 # BT_SYNC_STATE lets developers point the GUI at a fake state file.
@@ -1158,6 +1158,7 @@ def main():
     app.setApplicationName("bt-sync")
     app.setApplicationVersion(__version__)
     app.setDesktopFileName("bt-sync")
+    sizes.install(app)
     app.setQuitOnLastWindowClosed(False)
     tray_only = "--tray" in sys.argv
 
