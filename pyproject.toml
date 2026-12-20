@@ -1,0 +1,28 @@
+# Only settings for the code checkers (ruff and mypy): BT-Sync is not installed from here.
+
+[tool.ruff]
+target-version = "py38"
+line-length = 140
+
+
+[tool.ruff.lint]
+ignore = [
+    "BLE001", "S110", "S112",
+    "PLW1510",
+    "RUF100",
+    "RUF046", "RUF059",
+    "ISC004",
+    "B023",
+    "C408", "C419", "EXE001", "FLY002", "FURB167", "I001", "FURB188", "FURB192", "PERF102", "PIE808", "PIE810", "PLR1730",
+    "PYI034", "RUF007", "RUF012", "RUF015", "RUF022", "SIM102", "SIM103", "SIM115", "SIM117", "SIM905", "TRY004",
+    "UP012", "UP017", "UP031", "UP032", "UP033", "UP035",
+]
+
+[tool.mypy]
+ignore_missing_imports = true
+explicit_package_bases = true
+
+# PyQt6 or PyQt5 (the same names imported twice), and pyqtSignal badly described by the PyQt6 stubs
+[[tool.mypy.overrides]]
+module = ["btsync.gui", "btsync.sizes"]
+disable_error_code = ["call-arg", "no-redef"]

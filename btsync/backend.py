@@ -284,7 +284,7 @@ class WinMount:
         if run(["umount", str(MOUNTPOINT)]).returncode != 0:
             run(["umount", "-l", str(MOUNTPOINT)])
 
-    def __exit__(self, *exc):
+    def __exit__(self, *_exc):
         if self._ours:
             self._umount()
         return False
