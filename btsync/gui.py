@@ -15,6 +15,9 @@ export or import keys.
 
 Usage:  bt-sync-gui                  open the window
         bt-sync-gui --tray           start hidden in the system tray
+        bt-sync-gui --settings       open the window on the settings
+        bt-sync-gui --options        print the simple settings as JSON
+        bt-sync-gui --options notify=false ...   change them (used by launchers)
         bt-sync-gui --check-update   check GitHub for a newer version
         bt-sync-gui --update         install the newer version (asks first)
 """
@@ -113,6 +116,7 @@ def load_cfg():
     cfg.setdefault("notify", True)
     cfg.setdefault("language", None)  # None = system language
     cfg.setdefault("check_updates", True)   # look for a new version at startup
+    cfg.setdefault("close_to_tray", True)   # closing the window leaves the tray icon
     return cfg
 
 
@@ -124,6 +128,14 @@ def save_cfg(cfg):
         os.replace(tmp, CFG)
     except OSError as e:
         print(f"bt-sync-gui: cannot save {CFG}: {e}", file=sys.stderr)
+
+
+def write_autostart(on):
+    if on:
+        AUTOSTART.parent.mkdir(parents=True, exist_ok=True)
+        AUTOSTART.write_text(AUTOSTART_ENTRY)
+    else:
+        AUTOSTART.unlink(missing_ok=True)
 
 
 def load_state():
@@ -269,7 +281,12 @@ class SettingsDialog(QDialog):
         self.chk_notify = QCheckBox(_("Show desktop notifications"))
         self.chk_notify.setChecked(bool(win.cfg["notify"]))
         self.chk_notify.toggled.connect(win.set_notify)
+        self.chk_close = QCheckBox(_("Closing the window keeps the app in the tray"))
+        self.chk_close.setChecked(bool(win.cfg["close_to_tray"]))
+        self.chk_close.setEnabled(win.tray is not None)
+        self.chk_close.toggled.connect(win.set_close_to_tray)
         form.addRow(self.chk_autostart)
+        form.addRow(self.chk_close)
         form.addRow(self.chk_notify)
         lay.addWidget(general)
 
@@ -569,11 +586,13 @@ class MainWindow(QMainWindow):
         QApplication.quit()
 
     def closeEvent(self, ev):
-        if self.tray and not self._quitting:
+        if self.tray and not self._quitting and self.cfg["close_to_tray"]:
             ev.ignore()
             self.hide()
         else:
             ev.accept()
+            if not self._quitting:
+                self.quit_app()
 
     def show_hint(self, text, setup=False):
         """Orange message under the title; setup=True adds the 'Enable now' button."""
@@ -606,11 +625,7 @@ class MainWindow(QMainWindow):
 
     def set_autostart(self, on):
         try:
-            if on:
-                AUTOSTART.parent.mkdir(parents=True, exist_ok=True)
-                AUTOSTART.write_text(AUTOSTART_ENTRY)
-            else:
-                AUTOSTART.unlink(missing_ok=True)
+            write_autostart(on)
         except OSError as e:
             QMessageBox.warning(self, "Bluetooth Sync",
                                 _("Cannot change the login autostart:") + f"\n{e}")
@@ -618,6 +633,19 @@ class MainWindow(QMainWindow):
     def set_notify(self, on):
         self.cfg["notify"] = bool(on)
         save_cfg(self.cfg)
+
+    def set_close_to_tray(self, on):
+        self.cfg["close_to_tray"] = bool(on)
+        save_cfg(self.cfg)
+
+    def reload_options(self):
+        """The settings were changed by `bt-sync-gui --options`: read them again."""
+        new = load_cfg()
+        language = self.cfg.get("language")
+        for key in ("notify", "check_updates", "close_to_tray", "language"):
+            self.cfg[key] = new[key]
+        if self.cfg["language"] != language:
+            self.apply_language()
 
     def set_check_updates(self, on):
         self.cfg["check_updates"] = bool(on)
@@ -1146,8 +1174,67 @@ class MainWindow(QMainWindow):
         self.poll(force=True)
 
 
+# ---------------------------------------------------------------- options
+def describe_options(cfg):
+    """The simple settings, in the format read by launchers."""
+    def switch(key, label, value):
+        return {"id": key, "label": label, "type": "bool", "value": bool(value)}
+
+    languages = [["", _("System default ({language})").format(
+        language=LANGUAGES[i18n.system_language()])]]
+    languages += [[code, name] for code, name in LANGUAGES.items()]
+    return [
+        switch("autostart", _("Start in tray at login"), AUTOSTART.exists()),
+        switch("close_to_tray", _("Closing the window keeps the app in the tray"),
+               cfg["close_to_tray"]),
+        switch("notify", _("Show desktop notifications"), cfg["notify"]),
+        switch("check_updates", _("Check for updates when the app starts"), cfg["check_updates"]),
+        {"id": "language", "label": _("Language:").rstrip(":： "), "type": "choice",
+         "value": cfg["language"] if cfg["language"] in LANGUAGES else "", "choices": languages},
+    ]
+
+
+def options(args):
+    """--options [id=value ...]: print the simple settings as JSON, after changing
+    the given ones. All or nothing: a wrong value changes nothing."""
+    cfg = load_cfg()
+    i18n.set_language(cfg["language"])
+    changes = {}
+    try:
+        for arg in args:
+            key, _sep, value = arg.partition("=")
+            if key == "language" and (value in LANGUAGES or not value):
+                changes[key] = value or None
+            elif (key in ("autostart", "close_to_tray", "notify", "check_updates")
+                  and value in ("true", "false")):
+                changes[key] = value == "true"
+            else:
+                raise ValueError("invalid option: " + arg)
+        if "autostart" in changes:
+            write_autostart(changes.pop("autostart"))
+        if changes:
+            cfg.update(changes)
+            save_cfg(cfg)
+            if load_cfg() != cfg:
+                raise OSError(f"cannot save {CFG}")
+            sock = QLocalSocket()           # a running window keeps its own copy
+            sock.connectToServer(SERVER_NAME)
+            if sock.waitForConnected(300):
+                sock.write(b"reload")
+                sock.waitForBytesWritten(300)
+                sock.disconnectFromServer()
+            i18n.set_language(cfg["language"])
+    except (OSError, ValueError) as e:
+        print(json.dumps({"error": str(e)}))
+        return 1
+    print(json.dumps({"options": describe_options(cfg)}))
+    return 0
+
+
 # ------------------------------------------------------------------- main
 def main():
+    if "--options" in sys.argv:
+        return options(sys.argv[sys.argv.index("--options") + 1:])
     if "--version" in sys.argv:
         print(f"bt-sync-gui {__version__}")
         return 0
@@ -1161,13 +1248,14 @@ def main():
     sizes.install(app)
     app.setQuitOnLastWindowClosed(False)
     tray_only = "--tray" in sys.argv
+    settings = "--settings" in sys.argv
 
     # single instance: a second launch asks the first one to show itself
     sock = QLocalSocket()
     sock.connectToServer(SERVER_NAME)
     if sock.waitForConnected(300):
         if not tray_only:
-            sock.write(b"show")
+            sock.write(b"settings" if settings else b"show")
             sock.flush()
             sock.waitForBytesWritten(300)
         return 0
@@ -1177,15 +1265,27 @@ def main():
 
     win = MainWindow(app)
 
+    def open_settings():
+        win.show_window()
+        if QApplication.activeModalWidget() is None:
+            win.open_settings()
+
     def on_connection():
         conn = server.nextPendingConnection()
 
         def got():
-            if bytes(conn.readAll()) == b"show":
+            message = bytes(conn.readAll())
+            if message == b"show":
                 win.show_window()
+            elif message == b"settings":
+                open_settings()
+            elif message == b"reload":
+                win.reload_options()
         conn.readyRead.connect(got)
 
     server.newConnection.connect(on_connection)
     if not (tray_only and win.tray):
         win.show_window()
+    if settings:
+        QTimer.singleShot(0, open_settings)
     return app.exec()

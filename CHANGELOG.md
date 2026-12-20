@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- New setting: **Closing the window keeps the app in the tray** (on, as before).
+  Turned off, closing the window quits the app.
+- `bt-sync-gui --settings` opens the window on the settings; `bt-sync-gui
+  --options` reads and changes the simple settings from other programs
+  (Eraser Launcher uses it). An open window follows the changes at once.
+
 ## 1.1.2
 
 - Internal clean-up and settings for the code checkers; nothing changes in use.

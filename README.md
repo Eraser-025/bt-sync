@@ -177,6 +177,8 @@ a moment.
 
 - **Language**: system default or any of the available translations.
 - **Start in tray at login** and **Show desktop notifications**.
+- **Closing the window keeps the app in the tray**: turned off, closing the window
+  quits the app.
 - **Pairing keys backup**: *Export keys…* saves the pairing keys of this Linux
   system to a file (readable only by you). *Import keys…* restores them, for
   example after reinstalling Linux or on another Linux system installed on the

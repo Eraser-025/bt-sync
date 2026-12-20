@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.1.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-20 06:33+0100\n"
+"POT-Creation-Date: 2026-12-20 16:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -335,6 +335,10 @@ msgstr ""
 
 #: btsync/gui.py
 msgid "Show desktop notifications"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Closing the window keeps the app in the tray"
 msgstr ""
 
 #: btsync/gui.py
