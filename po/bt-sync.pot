@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-20 16:46+0100\n"
+"POT-Creation-Date: 2026-12-24 16:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -306,6 +306,14 @@ msgstr ""
 
 #: btsync/backend.py
 msgid "Aborted, nothing was changed."
+msgstr ""
+
+#: btsync/errors.py
+msgid "Unexpected error"
+msgstr ""
+
+#: btsync/errors.py
+msgid "Something went wrong, but the program keeps running."
 msgstr ""
 
 #: btsync/gui.py

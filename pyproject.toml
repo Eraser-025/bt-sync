@@ -24,5 +24,5 @@ explicit_package_bases = true
 
 # PyQt6 or PyQt5 (the same names imported twice), and pyqtSignal badly described by the PyQt6 stubs
 [[tool.mypy.overrides]]
-module = ["btsync.gui", "btsync.sizes"]
+module = ["btsync.gui", "btsync.sizes", "btsync.errors"]
 disable_error_code = ["call-arg", "no-redef"]
