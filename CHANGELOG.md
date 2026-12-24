@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.1
 
 - An unexpected error no longer closes the app without a word: it is shown in a
   message and written to `~/.config/bt-sync/errors.log`.
