@@ -54,7 +54,7 @@ except ImportError:   # e.g. Ubuntu 22.04 / Linux Mint 21 have no PyQt6
                                  QWidget)
     QT6 = False
 
-from . import KOFI_URL, PROJECT_URL, __version__, i18n, os_name, selfupdate, sizes
+from . import KOFI_URL, PROJECT_URL, __version__, errors, i18n, os_name, selfupdate, sizes
 from .i18n import LANGUAGES, _, ngettext
 
 # BT_SYNC_STATE lets developers point the GUI at a fake state file.
@@ -76,6 +76,7 @@ def _find_helper():
 HELPER = _find_helper()
 XDG_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 CFG_DIR = XDG_CONFIG / "bt-sync"
+ERROR_LOG = CFG_DIR / "errors.log"
 CFG = CFG_DIR / "config.json"
 AUTOSTART = XDG_CONFIG / "autostart" / "bt-sync-gui.desktop"
 SERVER_NAME = f"bt-sync-gui-{os.getuid()}"
@@ -763,6 +764,8 @@ class MainWindow(QMainWindow):
         return [i for i in self.state["items"] if f"{i['adapter']}|{i['mac']}" not in arch]
 
     def check_notifications(self):
+        if self.state is None:
+            return
         items = self.active_items()
         cur = {f"{i['adapter']}|{i['mac']}|{i['kind']}|{i['action']}": i for i in items}
         notified = set(self.cfg["notified"])
@@ -786,6 +789,8 @@ class MainWindow(QMainWindow):
     # ---- lists
     def refresh_lists(self):
         st = self.state
+        if st is None:      # no scan has run yet
+            return
         arch = self.cfg["archive"]
         by_dev = {}
         for it in st["items"]:
@@ -1246,6 +1251,7 @@ def main():
     app.setApplicationVersion(__version__)
     app.setDesktopFileName("bt-sync")
     sizes.install(app)
+    errors.install(ERROR_LOG)
     app.setQuitOnLastWindowClosed(False)
     tray_only = "--tray" in sys.argv
     settings = "--settings" in sys.argv

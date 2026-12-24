@@ -1071,6 +1071,11 @@ def cmd_import_keys(args):
         if not as_json:
             raise
         result["errors"].append(str(e))
+    except Exception as e:
+        if not as_json:
+            raise
+        result["errors"].append(i18n.render([(N_("unexpected error: {error}"),
+                                              {"error": repr(e)})]))
 
     if as_json:
         print(json.dumps(result))

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- An unexpected error no longer closes the app without a word: it is shown in a
+  message and written to `~/.config/bt-sync/errors.log`.
+- Pressing "Archive selected" before the first scan no longer crashes the app.
+- Importing a key backup reports every failure in the window.
+
 ## 1.2.0
 
 - New setting: **Closing the window keeps the app in the tray** (on, as before).
