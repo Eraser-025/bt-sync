@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
 
 - **Align all…**: copies the newest key of every device to all the systems at
   once. The list is shown first: for each device you can change the system to
