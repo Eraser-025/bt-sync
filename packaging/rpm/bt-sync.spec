@@ -4,9 +4,9 @@
 # RPM package for Fedora and Fedora Atomic desktops (Bazzite, Silverblue,
 # Kinoite...). Built on COPR; on Bazzite install it with rpm-ostree.
 Name:           bt-sync
-Version:        1.2.1
+Version:        1.3.0
 Release:        1%{?dist}
-Summary:        Sync Bluetooth pairing keys between Linux and Windows (dual boot)
+Summary:        Sync Bluetooth pairing keys between Linux and Windows or other Linux
 License:        GPL-3.0-or-later
 URL:            https://github.com/Eraser-025/bt-sync
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -29,10 +29,10 @@ Recommends:     ntfs-3g
 Recommends:     qt6-qttranslations
 
 %description
-bt-sync reads the Bluetooth pairing keys of Linux (BlueZ) and of the Windows
-installation on the same computer, shows the differences and copies the keys
-in the direction you choose, so that your devices work on both systems without
-pairing them again. It includes a tray app, a background scan and a backup of
+bt-sync reads the Bluetooth pairing keys of the systems installed on the
+computer (Linux distributions and Windows), shows the differences and copies
+the keys in the direction you choose, so that your devices work on all of them
+without pairing them again. It includes a tray app, a background scan and a backup of
 the pairing keys.
 
 %prep
@@ -76,6 +76,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/polkit-1/actions/io.github.eraser025.btsync.policy
 
 %changelog
+* Sun Dec 27 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.3.0-1
+- Copy keys between any two installed systems, also between Linux distributions
+
 * Thu Dec 24 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.2.1-1
 - Unexpected errors are shown and logged instead of closing the app; see CHANGELOG.md
 

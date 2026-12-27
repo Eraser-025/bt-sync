@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Eraser-025
 [Unit]
-Description=bt-sync: compare Bluetooth pairing keys between Linux and Windows
+Description=bt-sync: compare Bluetooth pairing keys between the installed systems
 Documentation=https://github.com/Eraser-025/bt-sync
 After=local-fs.target
 

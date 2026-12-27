@@ -6,31 +6,39 @@
 # Software Foundation, either version 3 of the License, or (at your option)
 # any later version. See the LICENSE file for details.
 """
-bt-sync - keep Bluetooth pairing keys in sync between Linux (BlueZ) and
-Windows on a dual-boot machine. This is the privileged backend (runs as root).
+bt-sync - keep Bluetooth pairing keys in sync between the systems installed on
+a computer: Linux distributions (BlueZ) and Windows. This is the privileged
+backend (runs as root).
 
 commands:
   setup         enable the background scan (bt-sync-scan.timer/.path).
-  scan          mount Windows read-only, compare the keys and write
+  scan          mount the other systems read-only, compare the keys and write
                 /var/lib/bt-sync/state.json (device names and differences
                 only, never the keys). Run periodically by bt-sync-scan.timer.
-  status        print the differences.
+  systems       list the systems found on this computer.
+  status        print the differences between two systems.
   apply         interactive sync from the terminal.
-  export-keys   print a backup of the Linux pairing keys (JSON) on stdout.
-  import-keys   restore a backup read from stdin into Linux.
-  delete        delete the pairing of a device from Linux or Windows.
+  export-keys   print a backup of the keys of the running Linux (JSON) on stdout.
+  import-keys   restore a backup read from stdin into the running Linux.
+  delete        delete the pairing of a device from a system.
+
+A system is "linux" (the running one), "windows", or a name or id printed by
+"bt-sync systems". By default the running Linux is compared with Windows or,
+without Windows, with the first other Linux.
   apply-json    used by bt-sync-gui through pkexec (requests on stdin).
 """
 import argparse
 import configparser
 import contextlib
 import fcntl
+import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
 
@@ -45,8 +53,8 @@ IGNORED = STATE_DIR / "ignored.json"      # used by the terminal mode only
 BACKUPS = STATE_DIR / "backups"
 RUN_DIR = Path("/run/bt-sync")
 LOCK = RUN_DIR / "lock"
-MOUNTPOINT = RUN_DIR / "win"
 BT_DIR = Path("/var/lib/bluetooth")
+MACHINE_ID = Path("/etc/machine-id")
 HIVE_PATH = "Windows/System32/config/SYSTEM"
 KEYFILE_FORMAT = "bt-sync-keys"
 NEWER_THRESHOLD = 120       # seconds: closer timestamps give no suggestion
@@ -59,6 +67,9 @@ NEWER_THRESHOLD = 120       # seconds: closer timestamps give no suggestion
 LTK_SECTION = "LongTermKey"
 PERIPHERAL_LTK_SECTIONS = ("PeripheralLongTermKey", "SlaveLongTermKey")
 P256_AUTH = ("2", "3", "4")
+# Everything an LE pairing leaves in an info file
+LE_SECTIONS = (LTK_SECTION,) + PERIPHERAL_LTK_SECTIONS + (
+    "IdentityResolvingKey", "LocalSignatureKey", "RemoteSignatureKey")
 
 REG_BINARY, REG_DWORD, REG_QWORD = 3, 4, 11
 HEX12 = re.compile(r"^[0-9a-fA-F]{12}$")
@@ -87,6 +98,11 @@ class BtSyncError(Exception):
         self.parts.append((msgid, args))
         return self
 
+    def join(self, *others):
+        for e in others:
+            self.parts += e.parts
+        return self
+
     def __str__(self):
         return i18n.render(self.parts)
 
@@ -94,10 +110,10 @@ class BtSyncError(Exception):
         return [{"id": m, "args": a} for m, a in self.parts]
 
 
-def error_json(e):
-    if isinstance(e, BtSyncError):
-        return e.to_json()
-    return [{"id": N_("unexpected error: {error}"), "args": {"error": repr(e)}}]
+def problem(e):
+    """Any exception as a BtSyncError, which can be shown and translated."""
+    return e if isinstance(e, BtSyncError) else \
+        BtSyncError(N_("unexpected error: {error}"), error=repr(e))
 
 
 def warn(text):
@@ -165,7 +181,7 @@ def write_json_atomic(path, obj, mode=0o644):
 def ensure_dirs():
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     os.chmod(STATE_DIR, 0o755)
-    # The backups are copies of the Windows SYSTEM hive: root only.
+    # The backups hold the keys of the other systems: root only.
     BACKUPS.mkdir(mode=0o700, exist_ok=True)
     os.chmod(BACKUPS, 0o700)
     for f in BACKUPS.iterdir():
@@ -210,79 +226,102 @@ def is_rw(mp):
     return "rw" in r.stdout.strip().split(",")
 
 
-# ------------------------------------------------------ mounting Windows
+# ------------------------------------------------------------- partitions
+NTFS = ("ntfs", "ntfs3")
+# Read-only options that also forbid replaying the journal, which would write to
+# the disk: the owner of the file system may be hibernated. First one that works.
+LINUX_FS = {
+    "ext4": ("ext4", ["ro,noload"]),
+    "ext3": ("ext4", ["ro,noload"]),
+    "ext2": ("ext4", ["ro"]),
+    "xfs": ("xfs", ["ro,norecovery"]),
+    "f2fs": ("f2fs", ["ro,norecovery", "ro,disable_roll_forward"]),
+    "btrfs": ("btrfs", ["ro,rescue=nologreplay", "ro,nologreplay"]),
+}
+
+
 def _flatten(devs):
     for d in devs:
         yield d
         yield from _flatten(d.get("children") or [])
 
 
-class WinMount:
-    """Find the Windows NTFS partition, mount it if needed, unmount at the end."""
+def block_devices():
+    """The partitions of this computer (with LVM and unlocked encrypted volumes)."""
+    r = run(["lsblk", "-J", "-p", "-o", "PATH,FSTYPE,MOUNTPOINT,UUID,LABEL,RM"])
+    if r.returncode != 0:
+        raise BtSyncError(N_("lsblk failed: {error}"), error=r.stderr.strip())
+    seen, devs = set(), []
+    for d in _flatten(json.loads(r.stdout).get("blockdevices") or []):
+        if d.get("path") not in seen:       # RAID members list their volume twice
+            seen.add(d.get("path"))
+            devs.append(d)
+    return devs
 
-    def __init__(self, rw=False):
-        self.rw = rw
-        self.root = None
-        self.hive = None
+
+class Mount:
+    """One partition, mounted if it is not already, unmounted at the end.
+
+    A btrfs file system is always mounted again from its top level, to see all
+    the subvolumes and not only the one that is in use."""
+
+    def __init__(self, part, rw=False):
+        self.part, self.rw = part, rw
+        self.fs = (part.get("fstype") or "").lower()
+        self.point = RUN_DIR / ("win" if self.fs in NTFS else "linux")
+        self.root = self.point
+        self.default = ""           # btrfs: path of the default subvolume
         self.writable = False
         self._ours = False
 
     def __enter__(self):
         RUN_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
-        MOUNTPOINT.mkdir(exist_ok=True)
-        if os.path.ismount(MOUNTPOINT):     # left over by an interrupted run
+        self.point.mkdir(exist_ok=True)
+        if os.path.ismount(self.point):     # left over by an interrupted run
             self._umount()
-        r = run(["lsblk", "-J", "-p", "-o", "PATH,FSTYPE,MOUNTPOINT"])
-        if r.returncode != 0:
-            raise BtSyncError(N_("lsblk failed: {error}"), error=r.stderr.strip())
-        devs = list(_flatten(json.loads(r.stdout).get("blockdevices") or []))
-        parts = [d for d in devs if (d.get("fstype") or "") in ("ntfs", "ntfs3")]
-        mount_errors = []
-        for d in parts:
-            mp = d.get("mountpoint")
-            if mp:
-                root, ours = Path(mp), False
+        mp = self.part.get("mountpoint")
+        if mp and self.fs != "btrfs":
+            self.root = Path(mp)
+        else:
+            self._mount(bool(mp))
+            self._ours = True
+        self.writable = is_rw(self.root)
+        return self
+
+    def _mount(self, in_use):
+        if self.fs in NTFS:
+            tries = [(fs, mode) for mode in (["rw", "ro"] if self.rw else ["ro"])
+                     for fs in ("ntfs3", "ntfs-3g")]
+        else:
+            fs, read_only = LINUX_FS[self.fs]
+            if self.rw:
+                tries = [(fs, "rw")]
             else:
-                root, ours = self._mount(d["path"], mount_errors), True
-                if root is None:
-                    continue
-            hive = ci_find(root, HIVE_PATH)
-            if hive:
-                self.root, self.hive, self._ours = root, hive, ours
-                self.writable = is_rw(root)
-                return self
-            if ours:
+                # the journal of a file system in use is not replayed anyway
+                tries = ([(fs, "ro")] if in_use else []) + [(fs, o) for o in read_only]
+        self._try(tries)
+        if self.fs == "btrfs":
+            r = run(["findmnt", "-no", "FSROOT", str(self.point)])
+            self.default = r.stdout.strip().strip("/")
+            if self.default:
                 self._umount()
+                self._try([(fs, o + ",subvolid=5") for fs, o in tries])
 
-        err = BtSyncError(N_("Windows partition not found: no NTFS partition "
-                             "contains {path}."), path=HIVE_PATH)
-        if any((d.get("fstype") or "").lower() == "bitlocker" for d in devs):
-            err.add(N_("A BitLocker-encrypted partition was detected: bt-sync cannot "
-                       "read it. Turn off BitLocker (or device encryption) on the "
-                       "Windows system drive."))
-        elif not parts:
-            err.add(N_("No NTFS partitions were detected at all."))
-        if mount_errors:
-            err.add(N_("Some NTFS partitions could not be mounted ({errors})."),
-                    errors="; ".join(mount_errors))
-            err.add(FAST_STARTUP_HINT)
-        raise err
-
-    def _mount(self, dev, errors):
+    def _try(self, tries):
         last = ""
-        for mode in (["rw", "ro"] if self.rw else ["ro"]):
-            for fs in ("ntfs3", "ntfs-3g"):
-                r = run(["mount", "-t", fs, "-o", mode, dev, str(MOUNTPOINT)])
-                if r.returncode == 0:
-                    return MOUNTPOINT
-                last = r.stderr.strip() or f"mount -t {fs}: exit {r.returncode}"
-        errors.append(f"{dev}: {last}")
-        return None
+        for fs, options in tries:
+            r = run(["mount", "-t", fs, "-o", options + ",nosuid,nodev,noexec",
+                     self.part["path"], str(self.point)])
+            if r.returncode == 0:
+                return
+            last = r.stderr.strip() or f"mount -t {fs}: exit {r.returncode}"
+        raise BtSyncError(N_("{partition} could not be mounted: {error}"),
+                          partition=self.part["path"], error=last)
 
     def _umount(self):
-        run(["sync"])
-        if run(["umount", str(MOUNTPOINT)]).returncode != 0:
-            run(["umount", "-l", str(MOUNTPOINT)])
+        run(["sync", "-f", str(self.point)])
+        if run(["umount", str(self.point)]).returncode != 0:
+            run(["umount", "-l", str(self.point)])
 
     def __exit__(self, *_exc):
         if self._ours:
@@ -503,10 +542,11 @@ def _read_info(name, info):
     mtime = info.stat().st_mtime
     entry = {"name": clean_name(cp.get("General", "Name", fallback=name), name),
              "classic": None, "le": None, "times": {"classic": mtime, "le": mtime}}
-    if cp.has_section("LinkKey"):
-        entry["classic"] = cp.get("LinkKey", "Key", fallback="").upper() or None
+    link_key = cp.get("LinkKey", "Key", fallback="").upper()
+    if HEX32.match(link_key):
+        entry["classic"] = link_key
     s = _ltk_section(cp)
-    if s is not None and s.get("Key", ""):
+    if s is not None and HEX32.match(s.get("Key", "").upper()):
         entry["le"] = {
             "ltk": s.get("Key", "").upper(),
             "key_length": int(s.get("EncSize", 16)),
@@ -515,42 +555,78 @@ def _read_info(name, info):
             "irk": cp.get("IdentityResolvingKey", "Key", fallback="").upper() or None,
             "addr_type": cp.get("General", "AddressType", fallback="public"),
         }
+    # The whole file, for a faithful copy to another Linux. Never saved or shown.
+    entry["info"] = {name: dict(cp[name]) for name in cp.sections()}
     return entry
 
 
-def linux_adapters():
-    if not BT_DIR.exists():
+def _is_real_dir(p):
+    """BlueZ makes no links: on the disk of another system they are not followed."""
+    return p.is_dir() and not p.is_symlink()
+
+
+def linux_adapters(base=None):
+    base = base or BT_DIR
+    if not base.exists():
         return []
-    return sorted(a.name for a in BT_DIR.iterdir() if a.is_dir() and MAC_RE.match(a.name))
+    return sorted(a.name for a in base.iterdir() if MAC_RE.match(a.name) and _is_real_dir(a))
 
 
-def linux_read():
+def linux_read(base=None):
+    base = base or BT_DIR
     res = {}
-    for adname in linux_adapters():
-        ad = BT_DIR / adname
+    for adname in linux_adapters(base):
+        ad = base / adname
         devs = res.setdefault(adname, {})
         for d in ad.iterdir():
             info = d / "info"
-            if not (d.is_dir() and MAC_RE.match(d.name) and info.exists()):
+            if not (MAC_RE.match(d.name) and _is_real_dir(d)
+                    and info.is_file() and not info.is_symlink()):
                 continue
             try:
                 entry = _read_info(d.name, info)
             except (configparser.Error, ValueError, OSError) as e:
-                warn(_("skipping unreadable {path}: {error}").format(path=info, error=e))
+                # configparser quotes the lines it cannot read: they may hold a key
+                warn(_("skipping unreadable {path}: {error}").format(
+                    path=info, error=e if isinstance(e, OSError) else type(e).__name__))
                 continue
             if entry["classic"] or entry["le"]:
                 devs[d.name] = entry
     return res
 
 
-def linux_write(adapter, mac, name, kind, data):
-    d = BT_DIR / adapter / mac
+def _copy_label(src, dst):
+    """Give dst the SELinux label of src: files written from a system without
+    SELinux have none, and a Fedora could not read them."""
+    with contextlib.suppress(OSError):
+        os.setxattr(dst, "security.selinux", os.getxattr(src, "security.selinux"))
+
+
+def _copy_sections(cp, source, names):
+    """Replace the given sections of cp with those of another info file."""
+    for name in names:
+        cp.remove_section(name)
+        if name in source:
+            cp[name] = {k: clean_name(v, "") for k, v in source[name].items()}
+
+
+def linux_write(adapter, mac, name, kind, data, source=None, base=None):
+    """Write a key into the info file of a device. source: the info file of the
+    system the key comes from, if that is a Linux too."""
+    ad = (base or BT_DIR) / adapter
+    d = ad / mac
+    info = d / "info"
+    if d.is_symlink() or info.is_symlink():
+        raise BtSyncError(N_("{path} is a link: nothing was written there."), path=str(d))
     d.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chmod(d, 0o700)
-    info = d / "info"
     cp = _cp()
     if info.exists():
         cp.read(info)
+    elif source:                # a new device: also its type, services, ...
+        _copy_sections(cp, source, ("General", "DeviceID"))
+        if cp.has_section("General"):
+            cp.remove_option("General", "SupportedTechnologies")
     if not cp.has_section("General"):
         cp.add_section("General")
     g = cp["General"]
@@ -562,12 +638,15 @@ def linux_write(adapter, mac, name, kind, data):
     want = "BR/EDR;" if kind == "classic" else "LE;"
     if want not in tech:
         g["SupportedTechnologies"] = tech + want
-    if kind == "classic":
+    if kind == "le":
+        g["AddressType"] = data["addr_type"]
+    if source:
+        _copy_sections(cp, source, ("LinkKey",) if kind == "classic" else LE_SECTIONS)
+    elif kind == "classic":
         old = cp["LinkKey"] if cp.has_section("LinkKey") else {}
         cp["LinkKey"] = {"Key": data, "Type": old.get("Type", "4"),
                          "PINLength": old.get("PINLength", "0")}
     else:
-        g["AddressType"] = data["addr_type"]
         secure_conn = data["ediv"] == 0 and data["erand"] == 0
         p256 = _p256_sections(cp)
         old_auth = cp[p256[0]].get("Authenticated").strip() if p256 else None
@@ -595,26 +674,450 @@ def linux_write(adapter, mac, name, kind, data):
     with open(tmp, "w") as f:
         cp.write(f, space_around_delimiters=False)
     os.chmod(tmp, 0o600)
+    if base:
+        for p in (d, tmp):
+            _copy_label(ad, p)
     os.replace(tmp, info)
 
 
-def write_linux(entries, errors):
-    """Write [(adapter, mac, name, kind, data)] into BlueZ, which must be
-    stopped meanwhile because it rewrites the info files when it stops."""
-    if not entries:
-        return
+def linux_delete(adapter, mac, base=None):
+    ad = (base or BT_DIR) / adapter
+    shutil.rmtree(ad / mac)
+    if _is_real_dir(ad / "cache"):
+        (ad / "cache" / mac).unlink(missing_ok=True)
+
+
+@contextlib.contextmanager
+def bluetooth_stopped(errors):
+    """BlueZ must be stopped while its files change, because it rewrites them
+    when it stops."""
     r = run(["systemctl", "stop", "bluetooth.service"])
     if r.returncode != 0:
         raise BtSyncError(N_("could not stop bluetooth.service: {error}"),
                           error=r.stderr.strip())
     try:
-        for e in entries:
-            linux_write(*e)
+        yield
     finally:
         r = run(["systemctl", "start", "bluetooth.service"])
         if r.returncode != 0:
             errors.append(_("could not restart bluetooth.service, run 'sudo systemctl "
                             "start bluetooth': {error}").format(error=r.stderr.strip()))
+
+
+# --------------------------------------------------------------- systems
+SNAPSHOT_DIRS = (".snapshots", "timeshift-btrfs")
+
+
+class System:
+    """An operating system installed on this computer."""
+    kind = "linux"
+    running = False
+
+    def __init__(self, ident, name, part=None):
+        self.id, self.name, self.part = ident, name, part
+        self.full_name = name
+        self.devices = {}       # {adapter: {mac: entry}}, with the keys
+        self.problem = None     # BtSyncError: why the keys cannot be read
+        self.locked = None      # BtSyncError: why nothing can be written
+
+    def has_leftovers(self, _adapter, _mac):
+        """Is there something to delete for a device without usable keys?"""
+        return False
+
+    def write(self, entries, errors):
+        """Write [((adapter, mac), kind, device entry)]. Returns the path of the
+        backup made before, if any."""
+        raise NotImplementedError
+
+    def delete(self, devs, errors):
+        """Delete the pairings [(adapter, mac)]. Returns the path of the backup."""
+        raise NotImplementedError
+
+
+def _write_entries(entries, base=None):
+    for (adapter, mac), kind, d in entries:
+        linux_write(adapter, mac, d["name"], kind, d[kind], d.get("info"), base)
+
+
+class RunningLinux(System):
+    running = True
+
+    def __init__(self):
+        super().__init__("linux", LINUX)
+        self.devices = linux_read()
+
+    def has_leftovers(self, adapter, mac):
+        return (BT_DIR / adapter / mac).is_dir()
+
+    def write(self, entries, errors):
+        with bluetooth_stopped(errors):
+            _write_entries(entries)
+
+    def delete(self, devs, errors):
+        with bluetooth_stopped(errors):
+            for adapter, mac in devs:
+                linux_delete(adapter, mac)
+
+
+class OfflineLinux(System):
+    """A Linux system on another partition, not running."""
+
+    def __init__(self, ident, name, part, bt_path):
+        super().__init__(ident, name, part)
+        self.bt_path = bt_path      # of /var/lib/bluetooth, from the top of the partition
+
+    @contextlib.contextmanager
+    def _writing(self):
+        """Mount the partition read-write and back up the keys first."""
+        if self.locked:
+            raise self.locked
+        with Mount(self.part, rw=True) as m:
+            if not m.writable:
+                raise BtSyncError(N_("{system} is on a partition mounted read-only ({path})."),
+                                  system=self.name, path=str(m.root))
+            base = resolve_inside(m.root, self.bt_path)
+            if base is None or not base.is_dir():
+                raise BtSyncError(N_("the Bluetooth folder of {system} was not found."),
+                                  system=self.name)
+            ensure_dirs()
+            prefix = "bluetooth-" + self.id.split(":")[1]
+            bak = BACKUPS / f"{prefix}.{time.strftime('%Y%m%d-%H%M%S')}.tar.gz"
+            with open(os.open(bak, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f, \
+                    tarfile.open(fileobj=f, mode="w:gz") as tar:
+                tar.add(base, "bluetooth",
+                        filter=lambda t: None if t.name.endswith("/cache") else t)
+            prune_backups(prefix + ".*")
+            yield base, str(bak)
+
+    def write(self, entries, errors):
+        with self._writing() as (base, bak):
+            _write_entries(entries, base)
+        return bak
+
+    def delete(self, devs, errors):
+        with self._writing() as (base, bak):
+            for adapter, mac in devs:
+                linux_delete(adapter, mac, base)
+        return bak
+
+
+class Windows(System):
+    kind = "windows"
+
+    def __init__(self, part, mount):
+        super().__init__("windows:" + str(part.get("uuid") or part["path"]), "Windows", part)
+        try:
+            self.devices = WinReg(ci_find(mount.root, HIVE_PATH)).read_all()
+        except Exception as e:
+            # without the traceback, which would keep the registry file open
+            self.problem = problem(e).with_traceback(None)
+
+    @contextlib.contextmanager
+    def _writing(self):
+        """The registry, open for writing after a backup; saved at the end."""
+        with Mount(self.part, rw=True) as m:
+            if not m.writable:
+                err = BtSyncError(N_("Windows is mounted read-only.")) if m._ours else \
+                    BtSyncError(N_("Windows is mounted read-only (it is already mounted "
+                                   "at {path})."), path=str(m.root))
+                raise err.add(FAST_STARTUP_HINT)
+            hive = ci_find(m.root, HIVE_PATH)
+            ensure_dirs()
+            bak = BACKUPS / f"SYSTEM.{time.strftime('%Y%m%d-%H%M%S')}"
+            shutil.copyfile(hive, bak)
+            os.chmod(bak, 0o600)
+            prune_backups("SYSTEM.*")
+            reg = WinReg(hive, write=True)
+            yield reg, str(bak)
+            reg.commit()
+
+    def write(self, entries, errors):
+        with self._writing() as (reg, bak):
+            for (adapter, mac), kind, d in entries:
+                if kind == "classic":
+                    reg.write_classic(adapter, mac, d["classic"])
+                else:
+                    reg.write_le(adapter, mac, d["le"])
+        return bak
+
+    def delete(self, devs, errors):
+        with self._writing() as (reg, bak):
+            for adapter, mac in devs:
+                reg.delete_device(adapter, mac)
+        return bak
+
+
+# ---- looking for other Linux systems
+def resolve_inside(root, rel):
+    """The path rel below root, following the links as if root was "/", so that
+    a link on the disk of another system never leads to a file of this one."""
+    todo, done, links = [p for p in str(rel).split("/") if p], [], 0
+    while todo:
+        part = todo.pop(0)
+        if part == ".":
+            continue
+        if part == "..":
+            done = done[:-1]
+            continue
+        cur = Path(root, *done, part)
+        if cur.is_symlink():
+            links += 1
+            if links > 40:
+                return None
+            target = os.readlink(cur)
+            if target.startswith("/"):
+                done = []
+            todo = [p for p in target.split("/") if p] + todo
+        else:
+            done.append(part)
+    path = Path(root, *done)
+    return path if path.exists() else None
+
+
+def _read_text(root, rel):
+    path = resolve_inside(root, rel)
+    try:
+        return path.read_text(errors="replace") if path and path.is_file() else ""
+    except OSError:
+        return ""
+
+
+def _valid_machine_id(text):
+    text = text.strip()
+    return text if re.match(r"^[0-9a-f]{32}$", text) else None
+
+
+def _release_names(root):
+    """(short, full) name of the Linux system in root, or None."""
+    for rel in ("etc/os-release", "usr/lib/os-release"):
+        values = {}
+        for line in _read_text(root, rel).splitlines():
+            key, sep, value = line.partition("=")
+            if sep:
+                values[key.strip()] = value.strip().strip("\"'")
+        full = values.get("PRETTY_NAME") or values.get("NAME")
+        if full:
+            full = clean_name(full, "Linux")[:80]
+            return re.sub(r"\s*\(.*\)$", "", full) or full, full
+    return None
+
+
+def _fstab(root):
+    """[(source, mount point, options)] of a system."""
+    rows = []
+    for line in _read_text(root, "etc/fstab").splitlines():
+        f = line.split()
+        if len(f) >= 4 and not f[0].startswith("#"):
+            rows.append((f[0].replace('"', ""), f[1].rstrip("/") or "/", f[3].split(",")))
+    return rows
+
+
+def _locate(top, root, part, path):
+    """Where a path of the system in root is, from the top of its partition,
+    following the btrfs subvolumes in its fstab. None: on another partition."""
+    best = max((r for r in _fstab(root) if r[1] != "/" and
+                (path + "/").startswith(r[1] + "/")), key=lambda r: len(r[1]), default=None)
+    if best is None:
+        return root.relative_to(top) / path.lstrip("/")
+    source, point, options = best
+    same = {f"UUID={part.get('uuid')}", f"LABEL={part.get('label')}", part["path"],
+            f"/dev/disk/by-uuid/{part.get('uuid')}"}
+    subvol = next((o[len("subvol="):] for o in options if o.startswith("subvol=")), None)
+    if source not in same or subvol is None:
+        return None
+    return Path(subvol.strip("/")) / path[len(point):].lstrip("/")
+
+
+def _roots(top, default):
+    """The folders that may be the root of a Linux system, best ones first:
+    the partition itself, its btrfs subvolumes (not the snapshots), and the
+    deployments of an ostree system (Fedora Atomic, Bazzite)."""
+    bases = [top]
+    if default:
+        bases.append(top / default)     # openSUSE runs from a snapshot
+    if default is not None:
+        bases += [d for d in sorted(top.iterdir())
+                  if d.name not in SNAPSHOT_DIRS and d not in bases and _is_real_dir(d)]
+    for base in bases:
+        yield base, None
+        ostree = resolve_inside(base, "ostree/deploy")
+        for os_dir in sorted(ostree.iterdir()) if ostree else []:
+            if _is_real_dir(os_dir / "deploy"):
+                deploys = [d for d in (os_dir / "deploy").iterdir() if _is_real_dir(d)]
+                for d in sorted(deploys, key=lambda d: d.stat().st_mtime, reverse=True):
+                    yield d, os_dir / "var"
+
+
+def _hibernated_file(top, root, part):
+    """Does the system in root hold a hibernation image in a swap file?"""
+    for line in _read_text(root, "etc/fstab").splitlines():
+        f = line.split()
+        if len(f) >= 3 and f[2] == "swap" and f[0].startswith("/") \
+                and not f[0].startswith("/dev/"):
+            rel = _locate(top, root, part, f[0])
+            path = resolve_inside(top, rel) if rel else None
+            if path and path.is_file():
+                with open(path, "rb") as swap:
+                    if b"S1SUSPEND" in swap.read(65536):
+                        return True
+    return False
+
+
+def linux_on_partition(part, known):
+    """The Linux systems on a partition. known: machine ids already seen (of the
+    running system too), which tell a snapshot or a copy from another system."""
+    systems = []
+    running_bt = BT_DIR if BT_DIR.is_dir() else None
+    with Mount(part) as m:
+        for root, shared_var in _roots(m.root, m.default if m.fs == "btrfs" else None):
+            names = _release_names(root)
+            if not names or not (root / "etc").is_dir():
+                continue
+            machine = _valid_machine_id(_read_text(root, "etc/machine-id"))
+            rel = _locate(m.root, root, part, "/var/lib/bluetooth")
+            if rel and shared_var and rel.parts[:1] and \
+                    rel == root.relative_to(m.root) / "var/lib/bluetooth":
+                rel = shared_var.relative_to(m.root) / "lib/bluetooth"
+            base = resolve_inside(m.root, rel) if rel else None
+            ident = machine or f"{part.get('uuid') or part['path']}/{root.relative_to(m.root)}"
+            if ident in known or (base and running_bt and base.samefile(running_bt)):
+                continue
+            known.add(ident)
+            s = OfflineLinux("linux:" + hashlib.sha256(ident.encode()).hexdigest()[:16],
+                             names[0], part, rel)
+            s.full_name = names[1]
+            systems.append(s)
+            if rel is None:
+                s.problem = BtSyncError(N_("its /var folder is on another partition, which "
+                                           "bt-sync does not support."))
+            elif base is None:
+                s.problem = BtSyncError(N_("Bluetooth was never used on it."))
+            else:
+                s.devices = linux_read(base)
+            if _hibernated_file(m.root, root, part):
+                s.locked = hibernated_error(s.name)
+    return systems
+
+
+def hibernated_error(name):
+    return BtSyncError(N_("{system} is hibernated: writing to its disk now could damage it. "
+                          "Start it and shut it down normally first."), system=name)
+
+
+class Found:
+    """The result of a scan: the systems (the running one first, then Windows,
+    then the other Linux systems) and what could not be looked at."""
+
+    def __init__(self):
+        self.systems = [RunningLinux()]
+        self.error = None       # nothing to compare with
+        self.notes = None       # something was left out
+
+    def usable(self, ident):
+        s = next((s for s in self.systems if s.id == ident), None)
+        if s is None:
+            raise BtSyncError(N_("the system chosen was not found: refresh and try again."))
+        if s.problem:
+            raise BtSyncError(N_("Could not read {system}:"), system=s.name).join(s.problem)
+        return s
+
+    def pick(self, name):
+        """The system with a name or id typed in the terminal."""
+        want = name.strip().lower()
+        for test in (lambda s: want == s.id.lower(),
+                     lambda s: want == s.kind == "windows",
+                     lambda s: want == s.name.lower(),
+                     lambda s: want in s.name.lower()):
+            match = [s for s in self.systems if test(s)]
+            if len(match) == 1:
+                return self.usable(match[0].id)
+            if match:
+                raise BtSyncError(N_("more than one system is called {name}: use the id "
+                                     "printed by 'bt-sync systems'."), name=name)
+        raise BtSyncError(N_("no system called {name}: 'bt-sync systems' lists them."),
+                          name=name)
+
+    def default_pair(self):
+        if self.error:
+            raise self.error
+        others = [s for s in self.systems[1:] if not s.problem] or self.systems[1:]
+        return self.systems[0], self.usable(others[0].id)
+
+
+def _distinct_names(systems):
+    """Two systems never show the same name."""
+    def repeated():
+        names = [s.name for s in systems]
+        return [s for s in systems if not s.running and names.count(s.name) > 1]
+    for s in repeated():
+        s.name = s.full_name
+    for s in repeated():
+        s.name += f" ({os.path.basename(s.part['path'])})"
+    seen = set()
+    for s in systems:       # e.g. twice the same Linux on one btrfs partition
+        n, base = 2, s.name
+        while s.name in seen:
+            s.name, n = f"{base} {n}", n + 1
+        seen.add(s.name)
+
+
+def find_systems():
+    """Look for the systems of this computer and read their keys. Everything is
+    mounted read-only. Never raises for what is on the other systems."""
+    found = Found()
+    failed_win, failed_linux = [], []
+    windows, linuxes = [], []
+    try:
+        parts = [d for d in block_devices() if d.get("rm") not in (True, "1", 1)]
+    except Exception as e:
+        found.error = problem(e)
+        return found
+    machine = _valid_machine_id(_read_text(MACHINE_ID.parent, MACHINE_ID.name))
+    known, uuids = {machine} - {None}, set()
+    for part in parts:
+        fs = (part.get("fstype") or "").lower()
+        if fs not in NTFS and fs not in LINUX_FS:
+            continue
+        if part.get("uuid") and (fs, part["uuid"]) in uuids:
+            continue        # another disk of the same btrfs file system
+        uuids.add((fs, part.get("uuid")))
+        try:
+            if fs in NTFS:
+                with Mount(part) as m:
+                    if ci_find(m.root, HIVE_PATH):
+                        windows.append(Windows(part, m))
+            else:
+                linuxes += linux_on_partition(part, known)
+        except Exception as e:
+            (failed_win if fs in NTFS else failed_linux).append(problem(e))
+    # A hibernated system may have any partition open: writing would damage it.
+    if any((d.get("fstype") or "") == "swsuspend" and not d.get("mountpoint") for d in parts):
+        for s in linuxes:
+            s.locked = hibernated_error(s.name)
+    found.systems += windows + linuxes
+    _distinct_names(found.systems)
+
+    notes = []
+    if not windows:
+        if any((d.get("fstype") or "").lower() == "bitlocker" for d in parts):
+            notes.append(BtSyncError(N_(
+                "A BitLocker-encrypted partition was detected: bt-sync cannot "
+                "read it. Turn off BitLocker (or device encryption) on the "
+                "Windows system drive.")))
+        if failed_win:
+            notes += failed_win + [BtSyncError(FAST_STARTUP_HINT)]
+    if any((d.get("fstype") or "") == "crypto_LUKS" and not d.get("children") for d in parts):
+        notes.append(BtSyncError(N_("An encrypted disk is locked: a system installed on it "
+                                    "is not listed. Unlock it and refresh.")))
+    notes += failed_linux
+    if notes:
+        found.notes = notes[0].join(*notes[1:])
+    if len(found.systems) == 1:
+        found.error = BtSyncError(N_("No other system was found on this computer."))
+        if found.notes:
+            found.error.join(found.notes)
+            found.notes = None
+    return found
 
 
 # ------------------------------------------------------------- comparison
@@ -629,74 +1132,67 @@ def load_ignored():
         return set()
 
 
-def newer_side(wt, lt):
-    if wt is None or lt is None or abs(wt - lt) < NEWER_THRESHOLD:
+def newer_side(at, bt):
+    if at is None or bt is None or abs(at - bt) < NEWER_THRESHOLD:
         return None
-    return "windows" if wt > lt else "linux"
+    return "a" if at > bt else "b"
 
 
-def diff(win, lin, use_ignored=False):
-    ignored = load_ignored() if use_ignored else set()
+def diff(a, b):
+    """The differences between the devices of two systems, a and b."""
     items = []
-    for ad in sorted(set(win) & set(lin)):
-        for mac in sorted(set(win[ad]) | set(lin[ad])):
-            w, l = win[ad].get(mac), lin[ad].get(mac)
+    for ad in sorted(set(a) & set(b)):
+        for mac in sorted(set(a[ad]) | set(b[ad])):
+            da, db = a[ad].get(mac), b[ad].get(mac)
             for kind in ("classic", "le"):
-                wk = w and w[kind]
-                lk = l and l[kind]
-                if wk and not lk:
-                    action = "win2linux"
-                elif lk and not wk:
-                    action = "linux2win"
-                elif wk and lk and _sig(kind, wk) != _sig(kind, lk):
+                ka = da and da[kind]
+                kb = db and db[kind]
+                if ka and not kb:
+                    action = "only_a"
+                elif kb and not ka:
+                    action = "only_b"
+                elif ka and kb and _sig(kind, ka) != _sig(kind, kb):
                     action = "conflict"
                 else:
                     continue
-                if f"{ad}|{mac}|{kind}" in ignored:
-                    continue
-                wt = w["times"].get(kind) if wk else None
-                lt = l["times"].get(kind) if lk else None
+                ta = da["times"].get(kind) if ka else None
+                tb = db["times"].get(kind) if kb else None
                 items.append({"adapter": ad, "mac": mac, "kind": kind, "action": action,
-                              "name": (w or l)["name"], "win": wk, "linux": lk,
-                              "win_time": wt, "linux_time": lt,
-                              "newer": newer_side(wt, lt) if action == "conflict" else None})
+                              "name": (da or db)["name"], "a_time": ta, "b_time": tb,
+                              "newer": newer_side(ta, tb) if action == "conflict" else None})
     return items
 
 
 # ----------------------------------------------------------------- state
-STATE_ITEM_KEYS = ("adapter", "mac", "kind", "action", "name",
-                   "win_time", "linux_time", "newer")
-
-
 def summarize(devs):
     """Summary WITHOUT keys: the state file is world-readable."""
     return {ad: {mac: {"name": d["name"], "classic": bool(d["classic"]), "le": bool(d["le"])}
                  for mac, d in ds.items()} for ad, ds in devs.items()}
 
 
-def save_state(win, lin, items, error=None):
+def save_state(found):
+    """Write what a scan found, for the GUI."""
     ensure_dirs()
     write_json_atomic(STATE, {
-        "version": 2, "time": time.time(), "error": error,
-        "linux_name": LINUX,
-        "linux": summarize(lin), "windows": summarize(win),
-        "items": [{k: i[k] for k in STATE_ITEM_KEYS} for i in items],
+        "version": 3, "time": time.time(),
+        "error": found.error.to_json() if found.error else None,
+        "notes": found.notes.to_json() if found.notes else None,
+        "systems": [{"id": s.id, "kind": s.kind, "name": s.name, "running": s.running,
+                     "devices": summarize(s.devices),
+                     "problem": s.problem.to_json() if s.problem else None}
+                    for s in found.systems],
+        "pairs": [{"a": a.id, "b": b.id, "items": diff(a.devices, b.devices)}
+                  for i, a in enumerate(found.systems) for b in found.systems[i + 1:]],
     })
 
 
 def refresh_state():
-    """Rescan both systems and rewrite the state file. Never raises."""
-    lin = linux_read()
-    try:
-        with WinMount(rw=False) as wm:
-            win = WinReg(wm.hive).read_all()
-    except Exception as e:  # the scan service must not fail loudly
-        save_state({}, lin, [], error=error_json(e))
-        print(_("bt-sync: scan failed: {error}").format(
-            error=e if isinstance(e, BtSyncError) else repr(e)), file=sys.stderr)
-        return False
-    save_state(win, lin, diff(win, lin))
-    return True
+    """Look at all the systems and rewrite the state file. Never raises."""
+    found = find_systems()
+    save_state(found)
+    if found.error:
+        print(_("bt-sync: scan failed: {error}").format(error=found.error), file=sys.stderr)
+    return not found.error
 
 
 # ------------------------------------------------------------------ sync
@@ -704,46 +1200,46 @@ def kind_label(kind):
     return "Classic" if kind == "classic" else "LE"
 
 
-def backup_hive(wm):
-    """Copy the Windows SYSTEM hive to /var/lib/bt-sync/backups (root only)."""
-    ensure_dirs()
-    bak = BACKUPS / f"SYSTEM.{time.strftime('%Y%m%d-%H%M%S')}"
-    shutil.copyfile(wm.hive, bak)
-    os.chmod(bak, 0o600)
-    for old in sorted(BACKUPS.glob("SYSTEM.*"))[:-CFG["keep_backups"]]:
+def prune_backups(pattern):
+    for old in sorted(BACKUPS.glob(pattern))[:-CFG["keep_backups"]]:
         old.unlink()
-    return bak
 
 
-def do_sync(wm, to_linux, to_win, errors):
-    """Copy the keys. Returns (things done, backup path or None)."""
-    log, bak = [], None
-    write_linux([(it["adapter"], it["mac"], it["name"], it["kind"], it["win"])
-                 for it in to_linux], errors)
-    log += [_("imported into {system}: {device} ({kind})").format(
-        system=LINUX, device=it["name"], kind=kind_label(it["kind"])) for it in to_linux]
-    if to_win:
-        bak = backup_hive(wm)
-        wreg = WinReg(wm.hive, write=True)
-        for it in to_win:
-            if it["kind"] == "classic":
-                wreg.write_classic(it["adapter"], it["mac"], it["linux"])
-            else:
-                wreg.write_le(it["adapter"], it["mac"], it["linux"])
-        wreg.commit()
-        del wreg
-        log += [_("exported to Windows: {device} ({kind})").format(
-            device=it["name"], kind=kind_label(it["kind"])) for it in to_win]
-    return log, (str(bak) if bak else None)
+def copy_keys(source, target, macs, errors):
+    """Copy the keys of the devices {(adapter, mac)} that differ from a system
+    to another. Returns (things done, backup path or None)."""
+    entries, found = [], set()
+    for it in diff(source.devices, target.devices):
+        dev = (it["adapter"], it["mac"])
+        if dev in macs and it["action"] != "only_b":
+            entries.append((dev, it["kind"], source.devices[it["adapter"]][it["mac"]]))
+            found.add(dev)
+    for dev in sorted(set(macs) - found):
+        errors.append(_("{device}: nothing to copy in that direction (already "
+                        "in sync?).").format(device=dev[1]))
+    if not entries:
+        return [], None
+    backup = target.write(entries, errors)
+    return [_("copied to {system}: {device} ({kind})").format(
+        system=target.name, device=d["name"], kind=kind_label(kind))
+        for _dev, kind, d in entries], backup
 
 
-def readonly_msg(wm):
-    if wm._ours:
-        text = _("Windows is mounted read-only.")
-    else:
-        text = _("Windows is mounted read-only (it is already mounted at {path}).") \
-            .format(path=wm.root)
-    return text + " " + _(FAST_STARTUP_HINT)
+def delete_keys(target, macs, errors):
+    """Delete the pairing of the devices {(adapter, mac)} from a system."""
+    todo = []
+    for ad, mac in sorted(macs):
+        d = target.devices.get(ad, {}).get(mac)
+        if d or target.has_leftovers(ad, mac):
+            todo.append((ad, mac, d["name"] if d else mac))
+        else:
+            errors.append(_("{device}: not paired on {system}.").format(
+                device=mac, system=target.name))
+    if not todo:
+        return [], None
+    backup = target.delete([(ad, mac) for ad, mac, _name in todo], errors)
+    return [_("removed from {system}: {device}").format(system=target.name, device=name)
+            for _ad, _mac, name in todo], backup
 
 
 def cmd_setup(_args):
@@ -776,194 +1272,89 @@ def cmd_scan(_args):
     return 0
 
 
-def _parse_requests(raw):
-    try:
-        reqs = json.loads(raw)["requests"]
-    except (ValueError, KeyError, TypeError):
-        raise BtSyncError(N_("invalid request from the GUI.")) from None
-    if not isinstance(reqs, list):
-        raise BtSyncError(N_("invalid request from the GUI."))
-    for r in reqs:
-        if not (isinstance(r, dict)
-                and MAC_RE.match(str(r.get("adapter")))
-                and MAC_RE.match(str(r.get("mac")))
-                and r.get("direction") in ("win2linux", "linux2win")):
-            raise BtSyncError(N_("invalid request from the GUI."))
-    return reqs
-
-
-def cmd_apply_json(_args):
-    """Called by the GUI through pkexec. Only (adapter, mac, direction) are
-    accepted: the keys are always re-read here as root, never taken from
-    the caller. Always prints one JSON line."""
-    result = {"ok": [], "errors": [], "backup": None}
-    try:
-        require_root()
-        reqs = _parse_requests(sys.stdin.read())
-        with exclusive_lock():
-            try:
-                with WinMount(rw=True) as wm:
-                    win = WinReg(wm.hive).read_all()
-                    items = diff(win, linux_read())
-                    to_linux, to_win = [], []
-                    for r in reqs:
-                        found = False
-                        for it in items:
-                            if (it["adapter"], it["mac"]) != (r["adapter"], r["mac"]):
-                                continue
-                            if r["direction"] == "win2linux" and \
-                                    it["action"] in ("win2linux", "conflict"):
-                                to_linux.append(it)
-                                found = True
-                            elif r["direction"] == "linux2win" and \
-                                    it["action"] in ("linux2win", "conflict"):
-                                found = True
-                                if wm.writable:
-                                    to_win.append(it)
-                                else:
-                                    result["errors"].append(f"{it['name']}: {readonly_msg(wm)}")
-                        if not found:
-                            result["errors"].append(_(
-                                "{device}: nothing to copy in that direction (already "
-                                "in sync?).").format(device=r["mac"]))
-                    result["ok"], result["backup"] = do_sync(wm, to_linux, to_win,
-                                                             result["errors"])
-            finally:
-                refresh_state()
-    except BtSyncError as e:
-        result["errors"].append(str(e))
-    except Exception as e:
-        result["errors"].append(i18n.render([(N_("unexpected error: {error}"),
-                                              {"error": repr(e)})]))
-    print(json.dumps(result))
-    return 0
-
-
-# ---------------------------------------------------------- delete pairing
-def _parse_delete_requests(raw):
+def _parse_requests(raw, *fields):
+    """The requests of the GUI: a list of objects with two Bluetooth addresses
+    and the ids of the systems involved. The ids are only compared with those of
+    the systems found here, never used to build a path."""
     try:
         reqs = json.loads(raw)["requests"]
     except (ValueError, KeyError, TypeError):
         raise BtSyncError(N_("invalid request from the GUI.")) from None
     if not isinstance(reqs, list) or not all(
             isinstance(r, dict) and MAC_RE.match(str(r.get("adapter")))
-            and MAC_RE.match(str(r.get("mac"))) and r.get("side") in ("linux", "windows")
+            and MAC_RE.match(str(r.get("mac")))
+            and all(isinstance(r.get(f), str) for f in fields)
+            and len({r[f] for f in fields}) == len(fields)
             for r in reqs):
         raise BtSyncError(N_("invalid request from the GUI."))
     return reqs
 
 
-def delete_pairings(reqs, errors):
-    """Delete [{adapter, mac, side}] pairings. Returns (log, backup path)."""
-    log, bak = [], None
-    lin_reqs = [r for r in reqs if r["side"] == "linux"]
-    win_reqs = [r for r in reqs if r["side"] == "windows"]
-
-    if lin_reqs:
-        lin = linux_read()
-        todo = []
-        for r in lin_reqs:
-            if (BT_DIR / r["adapter"] / r["mac"]).is_dir():
-                todo.append((r, lin.get(r["adapter"], {}).get(r["mac"], {}).get("name")
-                             or r["mac"]))
-            else:
-                errors.append(_("{device}: not paired on {system}.").format(
-                    device=r["mac"], system=LINUX))
-        if todo:
-            res = run(["systemctl", "stop", "bluetooth.service"])
-            if res.returncode != 0:
-                raise BtSyncError(N_("could not stop bluetooth.service: {error}"),
-                                  error=res.stderr.strip())
-            try:
-                for r, name in todo:
-                    shutil.rmtree(BT_DIR / r["adapter"] / r["mac"])
-                    (BT_DIR / r["adapter"] / "cache" / r["mac"]).unlink(missing_ok=True)
-                    log.append(_("removed from {system}: {device}").format(
-                        system=LINUX, device=name))
-            finally:
-                res = run(["systemctl", "start", "bluetooth.service"])
-                if res.returncode != 0:
-                    errors.append(_("could not restart bluetooth.service, run 'sudo "
-                                    "systemctl start bluetooth': {error}").format(
-                        error=res.stderr.strip()))
-
-    if win_reqs:
-        with WinMount(rw=True) as wm:
-            if not wm.writable:
-                errors.append(readonly_msg(wm))
-                return log, bak
-            win = WinReg(wm.hive).read_all()
-            todo = []
-            for r in win_reqs:
-                d = win.get(r["adapter"], {}).get(r["mac"])
-                if d:
-                    todo.append((r, d["name"]))
-                else:
-                    errors.append(_("{device}: not paired on {system}.").format(
-                        device=r["mac"], system="Windows"))
-            if todo:
-                bak = backup_hive(wm)
-                wreg = WinReg(wm.hive, write=True)
-                for r, name in todo:
-                    wreg.delete_device(r["adapter"], r["mac"])
-                wreg.commit()
-                del wreg
-                log += [_("removed from {system}: {device}").format(
-                    system="Windows", device=name) for r, name in todo]
-    return log, (str(bak) if bak else None)
-
-
-def cmd_delete_json(_args):
-    """Called by the GUI through pkexec. Always prints one JSON line."""
+def _json_command(fields, action):
+    """Run a request of the GUI (JSON on stdin). Always prints one JSON line."""
     result = {"ok": [], "errors": [], "backup": None}
     try:
         require_root()
-        reqs = _parse_delete_requests(sys.stdin.read())
+        groups = {}
+        for r in _parse_requests(sys.stdin.read(4 * 1024 * 1024), *fields):
+            groups.setdefault(tuple(r[f] for f in fields), set()).add((r["adapter"], r["mac"]))
         with exclusive_lock():
+            found = find_systems()
             try:
-                result["ok"], result["backup"] = delete_pairings(reqs, result["errors"])
+                for ids, macs in groups.items():
+                    try:
+                        log, backup = action(*[found.usable(i) for i in ids], macs,
+                                             result["errors"])
+                        result["ok"] += log
+                        result["backup"] = backup or result["backup"]
+                    except BtSyncError as e:
+                        result["errors"].append(str(e))
             finally:
                 refresh_state()
-    except BtSyncError as e:
-        result["errors"].append(str(e))
     except Exception as e:
-        result["errors"].append(i18n.render([(N_("unexpected error: {error}"),
-                                              {"error": repr(e)})]))
+        result["errors"].append(str(problem(e)))
     print(json.dumps(result))
     return 0
 
 
+def cmd_apply_json(_args):
+    """Called by the GUI through pkexec. Only (adapter, mac, from, to) are
+    accepted: the keys are always re-read here as root, never taken from the
+    caller."""
+    return _json_command(("from", "to"), copy_keys)
+
+
+def cmd_delete_json(_args):
+    """Called by the GUI through pkexec."""
+    return _json_command(("system",), delete_keys)
+
+
+# ---------------------------------------------------------- delete pairing
 def cmd_delete(args):
     require_root()
     macs = [m.upper() for m in args.mac]
     bad = [m for m in macs if not MAC_RE.match(m)]
     if bad:
         raise BtSyncError(N_("invalid Bluetooth address: {mac}"), mac=", ".join(bad))
-    system = LINUX if args.side == "linux" else "Windows"
-    if not args.yes:
-        try:
-            a = input(_("Delete the pairing of {devices} from {system}? [y/N] ").format(
-                devices=", ".join(macs), system=system))
-        except EOFError:
-            a = ""
-        if a.strip().lower() not in ("y", "yes", "s", "si", "sì", "sí", "sim", "j", "ja", "o", "oui", "д", "да"):
-            print(_("Nothing was deleted."))
-            return 0
-    adapters = set(linux_adapters())
-    if args.adapter:
-        adapters = {args.adapter.upper()}
-    reqs = [{"adapter": ad, "mac": mac, "side": args.side} for mac in macs for ad in adapters]
     errors = []
     with exclusive_lock():
-        log, bak = delete_pairings(reqs, errors)
-        refresh_state()
-    if bak:
-        print("  " + _("backup of the Windows registry saved to {path}").format(path=bak))
-    for line in log:
-        print("  " + line)
-    if not log:
-        for line in errors:
-            print("  " + _("error: {message}").format(message=line), file=sys.stderr)
+        system = find_systems().pick(args.system)
+        if not args.yes:
+            try:
+                a = input(_("Delete the pairing of {devices} from {system}? [y/N] ").format(
+                    devices=", ".join(macs), system=system.name))
+            except EOFError:
+                a = ""
+            if a.strip().lower() not in ("y", "yes", "s", "si", "sì", "sí", "sim", "j", "ja",
+                                         "o", "oui", "д", "да"):
+                print(_("Nothing was deleted."))
+                return 0
+        adapters = {args.adapter.upper()} if args.adapter else set(system.devices)
+        try:
+            log, bak = delete_keys(system, {(ad, mac) for mac in macs for ad in adapters}, errors)
+        finally:
+            refresh_state()
+    _print_outcome(log, bak, [] if log else errors)
     return 0 if log else 1
 
 
@@ -1060,22 +1451,19 @@ def cmd_import_keys(args):
             result["missing_adapters"] = plan["missing_adapters"]
             if not args.dry_run:
                 todo = plan["new"] + (plan["different"] if args.overwrite else [])
-                write_linux([(p["adapter"], p["mac"], p["name"], p["kind"], p["data"])
-                             for p in todo], result["errors"])
+                if todo:
+                    with bluetooth_stopped(result["errors"]):
+                        for p in todo:
+                            linux_write(p["adapter"], p["mac"], p["name"], p["kind"], p["data"])
                 result["ok"] = [_("imported into {system}: {device} ({kind})").format(
                     system=LINUX, device=p["name"], kind=kind_label(p["kind"]))
                     for p in todo]
                 if todo:
                     refresh_state()
-    except BtSyncError as e:
-        if not as_json:
-            raise
-        result["errors"].append(str(e))
     except Exception as e:
         if not as_json:
             raise
-        result["errors"].append(i18n.render([(N_("unexpected error: {error}"),
-                                              {"error": repr(e)})]))
+        result["errors"].append(str(problem(e)))
 
     if as_json:
         print(json.dumps(result))
@@ -1099,96 +1487,134 @@ def cmd_import_keys(args):
 
 
 # ----------------------------------------------------- terminal (CLI) mode
-def label(action):
-    return {
-        "win2linux": _("on Windows, missing on {system}"),
-        "linux2win": _("on {system}, missing on Windows"),
-        "conflict": _("DIFFERENT keys on the two systems"),
-    }[action].format(system=LINUX)
+def _print_outcome(log, backup, errors):
+    if backup:
+        print("  " + _("backup saved to {path}").format(path=backup))
+    for line in log:
+        print("  " + line)
+    for line in errors:
+        print("  " + _("error: {message}").format(message=line), file=sys.stderr)
 
 
-def newer_text(item):
-    if item.get("newer") == "windows":
-        return _("the Windows key is newer")
-    if item.get("newer") == "linux":
-        return _("the {system} key is newer").format(system=LINUX)
-    return ""
+def label(item, a, b):
+    if item["action"] == "conflict":
+        return _("DIFFERENT keys on the two systems")
+    here, there = (a, b) if item["action"] == "only_a" else (b, a)
+    return _("on {system}, missing on {other}").format(system=here.name, other=there.name)
 
 
-def cmd_status(_args):
+def newer_text(item, a, b):
+    if not item["newer"]:
+        return ""
+    return _("the {system} key is newer").format(system=(a if item["newer"] == "a" else b).name)
+
+
+def _ignore_key(item, a, b):
+    key = f"{item['adapter']}|{item['mac']}|{item['kind']}"
+    if a.running and b.kind == "windows":       # as in bt-sync < 1.3
+        return key
+    return "|".join(sorted((a.id, b.id))) + "|" + key
+
+
+def _chosen_pair(args):
+    """The two systems of a command, and their differences not ignored."""
+    found = find_systems()
+    if args.between:
+        a, b = (found.pick(name) for name in args.between)
+        if a is b:
+            raise BtSyncError(N_("choose two different systems."))
+    else:
+        a, b = found.default_pair()
+    ignored = load_ignored()
+    return a, b, [i for i in diff(a.devices, b.devices) if _ignore_key(i, a, b) not in ignored]
+
+
+def cmd_systems(_args):
     require_root()
     with exclusive_lock():
-        with WinMount(rw=False) as wm:
-            win = WinReg(wm.hive).read_all()
-    items = diff(win, linux_read(), use_ignored=True)
+        found = find_systems()
+    for s in found.systems:
+        note = _("running") if s.running else str(s.problem or s.locked or "")
+        print(f"{s.id:24} {s.name}" + (f"  ({note})" if note else ""))
+    for e in (found.error, found.notes):
+        if e:
+            print(str(e), file=sys.stderr)
+    return 0
+
+
+def cmd_status(args):
+    require_root()
+    with exclusive_lock():
+        a, b, items = _chosen_pair(args)
+    print(f"{a.name} <-> {b.name}")
     if not items:
         print(_("Everything is in sync."))
     for i in items:
-        hint = newer_text(i)
-        print(f"{i['action']:10} {kind_label(i['kind']):7} {i['mac']}  {i['name']}"
+        hint = newer_text(i, a, b)
+        print(f"{kind_label(i['kind']):7} {i['mac']}  {i['name']}: {label(i, a, b)}"
               + (f"  ({hint})" if hint else ""))
     return 0
 
 
-def _ask(item, can_write_win):
+def _ask(item, a, b):
+    """Returns the system to copy the key to, "ignore" or None."""
     print(f"\n* {item['name']}  [{item['mac']}]  ({kind_label(item['kind'])})")
-    print("  " + label(item["action"]))
-    if newer_text(item):
-        print("  " + newer_text(item))
-    opts = {"n": _("skip"), "i": _("ignore from now on")}
-    if item["action"] == "win2linux":
-        opts = {"y": _("import into {system}").format(system=LINUX), **opts}
-    elif item["action"] == "linux2win":
-        if can_write_win:
-            opts = {"y": _("export to Windows"), **opts}
-        else:
-            print("  " + _("(Windows is mounted read-only: cannot export)"))
+    print("  " + label(item, a, b))
+    if newer_text(item, a, b):
+        print("  " + newer_text(item, a, b))
+    opts, results = {}, {"n": None, "i": "ignore"}
+    if item["action"] == "conflict":
+        opts.update({"1": f"{a.name} -> {b.name}", "2": f"{b.name} -> {a.name}"})
+        results.update({"1": b, "2": a})
     else:
-        opts = {"w": f"Windows -> {LINUX}", **opts}
-        if can_write_win:
-            opts = {"l": f"{LINUX} -> Windows", **opts}
+        target = b if item["action"] == "only_a" else a
+        opts["y"] = _("copy to {system}").format(system=target.name)
+        results["y"] = target
+    opts.update({"n": _("skip"), "i": _("ignore from now on")})
     while True:
         try:
-            a = input("  " + " / ".join(f"[{k}] {v}" for k, v in opts.items()) + " > ")
+            answer = input("  " + " / ".join(f"[{k}] {v}" for k, v in opts.items()) + " > ")
         except EOFError:
             raise KeyboardInterrupt from None
-        a = a.strip().lower()
-        if a in opts:
-            return a
+        answer = answer.strip().lower()
+        if answer in opts:
+            return results[answer]
 
 
-def cmd_apply(_args):
+def cmd_apply(args):
     require_root()
-    errors = []
+    errors, log, backups = [], [], []
     with exclusive_lock():
-        with WinMount(rw=True) as wm:
-            win = WinReg(wm.hive).read_all()
-            items = diff(win, linux_read(), use_ignored=True)
-            if not items:
-                print(_("Everything is in sync."))
-                return 0
-            if not wm.writable:
-                print(readonly_msg(wm))
-            to_linux, to_win, ignore = [], [], []
-            for it in items:
-                a = _ask(it, wm.writable)
-                if a == "i":
-                    ignore.append(f"{it['adapter']}|{it['mac']}|{it['kind']}")
-                elif a == "w" or (a == "y" and it["action"] == "win2linux"):
-                    to_linux.append(it)
-                elif a in ("y", "l"):
-                    to_win.append(it)
-            if ignore:
-                ensure_dirs()
-                write_json_atomic(IGNORED, sorted(load_ignored() | set(ignore)))
-            log, bak = do_sync(wm, to_linux, to_win, errors)
-            if bak:
-                print("  " + _("backup of the Windows registry saved to {path}").format(path=bak))
-            for line in log:
-                print("  " + line)
-            for line in errors:
-                print("  " + _("error: {message}").format(message=line), file=sys.stderr)
-        refresh_state()
+        a, b, items = _chosen_pair(args)
+        if not items:
+            print(_("Everything is in sync."))
+            return 0
+        chosen, ignore = {a.id: [], b.id: []}, []
+        for it in items:
+            answer = _ask(it, a, b)
+            if answer == "ignore":
+                ignore.append(_ignore_key(it, a, b))
+            elif answer:
+                chosen[answer.id].append(it)
+        if ignore:
+            ensure_dirs()
+            write_json_atomic(IGNORED, sorted(load_ignored() | set(ignore)))
+        try:
+            for source, target in ((a, b), (b, a)):
+                todo = [((i["adapter"], i["mac"]), i["kind"],
+                         source.devices[i["adapter"]][i["mac"]]) for i in chosen[target.id]]
+                if not todo:
+                    continue
+                try:
+                    backups.append(target.write(todo, errors))
+                    log += [_("copied to {system}: {device} ({kind})").format(
+                        system=target.name, device=d["name"], kind=kind_label(kind))
+                        for _dev, kind, d in todo]
+                except BtSyncError as e:
+                    errors.append(str(e))
+        finally:
+            refresh_state()
+    _print_outcome(log, next((x for x in backups if x), None), errors)
     return 1 if errors else 0
 
 
@@ -1200,22 +1626,26 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True, metavar="command")
     for name, fn, hlp in (
             ("setup", cmd_setup, "enable the background scan (systemd timer)"),
-            ("scan", cmd_scan, "rescan both systems and update the state file"),
+            ("scan", cmd_scan, "rescan all the systems and update the state file"),
+            ("systems", cmd_systems, "list the systems found on this computer"),
             ("status", cmd_status, "print the differences"),
             ("apply", cmd_apply, "interactive sync"),
-            ("export-keys", cmd_export_keys, "print a backup of the Linux pairing keys"),
+            ("export-keys", cmd_export_keys, "print a backup of the pairing keys of the running Linux"),
             ("import-keys", cmd_import_keys, "restore a key backup read from stdin"),
-            ("delete", cmd_delete, "delete the pairing of a device from Linux or Windows"),
+            ("delete", cmd_delete, "delete the pairing of a device from a system"),
             ("apply-json", cmd_apply_json, "backend for the GUI (reads JSON on stdin)"),
             ("delete-json", cmd_delete_json, "backend for the GUI (reads JSON on stdin)")):
         sp = sub.add_parser(name, help=hlp)
         sp.set_defaults(fn=fn)
         if name == "delete":
-            sp.add_argument("side", choices=("linux", "windows"),
-                            help="where to delete the pairing")
+            sp.add_argument("system", help="where to delete the pairing: linux (the "
+                            "running one), windows, or a name from 'bt-sync systems'")
             sp.add_argument("mac", nargs="+", help="Bluetooth address of the device")
             sp.add_argument("--adapter", help="only this adapter (default: all)")
             sp.add_argument("-y", "--yes", action="store_true", help="do not ask")
+        if name in ("status", "apply"):
+            sp.add_argument("--between", nargs=2, metavar="SYSTEM",
+                            help="the two systems to compare (see 'bt-sync systems')")
         if name == "import-keys":
             sp.add_argument("--dry-run", action="store_true",
                             help="only show what would be imported")

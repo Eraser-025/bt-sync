@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-24 16:46+0100\n"
+"POT-Creation-Date: 2026-12-27 01:02+0100\n"
 "PO-Revision-Date: 2026-11-02 04:03+0100\n"
 "Last-Translator: Eraser-025\n"
 "Language-Team: Chinese (simplified)\n"
@@ -55,25 +55,8 @@ msgstr "lsblk 失败：{error}"
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "Windows partition not found: no NTFS partition contains {path}."
-msgstr "未找到 Windows 分区：没有任何 NTFS 分区包含 {path}。"
-
-#: btsync/backend.py
-msgid ""
-"A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn "
-"off BitLocker (or device encryption) on the Windows system drive."
-msgstr ""
-"检测到 BitLocker 加密的分区：bt-sync 无法读取。请在 Windows 系统盘上关闭 "
-"BitLocker（或设备加密）。"
-
-#: btsync/backend.py
-msgid "No NTFS partitions were detected at all."
-msgstr "未检测到任何 NTFS 分区。"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "Some NTFS partitions could not be mounted ({errors})."
-msgstr "部分 NTFS 分区无法挂载（{errors}）。"
+msgid "{partition} could not be mounted: {error}"
+msgstr "无法挂载 {partition}：{error}"
 
 #: btsync/backend.py
 msgid ""
@@ -124,6 +107,11 @@ msgstr "跳过无法读取的 {path}：{error}"
 
 #: btsync/backend.py
 #, python-brace-format
+msgid "{path} is a link: nothing was written there."
+msgstr "{path} 是一个链接：没有写入任何内容。"
+
+#: btsync/backend.py
+#, python-brace-format
 msgid "could not stop bluetooth.service: {error}"
 msgstr "无法停止 bluetooth.service：{error}"
 
@@ -138,18 +126,13 @@ msgstr ""
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "bt-sync: scan failed: {error}"
-msgstr "bt-sync：扫描失败：{error}"
+msgid "{system} is on a partition mounted read-only ({path})."
+msgstr "{system} 所在的分区以只读方式挂载（{path}）。"
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "imported into {system}: {device} ({kind})"
-msgstr "已导入到 {system}：{device}（{kind}）"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "exported to Windows: {device} ({kind})"
-msgstr "已导出到 Windows：{device}（{kind}）"
+msgid "the Bluetooth folder of {system} was not found."
+msgstr "未找到 {system} 的蓝牙文件夹。"
 
 #: btsync/backend.py
 msgid "Windows is mounted read-only."
@@ -159,6 +142,86 @@ msgstr "Windows 以只读方式挂载。"
 #, python-brace-format
 msgid "Windows is mounted read-only (it is already mounted at {path})."
 msgstr "Windows 以只读方式挂载（已挂载在 {path}）。"
+
+#: btsync/backend.py
+msgid ""
+"its /var folder is on another partition, which bt-sync does not support."
+msgstr "它的 /var 文件夹位于另一个分区，bt-sync 不支持这种情况。"
+
+#: btsync/backend.py
+msgid "Bluetooth was never used on it."
+msgstr "该系统从未使用过蓝牙。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid ""
+"{system} is hibernated: writing to its disk now could damage it. Start it "
+"and shut it down normally first."
+msgstr "{system} 处于休眠状态：现在写入其磁盘可能会造成损坏。请先启动该系统并正常关机。"
+
+#: btsync/backend.py
+msgid "the system chosen was not found: refresh and try again."
+msgstr "未找到所选系统：请刷新后重试。"
+
+#: btsync/backend.py btsync/gui.py
+#, python-brace-format
+msgid "Could not read {system}:"
+msgstr "无法读取 {system}："
+
+#: btsync/backend.py
+#, python-brace-format
+msgid ""
+"more than one system is called {name}: use the id printed by 'bt-sync "
+"systems'."
+msgstr "有多个系统名为 {name}：请使用 'bt-sync systems' 显示的标识符。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "no system called {name}: 'bt-sync systems' lists them."
+msgstr "没有名为 {name} 的系统：可用 'bt-sync systems' 列出所有系统。"
+
+#: btsync/backend.py
+msgid ""
+"A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn "
+"off BitLocker (or device encryption) on the Windows system drive."
+msgstr ""
+"检测到 BitLocker 加密的分区：bt-sync 无法读取。请在 Windows 系统盘上关闭 "
+"BitLocker（或设备加密）。"
+
+#: btsync/backend.py
+msgid ""
+"An encrypted disk is locked: a system installed on it is not listed. Unlock "
+"it and refresh."
+msgstr "有一个加密磁盘处于锁定状态：安装在其中的系统不会列出。请解锁后刷新。"
+
+#: btsync/backend.py
+msgid "No other system was found on this computer."
+msgstr "在这台计算机上未找到其他系统。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "bt-sync: scan failed: {error}"
+msgstr "bt-sync：扫描失败：{error}"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: nothing to copy in that direction (already in sync?)."
+msgstr "{device}：该方向没有需要复制的内容（已经同步了？）。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "copied to {system}: {device} ({kind})"
+msgstr "已复制到 {system}：{device}（{kind}）"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: not paired on {system}."
+msgstr "{device}：未在 {system} 上配对。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "removed from {system}: {device}"
+msgstr "已从 {system} 删除：{device}"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -187,21 +250,6 @@ msgstr "来自图形界面的请求无效。"
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "{device}: nothing to copy in that direction (already in sync?)."
-msgstr "{device}：该方向没有需要复制的内容（已经同步了？）。"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "{device}: not paired on {system}."
-msgstr "{device}：未在 {system} 上配对。"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "removed from {system}: {device}"
-msgstr "已从 {system} 删除：{device}"
-
-#: btsync/backend.py
-#, python-brace-format
 msgid "invalid Bluetooth address: {mac}"
 msgstr "无效的蓝牙地址：{mac}"
 
@@ -215,22 +263,17 @@ msgid "Nothing was deleted."
 msgstr "未删除任何内容。"
 
 #: btsync/backend.py
-#, python-brace-format
-msgid "backup of the Windows registry saved to {path}"
-msgstr "Windows 注册表备份已保存到 {path}"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "error: {message}"
-msgstr "错误：{message}"
-
-#: btsync/backend.py
 msgid "the output contains secret pairing keys: keep it private."
 msgstr "输出包含机密的配对密钥：请妥善保管。"
 
 #: btsync/backend.py
 msgid "this is not a valid bt-sync key backup file."
 msgstr "这不是有效的 bt-sync 密钥备份文件。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "imported into {system}: {device} ({kind})"
+msgstr "已导入到 {system}：{device}（{kind}）"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -260,21 +303,22 @@ msgstr "不同的密钥已保留；使用 --overwrite 可替换它们。"
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "on Windows, missing on {system}"
-msgstr "在 Windows 上，{system} 上没有"
+msgid "error: {message}"
+msgstr "错误：{message}"
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "on {system}, missing on Windows"
-msgstr "在 {system} 上，Windows 上没有"
+msgid "backup saved to {path}"
+msgstr "备份已保存到 {path}"
 
 #: btsync/backend.py
 msgid "DIFFERENT keys on the two systems"
 msgstr "两个系统上的密钥不同"
 
 #: btsync/backend.py
-msgid "the Windows key is newer"
-msgstr "Windows 上的密钥更新"
+#, python-brace-format
+msgid "on {system}, missing on {other}"
+msgstr "{system} 上有，{other} 上没有"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -282,8 +326,21 @@ msgid "the {system} key is newer"
 msgstr "{system} 上的密钥更新"
 
 #: btsync/backend.py
+msgid "choose two different systems."
+msgstr "请选择两个不同的系统。"
+
+#: btsync/backend.py
+msgid "running"
+msgstr "正在运行"
+
+#: btsync/backend.py
 msgid "Everything is in sync."
 msgstr "全部已同步。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "copy to {system}"
+msgstr "复制到 {system}"
 
 #: btsync/backend.py
 msgid "skip"
@@ -292,19 +349,6 @@ msgstr "跳过"
 #: btsync/backend.py
 msgid "ignore from now on"
 msgstr "以后忽略"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "import into {system}"
-msgstr "导入到 {system}"
-
-#: btsync/backend.py
-msgid "export to Windows"
-msgstr "导出到 Windows"
-
-#: btsync/backend.py
-msgid "(Windows is mounted read-only: cannot export)"
-msgstr "（Windows 以只读方式挂载：无法导出）"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -407,8 +451,8 @@ msgid "Refresh"
 msgstr "刷新"
 
 #: btsync/gui.py
-msgid "Rescan both systems now"
-msgstr "立即重新扫描两个系统"
+msgid "Rescan all the systems now"
+msgstr "立即重新扫描所有系统"
 
 #: btsync/gui.py
 msgid "Enable now"
@@ -439,27 +483,22 @@ msgid "Support me ☕"
 msgstr "支持我 ☕"
 
 #: btsync/gui.py
+msgid "The system shown in this column"
+msgstr "此列显示的系统"
+
+#: btsync/gui.py
 msgid "Delete…"
 msgstr "删除…"
 
 #: btsync/gui.py
-msgid "to Windows"
-msgstr "到 Windows"
+#, python-brace-format
+msgid "Copy the selected devices from {source} to {target}"
+msgstr "将所选设备从 {source} 复制到 {target}"
 
 #: btsync/gui.py
 #, python-brace-format
 msgid "to {system}"
 msgstr "到 {system}"
-
-#: btsync/gui.py
-#, python-brace-format
-msgid "Copy the selected devices from {system} to Windows"
-msgstr "将所选设备从 {system} 复制到 Windows"
-
-#: btsync/gui.py
-#, python-brace-format
-msgid "Copy the selected devices from Windows to {system}"
-msgstr "将所选设备从 Windows 复制到 {system}"
 
 #: btsync/gui.py
 #, python-brace-format
@@ -588,8 +627,12 @@ msgstr "较旧的密钥"
 
 #: btsync/gui.py
 #, python-brace-format
-msgid "{kind} key changed on Windows: {wtime}, on {system}: {ltime}"
-msgstr "{kind} 密钥修改时间 — Windows：{wtime}，{system}：{ltime}"
+msgid "{kind} key changed on {system}: {time}, on {other}: {other_time}"
+msgstr "{kind} 密钥更改时间：{system}：{time}，{other}：{other_time}"
+
+#: btsync/gui.py
+msgid "The date is only a hint: Linux also updates it without a new pairing."
+msgstr "日期仅供参考：即使没有重新配对，Linux 也会更新它。"
 
 #: btsync/gui.py
 msgid ""
@@ -610,14 +653,11 @@ msgid "in sync"
 msgstr "已同步"
 
 #: btsync/gui.py
-msgid "Could not read Windows:"
-msgstr "无法读取 Windows："
-
-#: btsync/gui.py
+#, python-brace-format
 msgid ""
-"Linux and Windows use different Bluetooth adapters (different adapter "
+"{system} and {other} use different Bluetooth adapters (different adapter "
 "addresses): nothing can be synced."
-msgstr "Linux 和 Windows 使用的蓝牙适配器不同（适配器地址不同）：无法同步。"
+msgstr "{system} 和 {other} 使用不同的蓝牙适配器（适配器地址不同）：无法同步任何内容。"
 
 #: btsync/gui.py
 #, python-brace-format
@@ -718,6 +758,10 @@ msgstr ""
 #: btsync/gui.py
 msgid "Bluetooth will restart for a moment."
 msgstr "蓝牙将短暂重启。"
+
+#: btsync/gui.py
+msgid "A backup of its keys is made first."
+msgstr "会先备份其密钥。"
 
 #: btsync/gui.py
 msgid "Delete the pairing?"

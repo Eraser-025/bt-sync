@@ -7,7 +7,7 @@
 # any later version. See the LICENSE file for details.
 """
 bt-sync-gui - system tray app to keep Bluetooth pairing keys in sync between
-Linux and Windows on a dual-boot machine.
+the systems installed on a computer (Linux distributions and Windows).
 
 Runs as a normal user. It reads /var/lib/bt-sync/state.json (written
 periodically by the root scan service) and runs "pkexec bt-sync ..." to copy,
@@ -117,6 +117,7 @@ def load_cfg():
     cfg.setdefault("notify", True)
     cfg.setdefault("language", None)  # None = system language
     cfg.setdefault("check_updates", True)   # look for a new version at startup
+    cfg.setdefault("right_system", None)    # id of the system chosen for the right column
     cfg.setdefault("close_to_tray", True)   # closing the window leaves the tray icon
     return cfg
 
@@ -139,21 +140,38 @@ def write_autostart(on):
         AUTOSTART.unlink(missing_ok=True)
 
 
+def upgrade_state(st):
+    """The state file of bt-sync < 1.3 (one Linux and one Windows), as it is now."""
+    err = st.get("error")
+    if isinstance(err, str):                      # bt-sync < 1.0
+        err = [{"id": err.replace("{", "{{").replace("}", "}}"), "args": {}}]
+    systems = [{"id": "linux", "kind": "linux", "name": st.get("linux_name") or os_name(),
+                "running": True, "devices": st.get("linux") or {}, "problem": None},
+               {"id": "windows", "kind": "windows", "name": "Windows", "running": False,
+                "devices": st.get("windows") or {}, "problem": err}]
+    actions = {"linux2win": "only_a", "win2linux": "only_b", "conflict": "conflict"}
+    newer = {"linux": "a", "windows": "b"}
+    items = [{"adapter": i["adapter"], "mac": i["mac"], "kind": i["kind"], "name": i["name"],
+              "action": actions[i["action"]], "a_time": i.get("linux_time"),
+              "b_time": i.get("win_time"), "newer": newer.get(i.get("newer"))}
+             for i in st["items"]]
+    return {"version": 3, "time": st.get("time", 0), "error": None, "notes": None,
+            "systems": systems, "pairs": [{"a": "linux", "b": "windows", "items": items}]}
+
+
 def load_state():
     try:
         st = json.loads(STATE.read_text())
-        return st if isinstance(st, dict) and "items" in st else None
-    except (OSError, ValueError):
+        if isinstance(st, dict) and "items" in st:
+            st = upgrade_state(st)
+        return st if isinstance(st, dict) and st.get("systems") else None
+    except (OSError, ValueError, KeyError, TypeError):
         return None
 
 
-def state_error(st):
-    err = st.get("error")
-    if not err:
-        return None
-    if isinstance(err, str):                      # state file of bt-sync < 1.0
-        return err
-    return i18n.render([(p.get("id", ""), p.get("args") or {}) for p in err])
+def parts_text(parts):
+    """A message of the backend (a list of untranslated parts), translated."""
+    return i18n.render([(p.get("id", ""), p.get("args") or {}) for p in parts or []])
 
 
 def scan_units_enabled():
@@ -363,7 +381,9 @@ class MainWindow(QMainWindow):
         self._proc = None
         self._quitting = False
         self.qt_translator = None
-        self.linux = os_name()
+        # what the two columns show: (system on the left, system on the right)
+        self.pair = [{"id": "linux", "kind": "linux", "name": os_name(), "running": True,
+                      "devices": {}, "problem": None}, None]
         self.scan_enabled = scan_units_enabled()
         self.icon = base_icon()
         self.setWindowIcon(self.icon)
@@ -424,7 +444,7 @@ class MainWindow(QMainWindow):
                        % _("Bluetooth devices"))
         self.status = QLabel("")
         self.btn_refresh = QPushButton(QIcon.fromTheme("view-refresh"), " " + _("Refresh"))
-        self.btn_refresh.setToolTip(_("Rescan both systems now"))
+        self.btn_refresh.setToolTip(_("Rescan all the systems now"))
         self.btn_refresh.clicked.connect(self.request_refresh)
         self.btn_settings = QToolButton()
         self.btn_settings.setText("⚙")      # same gear on every icon theme
@@ -456,33 +476,35 @@ class MainWindow(QMainWindow):
         self.left, self.right = self._list(), self._list()
         self.left.itemSelectionChanged.connect(lambda: self._selection_changed(self.left))
         self.right.itemSelectionChanged.connect(lambda: self._selection_changed(self.right))
-        self.box_left = self._box(self.linux, self.left)
-        self.btn_del_left = self._delete_button(self.box_left, "linux")
+        self.box_left = self._box("", self.left)
+        self.pick_left = self._picker(self.box_left, 0)
+        self.btn_del_left = self._delete_button(self.box_left, 0)
         mid.addWidget(self.box_left, 1)
         arrows = QVBoxLayout()
         arrows.addStretch(1)
-        self.btn_l2w = QPushButton("→")
-        self.btn_w2l = QPushButton("←")
-        self.cap_l2w, self.cap_w2l = QLabel(), QLabel()
-        for b, cap in ((self.btn_l2w, self.cap_l2w), (self.btn_w2l, self.cap_w2l)):
+        self.btn_l2r = QPushButton("→")
+        self.btn_r2l = QPushButton("←")
+        self.cap_l2r, self.cap_r2l = QLabel(), QLabel()
+        for b, cap in ((self.btn_l2r, self.cap_l2r), (self.btn_r2l, self.cap_r2l)):
             b.setFixedSize(64, 56)
             b.setStyleSheet(ARROW_STYLE)
             cap.setFixedWidth(96)
             cap.setWordWrap(True)
             cap.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
             cap.setStyleSheet("color:gray; font-size:9pt;")
-        self.btn_l2w.clicked.connect(lambda: self.sync("linux2win"))
-        self.btn_w2l.clicked.connect(lambda: self.sync("win2linux"))
-        for w in (self.btn_l2w, self.cap_l2w):
+        self.btn_l2r.clicked.connect(lambda: self.sync(0))
+        self.btn_r2l.clicked.connect(lambda: self.sync(1))
+        for w in (self.btn_l2r, self.cap_l2r):
             arrows.addWidget(w, 0, Qt.AlignmentFlag.AlignHCenter)
         arrows.addSpacing(18)
-        for w in (self.btn_w2l, self.cap_w2l):
+        for w in (self.btn_r2l, self.cap_r2l):
             arrows.addWidget(w, 0, Qt.AlignmentFlag.AlignHCenter)
         arrows.addStretch(1)
         mid.addLayout(arrows)
-        box_right = self._box("Windows", self.right)
-        self.btn_del_right = self._delete_button(box_right, "windows")
-        mid.addWidget(box_right, 1)
+        self.box_right = self._box("", self.right)
+        self.pick_right = self._picker(self.box_right, 1)
+        self.btn_del_right = self._delete_button(self.box_right, 1)
+        mid.addWidget(self.box_right, 1)
         root.addLayout(mid, 3)
 
         self.sel_hint = QLabel()
@@ -494,6 +516,11 @@ class MainWindow(QMainWindow):
                           "⚠ different keys (★ = newer key)"))
         legend.setStyleSheet("color:gray;")
         root.addWidget(legend)
+        self.notes = QLabel()       # what the scan left out, e.g. a locked disk
+        self.notes.setWordWrap(True)
+        self.notes.setStyleSheet("color:gray;")
+        self.notes.hide()
+        root.addWidget(self.notes)
 
         self.archive = self._list()
         arch_box = QGroupBox(_("Archive: never sync these and don't notify me"))
@@ -530,6 +557,48 @@ class MainWindow(QMainWindow):
         self._update_captions()
         self._selection_changed(None)
 
+    def _picker(self, box, side):
+        """The menu above a list to choose its system (only with three or more)."""
+        combo = QComboBox()
+        combo.setToolTip(_("The system shown in this column"))
+        combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        combo.setMinimumContentsLength(12)
+        combo.hide()
+        combo.activated.connect(lambda _index: self._system_chosen(side, combo.currentData()))
+        box.layout().insertWidget(0, combo)
+        return combo
+
+    def _system_chosen(self, side, ident):
+        if side == 1:
+            self.cfg["right_system"] = ident    # the left one starts as the running system
+            save_cfg(self.cfg)
+        self._choose_pair(**{"left" if side == 0 else "right": ident})
+        self.refresh_lists()
+
+    def _choose_pair(self, left=None, right=None):
+        """Set the systems of the two columns: those asked for, or those already
+        chosen, or the running one and the first of the others."""
+        systems = self.state["systems"]
+        by_id = {s["id"]: s for s in systems}
+        old = [s["id"] if s else None for s in self.pair]
+        a = by_id.get(left or old[0]) or systems[0]
+        others = [s for s in systems if s is not a]
+        b = by_id.get(right or self.cfg["right_system"] or old[1])
+        if b is None or b is a:
+            b = next((s for s in others if not s["problem"]), others[0] if others else None)
+        self.pair = [a, b]
+        for combo, here, there in ((self.pick_left, a, b), (self.pick_right, b, a)):
+            combo.clear()
+            for s in systems:
+                if s is not there:
+                    combo.addItem(s["name"], s["id"])
+            combo.setCurrentIndex(combo.findData(here["id"]) if here else -1)
+            combo.setVisible(len(systems) > 2)
+        self._update_captions()
+
+    def _names(self):
+        return [s["name"] if s else "" for s in self.pair]
+
     def _delete_button(self, box, side):
         b = QPushButton(QIcon.fromTheme("edit-delete"), _("Delete…"))
         b.clicked.connect(lambda: self.delete_selected(side))
@@ -540,17 +609,18 @@ class MainWindow(QMainWindow):
         return b
 
     def _update_captions(self):
-        self.box_left.setTitle(self.linux)
-        self.cap_l2w.setText(_("to Windows"))
-        self.cap_w2l.setText(_("to {system}").format(system=self.linux))
-        self.btn_l2w.setToolTip(_("Copy the selected devices from {system} to Windows")
-                                .format(system=self.linux))
-        self.btn_w2l.setToolTip(_("Copy the selected devices from Windows to {system}")
-                                .format(system=self.linux))
-        self.btn_del_left.setToolTip(_("Delete the pairing of the selected devices from "
-                                       "{system}").format(system=self.linux))
-        self.btn_del_right.setToolTip(_("Delete the pairing of the selected devices from "
-                                        "{system}").format(system="Windows"))
+        left, right = self._names()
+        choice = self.state is not None and len(self.state["systems"]) > 2
+        self.box_left.setTitle("" if choice else left)
+        self.box_right.setTitle("" if choice else right)
+        copy = _("Copy the selected devices from {source} to {target}")
+        for btn, cap, source, target in ((self.btn_l2r, self.cap_l2r, left, right),
+                                         (self.btn_r2l, self.cap_r2l, right, left)):
+            cap.setText(_("to {system}").format(system=target) if target else "")
+            btn.setToolTip(copy.format(source=source, target=target))
+        for btn, name in ((self.btn_del_left, left), (self.btn_del_right, right)):
+            btn.setToolTip(_("Delete the pairing of the selected devices from "
+                             "{system}").format(system=name))
 
     def _build_tray_menu(self):
         if not self.tray:
@@ -750,9 +820,7 @@ class MainWindow(QMainWindow):
             st = load_state()
             if st:
                 self.state = st
-                if st.get("linux_name") and st["linux_name"] != self.linux:
-                    self.linux = st["linux_name"]
-                    self._update_captions()
+                self._choose_pair()
                 self.refresh_lists()
                 self.check_notifications()
                 if self._wait_since and st.get("time", 0) >= self._wait_since - 1:
@@ -760,14 +828,18 @@ class MainWindow(QMainWindow):
                     self.btn_refresh.setEnabled(True)
 
     def active_items(self):
-        arch = self.cfg["archive"]
-        return [i for i in self.state["items"] if f"{i['adapter']}|{i['mac']}" not in arch]
+        """The differences between the running system and the others: [(key, item)].
+        Those between two systems that are off are only shown in the window."""
+        arch, st = self.cfg["archive"], self.state
+        running = {s["id"] for s in st["systems"] if s["running"]}
+        return [(f"{i['adapter']}|{i['mac']}|{i['kind']}|{i['action']}|{p['b']}", i)
+                for p in st["pairs"] if p["a"] in running
+                for i in p["items"] if f"{i['adapter']}|{i['mac']}" not in arch]
 
     def check_notifications(self):
         if self.state is None:
             return
-        items = self.active_items()
-        cur = {f"{i['adapter']}|{i['mac']}|{i['kind']}|{i['action']}": i for i in items}
+        cur = dict(self.active_items())
         notified = set(self.cfg["notified"])
         new = [k for k in cur if k not in notified]
         self.cfg["notified"] = sorted((notified & set(cur)) | set(new))
@@ -775,7 +847,7 @@ class MainWindow(QMainWindow):
         names = sorted({cur[k]["name"] for k in new})
         if self.tray:
             self.tray.setIcon(badge_icon(self.icon) if cur else self.icon)
-            n = len({(i["adapter"], i["mac"]) for i in items})
+            n = len({(i["adapter"], i["mac"]) for i in cur.values()})
             self.tray.setToolTip(
                 "Bluetooth Sync: " + (ngettext("{n} device to sync", "{n} devices to sync",
                                                n).format(n=n) if n
@@ -792,14 +864,17 @@ class MainWindow(QMainWindow):
         if st is None:      # no scan has run yet
             return
         arch = self.cfg["archive"]
+        items_of_pair, a_side = self._pair_items()
         by_dev = {}
-        for it in st["items"]:
+        for it in items_of_pair:
             by_dev.setdefault((it["adapter"], it["mac"]), []).append(it)
+        a, b = self.pair
+        two_linux = b is not None and a["kind"] == b["kind"] == "linux"
 
-        for lst, here, side, other in ((self.left, "linux", st.get("linux", {}),
-                                        st.get("windows", {})),
-                                       (self.right, "windows", st.get("windows", {}),
-                                        st.get("linux", {}))):
+        for col, lst in enumerate((self.left, self.right)):
+            here = "ab"[col ^ a_side]       # what the items call this column
+            side, other = ((s or {}).get("devices", {})
+                           for s in (self.pair[col], self.pair[1 - col]))
             selected = {i.data(ROLE)[0] + "|" + i.data(ROLE)[1] for i in lst.selectedItems()}
             lst.blockSignals(True)
             lst.clear()
@@ -821,14 +896,17 @@ class MainWindow(QMainWindow):
                             txt += " · ★ " + _("newer key")
                         elif newer:
                             txt += " · " + _("older key")
+                        times = ("b_time", "a_time") if a_side else ("a_time", "b_time")
                         tip = "\n".join(
-                            _("{kind} key changed on Windows: {wtime}, on {system}: "
-                              "{ltime}").format(kind="Classic" if i["kind"] == "classic"
-                                                else "LE",
-                                                wtime=fmt_time(i.get("win_time")),
-                                                system=self.linux,
-                                                ltime=fmt_time(i.get("linux_time")))
+                            _("{kind} key changed on {system}: {time}, on {other}: "
+                              "{other_time}").format(
+                                kind="Classic" if i["kind"] == "classic" else "LE",
+                                system=a["name"], time=fmt_time(i[times[0]]),
+                                other=b["name"], other_time=fmt_time(i[times[1]]))
                             for i in conf)
+                        if newer and two_linux:
+                            tip += "\n" + _("The date is only a hint: Linux also updates it "
+                                            "without a new pairing.")
                         if not newer:
                             tip += "\n" + _("Cannot tell which key is newer: copy from "
                                             "the system where you paired the device last.")
@@ -855,21 +933,36 @@ class MainWindow(QMainWindow):
             row.setData(ROLE, key)
             self.archive.addItem(row)
 
-        err = state_error(st)
+        unreadable = next((s for s in self.pair if s and s["problem"]), None)
         if not self.scan_enabled:
             self.show_setup_hint()
-        elif err:
-            self.show_hint("⚠ " + _("Could not read Windows:") + " " + err)
-        elif st.get("linux") and st.get("windows") and \
-                not set(st["linux"]) & set(st["windows"]):
-            self.show_hint("⚠ " + _("Linux and Windows use different Bluetooth adapters "
+        elif st["error"]:
+            self.show_hint("⚠ " + parts_text(st["error"]))
+        elif unreadable:
+            self.show_hint("⚠ " + _("Could not read {system}:").format(
+                system=unreadable["name"]) + " " + parts_text(unreadable["problem"]))
+        elif b and a["devices"] and b["devices"] and not set(a["devices"]) & set(b["devices"]):
+            self.show_hint("⚠ " + _("{system} and {other} use different Bluetooth adapters "
                                     "(different adapter addresses): nothing can be "
-                                    "synced."))
+                                    "synced.").format(system=a["name"], other=b["name"]))
         else:
             self.show_hint(None)
+        self.notes.setText(parts_text(st["notes"]))
+        self.notes.setVisible(bool(st["notes"]))
         self.status.setText(_("Last scan: {time}").format(time=time.strftime(
             "%H:%M:%S", time.localtime(st.get("time", 0)))))
         self._selection_changed(None)
+
+    def _pair_items(self):
+        """The differences between the two columns, and which one is their "a"
+        (0 = left, 1 = right)."""
+        ids = [s["id"] if s else None for s in self.pair]
+        for p in self.state["pairs"]:
+            if [p["a"], p["b"]] == ids:
+                return p["items"], 0
+            if [p["b"], p["a"]] == ids:
+                return p["items"], 1
+        return [], 0
 
     def _selection_changed(self, lst):
         """Enable the arrow of the list with a selection and suggest a direction."""
@@ -883,19 +976,21 @@ class MainWindow(QMainWindow):
         self.btn_del_left.setEnabled(bool(self.left.selectedItems()) and not busy)
         self.btn_del_right.setEnabled(bool(self.right.selectedItems()) and not busy)
         hint, good = None, False
-        for b, src, here in ((self.btn_l2w, self.left, "linux"),
-                             (self.btn_w2l, self.right, "windows")):
+        a_side = self._pair_items()[1] if self.state else 0
+        for b, src, col in ((self.btn_l2r, self.left, 0), (self.btn_r2l, self.right, 1)):
+            here = "ab"[col ^ a_side]
             sel = [i.data(ROLE) for i in src.selectedItems() if i.data(ROLE)[2] != "sync"]
-            b.setEnabled(bool(sel) and not busy)
+            target = self.pair[1 - col]
+            b.setEnabled(bool(sel) and not busy and target is not None
+                         and not target["problem"])
             conf = [s for s in sel if s[2] == "conflict"]
             older = [s[3] for s in conf if s[4] and s[4] != here]
             suggested = bool(conf) and not older and all(s[4] == here for s in conf)
             b.setStyleSheet(ARROW_SUGGESTED if suggested and not busy else ARROW_STYLE)
             if older:
-                there = "Windows" if here == "linux" else self.linux
                 hint = "⚠ " + _("{devices}: the key on {system} is newer. You probably "
                                 "want to copy in the other direction.").format(
-                    devices=", ".join(older), system=there)
+                    devices=", ".join(older), system=self._names()[1 - col])
             elif suggested:
                 hint, good = "✔ " + _("The selected key is the newer one: copying it is "
                                       "probably right."), True
@@ -1005,18 +1100,19 @@ class MainWindow(QMainWindow):
         self._selection_changed(None)
 
     # ---- sync
-    def sync(self, direction):
-        lst = self.left if direction == "linux2win" else self.right
+    def sync(self, col):
+        """Copy the devices selected in a column (0 = left, 1 = right) to the other."""
+        lst = (self.left, self.right)[col]
         sel = [i.data(ROLE) for i in lst.selectedItems() if i.data(ROLE)[2] != "sync"]
-        if not sel:
+        source, target = self.pair[col], self.pair[1 - col]
+        if not sel or not source or not target:
             return
         conflicts = [s for s in sel if s[2] == "conflict"]
         if conflicts:
-            dest = "Windows" if direction == "linux2win" else self.linux
-            dest_side = "windows" if direction == "linux2win" else "linux"
+            dest_side = "ab"[(1 - col) ^ self._pair_items()[1]]
             text = _("The keys of {devices} differ between the two systems.\n"
                      "The ones on {system} will be overwritten.").format(
-                devices=", ".join(s[3] for s in conflicts), system=dest)
+                devices=", ".join(s[3] for s in conflicts), system=self._names()[1 - col])
             newer_lost = [s[3] for s in conflicts if s[4] == dest_side]
             if newer_lost:
                 text += "\n\n⚠ " + _("Careful: for {devices} the key you are about to "
@@ -1026,26 +1122,29 @@ class MainWindow(QMainWindow):
                                       text + "\n\n" + _("Continue?"))
             if ok != QMessageBox.StandardButton.Yes:
                 return
-        reqs = [{"adapter": s[0], "mac": s[1], "direction": direction} for s in sel]
+        reqs = [{"adapter": s[0], "mac": s[1], "from": source["id"], "to": target["id"]}
+                for s in sel]
         self.run_helper(["apply-json"], json.dumps({"requests": reqs}).encode(),
                         self._sync_done)
 
     # ---- delete
-    def delete_selected(self, side):
-        lst = self.left if side == "linux" else self.right
+    def delete_selected(self, col):
+        lst = (self.left, self.right)[col]
         sel = [i.data(ROLE) for i in lst.selectedItems()]
         if not sel:
             return
-        system = self.linux if side == "linux" else "Windows"
+        system = self.pair[col]
         text = _("The pairing keys of {devices} will be deleted from {system}. The device "
                  "will have to be paired again there, or you can copy the key from the "
-                 "other system.").format(devices=", ".join(s[3] for s in sel), system=system)
-        if side == "windows":
+                 "other system.").format(devices=", ".join(s[3] for s in sel), system=system["name"])
+        if system["kind"] == "windows":
             text += "\n\n" + _("Windows may still list the device in its Bluetooth "
                                  "settings: remove it there too if needed. A backup of "
                                  "the Windows registry is made first.")
-        else:
+        elif system["running"]:
             text += "\n\n" + _("Bluetooth will restart for a moment.")
+        else:
+            text += "\n\n" + _("A backup of its keys is made first.")
         box = QMessageBox(QMessageBox.Icon.Warning, _("Delete the pairing?"), text,
                           parent=self)
         b_del = box.addButton(_("Delete"), QMessageBox.ButtonRole.DestructiveRole)
@@ -1053,7 +1152,7 @@ class MainWindow(QMainWindow):
         box.exec()
         if box.clickedButton() is not b_del:
             return
-        reqs = [{"adapter": s[0], "mac": s[1], "side": side} for s in sel]
+        reqs = [{"adapter": s[0], "mac": s[1], "system": system["id"]} for s in sel]
         self.run_helper(["delete-json"], json.dumps({"requests": reqs}).encode(),
                         self._sync_done)
 

@@ -4,6 +4,6 @@ set -e
 if [ -d /run/systemd/system ]; then
     systemctl daemon-reload || true
 fi
-# /var/lib/bt-sync is kept on purpose: it holds the backups of the Windows
-# registry made before every write to Windows.
+# /var/lib/bt-sync is kept on purpose: it holds the backups made
+# before every write to Windows or to another Linux.
 exit 0

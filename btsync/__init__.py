@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Eraser-025
-"""bt-sync: keep Bluetooth pairing keys in sync between Linux and Windows."""
+"""bt-sync: keep Bluetooth pairing keys in sync between the installed systems."""
 
-__version__ = "1.2.1"
+__version__ = "1.3.0"
 
 PROJECT_URL = "https://github.com/Eraser-025/bt-sync"
 KOFI_URL = "https://ko-fi.com/eraser117"

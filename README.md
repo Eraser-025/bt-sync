@@ -1,24 +1,27 @@
 # bt-sync
 
-**Keep your Bluetooth devices paired on both Linux and Windows in a dual-boot setup.**
+**Keep your Bluetooth devices paired on every system installed on your computer: Linux and Windows, or several Linux distributions.**
 
 ![bt-sync main window](docs/screenshot.png)
 
 When you pair a Bluetooth device, the device and the computer agree on a secret
-pairing key. Linux and Windows share the same Bluetooth adapter but keep their
-own copy of that key, so pairing on one system breaks the pairing on the other.
+pairing key. The systems installed on a computer share the same Bluetooth
+adapter but each keeps its own copy of that key, so pairing on one system breaks
+the pairing on the others.
 You end up re-pairing your headphones, mouse or controller every time you
 switch OS.
 
-bt-sync reads the pairing keys of both systems (BlueZ on Linux and the
-`SYSTEM` registry hive on Windows), shows the differences and copies the keys
-in the direction you choose. After that, the device works on both systems
-without pairing it again.
+bt-sync reads the pairing keys of all the systems (BlueZ on Linux and the
+`SYSTEM` registry hive on Windows), shows the differences between two of them
+and copies the keys in the direction you choose. After that, the device works on
+both systems without pairing it again.
 
 - Tray app that tells you when something is out of sync
 - Bluetooth Classic (BR/EDR) and Bluetooth Low Energy (LE) devices
-- Copies keys in both directions: Windows → Linux and Linux → Windows
-- Deletes the pairing of a device from Linux or from Windows
+- Copies keys between any two systems, in both directions: Linux ↔ Windows,
+  Linux ↔ another Linux, even between two systems that are not running
+- Works with or without Windows
+- Deletes the pairing of a device from any of the systems
 - When the keys differ, it tells you **which one is newer** and suggests the
   right direction
 - **Key backup**: export the Linux pairing keys to a file and import them after
@@ -26,10 +29,11 @@ without pairing it again.
 - Translated into English, Italian, German, Spanish, French, Brazilian
   Portuguese, Russian, Simplified Chinese and Japanese. It follows the system
   language, and you can change it in the settings (⚙)
-- A background scan mounts Windows **read-only**; the Windows partition is
-  only mounted read-write when you ask to copy keys *to* Windows
-- Backs up the Windows registry before every write
-- No hardcoded partitions or devices: the Windows partition and the Bluetooth
+- A background scan mounts the other systems **read-only**; a partition is only
+  mounted read-write when you ask to copy keys *to* that system or to delete them
+- Backs up the Windows registry, or the keys of the other Linux, before every
+  write
+- No hardcoded partitions or devices: the installed systems and the Bluetooth
   adapters are detected automatically
 
 ## Supported systems
@@ -43,6 +47,10 @@ without pairing it again.
 
 Windows 10 and 11 are supported. The Windows partition must be NTFS and **not
 encrypted with BitLocker**.
+
+Other Linux distributions are found on ext4, btrfs, xfs and f2fs partitions,
+with or without LVM, including the atomic ones (Bazzite, Silverblue). See
+[Other Linux systems](#other-linux-systems) for the limits.
 
 bt-sync needs Python 3.8+, PyQt6 (PyQt5 is used automatically where PyQt6 is
 not available, e.g. Ubuntu 22.04 / Mint 21), hivex, BlueZ, polkit and systemd.
@@ -146,7 +154,16 @@ Copying in the other direction (**→**, Linux to Windows) works as well. It is
 handy when you pair a new device on Linux and want it on Windows without
 pairing it again there.
 
+With two Linux distributions it is the same: pair the device on both, boot the
+one where you did **not** pair it last, and copy the key from the other list.
+
 ### The window
+
+With **three or more systems**, a menu above each list chooses the system it
+shows. The left one starts as the running system and the right one as Windows
+(or the first other system); bt-sync remembers your choice on the right. You can
+also choose two systems that are not running, for example to copy from Windows to
+Linux Mint while you are using Fedora. With two systems there are no menus.
 
 | Mark | Meaning |
 |------|---------|
@@ -164,12 +181,17 @@ that system only; you can then pair them again or copy the key from the other
 system. On Windows only the pairing keys are removed: Windows may keep listing
 the device in its Bluetooth settings, so remove it there too if needed.
 
+Between two Linux systems the ★ is only a hint: BlueZ may update the date of a
+key without a new pairing.
+
 Devices you never want to sync can be moved to the **Archive**. bt-sync then
-ignores them and stops notifying you about them.
+ignores them and stops notifying you about them. Notifications are about the
+differences between the running system and the others; those between two systems
+that are not running are only shown in the window.
 
 Copying keys requires your administrator password (polkit). When keys are
-copied to Linux, the Bluetooth service restarts, so connected devices drop for
-a moment.
+copied to the running Linux, the Bluetooth service restarts, so connected devices
+drop for a moment.
 
 ### Settings (⚙)
 
@@ -212,11 +234,13 @@ needs the administrator password.
 ### Command line
 
 ```sh
+sudo bt-sync systems                      # list the systems found
 sudo bt-sync status                       # show the differences
 sudo bt-sync apply                        # interactive sync in the terminal
+sudo bt-sync status --between windows mint     # choose the two systems (also apply)
 sudo bt-sync scan                         # rescan now (what the timer does)
-sudo bt-sync delete linux AA:BB:CC:DD:EE:FF    # delete a pairing from Linux
-sudo bt-sync delete windows AA:BB:CC:DD:EE:FF  # ... or from Windows
+sudo bt-sync delete linux AA:BB:CC:DD:EE:FF    # delete a pairing from the running Linux
+sudo bt-sync delete windows AA:BB:CC:DD:EE:FF  # ... from Windows, or another system
 sudo bt-sync export-keys > keys.json      # back up the Linux pairing keys
 sudo bt-sync import-keys --dry-run < keys.json
 sudo bt-sync import-keys [--overwrite] < keys.json
@@ -233,7 +257,7 @@ bt-sync-gui --update                      # install it (asks first)
 # Try this if an LE device connects after syncing but loses the pairing
 # after a while: some Windows versions store the IRK byte-reversed.
 reverse_irk = false
-# Number of Windows registry backups kept in /var/lib/bt-sync/backups
+# Number of backups of each system kept in /var/lib/bt-sync/backups
 keep_backups = 5
 ```
 
@@ -243,7 +267,8 @@ keep_backups = 5
 > bt-sync writes to the Windows registry when you copy keys to Windows. A
 > backup of the `SYSTEM` hive is saved in `/var/lib/bt-sync/backups` before
 > every write, but **use it at your own risk** and keep your own backups of
-> important data.
+> important data. The same goes for the disk of another Linux: its Bluetooth
+> keys are backed up in the same folder first.
 
 ### Fast Startup and hibernation
 
@@ -264,17 +289,29 @@ Reading Windows keys still works when the partition is read-only.
 bt-sync cannot read a BitLocker-encrypted Windows partition (Windows 11 often
 enables *Device encryption* by default). It tells you when it finds one.
 
+### Other Linux systems
+
+- Shut the other system down normally before switching. If it is **hibernated**,
+  bt-sync reads its keys but refuses to write to its disk, which could damage it.
+- A **locked encrypted disk** (LUKS) is reported, not opened: unlock it, then
+  press *Refresh*.
+- Bluetooth must have been turned on at least once on the other system.
+- Snapshots (Timeshift, Snapper) and copies of a system already listed are left
+  out, and so are systems on removable USB sticks.
+- A system with `/var` on a separate partition is listed but cannot be read. ZFS
+  and bcachefs are not supported.
+
 ### Same adapter
 
 Keys are matched by the MAC address of the Bluetooth adapter. If your adapter
-reports a different address on Linux and Windows, bt-sync has nothing to
-match.
+reports a different address on two systems, bt-sync has nothing to match.
 
 ### Permissions and what runs as root
 
 - `bt-sync-scan.service` runs as **root** every 30 minutes (and when you press
-  *Refresh*). It mounts the Windows partition read-only under `/run/bt-sync`,
-  reads the keys and unmounts it, unless you had already mounted it yourself.
+  *Refresh*). It mounts the Windows and Linux partitions read-only under
+  `/run/bt-sync`, one at a time and without touching their journal, reads the keys
+  and unmounts them. Partitions you had already mounted are read where they are.
 - It writes `/var/lib/bt-sync/state.json`, which is **world-readable** and
   contains device names, MAC addresses and the dates the keys changed, but
   **never the keys**.
@@ -283,10 +320,11 @@ match.
 - The GUI runs as your user. Copying, exporting and importing keys runs
   `bt-sync` as root through `pkexec` (polkit action
   `io.github.eraser025.btsync.apply`, administrator password required).
-  When copying, the root helper only accepts *which* device to copy and in
-  *which* direction; it always re-reads the keys itself.
-- Registry backups in `/var/lib/bt-sync/backups` are readable by root only.
-  They contain secrets from your Windows installation, so do not share them.
+  When copying, the root helper only accepts *which* device to copy, *from* which
+  system and *to* which one; it always looks for the systems and re-reads the keys
+  itself.
+- The backups in `/var/lib/bt-sync/backups` are readable by root only. They
+  contain secrets from your other systems, so do not share them.
 
 ## Troubleshooting
 
@@ -299,6 +337,10 @@ match.
   Windows partition read-write and copy
   `/var/lib/bt-sync/backups/SYSTEM.<date>` over
   `Windows/System32/config/SYSTEM`.
+- **Restore the keys of another Linux**: mount its partition read-write and extract
+  the backup into its `/var/lib`:
+  `sudo tar -xzf /var/lib/bt-sync/backups/bluetooth-<id>.<date>.tar.gz -C <mount point>/var/lib`
+  (`sudo bt-sync systems` shows the id of each system).
 
 ## Translations
 

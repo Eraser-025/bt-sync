@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0
+
+- **Any two systems, not only Linux and Windows.** bt-sync now finds the other
+  Linux distributions installed on the computer and copies keys between any two
+  systems, in both directions, even when neither of them is running. It also
+  works on computers without Windows.
+- With three or more systems, a menu above each list chooses the system to show.
+  With two systems the window is the same as before.
+- Copies between two Linux systems keep all the details of the pairing.
+- Before writing to another Linux its keys are backed up in
+  `/var/lib/bt-sync/backups`; nothing is written to a hibernated system.
+- Encrypted disks that are locked are reported in the window.
+- Copying a key from Windows no longer mounts the Windows partition read-write.
+- Terminal: new command `bt-sync systems`; `status` and `apply` accept
+  `--between SYSTEM SYSTEM`, and `delete` the name of any system.
+
 ## 1.2.1
 
 - An unexpected error no longer closes the app without a word: it is shown in a

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-24 16:46+0100\n"
+"POT-Creation-Date: 2026-12-27 01:02+0100\n"
 "PO-Revision-Date: 2026-11-02 04:03+0100\n"
 "Last-Translator: Eraser-025\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -60,27 +60,8 @@ msgstr "lsblk falhou: {error}"
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "Windows partition not found: no NTFS partition contains {path}."
-msgstr ""
-"Partição do Windows não encontrada: nenhuma partição NTFS contém {path}."
-
-#: btsync/backend.py
-msgid ""
-"A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn "
-"off BitLocker (or device encryption) on the Windows system drive."
-msgstr ""
-"Foi detectada uma partição criptografada com BitLocker: o bt-sync não "
-"consegue lê-la. Desative o BitLocker (ou a criptografia do dispositivo) na "
-"unidade do sistema do Windows."
-
-#: btsync/backend.py
-msgid "No NTFS partitions were detected at all."
-msgstr "Nenhuma partição NTFS foi detectada."
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "Some NTFS partitions could not be mounted ({errors})."
-msgstr "Algumas partições NTFS não puderam ser montadas ({errors})."
+msgid "{partition} could not be mounted: {error}"
+msgstr "Não foi possível montar {partition}: {error}"
 
 #: btsync/backend.py
 msgid ""
@@ -136,6 +117,11 @@ msgstr "ignorando {path} ilegível: {error}"
 
 #: btsync/backend.py
 #, python-brace-format
+msgid "{path} is a link: nothing was written there."
+msgstr "{path} é um link: nada foi gravado ali."
+
+#: btsync/backend.py
+#, python-brace-format
 msgid "could not stop bluetooth.service: {error}"
 msgstr "não foi possível parar o bluetooth.service: {error}"
 
@@ -150,18 +136,13 @@ msgstr ""
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "bt-sync: scan failed: {error}"
-msgstr "bt-sync: a verificação falhou: {error}"
+msgid "{system} is on a partition mounted read-only ({path})."
+msgstr "{system} está em uma partição montada somente leitura ({path})."
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "imported into {system}: {device} ({kind})"
-msgstr "importado para o {system}: {device} ({kind})"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "exported to Windows: {device} ({kind})"
-msgstr "exportado para o Windows: {device} ({kind})"
+msgid "the Bluetooth folder of {system} was not found."
+msgstr "a pasta Bluetooth de {system} não foi encontrada."
 
 #: btsync/backend.py
 msgid "Windows is mounted read-only."
@@ -172,6 +153,87 @@ msgstr "O Windows está montado somente para leitura."
 msgid "Windows is mounted read-only (it is already mounted at {path})."
 msgstr ""
 "O Windows está montado somente para leitura (já está montado em {path})."
+
+#: btsync/backend.py
+msgid ""
+"its /var folder is on another partition, which bt-sync does not support."
+msgstr "a pasta /var dele está em outra partição, o que o bt-sync não suporta."
+
+#: btsync/backend.py
+msgid "Bluetooth was never used on it."
+msgstr "o Bluetooth nunca foi usado nele."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid ""
+"{system} is hibernated: writing to its disk now could damage it. Start it "
+"and shut it down normally first."
+msgstr "{system} está hibernado: gravar agora no disco dele poderia danificá-lo. Primeiro inicie-o e desligue-o normalmente."
+
+#: btsync/backend.py
+msgid "the system chosen was not found: refresh and try again."
+msgstr "o sistema escolhido não foi encontrado: atualize e tente novamente."
+
+#: btsync/backend.py btsync/gui.py
+#, python-brace-format
+msgid "Could not read {system}:"
+msgstr "Não foi possível ler {system}:"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid ""
+"more than one system is called {name}: use the id printed by 'bt-sync "
+"systems'."
+msgstr "mais de um sistema se chama {name}: use o identificador mostrado por 'bt-sync systems'."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "no system called {name}: 'bt-sync systems' lists them."
+msgstr "nenhum sistema se chama {name}: 'bt-sync systems' mostra a lista."
+
+#: btsync/backend.py
+msgid ""
+"A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn "
+"off BitLocker (or device encryption) on the Windows system drive."
+msgstr ""
+"Foi detectada uma partição criptografada com BitLocker: o bt-sync não "
+"consegue lê-la. Desative o BitLocker (ou a criptografia do dispositivo) na "
+"unidade do sistema do Windows."
+
+#: btsync/backend.py
+msgid ""
+"An encrypted disk is locked: a system installed on it is not listed. Unlock "
+"it and refresh."
+msgstr "Um disco criptografado está bloqueado: um sistema instalado nele não aparece. Desbloqueie-o e atualize."
+
+#: btsync/backend.py
+msgid "No other system was found on this computer."
+msgstr "Nenhum outro sistema foi encontrado neste computador."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "bt-sync: scan failed: {error}"
+msgstr "bt-sync: a verificação falhou: {error}"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: nothing to copy in that direction (already in sync?)."
+msgstr "{device}: nada para copiar nessa direção (já sincronizado?)."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "copied to {system}: {device} ({kind})"
+msgstr "copiado para {system}: {device} ({kind})"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: not paired on {system}."
+msgstr "{device}: não está pareado no {system}."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "removed from {system}: {device}"
+msgstr "removido do {system}: {device}"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -200,21 +262,6 @@ msgstr "solicitação inválida da interface."
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "{device}: nothing to copy in that direction (already in sync?)."
-msgstr "{device}: nada para copiar nessa direção (já sincronizado?)."
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "{device}: not paired on {system}."
-msgstr "{device}: não está pareado no {system}."
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "removed from {system}: {device}"
-msgstr "removido do {system}: {device}"
-
-#: btsync/backend.py
-#, python-brace-format
 msgid "invalid Bluetooth address: {mac}"
 msgstr "endereço Bluetooth inválido: {mac}"
 
@@ -228,22 +275,17 @@ msgid "Nothing was deleted."
 msgstr "Nada foi excluído."
 
 #: btsync/backend.py
-#, python-brace-format
-msgid "backup of the Windows registry saved to {path}"
-msgstr "backup do registro do Windows salvo em {path}"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "error: {message}"
-msgstr "erro: {message}"
-
-#: btsync/backend.py
 msgid "the output contains secret pairing keys: keep it private."
 msgstr "a saída contém chaves de pareamento secretas: não a compartilhe."
 
 #: btsync/backend.py
 msgid "this is not a valid bt-sync key backup file."
 msgstr "este não é um arquivo de backup de chaves do bt-sync válido."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "imported into {system}: {device} ({kind})"
+msgstr "importado para o {system}: {device} ({kind})"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -274,21 +316,22 @@ msgstr ""
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "on Windows, missing on {system}"
-msgstr "no Windows, ausente no {system}"
+msgid "error: {message}"
+msgstr "erro: {message}"
 
 #: btsync/backend.py
 #, python-brace-format
-msgid "on {system}, missing on Windows"
-msgstr "no {system}, ausente no Windows"
+msgid "backup saved to {path}"
+msgstr "backup salvo em {path}"
 
 #: btsync/backend.py
 msgid "DIFFERENT keys on the two systems"
 msgstr "chaves DIFERENTES nos dois sistemas"
 
 #: btsync/backend.py
-msgid "the Windows key is newer"
-msgstr "a chave do Windows é mais recente"
+#, python-brace-format
+msgid "on {system}, missing on {other}"
+msgstr "em {system}, ausente em {other}"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -296,8 +339,21 @@ msgid "the {system} key is newer"
 msgstr "a chave do {system} é mais recente"
 
 #: btsync/backend.py
+msgid "choose two different systems."
+msgstr "escolha dois sistemas diferentes."
+
+#: btsync/backend.py
+msgid "running"
+msgstr "em uso"
+
+#: btsync/backend.py
 msgid "Everything is in sync."
 msgstr "Tudo está sincronizado."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "copy to {system}"
+msgstr "copiar para {system}"
 
 #: btsync/backend.py
 msgid "skip"
@@ -306,19 +362,6 @@ msgstr "pular"
 #: btsync/backend.py
 msgid "ignore from now on"
 msgstr "ignorar daqui em diante"
-
-#: btsync/backend.py
-#, python-brace-format
-msgid "import into {system}"
-msgstr "importar para o {system}"
-
-#: btsync/backend.py
-msgid "export to Windows"
-msgstr "exportar para o Windows"
-
-#: btsync/backend.py
-msgid "(Windows is mounted read-only: cannot export)"
-msgstr "(o Windows está montado somente para leitura: não é possível exportar)"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -422,8 +465,8 @@ msgid "Refresh"
 msgstr "Atualizar"
 
 #: btsync/gui.py
-msgid "Rescan both systems now"
-msgstr "Verificar os dois sistemas agora"
+msgid "Rescan all the systems now"
+msgstr "Verificar todos os sistemas agora"
 
 #: btsync/gui.py
 msgid "Enable now"
@@ -456,27 +499,22 @@ msgid "Support me ☕"
 msgstr "Me apoie ☕"
 
 #: btsync/gui.py
+msgid "The system shown in this column"
+msgstr "O sistema mostrado nesta coluna"
+
+#: btsync/gui.py
 msgid "Delete…"
 msgstr "Excluir…"
 
 #: btsync/gui.py
-msgid "to Windows"
-msgstr "para o Windows"
+#, python-brace-format
+msgid "Copy the selected devices from {source} to {target}"
+msgstr "Copiar os dispositivos selecionados de {source} para {target}"
 
 #: btsync/gui.py
 #, python-brace-format
 msgid "to {system}"
 msgstr "para o {system}"
-
-#: btsync/gui.py
-#, python-brace-format
-msgid "Copy the selected devices from {system} to Windows"
-msgstr "Copiar os dispositivos selecionados do {system} para o Windows"
-
-#: btsync/gui.py
-#, python-brace-format
-msgid "Copy the selected devices from Windows to {system}"
-msgstr "Copiar os dispositivos selecionados do Windows para o {system}"
 
 #: btsync/gui.py
 #, python-brace-format
@@ -612,8 +650,12 @@ msgstr "chave mais antiga"
 
 #: btsync/gui.py
 #, python-brace-format
-msgid "{kind} key changed on Windows: {wtime}, on {system}: {ltime}"
-msgstr "Chave {kind} alterada no Windows: {wtime}, no {system}: {ltime}"
+msgid "{kind} key changed on {system}: {time}, on {other}: {other_time}"
+msgstr "Chave {kind} alterada em {system}: {time}, em {other}: {other_time}"
+
+#: btsync/gui.py
+msgid "The date is only a hint: Linux also updates it without a new pairing."
+msgstr "A data é apenas uma indicação: o Linux também a atualiza sem um novo pareamento."
 
 #: btsync/gui.py
 msgid ""
@@ -636,16 +678,11 @@ msgid "in sync"
 msgstr "sincronizado"
 
 #: btsync/gui.py
-msgid "Could not read Windows:"
-msgstr "Não foi possível ler o Windows:"
-
-#: btsync/gui.py
+#, python-brace-format
 msgid ""
-"Linux and Windows use different Bluetooth adapters (different adapter "
+"{system} and {other} use different Bluetooth adapters (different adapter "
 "addresses): nothing can be synced."
-msgstr ""
-"O Linux e o Windows usam adaptadores Bluetooth diferentes (endereços de "
-"adaptador diferentes): nada pode ser sincronizado."
+msgstr "{system} e {other} usam adaptadores Bluetooth diferentes (endereços de adaptador diferentes): nada pode ser sincronizado."
 
 #: btsync/gui.py
 #, python-brace-format
@@ -754,6 +791,10 @@ msgstr ""
 #: btsync/gui.py
 msgid "Bluetooth will restart for a moment."
 msgstr "O Bluetooth será reiniciado por um instante."
+
+#: btsync/gui.py
+msgid "A backup of its keys is made first."
+msgstr "Antes é feito um backup das chaves dele."
 
 #: btsync/gui.py
 msgid "Delete the pairing?"

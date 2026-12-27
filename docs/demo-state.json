@@ -1,96 +1,211 @@
 {
- "version": 2,
+ "version": 3,
  "time": 1793585158.254956,
  "error": null,
- "linux_name": "Bazzite",
- "linux": {
-  "5C:F3:70:8A:21:04": {
-   "AC:80:0A:3E:91:17": {
-    "name": "Sony WH-1000XM5",
-    "classic": true,
-    "le": false
+ "notes": null,
+ "systems": [
+  {
+   "id": "linux",
+   "kind": "linux",
+   "name": "Bazzite",
+   "running": true,
+   "devices": {
+    "5C:F3:70:8A:21:04": {
+     "AC:80:0A:3E:91:17": {
+      "name": "Sony WH-1000XM5",
+      "classic": true,
+      "le": false
+     },
+     "D4:12:6B:C2:5A:E0": {
+      "name": "Logitech MX Master 3S",
+      "classic": false,
+      "le": true
+     },
+     "98:7A:14:0F:33:C9": {
+      "name": "Xbox Wireless Controller",
+      "classic": false,
+      "le": true
+     },
+     "DC:2C:26:E4:08:5B": {
+      "name": "Keychron K3",
+      "classic": true,
+      "le": false
+     }
+    }
    },
-   "D4:12:6B:C2:5A:E0": {
-    "name": "Logitech MX Master 3S",
-    "classic": false,
-    "le": true
+   "problem": null
+  },
+  {
+   "id": "windows:DEMO",
+   "kind": "windows",
+   "name": "Windows",
+   "running": false,
+   "devices": {
+    "5C:F3:70:8A:21:04": {
+     "AC:80:0A:3E:91:17": {
+      "name": "Sony WH-1000XM5",
+      "classic": true,
+      "le": false
+     },
+     "D4:12:6B:C2:5A:E0": {
+      "name": "Logitech MX Master 3S",
+      "classic": false,
+      "le": true
+     },
+     "DC:2C:26:E4:08:5B": {
+      "name": "Keychron K3",
+      "classic": true,
+      "le": false
+     },
+     "64:03:7F:B1:6E:2D": {
+      "name": "Galaxy Buds2 Pro",
+      "classic": true,
+      "le": true
+     }
+    }
    },
-   "98:7A:14:0F:33:C9": {
-    "name": "Xbox Wireless Controller",
-    "classic": false,
-    "le": true
+   "problem": null
+  },
+  {
+   "id": "linux:demo",
+   "kind": "linux",
+   "name": "Linux Mint 22",
+   "running": false,
+   "devices": {
+    "5C:F3:70:8A:21:04": {
+     "AC:80:0A:3E:91:17": {
+      "name": "Sony WH-1000XM5",
+      "classic": true,
+      "le": false
+     },
+     "D4:12:6B:C2:5A:E0": {
+      "name": "Logitech MX Master 3S",
+      "classic": false,
+      "le": true
+     }
+    }
    },
-   "DC:2C:26:E4:08:5B": {
-    "name": "Keychron K3",
-    "classic": true,
-    "le": false
-   }
+   "problem": null
   }
- },
- "windows": {
-  "5C:F3:70:8A:21:04": {
-   "AC:80:0A:3E:91:17": {
-    "name": "Sony WH-1000XM5",
-    "classic": true,
-    "le": false
-   },
-   "D4:12:6B:C2:5A:E0": {
-    "name": "Logitech MX Master 3S",
-    "classic": false,
-    "le": true
-   },
-   "DC:2C:26:E4:08:5B": {
-    "name": "Keychron K3",
-    "classic": true,
-    "le": false
-   },
-   "64:03:7F:B1:6E:2D": {
-    "name": "Galaxy Buds2 Pro",
-    "classic": true,
-    "le": true
-   }
-  }
- },
- "items": [
+ ],
+ "pairs": [
   {
-   "adapter": "5C:F3:70:8A:21:04",
-   "mac": "AC:80:0A:3E:91:17",
-   "kind": "classic",
-   "action": "conflict",
-   "name": "Sony WH-1000XM5",
-   "win_time": 1793513158.254956,
-   "linux_time": 1793066758.254956,
-   "newer": "windows"
+   "a": "linux",
+   "b": "windows:DEMO",
+   "items": [
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "AC:80:0A:3E:91:17",
+     "kind": "classic",
+     "action": "conflict",
+     "name": "Sony WH-1000XM5",
+     "a_time": 1793066758.254956,
+     "b_time": 1793513158.254956,
+     "newer": "b"
+    },
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "98:7A:14:0F:33:C9",
+     "kind": "le",
+     "action": "only_a",
+     "name": "Xbox Wireless Controller",
+     "a_time": 1793412358.254956,
+     "b_time": null,
+     "newer": null
+    },
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "64:03:7F:B1:6E:2D",
+     "kind": "classic",
+     "action": "only_b",
+     "name": "Galaxy Buds2 Pro",
+     "a_time": null,
+     "b_time": 1793498758.254956,
+     "newer": null
+    },
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "64:03:7F:B1:6E:2D",
+     "kind": "le",
+     "action": "only_b",
+     "name": "Galaxy Buds2 Pro",
+     "a_time": null,
+     "b_time": 1793498758.254956,
+     "newer": null
+    }
+   ]
   },
   {
-   "adapter": "5C:F3:70:8A:21:04",
-   "mac": "98:7A:14:0F:33:C9",
-   "kind": "le",
-   "action": "linux2win",
-   "name": "Xbox Wireless Controller",
-   "win_time": null,
-   "linux_time": 1793412358.254956,
-   "newer": null
+   "a": "linux",
+   "b": "linux:demo",
+   "items": [
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "98:7A:14:0F:33:C9",
+     "kind": "le",
+     "action": "only_a",
+     "name": "Xbox Wireless Controller",
+     "a_time": 1793495158.254956,
+     "b_time": null,
+     "newer": null
+    },
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "DC:2C:26:E4:08:5B",
+     "kind": "classic",
+     "action": "only_a",
+     "name": "Keychron K3",
+     "a_time": 1793495158.254956,
+     "b_time": null,
+     "newer": null
+    }
+   ]
   },
   {
-   "adapter": "5C:F3:70:8A:21:04",
-   "mac": "64:03:7F:B1:6E:2D",
-   "kind": "classic",
-   "action": "win2linux",
-   "name": "Galaxy Buds2 Pro",
-   "win_time": 1793498758.254956,
-   "linux_time": null,
-   "newer": null
-  },
-  {
-   "adapter": "5C:F3:70:8A:21:04",
-   "mac": "64:03:7F:B1:6E:2D",
-   "kind": "le",
-   "action": "win2linux",
-   "name": "Galaxy Buds2 Pro",
-   "win_time": 1793498758.254956,
-   "linux_time": null,
-   "newer": null
+   "a": "windows:DEMO",
+   "b": "linux:demo",
+   "items": [
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "64:03:7F:B1:6E:2D",
+     "kind": "classic",
+     "action": "only_a",
+     "name": "Galaxy Buds2 Pro",
+     "a_time": 1793495158.254956,
+     "b_time": null,
+     "newer": null
+    },
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "64:03:7F:B1:6E:2D",
+     "kind": "le",
+     "action": "only_a",
+     "name": "Galaxy Buds2 Pro",
+     "a_time": 1793495158.254956,
+     "b_time": null,
+     "newer": null
+    },
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "AC:80:0A:3E:91:17",
+     "kind": "classic",
+     "action": "conflict",
+     "name": "Sony WH-1000XM5",
+     "a_time": 1793495158.254956,
+     "b_time": 1793085158.254956,
+     "newer": "a"
+    },
+    {
+     "adapter": "5C:F3:70:8A:21:04",
+     "mac": "DC:2C:26:E4:08:5B",
+     "kind": "classic",
+     "action": "only_a",
+     "name": "Keychron K3",
+     "a_time": 1793495158.254956,
+     "b_time": null,
+     "newer": null
+    }
+   ]
   }
  ]
 }

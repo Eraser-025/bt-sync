@@ -142,14 +142,14 @@ class TestDiff(unittest.TestCase):
 
     def test_conflict_suggests_newer_side(self):
         items = m.diff({AD: self.entry("A" * 32, 5000.0)}, {AD: self.entry("B" * 32, 1000.0)})
-        self.assertEqual([(i["action"], i["newer"]) for i in items], [("conflict", "windows")])
+        self.assertEqual([(i["action"], i["newer"]) for i in items], [("conflict", "a")])
 
     def test_close_timestamps_give_no_suggestion(self):
         items = m.diff({AD: self.entry("A" * 32, 1000.0)}, {AD: self.entry("B" * 32, 1030.0)})
         self.assertIsNone(items[0]["newer"])
 
     def test_one_sided_and_equal(self):
-        self.assertEqual(m.diff({AD: self.entry(KEY, 1.0)}, {AD: {}})[0]["action"], "win2linux")
+        self.assertEqual(m.diff({AD: self.entry(KEY, 1.0)}, {AD: {}})[0]["action"], "only_a")
         self.assertEqual(m.diff({AD: self.entry(KEY, 1.0)}, {AD: self.entry(KEY, 9.0)}), [])
 
 
@@ -338,19 +338,18 @@ class TestDeleteLinux(FakeBluez):
         (m.BT_DIR / AD / "cache").mkdir()
         (m.BT_DIR / AD / "cache" / DEV).write_text("cache")
         errors = []
-        log, _bak = m.delete_pairings(
-            [{"adapter": AD, "mac": DEV, "side": "linux"},
-             {"adapter": AD, "mac": "00:00:00:00:00:01", "side": "linux"}], errors)
+        log, _bak = m.delete_keys(m.RunningLinux(), {(AD, DEV), (AD, "00:00:00:00:00:01")}, errors)
         self.assertEqual(len(log), 1)
         self.assertEqual(len(errors), 1)
         self.assertFalse((m.BT_DIR / AD / DEV).exists())
         self.assertFalse((m.BT_DIR / AD / "cache" / DEV).exists())
 
-    def test_delete_requests_are_validated(self):
-        for raw in ('{"requests": [{"adapter": "%s", "mac": "../../etc", "side": "linux"}]}' % AD,
-                    '{"requests": [{"adapter": "%s", "mac": "%s", "side": "both"}]}' % (AD, DEV)):
+    def test_requests_are_validated(self):
+        good = {"adapter": AD, "mac": DEV, "from": "linux", "to": "windows:X"}
+        self.assertEqual(m._parse_requests(json.dumps({"requests": [good]}), "from", "to"), [good])
+        for change in ({"mac": "../../etc"}, {"adapter": "x"}, {"to": 5}, {"to": "linux"}):
             with self.assertRaises(m.BtSyncError):
-                m._parse_delete_requests(raw)
+                m._parse_requests(json.dumps({"requests": [dict(good, **change)]}), "from", "to")
 
 
 class TestI18n(unittest.TestCase):
