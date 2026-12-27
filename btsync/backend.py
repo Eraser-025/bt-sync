@@ -337,7 +337,7 @@ class WinReg:
         except ImportError:
             raise BtSyncError(N_("the Python bindings of hivex are missing: install "
                                  "'hivex' (Arch) or 'python3-hivex' (Debian, Ubuntu, "
-                                 "Fedora).")) from None
+                                 "Fedora, openSUSE).")) from None
         try:
             self.h = hivex.Hivex(str(hive_path), write=write)
         except Exception as e:

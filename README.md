@@ -43,6 +43,7 @@ both systems without pairing it again.
 | Arch Linux, CachyOS, EndeavourOS, Manjaro | AUR (coming soon), or [manual installation](#manual-installation) |
 | Debian 12+, Ubuntu 22.04+, Linux Mint 21+, Pop!_OS, Zorin OS | `.deb` from the [releases page](https://github.com/Eraser-025/bt-sync/releases) |
 | Fedora 43+ | `.rpm` from the [releases page](https://github.com/Eraser-025/bt-sync/releases) |
+| openSUSE Tumbleweed, Leap 16 | the same `.rpm` as Fedora |
 | Bazzite, Fedora Silverblue / Kinoite (atomic) | `.rpm` installed with `rpm-ostree` |
 
 Windows 10 and 11 are supported. The Windows partition must be NTFS and **not
@@ -83,6 +84,20 @@ Download `bt-sync-<version>-1.fc<NN>.noarch.rpm` from the
 sudo dnf install ./bt-sync-*.noarch.rpm
 ```
 
+### openSUSE Tumbleweed and Leap 16
+
+Download the same `.rpm` as for Fedora from the
+[latest release](https://github.com/Eraser-025/bt-sync/releases/latest), then:
+
+```sh
+sudo zypper install --allow-unsigned-rpm ./bt-sync-*.noarch.rpm
+```
+
+openSUSE blocks the kernel drivers of some file systems. Windows partitions are
+read with `ntfs-3g`, which is installed together with bt-sync; other Linux
+systems on **f2fs** partitions are reported as not readable. The transactional
+editions (MicroOS, Aeon, Kalpa) are not supported.
+
 ### Bazzite, Silverblue, Kinoite and other Fedora Atomic desktops
 
 These systems have a read-only `/usr`, so bt-sync is layered with
@@ -102,7 +117,7 @@ reboot), run the same command without `--apply-live` and reboot.
 
 ### Enabling the background scan
 
-On Arch, Fedora and Bazzite, packages do not enable services by themselves.
+On Arch, Fedora, openSUSE and Bazzite, packages do not enable services by themselves.
 The first time you open bt-sync it offers an **Enable now** button. You can
 also run:
 
@@ -220,7 +235,7 @@ the settings.
 
 - `.deb` and `.rpm` packages: the new package is downloaded from the latest
   GitHub release, checked against the release's `SHA256SUMS` file and
-  installed with `apt-get` or `dnf`; the system asks for the administrator
+  installed with `apt-get`, `dnf` or `zypper`; the system asks for the administrator
   password, then bt-sync restarts.
 - Installed with `bt-sync-update` (source, `/usr/local`): the app runs
   `bt-sync-update` from `~/.local/src/bt-sync`.

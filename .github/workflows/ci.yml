@@ -27,3 +27,31 @@ jobs:
           git diff --ignore-matching-lines='POT-Creation-Date' --exit-code po/bt-sync.pot
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
+
+  # One .rpm, built on Fedora, must install on every distribution that uses it.
+  rpm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the .rpm on Fedora
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src fedora:latest sh -ec '
+            dnf -y install rpm-build make gettext desktop-file-utils systemd-rpm-macros python3 tar gzip
+            packaging/rpm/build-rpm.sh'
+      - name: Install it on Fedora
+        run: |
+          docker run --rm -v "$PWD/dist:/pkg:ro" fedora:latest sh -ec '
+            dnf -y install /pkg/bt-sync-*.noarch.rpm
+            bt-sync --version
+            command -v pkexec lsblk findmnt
+            python3 -c "import hivex, PyQt6.QtWidgets"'
+      - name: Install it on openSUSE
+        run: |
+          for image in tumbleweed:latest leap:16.0; do
+            docker run --rm -v "$PWD/dist:/pkg:ro" "registry.opensuse.org/opensuse/$image" sh -ec '
+              zypper --non-interactive --gpg-auto-import-keys refresh
+              zypper --non-interactive install --allow-unsigned-rpm /pkg/bt-sync-*.noarch.rpm
+              bt-sync --version
+              command -v pkexec lsblk findmnt ntfs-3g
+              python3 -c "import hivex, PyQt6.QtWidgets"'
+          done

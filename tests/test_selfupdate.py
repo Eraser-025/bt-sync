@@ -79,6 +79,11 @@ class TestPackages(unittest.TestCase):
                          ["pkexec", "apt-get", "install", "-y", str(pkg)])
         self.assertEqual(su.install_command("rpm", pkg, False),
                          ["sudo", "dnf", "install", "-y", str(pkg)])
+        su.shutil.which = lambda name: "/usr/bin/" + name if name in ("pkexec",
+                                                                      "zypper") else None
+        self.assertEqual(su.install_command("rpm", pkg, True),       # openSUSE
+                         ["pkexec", "zypper", "--non-interactive", "install",
+                          "--allow-unsigned-rpm", str(pkg)])
 
 
 class TestInstallMethod(unittest.TestCase):

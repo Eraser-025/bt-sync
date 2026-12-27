@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+- bt-sync can now be installed on **openSUSE** Tumbleweed and Leap 16, with the
+  same `.rpm` as Fedora. Everything it needs there is installed with it,
+  including `pkexec` and the NTFS driver used to read the Windows partition.
+
 ## 1.3.0
 
 - **Any two systems, not only Linux and Windows.** bt-sync now finds the other

@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Eraser-025
 #
-# RPM package for Fedora and Fedora Atomic desktops (Bazzite, Silverblue,
-# Kinoite...). Built on COPR; on Bazzite install it with rpm-ostree.
+# RPM package for Fedora, Fedora Atomic desktops (Bazzite, Silverblue,
+# Kinoite...) and openSUSE. One package, built on Fedora, serves them all: where
+# the names of the dependencies differ, both are accepted.
 Name:           bt-sync
-Version:        1.3.0
+Version:        1.3.1
 Release:        1%{?dist}
 Summary:        Sync Bluetooth pairing keys between Linux and Windows or other Linux
 License:        GPL-3.0-or-later
@@ -18,15 +19,24 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  systemd-rpm-macros
 
 Requires:       python3
-Requires:       python3-pyqt6
+# Fedora: python3-pyqt6, openSUSE: python3-PyQt6
+Requires:       (python3-pyqt6 or python3-PyQt6)
 Requires:       python3-hivex
 Requires:       bluez
 Requires:       polkit
 Requires:       util-linux
+# openSUSE ships these outside polkit and util-linux
+Requires:       (pkexec or /usr/bin/pkexec)
+Requires:       /usr/bin/lsblk
+Requires:       /usr/bin/findmnt
+# openSUSE blocks the ntfs3 kernel module (suse-module-tools): the Windows
+# partition can only be mounted with ntfs-3g
+Requires:       (ntfs-3g if suse-module-tools)
 Requires:       xdg-utils
 Requires:       systemd
 Recommends:     ntfs-3g
-Recommends:     qt6-qttranslations
+# Fedora: qt6-qttranslations, openSUSE: qt6-translations
+Recommends:     (qt6-qttranslations or qt6-translations)
 
 %description
 bt-sync reads the Bluetooth pairing keys of the systems installed on the
@@ -76,6 +86,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/polkit-1/actions/io.github.eraser025.btsync.policy
 
 %changelog
+* Sun Dec 27 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.3.1-1
+- The same package now installs on openSUSE Tumbleweed and Leap 16
+
 * Sun Dec 27 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.3.0-1
 - Copy keys between any two installed systems, also between Linux distributions
 

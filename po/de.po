@@ -65,10 +65,10 @@ msgstr "{partition} konnte nicht eingehängt werden: {error}"
 #: btsync/backend.py
 msgid ""
 "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-"
-"hivex' (Debian, Ubuntu, Fedora)."
+"hivex' (Debian, Ubuntu, Fedora, openSUSE)."
 msgstr ""
 "die Python-Anbindung von hivex fehlt: installiere 'hivex' (Arch) oder "
-"'python3-hivex' (Debian, Ubuntu, Fedora)."
+"'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE)."
 
 #: btsync/backend.py
 #, python-brace-format

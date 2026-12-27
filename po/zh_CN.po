@@ -61,10 +61,10 @@ msgstr "无法挂载 {partition}：{error}"
 #: btsync/backend.py
 msgid ""
 "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-"
-"hivex' (Debian, Ubuntu, Fedora)."
+"hivex' (Debian, Ubuntu, Fedora, openSUSE)."
 msgstr ""
 "缺少 hivex 的 Python 绑定：请安装 'hivex'（Arch）或 'python3-hivex'（Debian、"
-"Ubuntu、Fedora）。"
+"Ubuntu、Fedora、openSUSE）。"
 
 #: btsync/backend.py
 #, python-brace-format

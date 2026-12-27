@@ -62,10 +62,10 @@ msgstr "{partition} をマウントできませんでした: {error}"
 #: btsync/backend.py
 msgid ""
 "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-"
-"hivex' (Debian, Ubuntu, Fedora)."
+"hivex' (Debian, Ubuntu, Fedora, openSUSE)."
 msgstr ""
 "hivex の Python バインディングがありません。'hivex' (Arch) または 'python3-"
-"hivex' (Debian、Ubuntu、Fedora) をインストールしてください。"
+"hivex' (Debian、Ubuntu、Fedora、openSUSE) をインストールしてください。"
 
 #: btsync/backend.py
 #, python-brace-format

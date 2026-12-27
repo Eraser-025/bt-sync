@@ -8,7 +8,8 @@ installation itself, through pkexec (system password dialog) or sudo.
 
 - .deb / .rpm package: the latest GitHub Release is compared with the
   installed version; the package is downloaded, checked against the
-  SHA256SUMS file of the same release, then installed with apt-get or dnf.
+  SHA256SUMS file of the same release, then installed with apt-get, dnf
+  or zypper.
 - From source (/usr/local, installed by bt-sync-update): the git clone in
   ~/.local/src/bt-sync is compared with GitHub (git fetch); the update runs
   bt-sync-update from that clone.

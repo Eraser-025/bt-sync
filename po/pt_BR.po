@@ -66,10 +66,10 @@ msgstr "Não foi possível montar {partition}: {error}"
 #: btsync/backend.py
 msgid ""
 "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-"
-"hivex' (Debian, Ubuntu, Fedora)."
+"hivex' (Debian, Ubuntu, Fedora, openSUSE)."
 msgstr ""
 "faltam as ligações Python do hivex: instale 'hivex' (Arch) ou 'python3-"
-"hivex' (Debian, Ubuntu, Fedora)."
+"hivex' (Debian, Ubuntu, Fedora, openSUSE)."
 
 #: btsync/backend.py
 #, python-brace-format
