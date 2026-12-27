@@ -32,6 +32,7 @@ import configparser
 import contextlib
 import fcntl
 import hashlib
+import io
 import json
 import os
 import re
@@ -44,6 +45,7 @@ from pathlib import Path
 
 from . import __version__, os_name
 from . import i18n
+from .align import align_plan, requests
 from .i18n import N_, _
 
 CONFIG = Path("/etc/bt-sync.conf")
@@ -75,6 +77,9 @@ REG_BINARY, REG_DWORD, REG_QWORD = 3, 4, 11
 HEX12 = re.compile(r"^[0-9a-fA-F]{12}$")
 HEX32 = re.compile(r"^[0-9A-F]{32}$")
 MAC_RE = re.compile(r"^([0-9A-F]{2}:){5}[0-9A-F]{2}$")
+BACKUP_RE = re.compile(r"^(SYSTEM|bluetooth-(linux|[0-9a-f]{16}))\.(\d{8}-\d{6})(\.tar\.gz)?$")
+# All the backups of one command carry the same mark, to undo them together.
+OPERATION = f"{time.time():.0f}-{os.getpid()}"
 
 FAST_STARTUP_HINT = N_(
     "This usually means Windows was hibernated or Fast Startup is enabled: in "
@@ -500,6 +505,31 @@ class WinReg:
             self.h.node_set_values(ad, keep)
         return found
 
+    def raw_device(self, adapter, mac):
+        """What the registry holds for a device, to put it back as it was:
+        (Classic value or None, values of the LE subkey or None)."""
+        ad, raw = self._adapter(adapter), raw_mac(mac)
+
+        def values(node):
+            return [dict(zip(("key", "t", "value"),
+                             (self.h.value_key(v),) + tuple(self.h.value_value(v))))
+                    for v in self.h.node_values(node)]
+        classic = next((v for v in values(ad) if v["key"].lower() == raw), None)
+        child = self._child(ad, raw)
+        return classic, None if child is None else values(child)
+
+    def restore_device(self, adapter, mac, saved):
+        """Put back what raw_device() returned (None: the device was not there)."""
+        self.delete_device(adapter, mac)
+        classic, le = saved or (None, None)
+        ad = self._adapter(adapter)
+        if classic:
+            self.h.node_set_value(ad, classic)
+        if le is not None:
+            node = self.h.node_add_child(ad, raw_mac(mac))
+            for v in le:
+                self.h.node_set_value(node, v)
+
     def commit(self):
         try:
             self.h.commit(None)
@@ -536,10 +566,9 @@ def _ltk_section(cp):
     return None
 
 
-def _read_info(name, info):
+def _parse_info(name, text, mtime):
     cp = _cp()
-    cp.read(info)
-    mtime = info.stat().st_mtime
+    cp.read_string(text)
     entry = {"name": clean_name(cp.get("General", "Name", fallback=name), name),
              "classic": None, "le": None, "times": {"classic": mtime, "le": mtime}}
     link_key = cp.get("LinkKey", "Key", fallback="").upper()
@@ -584,7 +613,7 @@ def linux_read(base=None):
                     and info.is_file() and not info.is_symlink()):
                 continue
             try:
-                entry = _read_info(d.name, info)
+                entry = _parse_info(d.name, info.read_text(), info.stat().st_mtime)
             except (configparser.Error, ValueError, OSError) as e:
                 # configparser quotes the lines it cannot read: they may hold a key
                 warn(_("skipping unreadable {path}: {error}").format(
@@ -610,14 +639,30 @@ def _copy_sections(cp, source, names):
             cp[name] = {k: clean_name(v, "") for k, v in source[name].items()}
 
 
+def _save_file(path, data, label_of=None):
+    """Replace a file of BlueZ in one step, readable by root only."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data)
+    os.chmod(tmp, 0o600)
+    if label_of:
+        _copy_label(label_of, tmp)
+    os.replace(tmp, path)
+
+
+def _device_dir(ad, mac):
+    """The folder of a device, which must not lead somewhere else."""
+    d = ad / mac
+    if d.is_symlink() or (d / "info").is_symlink():
+        raise BtSyncError(N_("{path} is a link: nothing was written there."), path=str(d))
+    return d
+
+
 def linux_write(adapter, mac, name, kind, data, source=None, base=None):
     """Write a key into the info file of a device. source: the info file of the
     system the key comes from, if that is a Linux too."""
     ad = (base or BT_DIR) / adapter
-    d = ad / mac
+    d = _device_dir(ad, mac)
     info = d / "info"
-    if d.is_symlink() or info.is_symlink():
-        raise BtSyncError(N_("{path} is a link: nothing was written there."), path=str(d))
     d.mkdir(mode=0o700, parents=True, exist_ok=True)
     os.chmod(d, 0o700)
     cp = _cp()
@@ -670,14 +715,31 @@ def linux_write(adapter, mac, name, kind, data, source=None, base=None):
             }
         if data.get("irk"):
             cp["IdentityResolvingKey"] = {"Key": data["irk"]}
-    tmp = info.with_name("info.tmp")
-    with open(tmp, "w") as f:
-        cp.write(f, space_around_delimiters=False)
-    os.chmod(tmp, 0o600)
+    text = io.StringIO()
+    cp.write(text, space_around_delimiters=False)
     if base:
-        for p in (d, tmp):
-            _copy_label(ad, p)
-    os.replace(tmp, info)
+        _copy_label(ad, d)
+    _save_file(info, text.getvalue().encode(), ad if base else None)
+
+
+def linux_restore(adapter, mac, saved, base=None):
+    """Put a device back as it is in a backup. saved: {file name: (contents,
+    date)}, or None if the device was not there."""
+    ad = (base or BT_DIR) / adapter
+    d = _device_dir(ad, mac)
+    if saved is None:
+        if d.is_dir():
+            linux_delete(adapter, mac, base)
+        return
+    # Of a device that is still there only the keys go back in time.
+    names = ["info"] if d.is_dir() else sorted(saved)
+    d.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if base:
+        _copy_label(ad, d)
+    for name in names:
+        data, date = saved[name]
+        _save_file(d / name, data, ad if base else None)
+        os.utime(d / name, (date, date))      # the date tells which key is newer
 
 
 def linux_delete(adapter, mac, base=None):
@@ -719,12 +781,13 @@ class System:
         self.devices = {}       # {adapter: {mac: entry}}, with the keys
         self.problem = None     # BtSyncError: why the keys cannot be read
         self.locked = None      # BtSyncError: why nothing can be written
+        self.names = {}         # {(adapter, mac): name} of the devices being changed
 
     def has_leftovers(self, _adapter, _mac):
         """Is there something to delete for a device without usable keys?"""
         return False
 
-    def write(self, entries, errors):
+    def write(self, entries, errors, what="copy"):
         """Write [((adapter, mac), kind, device entry)]. Returns the path of the
         backup made before, if any."""
         raise NotImplementedError
@@ -733,10 +796,110 @@ class System:
         """Delete the pairings [(adapter, mac)]. Returns the path of the backup."""
         raise NotImplementedError
 
+    def open_backup(self, path):
+        """What a backup of this system holds: (devices as in self.devices,
+        {(adapter, mac): what restore() needs})."""
+        return read_linux_backup(path)
+
+    def restore(self, saved, errors):
+        """Put back the devices {(adapter, mac): what open_backup() gave, or None
+        to remove the device}. Returns the path of the backup made before."""
+        raise NotImplementedError
+
+
+# ---- backups
+def new_backup(prefix, suffix=""):
+    """The path of a new backup. Never an existing one, even in the same second."""
+    ensure_dirs()
+    t = int(time.time())
+    while True:
+        path = BACKUPS / f"{prefix}.{time.strftime('%Y%m%d-%H%M%S', time.localtime(t))}{suffix}"
+        if not path.exists():
+            return path
+        t += 1
+
+
+def _meta_path(name):
+    return BACKUPS / f"meta.{name}.json"
+
+
+def describe_backup(path, system, what, devs):
+    """Note next to a backup what was about to change: [(adapter, mac)]."""
+    write_json_atomic(_meta_path(path.name), {
+        "system": system.id, "what": what, "operation": OPERATION,
+        "devices": [[ad, mac, system.names.get((ad, mac), mac)] for ad, mac in devs]}, 0o600)
+
+
+def backup_linux(system, base, what, devs):
+    """Save the Bluetooth folder of a Linux system before changing it."""
+    prefix = "bluetooth-" + system.id.split(":")[-1]
+    bak = new_backup(prefix, ".tar.gz")
+    with open(os.open(bak, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f, \
+            tarfile.open(fileobj=f, mode="w:gz") as tar:
+        tar.add(base, "bluetooth",
+                filter=lambda t: None if t.name.endswith("/cache") else t)
+    describe_backup(bak, system, what, devs)
+    prune_backups(prefix + ".*")
+    return str(bak)
+
+
+def read_linux_backup(path):
+    """Only the plain files directly in the folder of a device are looked at."""
+    files, devices = {}, {}
+    with tarfile.open(path) as tar:
+        for member in tar:
+            parts = member.name.split("/")
+            if len(parts) > 1 and MAC_RE.match(parts[1]):
+                devices.setdefault(parts[1], {})
+            if len(parts) == 4 and member.isreg() and MAC_RE.match(parts[1]) \
+                    and MAC_RE.match(parts[2]) and parts[3] not in ("", ".", ".."):
+                files.setdefault((parts[1], parts[2]), {})[parts[3]] = (
+                    tar.extractfile(member).read(), member.mtime)
+    files = {dev: saved for dev, saved in files.items() if "info" in saved}
+    for (adapter, mac), saved in files.items():
+        data, date = saved["info"]
+        with contextlib.suppress(configparser.Error, ValueError):   # not usable, as when read
+            entry = _parse_info(mac, data.decode(), date)
+            if entry["classic"] or entry["le"]:
+                devices[adapter][mac] = entry
+    return devices, files
+
+
+def list_backups(systems):
+    """The backups of the systems found, the latest first: [{id, system, time,
+    what, operation, devices}], without keys."""
+    res = []
+    by_id = {s.id: s for s in systems}
+    windows = [s for s in systems if s.kind == "windows"]
+    for path in BACKUPS.iterdir() if BACKUPS.is_dir() else []:
+        match = BACKUP_RE.match(path.name)
+        if not match:
+            continue
+        try:
+            meta = json.loads(_meta_path(path.name).read_text())
+        except (OSError, ValueError):       # made by bt-sync < 1.4
+            meta = {}
+        ident = meta.get("system")
+        if not ident and match.group(2):
+            ident = "linux" if match.group(2) == "linux" else "linux:" + match.group(2)
+        elif not ident and len(windows) == 1:
+            ident = windows[0].id
+        if ident not in by_id:
+            continue
+        res.append({"id": path.name, "system": ident, "what": meta.get("what"),
+                    "time": time.mktime(time.strptime(match.group(3), "%Y%m%d-%H%M%S")),
+                    "operation": meta.get("operation") or path.name,
+                    "devices": meta.get("devices") or []})
+    return sorted(res, key=lambda b: (b["time"], b["id"]), reverse=True)
+
 
 def _write_entries(entries, base=None):
     for (adapter, mac), kind, d in entries:
         linux_write(adapter, mac, d["name"], kind, d[kind], d.get("info"), base)
+
+
+def _devices_of(entries):
+    return list(dict.fromkeys(dev for dev, _kind, _d in entries))
 
 
 class RunningLinux(System):
@@ -749,14 +912,28 @@ class RunningLinux(System):
     def has_leftovers(self, adapter, mac):
         return (BT_DIR / adapter / mac).is_dir()
 
-    def write(self, entries, errors):
+    @contextlib.contextmanager
+    def _writing(self, errors, what, devs):
+        """Stop Bluetooth and back up the keys first."""
         with bluetooth_stopped(errors):
+            yield backup_linux(self, BT_DIR, what, devs) if BT_DIR.is_dir() else None
+
+    def write(self, entries, errors, what="copy"):
+        with self._writing(errors, what, _devices_of(entries)) as bak:
             _write_entries(entries)
+        return bak
 
     def delete(self, devs, errors):
-        with bluetooth_stopped(errors):
+        with self._writing(errors, "delete", devs) as bak:
             for adapter, mac in devs:
                 linux_delete(adapter, mac)
+        return bak
+
+    def restore(self, saved, errors):
+        with self._writing(errors, "restore", list(saved)) as bak:
+            for (adapter, mac), files in saved.items():
+                linux_restore(adapter, mac, files)
+        return bak
 
 
 class OfflineLinux(System):
@@ -767,7 +944,7 @@ class OfflineLinux(System):
         self.bt_path = bt_path      # of /var/lib/bluetooth, from the top of the partition
 
     @contextlib.contextmanager
-    def _writing(self):
+    def _writing(self, what, devs):
         """Mount the partition read-write and back up the keys first."""
         if self.locked:
             raise self.locked
@@ -779,25 +956,23 @@ class OfflineLinux(System):
             if base is None or not base.is_dir():
                 raise BtSyncError(N_("the Bluetooth folder of {system} was not found."),
                                   system=self.name)
-            ensure_dirs()
-            prefix = "bluetooth-" + self.id.split(":")[1]
-            bak = BACKUPS / f"{prefix}.{time.strftime('%Y%m%d-%H%M%S')}.tar.gz"
-            with open(os.open(bak, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as f, \
-                    tarfile.open(fileobj=f, mode="w:gz") as tar:
-                tar.add(base, "bluetooth",
-                        filter=lambda t: None if t.name.endswith("/cache") else t)
-            prune_backups(prefix + ".*")
-            yield base, str(bak)
+            yield base, backup_linux(self, base, what, devs)
 
-    def write(self, entries, errors):
-        with self._writing() as (base, bak):
+    def write(self, entries, errors, what="copy"):
+        with self._writing(what, _devices_of(entries)) as (base, bak):
             _write_entries(entries, base)
         return bak
 
     def delete(self, devs, errors):
-        with self._writing() as (base, bak):
+        with self._writing("delete", devs) as (base, bak):
             for adapter, mac in devs:
                 linux_delete(adapter, mac, base)
+        return bak
+
+    def restore(self, saved, errors):
+        with self._writing("restore", list(saved)) as (base, bak):
+            for (adapter, mac), files in saved.items():
+                linux_restore(adapter, mac, files, base)
         return bak
 
 
@@ -813,7 +988,7 @@ class Windows(System):
             self.problem = problem(e).with_traceback(None)
 
     @contextlib.contextmanager
-    def _writing(self):
+    def _writing(self, what, devs):
         """The registry, open for writing after a backup; saved at the end."""
         with Mount(self.part, rw=True) as m:
             if not m.writable:
@@ -822,17 +997,17 @@ class Windows(System):
                                    "at {path})."), path=str(m.root))
                 raise err.add(FAST_STARTUP_HINT)
             hive = ci_find(m.root, HIVE_PATH)
-            ensure_dirs()
-            bak = BACKUPS / f"SYSTEM.{time.strftime('%Y%m%d-%H%M%S')}"
+            bak = new_backup("SYSTEM")
             shutil.copyfile(hive, bak)
             os.chmod(bak, 0o600)
+            describe_backup(bak, self, what, devs)
             prune_backups("SYSTEM.*")
             reg = WinReg(hive, write=True)
             yield reg, str(bak)
             reg.commit()
 
-    def write(self, entries, errors):
-        with self._writing() as (reg, bak):
+    def write(self, entries, errors, what="copy"):
+        with self._writing(what, _devices_of(entries)) as (reg, bak):
             for (adapter, mac), kind, d in entries:
                 if kind == "classic":
                     reg.write_classic(adapter, mac, d["classic"])
@@ -841,9 +1016,22 @@ class Windows(System):
         return bak
 
     def delete(self, devs, errors):
-        with self._writing() as (reg, bak):
+        with self._writing("delete", devs) as (reg, bak):
             for adapter, mac in devs:
                 reg.delete_device(adapter, mac)
+        return bak
+
+    def open_backup(self, path):
+        reg = WinReg(path)
+        devices = reg.read_all()
+        return devices, {(ad, mac): reg.raw_device(ad, mac)
+                         for ad, devs in devices.items() for mac in devs}
+
+    def restore(self, saved, errors):
+        """Only the pairing keys: the rest of the registry has changed since."""
+        with self._writing("restore", list(saved)) as (reg, bak):
+            for (adapter, mac), values in saved.items():
+                reg.restore_device(adapter, mac, values)
         return bak
 
 
@@ -1170,20 +1358,26 @@ def summarize(devs):
                  for mac, d in ds.items()} for ad, ds in devs.items()}
 
 
-def save_state(found):
-    """Write what a scan found, for the GUI."""
-    ensure_dirs()
-    write_json_atomic(STATE, {
+def make_state(found):
+    """What a scan found, for the GUI."""
+    return {
         "version": 3, "time": time.time(),
         "error": found.error.to_json() if found.error else None,
         "notes": found.notes.to_json() if found.notes else None,
         "systems": [{"id": s.id, "kind": s.kind, "name": s.name, "running": s.running,
                      "devices": summarize(s.devices),
-                     "problem": s.problem.to_json() if s.problem else None}
+                     "problem": s.problem.to_json() if s.problem else None,
+                     "locked": s.locked.to_json() if s.locked else None}
                     for s in found.systems],
         "pairs": [{"a": a.id, "b": b.id, "items": diff(a.devices, b.devices)}
                   for i, a in enumerate(found.systems) for b in found.systems[i + 1:]],
-    })
+        "backups": list_backups(found.systems),
+    }
+
+
+def save_state(found):
+    ensure_dirs()
+    write_json_atomic(STATE, make_state(found))
 
 
 def refresh_state():
@@ -1203,22 +1397,29 @@ def kind_label(kind):
 def prune_backups(pattern):
     for old in sorted(BACKUPS.glob(pattern))[:-CFG["keep_backups"]]:
         old.unlink()
+        _meta_path(old.name).unlink(missing_ok=True)
 
 
-def copy_keys(source, target, macs, errors):
-    """Copy the keys of the devices {(adapter, mac)} that differ from a system
-    to another. Returns (things done, backup path or None)."""
-    entries, found = [], set()
-    for it in diff(source.devices, target.devices):
-        dev = (it["adapter"], it["mac"])
-        if dev in macs and it["action"] != "only_b":
-            entries.append((dev, it["kind"], source.devices[it["adapter"]][it["mac"]]))
-            found.add(dev)
-    for dev in sorted(set(macs) - found):
-        errors.append(_("{device}: nothing to copy in that direction (already "
-                        "in sync?).").format(device=dev[1]))
-    if not entries:
-        return [], None
+def copy_keys(target, sources, errors):
+    """Copy to a system the keys that differ of the devices {(adapter, mac)} of
+    each source, [(system, devices)], all at once: one backup, and Bluetooth
+    restarts only once. Returns (things done, backup path or None)."""
+    entries = []
+    for source, macs in sources:
+        found = set()
+        for it in diff(source.devices, target.devices):
+            dev = (it["adapter"], it["mac"])
+            if dev in macs and it["action"] != "only_b":
+                entries.append((dev, it["kind"], source.devices[it["adapter"]][it["mac"]]))
+                found.add(dev)
+        for dev in sorted(set(macs) - found):
+            errors.append(_("{device}: nothing to copy in that direction (already "
+                            "in sync?).").format(device=dev[1]))
+    return write_keys(target, entries, errors) if entries else ([], None)
+
+
+def write_keys(target, entries, errors):
+    target.names = {dev: d["name"] for dev, _kind, d in entries}
     backup = target.write(entries, errors)
     return [_("copied to {system}: {device} ({kind})").format(
         system=target.name, device=d["name"], kind=kind_label(kind))
@@ -1237,9 +1438,93 @@ def delete_keys(target, macs, errors):
                 device=mac, system=target.name))
     if not todo:
         return [], None
+    target.names = {(ad, mac): name for ad, mac, name in todo}
     backup = target.delete([(ad, mac) for ad, mac, _name in todo], errors)
     return [_("removed from {system}: {device}").format(system=target.name, device=name)
             for _ad, _mac, name in todo], backup
+
+
+# --------------------------------------------------------------- restore
+class Restore:
+    """A backup, and what putting it back would change."""
+
+    def __init__(self, found, ident):
+        info = next((b for b in list_backups(found.systems) if b["id"] == ident), None)
+        if info is None:
+            raise BtSyncError(N_("this backup is no longer there: refresh and try again."))
+        self.id, self.system = ident, found.usable(info["system"])
+        try:
+            devices, self.saved = self.system.open_backup(BACKUPS / ident)
+        except (OSError, EOFError, tarfile.TarError) as e:
+            raise BtSyncError(N_("the backup cannot be read: {error}"), error=str(e)) from None
+        touched = {(ad, mac) for ad, mac, _name in info["devices"]}
+        names = {(ad, mac): name for ad, mac, name in info["devices"]}
+        self.items, seen = [], set()
+        for it in diff(devices, self.system.devices):
+            dev = ad, mac = it["adapter"], it["mac"]
+            if dev in seen:
+                continue
+            seen.add(dev)
+            action = "remove" if mac not in devices[ad] else \
+                "add" if mac not in self.system.devices[ad] else "replace"
+            name = it["name"] if it["name"] != mac else names.get(dev, mac)
+            self.items.append({
+                "backup": ident, "system": self.system.name, "adapter": ad, "mac": mac,
+                "name": name, "action": action,
+                # Devices paired after an old backup are not removed unless asked.
+                "chosen": dev in touched if touched else action != "remove"})
+
+    def run(self, items, errors):
+        """Returns (things done, path of the backup made before)."""
+        if not items:
+            return [], None
+        self.system.names = {(i["adapter"], i["mac"]): i["name"] for i in items}
+        backup = self.system.restore({
+            (i["adapter"], i["mac"]): None if i["action"] == "remove"
+            else self.saved[i["adapter"], i["mac"]] for i in items}, errors)
+        return [_("restored on {system}: {device}").format(
+            system=self.system.name, device=i["name"]) for i in items], backup
+
+
+def cmd_restore_json(_args):
+    """Called by the GUI through pkexec: {"backups": [names], "devices": null, or
+    [[name, adapter, mac]]}. Without devices nothing is written: "plan" is what
+    would change. The names are only compared with those of the backups found."""
+    result = {"plan": [], "ok": [], "errors": [], "backup": None}
+    try:
+        require_root()
+        bad = BtSyncError(N_("invalid request from the GUI."))
+        try:
+            req = json.loads(sys.stdin.read(4 * 1024 * 1024))
+            names, devices = req["backups"], req["devices"]
+            wanted = None if devices is None else {(b, ad, mac) for b, ad, mac in devices}
+        except (ValueError, KeyError, TypeError):
+            raise bad from None
+        if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+            raise bad
+        with exclusive_lock():
+            found = find_systems()
+            try:
+                for name in names:
+                    try:
+                        restore = Restore(found, name)
+                        if wanted is None:
+                            result["plan"] += restore.items
+                            continue
+                        log, backup = restore.run(
+                            [i for i in restore.items
+                             if (name, i["adapter"], i["mac"]) in wanted], result["errors"])
+                        result["ok"] += log
+                        result["backup"] = backup or result["backup"]
+                    except BtSyncError as e:
+                        result["errors"].append(str(e))
+            finally:
+                if wanted is not None:
+                    refresh_state()
+    except Exception as e:
+        result["errors"].append(str(problem(e)))
+    print(json.dumps(result))
+    return 0
 
 
 def cmd_setup(_args):
@@ -1290,21 +1575,22 @@ def _parse_requests(raw, *fields):
     return reqs
 
 
-def _json_command(fields, action):
-    """Run a request of the GUI (JSON on stdin). Always prints one JSON line."""
+def _json_command(fields, group_by, action):
+    """Run a request of the GUI (JSON on stdin). action(found, id of the system to
+    change, its requests, errors) is called for each system. Always prints one
+    JSON line."""
     result = {"ok": [], "errors": [], "backup": None}
     try:
         require_root()
         groups = {}
         for r in _parse_requests(sys.stdin.read(4 * 1024 * 1024), *fields):
-            groups.setdefault(tuple(r[f] for f in fields), set()).add((r["adapter"], r["mac"]))
+            groups.setdefault(r[group_by], []).append(r)
         with exclusive_lock():
             found = find_systems()
             try:
-                for ids, macs in groups.items():
+                for ident, reqs in groups.items():
                     try:
-                        log, backup = action(*[found.usable(i) for i in ids], macs,
-                                             result["errors"])
+                        log, backup = action(found, ident, reqs, result["errors"])
                         result["ok"] += log
                         result["backup"] = backup or result["backup"]
                     except BtSyncError as e:
@@ -1317,19 +1603,39 @@ def _json_command(fields, action):
     return 0
 
 
+def _copy_requests(found, ident, reqs, errors):
+    target, sources = found.usable(ident), {}
+    for r in reqs:
+        sources.setdefault(r["from"], set()).add((r["adapter"], r["mac"]))
+    return copy_keys(target, [(found.usable(i), macs) for i, macs in sources.items()], errors)
+
+
+def _delete_requests(found, ident, reqs, errors):
+    return delete_keys(found.usable(ident), {(r["adapter"], r["mac"]) for r in reqs}, errors)
+
+
 def cmd_apply_json(_args):
     """Called by the GUI through pkexec. Only (adapter, mac, from, to) are
     accepted: the keys are always re-read here as root, never taken from the
     caller."""
-    return _json_command(("from", "to"), copy_keys)
+    return _json_command(("from", "to"), "to", _copy_requests)
 
 
 def cmd_delete_json(_args):
     """Called by the GUI through pkexec."""
-    return _json_command(("system",), delete_keys)
+    return _json_command(("system",), "system", _delete_requests)
 
 
 # ---------------------------------------------------------- delete pairing
+def _yes(question):
+    try:
+        answer = input(question)
+    except EOFError:
+        return False
+    return answer.strip().lower() in ("y", "yes", "s", "si", "sì", "sí", "sim", "j", "ja",
+                                      "o", "oui", "д", "да")
+
+
 def cmd_delete(args):
     require_root()
     macs = [m.upper() for m in args.mac]
@@ -1340,13 +1646,8 @@ def cmd_delete(args):
     with exclusive_lock():
         system = find_systems().pick(args.system)
         if not args.yes:
-            try:
-                a = input(_("Delete the pairing of {devices} from {system}? [y/N] ").format(
-                    devices=", ".join(macs), system=system.name))
-            except EOFError:
-                a = ""
-            if a.strip().lower() not in ("y", "yes", "s", "si", "sì", "sí", "sim", "j", "ja",
-                                         "o", "oui", "д", "да"):
+            if not _yes(_("Delete the pairing of {devices} from {system}? [y/N] ").format(
+                    devices=", ".join(macs), system=system.name)):
                 print(_("Nothing was deleted."))
                 return 0
         adapters = {args.adapter.upper()} if args.adapter else set(system.devices)
@@ -1452,9 +1753,11 @@ def cmd_import_keys(args):
             if not args.dry_run:
                 todo = plan["new"] + (plan["different"] if args.overwrite else [])
                 if todo:
-                    with bluetooth_stopped(result["errors"]):
-                        for p in todo:
-                            linux_write(p["adapter"], p["mac"], p["name"], p["kind"], p["data"])
+                    entries = [((p["adapter"], p["mac"]), p["kind"],
+                                {"name": p["name"], p["kind"]: p["data"]}) for p in todo]
+                    here = RunningLinux()
+                    here.names = {dev: d["name"] for dev, _kind, d in entries}
+                    here.write(entries, result["errors"], "import")
                 result["ok"] = [_("imported into {system}: {device} ({kind})").format(
                     system=LINUX, device=p["name"], kind=kind_label(p["kind"]))
                     for p in todo]
@@ -1606,15 +1909,94 @@ def cmd_apply(args):
                 if not todo:
                     continue
                 try:
-                    backups.append(target.write(todo, errors))
-                    log += [_("copied to {system}: {device} ({kind})").format(
-                        system=target.name, device=d["name"], kind=kind_label(kind))
-                        for _dev, kind, d in todo]
+                    done, backup = write_keys(target, todo, errors)
+                    log += done
+                    backups.append(backup)
                 except BtSyncError as e:
                     errors.append(str(e))
         finally:
             refresh_state()
     _print_outcome(log, next((x for x in backups if x), None), errors)
+    return 1 if errors else 0
+
+
+def cmd_align(args):
+    require_root()
+    errors, log = [], []
+    with exclusive_lock():
+        found = find_systems()
+        if found.error:
+            raise found.error
+        state, ignored = make_state(found), load_ignored()
+        by_id = {s.id: s for s in found.systems}
+        for p in state["pairs"]:
+            a, b = by_id[p["a"]], by_id[p["b"]]
+            p["items"] = [i for i in p["items"] if _ignore_key(i, a, b) not in ignored]
+        rows = align_plan(state)
+        if not rows:
+            print(_("Everything is in sync."))
+            return 0
+        groups = {}
+        for row in rows:
+            if not row["sure"]:
+                print("  " + _("{device}: cannot tell which key is newer, use 'bt-sync "
+                               "apply'").format(device=row["name"]))
+                continue
+            for r in requests(row, row["suggested"]):
+                groups.setdefault(r["to"], []).append(r)
+            targets = next(s["targets"] for s in row["sources"] if s["id"] == row["suggested"])
+            print("  " + _("{device}: from {system} to {targets}").format(
+                device=row["name"], system=by_id[row["suggested"]].name,
+                targets=", ".join(by_id[t].name for t in targets)))
+        if not groups:
+            return 1
+        if not args.yes and not _yes(_("Copy these keys? [y/N] ")):
+            print(_("Nothing was changed."))
+            return 0
+        try:
+            for ident, reqs in groups.items():
+                try:
+                    log += _copy_requests(found, ident, reqs, errors)[0]
+                except BtSyncError as e:
+                    errors.append(str(e))
+        finally:
+            refresh_state()
+    _print_outcome(log, None, errors)
+    return 1 if errors else 0
+
+
+def cmd_backups(_args):
+    require_root()
+    with exclusive_lock():
+        found = find_systems()
+    names = {s.id: s.name for s in found.systems}
+    for b in list_backups(found.systems):
+        print(f"{b['id']:46} {names[b['system']]}  "
+              + ", ".join(name for _ad, _mac, name in b["devices"]))
+    return 0
+
+
+def cmd_restore(args):
+    require_root()
+    errors = []
+    with exclusive_lock():
+        restore = Restore(find_systems(), args.backup)
+        items = [i for i in restore.items if i["chosen"]]
+        if not items:
+            print(_("Nothing to restore: the keys are already as in the backup."))
+            return 0
+        labels = {"add": _("put back"), "replace": _("previous key"), "remove": _("remove")}
+        print(restore.system.name)
+        for i in items:
+            print(f"  {i['name']}  [{i['mac']}]: {labels[i['action']]}")
+        if not args.yes and not _yes(_("Restore? [y/N] ")):
+            print(_("Nothing was changed."))
+            return 0
+        try:
+            log, backup = restore.run(items, errors)
+        finally:
+            refresh_state()
+    _print_outcome(log, backup, errors)
     return 1 if errors else 0
 
 
@@ -1630,11 +2012,15 @@ def main(argv=None):
             ("systems", cmd_systems, "list the systems found on this computer"),
             ("status", cmd_status, "print the differences"),
             ("apply", cmd_apply, "interactive sync"),
+            ("align", cmd_align, "copy the newest key of every device to all the systems"),
+            ("backups", cmd_backups, "list the backups made before every change"),
+            ("restore", cmd_restore, "undo a change: put back the keys of a backup"),
             ("export-keys", cmd_export_keys, "print a backup of the pairing keys of the running Linux"),
             ("import-keys", cmd_import_keys, "restore a key backup read from stdin"),
             ("delete", cmd_delete, "delete the pairing of a device from a system"),
             ("apply-json", cmd_apply_json, "backend for the GUI (reads JSON on stdin)"),
-            ("delete-json", cmd_delete_json, "backend for the GUI (reads JSON on stdin)")):
+            ("delete-json", cmd_delete_json, "backend for the GUI (reads JSON on stdin)"),
+            ("restore-json", cmd_restore_json, "backend for the GUI (reads JSON on stdin)")):
         sp = sub.add_parser(name, help=hlp)
         sp.set_defaults(fn=fn)
         if name == "delete":
@@ -1642,6 +2028,10 @@ def main(argv=None):
                             "running one), windows, or a name from 'bt-sync systems'")
             sp.add_argument("mac", nargs="+", help="Bluetooth address of the device")
             sp.add_argument("--adapter", help="only this adapter (default: all)")
+            sp.add_argument("-y", "--yes", action="store_true", help="do not ask")
+        if name == "restore":
+            sp.add_argument("backup", help="a name from 'bt-sync backups'")
+        if name in ("align", "restore"):
             sp.add_argument("-y", "--yes", action="store_true", help="do not ask")
         if name in ("status", "apply"):
             sp.add_argument("--between", nargs=2, metavar="SYSTEM",

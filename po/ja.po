@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-27 01:02+0100\n"
+"POT-Creation-Date: 2026-12-27 03:38+0100\n"
 "PO-Revision-Date: 2026-11-02 04:03+0100\n"
 "Last-Translator: Eraser-025\n"
 "Language-Team: Japanese\n"
@@ -132,7 +132,8 @@ msgstr ""
 #: btsync/backend.py
 #, python-brace-format
 msgid "{system} is on a partition mounted read-only ({path})."
-msgstr "{system} は読み取り専用でマウントされたパーティションにあります ({path})。"
+msgstr ""
+"{system} は読み取り専用でマウントされたパーティションにあります ({path})。"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -153,7 +154,8 @@ msgstr ""
 #: btsync/backend.py
 msgid ""
 "its /var folder is on another partition, which bt-sync does not support."
-msgstr "/var フォルダーが別のパーティションにあり、bt-sync は対応していません。"
+msgstr ""
+"/var フォルダーが別のパーティションにあり、bt-sync は対応していません。"
 
 #: btsync/backend.py
 msgid "Bluetooth was never used on it."
@@ -164,11 +166,14 @@ msgstr "このシステムでは Bluetooth が一度も使われていません�
 msgid ""
 "{system} is hibernated: writing to its disk now could damage it. Start it "
 "and shut it down normally first."
-msgstr "{system} は休止状態です。今そのディスクに書き込むと破損するおそれがあります。先に起動して、通常どおりシャットダウンしてください。"
+msgstr ""
+"{system} は休止状態です。今そのディスクに書き込むと破損するおそれがあります。"
+"先に起動して、通常どおりシャットダウンしてください。"
 
 #: btsync/backend.py
 msgid "the system chosen was not found: refresh and try again."
-msgstr "選択したシステムが見つかりませんでした。更新してからやり直してください。"
+msgstr ""
+"選択したシステムが見つかりませんでした。更新してからやり直してください。"
 
 #: btsync/backend.py btsync/gui.py
 #, python-brace-format
@@ -180,12 +185,16 @@ msgstr "{system} を読み取れませんでした:"
 msgid ""
 "more than one system is called {name}: use the id printed by 'bt-sync "
 "systems'."
-msgstr "{name} という名前のシステムが複数あります。'bt-sync systems' が表示する ID を使ってください。"
+msgstr ""
+"{name} という名前のシステムが複数あります。'bt-sync systems' が表示する ID を"
+"使ってください。"
 
 #: btsync/backend.py
 #, python-brace-format
 msgid "no system called {name}: 'bt-sync systems' lists them."
-msgstr "{name} という名前のシステムはありません。'bt-sync systems' で一覧を表示できます。"
+msgstr ""
+"{name} という名前のシステムはありません。'bt-sync systems' で一覧を表示できま"
+"す。"
 
 #: btsync/backend.py
 msgid ""
@@ -200,7 +209,9 @@ msgstr ""
 msgid ""
 "An encrypted disk is locked: a system installed on it is not listed. Unlock "
 "it and refresh."
-msgstr "暗号化されたディスクがロックされています。そこにインストールされたシステムは表示されません。ロックを解除して更新してください。"
+msgstr ""
+"暗号化されたディスクがロックされています。そこにインストールされたシステムは"
+"表示されません。ロックを解除して更新してください。"
 
 #: btsync/backend.py
 msgid "No other system was found on this computer."
@@ -232,6 +243,24 @@ msgid "removed from {system}: {device}"
 msgstr "{system} から削除しました: {device}"
 
 #: btsync/backend.py
+msgid "this backup is no longer there: refresh and try again."
+msgstr "このバックアップはもうありません。更新してからやり直してください。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "the backup cannot be read: {error}"
+msgstr "バックアップを読み取れません: {error}"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "restored on {system}: {device}"
+msgstr "{system} に復元しました: {device}"
+
+#: btsync/backend.py
+msgid "invalid request from the GUI."
+msgstr "GUI からの要求が無効です。"
+
+#: btsync/backend.py
 #, python-brace-format
 msgid "could not enable the background scan: {error}"
 msgstr "バックグラウンドスキャンを有効にできませんでした: {error}"
@@ -251,10 +280,6 @@ msgstr "スキャンが完了しました。"
 #: btsync/backend.py
 msgid "Scan completed with errors."
 msgstr "スキャンは完了しましたが、エラーがあります。"
-
-#: btsync/backend.py
-msgid "invalid request from the GUI."
-msgstr "GUI からの要求が無効です。"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -362,6 +387,46 @@ msgstr "今後は無視"
 
 #: btsync/backend.py
 #, python-brace-format
+msgid "{device}: cannot tell which key is newer, use 'bt-sync apply'"
+msgstr ""
+"{device}: どちらのキーが新しいか判断できません。'bt-sync apply' を使ってくだ"
+"さい"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: from {system} to {targets}"
+msgstr "{device}: {system} から {targets} へ"
+
+#: btsync/backend.py
+msgid "Copy these keys? [y/N] "
+msgstr "これらのキーをコピーしますか? [y/N] "
+
+#: btsync/backend.py
+msgid "Nothing was changed."
+msgstr "何も変更されませんでした。"
+
+#: btsync/backend.py
+msgid "Nothing to restore: the keys are already as in the backup."
+msgstr "復元するものはありません。キーはすでにバックアップと同じです。"
+
+#: btsync/backend.py
+msgid "put back"
+msgstr "元に戻す"
+
+#: btsync/backend.py
+msgid "previous key"
+msgstr "以前のキー"
+
+#: btsync/backend.py
+msgid "remove"
+msgstr "削除"
+
+#: btsync/backend.py
+msgid "Restore? [y/N] "
+msgstr "復元しますか? [y/N] "
+
+#: btsync/backend.py
+#, python-brace-format
 msgid "bt-sync: error: {message}"
 msgstr "bt-sync: エラー: {message}"
 
@@ -454,6 +519,115 @@ msgid "The file contains secret keys: keep it private."
 msgstr "このファイルには秘密のキーが含まれています。他人に渡さないでください。"
 
 #: btsync/gui.py
+msgid "Align all the systems"
+msgstr "すべてのシステムを揃える"
+
+#: btsync/gui.py
+msgid ""
+"The key of each device is copied from one system to all the others. The "
+"right one is that of the system where you paired the device last."
+msgstr ""
+"各デバイスのキーを 1 つのシステムから他のすべてにコピーします。正しいのは、最"
+"後にデバイスをペアリングしたシステムのキーです。"
+
+#: btsync/gui.py
+msgid "Device"
+msgstr "デバイス"
+
+#: btsync/gui.py
+msgid "Copy from"
+msgstr "コピー元"
+
+#: btsync/gui.py
+msgid "To"
+msgstr "コピー先"
+
+#: btsync/gui.py
+msgid "different keys"
+msgstr "キーが異なる"
+
+#: btsync/gui.py
+msgid "Choose…"
+msgstr "選択…"
+
+#: btsync/gui.py
+msgid ""
+"For the devices without a tick the dates do not tell for certain which key "
+"is newer: choose the system where you paired them last, then tick them."
+msgstr ""
+"チェックのないデバイスは、日付からはどのキーが新しいか確実に判断できません。"
+"最後にペアリングしたシステムを選んでからチェックしてください。"
+
+#: btsync/gui.py
+msgid "Copy the ticked ones"
+msgstr "チェックしたものをコピー"
+
+#: btsync/gui.py
+msgid "Undo a change"
+msgstr "変更を元に戻す"
+
+#: btsync/gui.py
+msgid ""
+"bt-sync saves the keys of a system before changing them. Choose the change "
+"to undo: you will see what is put back before anything is written."
+msgstr ""
+"bt-sync はキーを変更する前に保存します。元に戻す変更を選んでください。書き込"
+"む前に、何が戻るかを確認できます。"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Copy to {systems}"
+msgstr "{systems} へのコピー"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Deletion from {systems}"
+msgstr "{systems} からの削除"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Import into {systems}"
+msgstr "{systems} へのインポート"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Undo on {systems}"
+msgstr "{systems} での取り消し"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Change to {systems}"
+msgstr "{systems} の変更"
+
+#: btsync/gui.py
+msgid "Continue…"
+msgstr "続ける…"
+
+#: btsync/gui.py
+msgid ""
+"Only the ticked devices change. The current keys are saved first, so this "
+"can be undone too."
+msgstr ""
+"チェックしたデバイスだけが変わります。現在のキーは先に保存されるので、これも"
+"元に戻せます。"
+
+#: btsync/gui.py
+msgid "the pairing is put back"
+msgstr "ペアリングを元に戻します"
+
+#: btsync/gui.py
+msgid "goes back to the previous key"
+msgstr "以前のキーに戻します"
+
+#: btsync/gui.py
+msgid "the pairing is removed: it was not there before"
+msgstr "ペアリングを削除します（以前はありませんでした）"
+
+#: btsync/gui.py
+msgid "Put back"
+msgstr "元に戻す"
+
+#: btsync/gui.py
 msgid "Bluetooth devices"
 msgstr "Bluetooth デバイス"
 
@@ -464,6 +638,25 @@ msgstr "更新"
 #: btsync/gui.py
 msgid "Rescan all the systems now"
 msgstr "すべてのシステムを今すぐ再スキャン"
+
+#: btsync/gui.py
+msgid "Align all…"
+msgstr "すべて揃える…"
+
+#: btsync/gui.py
+msgid ""
+"Copy the newest key of every device to all the systems. The list is shown "
+"first"
+msgstr ""
+"各デバイスの最新のキーをすべてのシステムにコピーします。先に一覧を表示します"
+
+#: btsync/gui.py
+msgid "Undo…"
+msgstr "元に戻す…"
+
+#: btsync/gui.py
+msgid "Put back the keys as they were before a change"
+msgstr "キーを変更前の状態に戻します"
 
 #: btsync/gui.py
 msgid "Enable now"
@@ -632,10 +825,6 @@ msgid "To sync: {devices}"
 msgstr "同期が必要: {devices}"
 
 #: btsync/gui.py
-msgid "different keys"
-msgstr "キーが異なる"
-
-#: btsync/gui.py
 msgid "newer key"
 msgstr "新しい方のキー"
 
@@ -677,7 +866,9 @@ msgstr "同期済み"
 msgid ""
 "{system} and {other} use different Bluetooth adapters (different adapter "
 "addresses): nothing can be synced."
-msgstr "{system} と {other} は異なる Bluetooth アダプターを使用しています (アダプターのアドレスが異なります)。同期できるものはありません。"
+msgstr ""
+"{system} と {other} は異なる Bluetooth アダプターを使用しています (アダプター"
+"のアドレスが異なります)。同期できるものはありません。"
 
 #: btsync/gui.py
 #, python-brace-format
@@ -762,6 +953,19 @@ msgstr "キーを上書きしますか？"
 #: btsync/gui.py
 msgid "Continue?"
 msgstr "続行しますか？"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Left out: {system}."
+msgstr "除外: {system}。"
+
+#: btsync/gui.py
+msgid "The devices in the archive are left out."
+msgstr "アーカイブ内のデバイスは除外されます。"
+
+#: btsync/gui.py
+msgid "Nothing to undo: the keys are already as they were before this change."
+msgstr "元に戻すものはありません。キーはすでにこの変更前の状態です。"
 
 #: btsync/gui.py
 #, python-brace-format

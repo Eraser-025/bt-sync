@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-27 01:02+0100\n"
+"POT-Creation-Date: 2026-12-27 03:38+0100\n"
 "PO-Revision-Date: 2026-11-02 04:03+0100\n"
 "Last-Translator: Eraser-025\n"
 "Language-Team: Chinese (simplified)\n"
@@ -157,7 +157,9 @@ msgstr "该系统从未使用过蓝牙。"
 msgid ""
 "{system} is hibernated: writing to its disk now could damage it. Start it "
 "and shut it down normally first."
-msgstr "{system} 处于休眠状态：现在写入其磁盘可能会造成损坏。请先启动该系统并正常关机。"
+msgstr ""
+"{system} 处于休眠状态：现在写入其磁盘可能会造成损坏。请先启动该系统并正常关"
+"机。"
 
 #: btsync/backend.py
 msgid "the system chosen was not found: refresh and try again."
@@ -224,6 +226,24 @@ msgid "removed from {system}: {device}"
 msgstr "已从 {system} 删除：{device}"
 
 #: btsync/backend.py
+msgid "this backup is no longer there: refresh and try again."
+msgstr "此备份已不存在：请刷新后重试。"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "the backup cannot be read: {error}"
+msgstr "无法读取备份：{error}"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "restored on {system}: {device}"
+msgstr "已在 {system} 上还原：{device}"
+
+#: btsync/backend.py
+msgid "invalid request from the GUI."
+msgstr "来自图形界面的请求无效。"
+
+#: btsync/backend.py
 #, python-brace-format
 msgid "could not enable the background scan: {error}"
 msgstr "无法启用后台扫描：{error}"
@@ -243,10 +263,6 @@ msgstr "扫描完成。"
 #: btsync/backend.py
 msgid "Scan completed with errors."
 msgstr "扫描完成，但有错误。"
-
-#: btsync/backend.py
-msgid "invalid request from the GUI."
-msgstr "来自图形界面的请求无效。"
 
 #: btsync/backend.py
 #, python-brace-format
@@ -352,6 +368,44 @@ msgstr "以后忽略"
 
 #: btsync/backend.py
 #, python-brace-format
+msgid "{device}: cannot tell which key is newer, use 'bt-sync apply'"
+msgstr "{device}：无法判断哪个密钥较新，请使用 'bt-sync apply'"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: from {system} to {targets}"
+msgstr "{device}：从 {system} 到 {targets}"
+
+#: btsync/backend.py
+msgid "Copy these keys? [y/N] "
+msgstr "复制这些密钥？[y/N] "
+
+#: btsync/backend.py
+msgid "Nothing was changed."
+msgstr "未做任何更改。"
+
+#: btsync/backend.py
+msgid "Nothing to restore: the keys are already as in the backup."
+msgstr "无需还原：密钥已与备份一致。"
+
+#: btsync/backend.py
+msgid "put back"
+msgstr "恢复"
+
+#: btsync/backend.py
+msgid "previous key"
+msgstr "之前的密钥"
+
+#: btsync/backend.py
+msgid "remove"
+msgstr "移除"
+
+#: btsync/backend.py
+msgid "Restore? [y/N] "
+msgstr "还原？[y/N] "
+
+#: btsync/backend.py
+#, python-brace-format
 msgid "bt-sync: error: {message}"
 msgstr "bt-sync：错误：{message}"
 
@@ -443,6 +497,113 @@ msgid "The file contains secret keys: keep it private."
 msgstr "该文件包含机密密钥：请妥善保管。"
 
 #: btsync/gui.py
+msgid "Align all the systems"
+msgstr "统一所有系统"
+
+#: btsync/gui.py
+msgid ""
+"The key of each device is copied from one system to all the others. The "
+"right one is that of the system where you paired the device last."
+msgstr ""
+"每个设备的密钥会从一个系统复制到所有其他系统。正确的密钥来自您最后一次配对该"
+"设备的系统。"
+
+#: btsync/gui.py
+msgid "Device"
+msgstr "设备"
+
+#: btsync/gui.py
+msgid "Copy from"
+msgstr "复制来源"
+
+#: btsync/gui.py
+msgid "To"
+msgstr "目标"
+
+#: btsync/gui.py
+msgid "different keys"
+msgstr "密钥不同"
+
+#: btsync/gui.py
+msgid "Choose…"
+msgstr "请选择…"
+
+#: btsync/gui.py
+msgid ""
+"For the devices without a tick the dates do not tell for certain which key "
+"is newer: choose the system where you paired them last, then tick them."
+msgstr ""
+"对于未勾选的设备，日期无法确定哪个密钥较新：请选择您最后一次配对它们的系统，"
+"然后勾选。"
+
+#: btsync/gui.py
+msgid "Copy the ticked ones"
+msgstr "复制已勾选的设备"
+
+#: btsync/gui.py
+msgid "Undo a change"
+msgstr "撤销更改"
+
+#: btsync/gui.py
+msgid ""
+"bt-sync saves the keys of a system before changing them. Choose the change "
+"to undo: you will see what is put back before anything is written."
+msgstr ""
+"bt-sync 在更改系统密钥之前会先保存它们。请选择要撤销的更改：写入任何内容之"
+"前，您会看到将恢复的内容。"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Copy to {systems}"
+msgstr "复制到 {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Deletion from {systems}"
+msgstr "从 {systems} 删除"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Import into {systems}"
+msgstr "导入到 {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Undo on {systems}"
+msgstr "在 {systems} 上撤销"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Change to {systems}"
+msgstr "对 {systems} 的更改"
+
+#: btsync/gui.py
+msgid "Continue…"
+msgstr "继续…"
+
+#: btsync/gui.py
+msgid ""
+"Only the ticked devices change. The current keys are saved first, so this "
+"can be undone too."
+msgstr "只会更改已勾选的设备。当前密钥会先保存，因此此操作也可以撤销。"
+
+#: btsync/gui.py
+msgid "the pairing is put back"
+msgstr "恢复配对"
+
+#: btsync/gui.py
+msgid "goes back to the previous key"
+msgstr "恢复为之前的密钥"
+
+#: btsync/gui.py
+msgid "the pairing is removed: it was not there before"
+msgstr "移除配对：之前并不存在"
+
+#: btsync/gui.py
+msgid "Put back"
+msgstr "恢复"
+
+#: btsync/gui.py
 msgid "Bluetooth devices"
 msgstr "蓝牙设备"
 
@@ -453,6 +614,24 @@ msgstr "刷新"
 #: btsync/gui.py
 msgid "Rescan all the systems now"
 msgstr "立即重新扫描所有系统"
+
+#: btsync/gui.py
+msgid "Align all…"
+msgstr "全部统一…"
+
+#: btsync/gui.py
+msgid ""
+"Copy the newest key of every device to all the systems. The list is shown "
+"first"
+msgstr "将每个设备的最新密钥复制到所有系统。会先显示列表"
+
+#: btsync/gui.py
+msgid "Undo…"
+msgstr "撤销…"
+
+#: btsync/gui.py
+msgid "Put back the keys as they were before a change"
+msgstr "将密钥恢复到更改之前的状态"
 
 #: btsync/gui.py
 msgid "Enable now"
@@ -614,10 +793,6 @@ msgid "To sync: {devices}"
 msgstr "待同步：{devices}"
 
 #: btsync/gui.py
-msgid "different keys"
-msgstr "密钥不同"
-
-#: btsync/gui.py
 msgid "newer key"
 msgstr "较新的密钥"
 
@@ -657,7 +832,9 @@ msgstr "已同步"
 msgid ""
 "{system} and {other} use different Bluetooth adapters (different adapter "
 "addresses): nothing can be synced."
-msgstr "{system} 和 {other} 使用不同的蓝牙适配器（适配器地址不同）：无法同步任何内容。"
+msgstr ""
+"{system} 和 {other} 使用不同的蓝牙适配器（适配器地址不同）：无法同步任何内"
+"容。"
 
 #: btsync/gui.py
 #, python-brace-format
@@ -737,6 +914,19 @@ msgstr "覆盖密钥？"
 #: btsync/gui.py
 msgid "Continue?"
 msgstr "继续吗？"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Left out: {system}."
+msgstr "已排除：{system}。"
+
+#: btsync/gui.py
+msgid "The devices in the archive are left out."
+msgstr "归档中的设备已排除。"
+
+#: btsync/gui.py
+msgid "Nothing to undo: the keys are already as they were before this change."
+msgstr "无需撤销：密钥已与此更改之前一致。"
 
 #: btsync/gui.py
 #, python-brace-format

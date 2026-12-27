@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-27 02:34+0100\n"
+"POT-Creation-Date: 2026-12-27 03:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -217,6 +217,24 @@ msgid "removed from {system}: {device}"
 msgstr ""
 
 #: btsync/backend.py
+msgid "this backup is no longer there: refresh and try again."
+msgstr ""
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "the backup cannot be read: {error}"
+msgstr ""
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "restored on {system}: {device}"
+msgstr ""
+
+#: btsync/backend.py
+msgid "invalid request from the GUI."
+msgstr ""
+
+#: btsync/backend.py
 #, python-brace-format
 msgid "could not enable the background scan: {error}"
 msgstr ""
@@ -235,10 +253,6 @@ msgstr ""
 
 #: btsync/backend.py
 msgid "Scan completed with errors."
-msgstr ""
-
-#: btsync/backend.py
-msgid "invalid request from the GUI."
 msgstr ""
 
 #: btsync/backend.py
@@ -345,6 +359,44 @@ msgstr ""
 
 #: btsync/backend.py
 #, python-brace-format
+msgid "{device}: cannot tell which key is newer, use 'bt-sync apply'"
+msgstr ""
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: from {system} to {targets}"
+msgstr ""
+
+#: btsync/backend.py
+msgid "Copy these keys? [y/N] "
+msgstr ""
+
+#: btsync/backend.py
+msgid "Nothing was changed."
+msgstr ""
+
+#: btsync/backend.py
+msgid "Nothing to restore: the keys are already as in the backup."
+msgstr ""
+
+#: btsync/backend.py
+msgid "put back"
+msgstr ""
+
+#: btsync/backend.py
+msgid "previous key"
+msgstr ""
+
+#: btsync/backend.py
+msgid "remove"
+msgstr ""
+
+#: btsync/backend.py
+msgid "Restore? [y/N] "
+msgstr ""
+
+#: btsync/backend.py
+#, python-brace-format
 msgid "bt-sync: error: {message}"
 msgstr ""
 
@@ -434,6 +486,107 @@ msgid "The file contains secret keys: keep it private."
 msgstr ""
 
 #: btsync/gui.py
+msgid "Align all the systems"
+msgstr ""
+
+#: btsync/gui.py
+msgid ""
+"The key of each device is copied from one system to all the others. The "
+"right one is that of the system where you paired the device last."
+msgstr ""
+
+#: btsync/gui.py
+msgid "Device"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Copy from"
+msgstr ""
+
+#: btsync/gui.py
+msgid "To"
+msgstr ""
+
+#: btsync/gui.py
+msgid "different keys"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Choose…"
+msgstr ""
+
+#: btsync/gui.py
+msgid ""
+"For the devices without a tick the dates do not tell for certain which key "
+"is newer: choose the system where you paired them last, then tick them."
+msgstr ""
+
+#: btsync/gui.py
+msgid "Copy the ticked ones"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Undo a change"
+msgstr ""
+
+#: btsync/gui.py
+msgid ""
+"bt-sync saves the keys of a system before changing them. Choose the change "
+"to undo: you will see what is put back before anything is written."
+msgstr ""
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Copy to {systems}"
+msgstr ""
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Deletion from {systems}"
+msgstr ""
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Import into {systems}"
+msgstr ""
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Undo on {systems}"
+msgstr ""
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Change to {systems}"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Continue…"
+msgstr ""
+
+#: btsync/gui.py
+msgid ""
+"Only the ticked devices change. The current keys are saved first, so this "
+"can be undone too."
+msgstr ""
+
+#: btsync/gui.py
+msgid "the pairing is put back"
+msgstr ""
+
+#: btsync/gui.py
+msgid "goes back to the previous key"
+msgstr ""
+
+#: btsync/gui.py
+msgid "the pairing is removed: it was not there before"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Put back"
+msgstr ""
+
+#: btsync/gui.py
 msgid "Bluetooth devices"
 msgstr ""
 
@@ -443,6 +596,24 @@ msgstr ""
 
 #: btsync/gui.py
 msgid "Rescan all the systems now"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Align all…"
+msgstr ""
+
+#: btsync/gui.py
+msgid ""
+"Copy the newest key of every device to all the systems. The list is shown "
+"first"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Undo…"
+msgstr ""
+
+#: btsync/gui.py
+msgid "Put back the keys as they were before a change"
 msgstr ""
 
 #: btsync/gui.py
@@ -606,10 +777,6 @@ msgid "To sync: {devices}"
 msgstr ""
 
 #: btsync/gui.py
-msgid "different keys"
-msgstr ""
-
-#: btsync/gui.py
 msgid "newer key"
 msgstr ""
 
@@ -726,6 +893,19 @@ msgstr ""
 
 #: btsync/gui.py
 msgid "Continue?"
+msgstr ""
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Left out: {system}."
+msgstr ""
+
+#: btsync/gui.py
+msgid "The devices in the archive are left out."
+msgstr ""
+
+#: btsync/gui.py
+msgid "Nothing to undo: the keys are already as they were before this change."
 msgstr ""
 
 #: btsync/gui.py

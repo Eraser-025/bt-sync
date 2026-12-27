@@ -251,7 +251,7 @@ class TestCopying(Computer):
         res = self.request(m.cmd_apply_json, **{"from": self.ident("Linux Mint 22.1"), "to": "linux"})
         self.assertEqual(res["errors"], [])
         self.assertEqual(len(res["ok"]), 2)
-        self.assertIsNone(res["backup"])
+        self.assertIn("bluetooth-linux.", res["backup"])
         new, old = m._cp(), m._cp()
         new.read_string(self.info())
         old.read_string(INFO)
@@ -350,7 +350,7 @@ class TestCopying(Computer):
             (m.BACKUPS / f"{prefix}.2020010{n}-000000.tar.gz").write_text("x")
         self.device(self.mint)
         res = self.request(m.cmd_delete_json, system=ident)
-        left = sorted(p.name for p in m.BACKUPS.iterdir())
+        left = sorted(p.name for p in m.BACKUPS.iterdir() if not p.name.startswith("meta."))
         self.assertEqual(len(left), m.CFG["keep_backups"])
         self.assertIn(os.path.basename(res["backup"]), left)
 

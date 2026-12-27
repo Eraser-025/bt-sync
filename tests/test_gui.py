@@ -166,6 +166,74 @@ out["suggested"] = "border" in win.btn_l2r.styleSheet()
                                        "linux_time": 1.0, "newer": "windows"}]})
         self.assertEqual((look["names"], look["rows"]), (["Arch", "Windows"], [["conflict"]] * 2))
 
+    def test_align_all(self):
+        out = self.run_steps('''
+def answer(dialog):
+    t = dialog.table
+    out["rows"] = [[t.item(n, 0).text(), dialog.combos[n].currentText().split("  ")[0],
+                    t.item(n, 2).text(), t.item(n, 0).checkState() == gui.Qt.CheckState.Checked]
+                   for n in range(t.rowCount())]
+    sony = next(n for n in range(t.rowCount()) if "Sony" in t.item(n, 0).text())
+    dialog.combos[sony].setCurrentIndex(dialog.combos[sony].findData("linux"))
+    out["changed"] = t.item(sony, 2).text()
+    return True
+gui.AlignDialog.exec = answer
+win.btn_align.click()
+out["sent"] = sent[-1]
+win.cfg["archive"] = {"|".join((r["adapter"], r["mac"])): {"name": "x", "mac": r["mac"]}
+                      for r in sent[-1][1]}
+win.refresh_lists()
+out["enabled"] = win.btn_align.isEnabled()
+''')
+        rows = {r[0].strip("⚠ "): r[1:] for r in out["rows"]}
+        self.assertEqual(rows["Galaxy Buds2 Pro"], ["Windows", "Bazzite, Linux Mint 22", True])
+        self.assertEqual(rows["Xbox Wireless Controller"],
+                         ["Bazzite", "Windows, Linux Mint 22", True])
+        # Windows has one date for all its Classic keys: suggested, not ticked
+        self.assertEqual(rows["Sony WH-1000XM5"], ["Windows", "Bazzite, Linux Mint 22", False])
+        self.assertEqual(out["changed"], "Windows")         # Mint has the same key as Bazzite
+        command, reqs = out["sent"]
+        self.assertEqual(command, "apply-json")
+        self.assertIn(("AC:80:0A:3E:91:17", "linux", "windows:DEMO"),
+                      [(r["mac"], r["from"], r["to"]) for r in reqs])
+        self.assertFalse(out["enabled"])        # everything is in the archive
+
+    def test_undo(self):
+        dev = ["5C:F3:70:8A:21:04", "AC:80:0A:3E:91:17"]
+        self.state["backups"] = [
+            {"id": n, "system": s, "time": 1.0, "what": "copy", "operation": o,
+             "devices": [dev + ["Sony"]]}
+            for n, s, o in (("w", "windows:DEMO", "2"), ("m", "linux:demo", "2"),
+                            ("old", "linux", "1"))]
+        out = self.run_steps('''
+asked = []
+def helper(args, data, done):
+    req = json.loads(data)
+    asked.append([args[0], req])
+    plan = [] if req["devices"] else [
+        {"backup": "w", "system": "Windows", "adapter": "A", "mac": "M", "name": "Sony",
+         "action": "replace", "chosen": True},
+        {"backup": "m", "system": "Mint", "adapter": "A", "mac": "N", "name": "Other",
+         "action": "remove", "chosen": False}]
+    done(json.dumps({"plan": plan, "ok": [], "errors": []}), "", 0)
+win.run_helper = helper
+def first(dialog):
+    out["list"] = [dialog.list.item(i).text() for i in range(dialog.list.count())]
+    return True
+gui.UndoDialog.exec = first
+gui.RestoreDialog.exec = lambda dialog: True
+win.btn_undo.click()
+out["asked"] = asked
+''', dict(self.state))
+        self.assertEqual(len(out["list"]), 2)       # one line for each operation
+        self.assertIn("Copy to Windows, Linux Mint 22", out["list"][0])
+        self.assertEqual(out["asked"], [
+            ["restore-json", {"backups": ["w", "m"], "devices": None}],
+            ["restore-json", {"backups": ["w", "m"], "devices": [["w", "A", "M"]]}]])
+
+    def test_nothing_to_undo(self):
+        self.assertFalse(self.run_steps('out["on"] = win.btn_undo.isEnabled()')["on"])
+
 
 if __name__ == "__main__":
     unittest.main()

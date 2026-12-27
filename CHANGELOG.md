@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- **Align all…**: copies the newest key of every device to all the systems at
+  once. The list is shown first: for each device you can change the system to
+  copy from, or leave it out. When the dates do not tell for certain which key is
+  newer, the device is not ticked and the choice is yours.
+- **Undo…**: puts back the keys as they were before a copy, a deletion or an
+  import, on all the systems that change touched. You see what changes first, and
+  an undo can be undone too. On Windows only the Bluetooth keys go back, never the
+  rest of the registry.
+- The keys of the running Linux are now backed up too before every change.
+- Copying to one system from several others makes one backup and restarts
+  Bluetooth only once.
+- Terminal: new commands `bt-sync align`, `bt-sync backups` and
+  `bt-sync restore`.
+
 ## 1.3.1
 
 - bt-sync can now be installed on **openSUSE** Tumbleweed and Leap 16, with the

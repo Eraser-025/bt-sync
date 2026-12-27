@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-27 01:02+0100\n"
+"POT-Creation-Date: 2026-12-27 03:38+0100\n"
 "PO-Revision-Date: 2026-11-02 04:03+0100\n"
 "Last-Translator: Eraser-025\n"
 "Language-Team: Spanish\n"
@@ -134,7 +134,8 @@ msgstr ""
 #: btsync/backend.py
 #, python-brace-format
 msgid "{system} is on a partition mounted read-only ({path})."
-msgstr "{system} está en una partición montada en modo de solo lectura ({path})."
+msgstr ""
+"{system} está en una partición montada en modo de solo lectura ({path})."
 
 #: btsync/backend.py
 #, python-brace-format
@@ -165,7 +166,9 @@ msgstr "nunca se ha usado Bluetooth en él."
 msgid ""
 "{system} is hibernated: writing to its disk now could damage it. Start it "
 "and shut it down normally first."
-msgstr "{system} está hibernado: escribir ahora en su disco podría dañarlo. Primero inícialo y apágalo normalmente."
+msgstr ""
+"{system} está hibernado: escribir ahora en su disco podría dañarlo. Primero "
+"inícialo y apágalo normalmente."
 
 #: btsync/backend.py
 msgid "the system chosen was not found: refresh and try again."
@@ -181,7 +184,9 @@ msgstr "No se pudo leer {system}:"
 msgid ""
 "more than one system is called {name}: use the id printed by 'bt-sync "
 "systems'."
-msgstr "hay más de un sistema llamado {name}: usa el identificador que muestra 'bt-sync systems'."
+msgstr ""
+"hay más de un sistema llamado {name}: usa el identificador que muestra 'bt-"
+"sync systems'."
 
 #: btsync/backend.py
 #, python-brace-format
@@ -201,7 +206,9 @@ msgstr ""
 msgid ""
 "An encrypted disk is locked: a system installed on it is not listed. Unlock "
 "it and refresh."
-msgstr "Hay un disco cifrado bloqueado: un sistema instalado en él no aparece. Desbloquéalo y actualiza."
+msgstr ""
+"Hay un disco cifrado bloqueado: un sistema instalado en él no aparece. "
+"Desbloquéalo y actualiza."
 
 #: btsync/backend.py
 msgid "No other system was found on this computer."
@@ -234,6 +241,24 @@ msgid "removed from {system}: {device}"
 msgstr "eliminado de {system}: {device}"
 
 #: btsync/backend.py
+msgid "this backup is no longer there: refresh and try again."
+msgstr "esta copia de seguridad ya no está: actualiza e inténtalo de nuevo."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "the backup cannot be read: {error}"
+msgstr "no se puede leer la copia de seguridad: {error}"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "restored on {system}: {device}"
+msgstr "restaurado en {system}: {device}"
+
+#: btsync/backend.py
+msgid "invalid request from the GUI."
+msgstr "solicitud no válida de la interfaz."
+
+#: btsync/backend.py
 #, python-brace-format
 msgid "could not enable the background scan: {error}"
 msgstr "no se pudo activar el escaneo en segundo plano: {error}"
@@ -253,10 +278,6 @@ msgstr "Escaneo completado."
 #: btsync/backend.py
 msgid "Scan completed with errors."
 msgstr "Escaneo completado con errores."
-
-#: btsync/backend.py
-msgid "invalid request from the GUI."
-msgstr "solicitud no válida de la interfaz."
 
 #: btsync/backend.py
 #, python-brace-format
@@ -364,6 +385,44 @@ msgstr "ignorar a partir de ahora"
 
 #: btsync/backend.py
 #, python-brace-format
+msgid "{device}: cannot tell which key is newer, use 'bt-sync apply'"
+msgstr "{device}: no se sabe qué clave es más reciente, usa 'bt-sync apply'"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: from {system} to {targets}"
+msgstr "{device}: de {system} a {targets}"
+
+#: btsync/backend.py
+msgid "Copy these keys? [y/N] "
+msgstr "¿Copiar estas claves? [s/N] "
+
+#: btsync/backend.py
+msgid "Nothing was changed."
+msgstr "No se ha cambiado nada."
+
+#: btsync/backend.py
+msgid "Nothing to restore: the keys are already as in the backup."
+msgstr "Nada que restaurar: las claves ya están como en la copia de seguridad."
+
+#: btsync/backend.py
+msgid "put back"
+msgstr "se restablece"
+
+#: btsync/backend.py
+msgid "previous key"
+msgstr "clave anterior"
+
+#: btsync/backend.py
+msgid "remove"
+msgstr "se elimina"
+
+#: btsync/backend.py
+msgid "Restore? [y/N] "
+msgstr "¿Restaurar? [s/N] "
+
+#: btsync/backend.py
+#, python-brace-format
 msgid "bt-sync: error: {message}"
 msgstr "bt-sync: error: {message}"
 
@@ -456,6 +515,116 @@ msgid "The file contains secret keys: keep it private."
 msgstr "El archivo contiene claves secretas: no lo compartas."
 
 #: btsync/gui.py
+msgid "Align all the systems"
+msgstr "Igualar todos los sistemas"
+
+#: btsync/gui.py
+msgid ""
+"The key of each device is copied from one system to all the others. The "
+"right one is that of the system where you paired the device last."
+msgstr ""
+"La clave de cada dispositivo se copia de un sistema a todos los demás. La "
+"correcta es la del sistema donde emparejaste el dispositivo por última vez."
+
+#: btsync/gui.py
+msgid "Device"
+msgstr "Dispositivo"
+
+#: btsync/gui.py
+msgid "Copy from"
+msgstr "Copiar de"
+
+#: btsync/gui.py
+msgid "To"
+msgstr "A"
+
+#: btsync/gui.py
+msgid "different keys"
+msgstr "claves distintas"
+
+#: btsync/gui.py
+msgid "Choose…"
+msgstr "Elegir…"
+
+#: btsync/gui.py
+msgid ""
+"For the devices without a tick the dates do not tell for certain which key "
+"is newer: choose the system where you paired them last, then tick them."
+msgstr ""
+"En los dispositivos sin marcar, las fechas no indican con certeza qué clave "
+"es más reciente: elige el sistema donde los emparejaste por última vez y "
+"márcalos."
+
+#: btsync/gui.py
+msgid "Copy the ticked ones"
+msgstr "Copiar los marcados"
+
+#: btsync/gui.py
+msgid "Undo a change"
+msgstr "Deshacer un cambio"
+
+#: btsync/gui.py
+msgid ""
+"bt-sync saves the keys of a system before changing them. Choose the change "
+"to undo: you will see what is put back before anything is written."
+msgstr ""
+"bt-sync guarda las claves de un sistema antes de cambiarlas. Elige el cambio "
+"que quieres deshacer: verás qué se restablece antes de que se escriba nada."
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Copy to {systems}"
+msgstr "Copia a {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Deletion from {systems}"
+msgstr "Eliminación de {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Import into {systems}"
+msgstr "Importación en {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Undo on {systems}"
+msgstr "Cambio deshecho en {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Change to {systems}"
+msgstr "Cambio en {systems}"
+
+#: btsync/gui.py
+msgid "Continue…"
+msgstr "Continuar…"
+
+#: btsync/gui.py
+msgid ""
+"Only the ticked devices change. The current keys are saved first, so this "
+"can be undone too."
+msgstr ""
+"Solo cambian los dispositivos marcados. Antes se guardan las claves "
+"actuales, así que esto también se puede deshacer."
+
+#: btsync/gui.py
+msgid "the pairing is put back"
+msgstr "se restablece el emparejamiento"
+
+#: btsync/gui.py
+msgid "goes back to the previous key"
+msgstr "vuelve a la clave anterior"
+
+#: btsync/gui.py
+msgid "the pairing is removed: it was not there before"
+msgstr "se elimina el emparejamiento: antes no existía"
+
+#: btsync/gui.py
+msgid "Put back"
+msgstr "Restablecer"
+
+#: btsync/gui.py
 msgid "Bluetooth devices"
 msgstr "Dispositivos Bluetooth"
 
@@ -466,6 +635,26 @@ msgstr "Actualizar"
 #: btsync/gui.py
 msgid "Rescan all the systems now"
 msgstr "Volver a escanear todos los sistemas ahora"
+
+#: btsync/gui.py
+msgid "Align all…"
+msgstr "Igualar todo…"
+
+#: btsync/gui.py
+msgid ""
+"Copy the newest key of every device to all the systems. The list is shown "
+"first"
+msgstr ""
+"Copia la clave más reciente de cada dispositivo a todos los sistemas. Antes "
+"se muestra la lista"
+
+#: btsync/gui.py
+msgid "Undo…"
+msgstr "Deshacer…"
+
+#: btsync/gui.py
+msgid "Put back the keys as they were before a change"
+msgstr "Restablece las claves como estaban antes de un cambio"
 
 #: btsync/gui.py
 msgid "Enable now"
@@ -637,10 +826,6 @@ msgid "To sync: {devices}"
 msgstr "Por sincronizar: {devices}"
 
 #: btsync/gui.py
-msgid "different keys"
-msgstr "claves distintas"
-
-#: btsync/gui.py
 msgid "newer key"
 msgstr "clave más reciente"
 
@@ -655,7 +840,9 @@ msgstr "Clave {kind} modificada en {system}: {time}, en {other}: {other_time}"
 
 #: btsync/gui.py
 msgid "The date is only a hint: Linux also updates it without a new pairing."
-msgstr "La fecha es solo orientativa: Linux también la actualiza sin un nuevo emparejamiento."
+msgstr ""
+"La fecha es solo orientativa: Linux también la actualiza sin un nuevo "
+"emparejamiento."
 
 #: btsync/gui.py
 msgid ""
@@ -682,7 +869,9 @@ msgstr "sincronizado"
 msgid ""
 "{system} and {other} use different Bluetooth adapters (different adapter "
 "addresses): nothing can be synced."
-msgstr "{system} y {other} usan adaptadores Bluetooth diferentes (direcciones de adaptador distintas): no se puede sincronizar nada."
+msgstr ""
+"{system} y {other} usan adaptadores Bluetooth diferentes (direcciones de "
+"adaptador distintas): no se puede sincronizar nada."
 
 #: btsync/gui.py
 #, python-brace-format
@@ -769,6 +958,19 @@ msgstr "¿Sobrescribir las claves?"
 #: btsync/gui.py
 msgid "Continue?"
 msgstr "¿Continuar?"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Left out: {system}."
+msgstr "Excluido: {system}."
+
+#: btsync/gui.py
+msgid "The devices in the archive are left out."
+msgstr "Los dispositivos del archivo quedan excluidos."
+
+#: btsync/gui.py
+msgid "Nothing to undo: the keys are already as they were before this change."
+msgstr "Nada que deshacer: las claves ya están como antes de este cambio."
 
 #: btsync/gui.py
 #, python-brace-format

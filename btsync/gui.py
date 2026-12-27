@@ -36,10 +36,10 @@ try:
     from PyQt6.QtNetwork import QLocalServer, QLocalSocket
     from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox,
                                  QDialog, QDialogButtonBox, QFileDialog, QFormLayout,
-                                 QFrame, QGroupBox, QHBoxLayout, QLabel, QLayout, QListWidget,
-                                 QListWidgetItem, QMainWindow, QMenu, QMessageBox,
-                                 QPushButton, QSystemTrayIcon, QToolButton, QVBoxLayout,
-                                 QWidget)
+                                 QFrame, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLayout,
+                                 QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox,
+                                 QPushButton, QSystemTrayIcon, QTableWidget, QTableWidgetItem,
+                                 QToolButton, QVBoxLayout, QWidget)
     QT6 = True
 except ImportError:   # e.g. Ubuntu 22.04 / Linux Mint 21 have no PyQt6
     from PyQt5.QtCore import (QLibraryInfo, QObject, QProcess, Qt, QTimer, QTranslator,
@@ -48,13 +48,13 @@ except ImportError:   # e.g. Ubuntu 22.04 / Linux Mint 21 have no PyQt6
     from PyQt5.QtNetwork import QLocalServer, QLocalSocket
     from PyQt5.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox,
                                  QDialog, QDialogButtonBox, QFileDialog, QFormLayout,
-                                 QFrame, QGroupBox, QHBoxLayout, QLabel, QLayout, QListWidget,
-                                 QListWidgetItem, QMainWindow, QMenu, QMessageBox,
-                                 QPushButton, QSystemTrayIcon, QToolButton, QVBoxLayout,
-                                 QWidget)
+                                 QFrame, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLayout,
+                                 QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox,
+                                 QPushButton, QSystemTrayIcon, QTableWidget, QTableWidgetItem,
+                                 QToolButton, QVBoxLayout, QWidget)
     QT6 = False
 
-from . import KOFI_URL, PROJECT_URL, __version__, errors, i18n, os_name, selfupdate, sizes
+from . import KOFI_URL, PROJECT_URL, __version__, align, errors, i18n, os_name, selfupdate, sizes
 from .i18n import LANGUAGES, _, ngettext
 
 # BT_SYNC_STATE lets developers point the GUI at a fake state file.
@@ -369,6 +369,175 @@ class SettingsDialog(QDialog):
         QTimer.singleShot(0, self.win.open_settings)   # reopen, translated
 
 
+# ---------------------------------------------------- align all, undo
+def _dialog_buttons(dialog, text):
+    """[text] [Cancel]; returns the first one."""
+    bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+    ok = bb.addButton(text, QDialogButtonBox.ButtonRole.AcceptRole)
+    bb.accepted.connect(dialog.accept)
+    bb.rejected.connect(dialog.reject)
+    dialog.layout().addWidget(bb)
+    return ok
+
+
+def _wrapped(text, style=""):
+    label = QLabel(text)
+    label.setWordWrap(True)
+    label.setStyleSheet(style)
+    return label
+
+
+class AlignDialog(QDialog):
+    """The copies that would put the same keys everywhere: one row for each
+    device, with the system to copy from."""
+
+    def __init__(self, win, rows, notes):
+        super().__init__(win)
+        self.rows = rows
+        self.names = {s["id"]: s["name"] for s in win.state["systems"]}
+        self.setWindowTitle(_("Align all the systems"))
+        self.setMinimumSize(680, 420)
+        lay = QVBoxLayout(self)
+        lay.addWidget(_wrapped(_(
+            "The key of each device is copied from one system to all the others. The right "
+            "one is that of the system where you paired the device last.")))
+        self.table = QTableWidget(len(rows), 3)
+        self.table.setHorizontalHeaderLabels([_("Device"), _("Copy from"), _("To")])
+        self.table.verticalHeader().hide()
+        self.table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setWordWrap(True)
+        self.combos = []
+        for n, row in enumerate(rows):
+            item = QTableWidgetItem(("⚠  " if row["conflict"] else "") + row["name"])
+            tip = row["mac"]
+            if row["conflict"]:
+                tip += "\n" + _("different keys")
+                item.setForeground(QBrush(AMBER))
+            item.setToolTip(tip)
+            self.table.setItem(n, 0, item)
+            combo = QComboBox()
+            if row["suggested"] is None:
+                combo.addItem(_("Choose…"), None)
+            for s in row["sources"]:
+                text = self.names[s["id"]]
+                if row["conflict"] and s["time"]:
+                    text += f"  ({fmt_time(s['time'])})"
+                combo.addItem(text, s["id"])
+            combo.setCurrentIndex(max(0, combo.findData(row["suggested"])))
+            combo.setEnabled(combo.count() > 1)
+            self.table.setCellWidget(n, 1, combo)
+            self.table.setItem(n, 2, QTableWidgetItem())
+            self.combos.append(combo)
+            self._source_changed(n, row["sure"])
+            combo.currentIndexChanged.connect(lambda _i, n=n: self._source_changed(n, True))
+        head = self.table.horizontalHeader()
+        head.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        head.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        head.setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
+        self.table.resizeRowsToContents()
+        lay.addWidget(self.table, 1)
+        if not all(r["sure"] for r in rows):
+            lay.addWidget(_wrapped("⚠ " + _(
+                "For the devices without a tick the dates do not tell for certain which key is "
+                "newer: choose the system where you paired them last, then tick them."),
+                "color:#e08a00;"))
+        for note in notes:
+            lay.addWidget(_wrapped(note, "color:gray;"))
+        self.ok = _dialog_buttons(self, _("Copy the ticked ones"))
+        self.table.itemChanged.connect(lambda _item: self._update_ok())
+        self._update_ok()
+
+    def _source_changed(self, n, tick):
+        source = self.combos[n].currentData()
+        targets = next((s["targets"] for s in self.rows[n]["sources"] if s["id"] == source), [])
+        self.table.item(n, 2).setText(", ".join(self.names[t] for t in targets))
+        item = self.table.item(n, 0)
+        item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsUserCheckable if source
+                      else Qt.ItemFlag.ItemIsEnabled)
+        item.setCheckState(Qt.CheckState.Checked if source and tick
+                           else Qt.CheckState.Unchecked)
+
+    def requests(self):
+        return [r for n, row in enumerate(self.rows)
+                if self.table.item(n, 0).checkState() == Qt.CheckState.Checked
+                for r in align.requests(row, self.combos[n].currentData())]
+
+    def _update_ok(self):
+        self.ok.setEnabled(bool(self.requests()))
+
+
+class UndoDialog(QDialog):
+    """The changes made by bt-sync, the last one first."""
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.setWindowTitle(_("Undo a change"))
+        self.setMinimumSize(560, 380)
+        lay = QVBoxLayout(self)
+        lay.addWidget(_wrapped(_(
+            "bt-sync saves the keys of a system before changing them. Choose the change to "
+            "undo: you will see what is put back before anything is written.")))
+        self.list = QListWidget()
+        self.list.setAlternatingRowColors(True)
+        self.list.setWordWrap(True)
+        names = {s["id"]: s["name"] for s in win.state["systems"]}
+        kinds = {"copy": _("Copy to {systems}"), "delete": _("Deletion from {systems}"),
+                 "import": _("Import into {systems}"), "restore": _("Undo on {systems}")}
+        operations = {}
+        for b in win.state.get("backups") or []:
+            operations.setdefault(b["operation"], []).append(b)
+        for backups in operations.values():
+            first = backups[0]
+            what = kinds.get(first["what"], _("Change to {systems}")).format(
+                systems=", ".join(names[b["system"]] for b in backups))
+            devices = sorted({d[2] for b in backups for d in b["devices"]})
+            row = QListWidgetItem(f"{fmt_time(first['time'])} · {what}"
+                                  + (f"\n     {', '.join(devices)}" if devices else ""))
+            row.setData(ROLE, [b["id"] for b in backups])
+            self.list.addItem(row)
+        self.list.setCurrentRow(0)
+        self.list.itemDoubleClicked.connect(lambda _item: self.accept())
+        lay.addWidget(self.list, 1)
+        ok = _dialog_buttons(self, _("Continue…"))
+        ok.setEnabled(self.list.count() > 0)
+
+    def backups(self):
+        return self.list.currentItem().data(ROLE)
+
+
+class RestoreDialog(QDialog):
+    """What undoing a change would do, device by device."""
+
+    def __init__(self, win, plan):
+        super().__init__(win)
+        self.setWindowTitle(_("Undo a change"))
+        self.setMinimumSize(560, 380)
+        lay = QVBoxLayout(self)
+        lay.addWidget(_wrapped(_("Only the ticked devices change. The current keys are saved "
+                                 "first, so this can be undone too.")))
+        actions = {"add": _("the pairing is put back"),
+                   "replace": _("goes back to the previous key"),
+                   "remove": _("the pairing is removed: it was not there before")}
+        self.list = QListWidget()
+        self.list.setWordWrap(True)
+        for i in plan:
+            row = QListWidgetItem(f"{i['name']} · {i['system']}\n{actions[i['action']]}")
+            row.setToolTip(i["mac"])
+            row.setData(ROLE, [i["backup"], i["adapter"], i["mac"]])
+            row.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsUserCheckable)
+            row.setCheckState(Qt.CheckState.Checked if i["chosen"] else Qt.CheckState.Unchecked)
+            self.list.addItem(row)
+        lay.addWidget(self.list, 1)
+        self.ok = _dialog_buttons(self, _("Put back"))
+        self.list.itemChanged.connect(lambda _item: self.ok.setEnabled(bool(self.devices())))
+        self.ok.setEnabled(bool(self.devices()))
+
+    def devices(self):
+        rows = [self.list.item(i) for i in range(self.list.count())]
+        return [r.data(ROLE) for r in rows if r.checkState() == Qt.CheckState.Checked]
+
+
 # ------------------------------------------------------------- window
 class MainWindow(QMainWindow):
     def __init__(self, app):
@@ -446,6 +615,13 @@ class MainWindow(QMainWindow):
         self.btn_refresh = QPushButton(QIcon.fromTheme("view-refresh"), " " + _("Refresh"))
         self.btn_refresh.setToolTip(_("Rescan all the systems now"))
         self.btn_refresh.clicked.connect(self.request_refresh)
+        self.btn_align = QPushButton(_("Align all…"))
+        self.btn_align.setToolTip(_("Copy the newest key of every device to all the systems. "
+                                    "The list is shown first"))
+        self.btn_align.clicked.connect(self.align_all)
+        self.btn_undo = QPushButton(QIcon.fromTheme("edit-undo"), _("Undo…"))
+        self.btn_undo.setToolTip(_("Put back the keys as they were before a change"))
+        self.btn_undo.clicked.connect(self.undo_change)
         self.btn_settings = QToolButton()
         self.btn_settings.setText("⚙")      # same gear on every icon theme
         self.btn_settings.setStyleSheet("font-size:20px; padding:0 4px;")
@@ -455,6 +631,8 @@ class MainWindow(QMainWindow):
         top.addWidget(title)
         top.addStretch(1)
         top.addWidget(self.status)
+        top.addWidget(self.btn_align)
+        top.addWidget(self.btn_undo)
         top.addWidget(self.btn_refresh)
         top.addWidget(self.btn_settings)
         root.addLayout(top)
@@ -975,6 +1153,8 @@ class MainWindow(QMainWindow):
         busy = self._proc is not None
         self.btn_del_left.setEnabled(bool(self.left.selectedItems()) and not busy)
         self.btn_del_right.setEnabled(bool(self.right.selectedItems()) and not busy)
+        self.btn_align.setEnabled(not busy and bool(self._align_rows()))
+        self.btn_undo.setEnabled(not busy and bool(self.state and self.state.get("backups")))
         hint, good = None, False
         a_side = self._pair_items()[1] if self.state else 0
         for b, src, col in ((self.btn_l2r, self.left, 0), (self.btn_r2l, self.right, 1)):
@@ -1126,6 +1306,56 @@ class MainWindow(QMainWindow):
                 for s in sel]
         self.run_helper(["apply-json"], json.dumps({"requests": reqs}).encode(),
                         self._sync_done)
+
+    # ---- align all
+    def _align_rows(self):
+        if self.state is None:
+            return []
+        return align.align_plan(self.state, {tuple(k.split("|")) for k in self.cfg["archive"]})
+
+    def align_all(self):
+        rows = self._align_rows()
+        if not rows:
+            return
+        notes = []
+        for s in self.state["systems"]:
+            if s["problem"] or s.get("locked"):
+                notes.append(_("Left out: {system}.").format(system=s["name"]) + " "
+                             + parts_text(s["problem"] or s["locked"]))
+        if self.cfg["archive"]:
+            notes.append(_("The devices in the archive are left out."))
+        dialog = AlignDialog(self, rows, notes)
+        if dialog.exec():
+            self.run_helper(["apply-json"], json.dumps({"requests": dialog.requests()}).encode(),
+                            self._sync_done)
+
+    # ---- undo
+    def undo_change(self):
+        dialog = UndoDialog(self)
+        if dialog.exec():
+            backups = dialog.backups()
+            self._restore(backups, None,
+                          lambda out, err, code: self._undo_planned(backups, out, err, code))
+
+    def _restore(self, backups, devices, callback):
+        self.run_helper(["restore-json"], json.dumps(
+            {"backups": backups, "devices": devices}).encode(), callback)
+
+    def _undo_planned(self, backups, out, err, code):
+        res = self._last_json(out, err, code, ("plan", "errors"))
+        if res is None:
+            return
+        self.poll(force=True)       # the status line no longer says "Working…"
+        if res["errors"]:
+            QMessageBox.warning(self, _("Undo a change"), bullets(res["errors"]))
+        if not res["plan"]:
+            if not res["errors"]:
+                QMessageBox.information(self, _("Undo a change"), _(
+                    "Nothing to undo: the keys are already as they were before this change."))
+            return
+        dialog = RestoreDialog(self, res["plan"])
+        if dialog.exec():
+            self._restore(backups, dialog.devices(), self._sync_done)
 
     # ---- delete
     def delete_selected(self, col):

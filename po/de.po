@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bt-sync 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Eraser-025/bt-sync/issues\n"
-"POT-Creation-Date: 2026-12-27 01:02+0100\n"
+"POT-Creation-Date: 2026-12-27 03:38+0100\n"
 "PO-Revision-Date: 2026-11-02 04:03+0100\n"
 "Last-Translator: Eraser-025\n"
 "Language-Team: German\n"
@@ -137,7 +137,8 @@ msgstr ""
 #: btsync/backend.py
 #, python-brace-format
 msgid "{system} is on a partition mounted read-only ({path})."
-msgstr "{system} liegt auf einer schreibgeschützt eingehängten Partition ({path})."
+msgstr ""
+"{system} liegt auf einer schreibgeschützt eingehängten Partition ({path})."
 
 #: btsync/backend.py
 #, python-brace-format
@@ -158,7 +159,9 @@ msgstr ""
 #: btsync/backend.py
 msgid ""
 "its /var folder is on another partition, which bt-sync does not support."
-msgstr "sein Ordner /var liegt auf einer anderen Partition; das unterstützt bt-sync nicht."
+msgstr ""
+"sein Ordner /var liegt auf einer anderen Partition; das unterstützt bt-sync "
+"nicht."
 
 #: btsync/backend.py
 msgid "Bluetooth was never used on it."
@@ -169,11 +172,15 @@ msgstr "Bluetooth wurde dort noch nie verwendet."
 msgid ""
 "{system} is hibernated: writing to its disk now could damage it. Start it "
 "and shut it down normally first."
-msgstr "{system} ist im Ruhezustand: Jetzt auf den Datenträger zu schreiben, könnte ihn beschädigen. Starte das System zuerst und fahre es normal herunter."
+msgstr ""
+"{system} ist im Ruhezustand: Jetzt auf den Datenträger zu schreiben, könnte "
+"ihn beschädigen. Starte das System zuerst und fahre es normal herunter."
 
 #: btsync/backend.py
 msgid "the system chosen was not found: refresh and try again."
-msgstr "das gewählte System wurde nicht gefunden: Aktualisiere und versuche es erneut."
+msgstr ""
+"das gewählte System wurde nicht gefunden: Aktualisiere und versuche es "
+"erneut."
 
 #: btsync/backend.py btsync/gui.py
 #, python-brace-format
@@ -185,7 +192,9 @@ msgstr "{system} konnte nicht gelesen werden:"
 msgid ""
 "more than one system is called {name}: use the id printed by 'bt-sync "
 "systems'."
-msgstr "mehrere Systeme heißen {name}: Verwende die von 'bt-sync systems' angezeigte ID."
+msgstr ""
+"mehrere Systeme heißen {name}: Verwende die von 'bt-sync systems' angezeigte "
+"ID."
 
 #: btsync/backend.py
 #, python-brace-format
@@ -205,7 +214,9 @@ msgstr ""
 msgid ""
 "An encrypted disk is locked: a system installed on it is not listed. Unlock "
 "it and refresh."
-msgstr "Ein verschlüsselter Datenträger ist gesperrt: Ein darauf installiertes System wird nicht angezeigt. Entsperre ihn und aktualisiere."
+msgstr ""
+"Ein verschlüsselter Datenträger ist gesperrt: Ein darauf installiertes "
+"System wird nicht angezeigt. Entsperre ihn und aktualisiere."
 
 #: btsync/backend.py
 msgid "No other system was found on this computer."
@@ -238,6 +249,25 @@ msgid "removed from {system}: {device}"
 msgstr "von {system} entfernt: {device}"
 
 #: btsync/backend.py
+msgid "this backup is no longer there: refresh and try again."
+msgstr ""
+"diese Sicherung ist nicht mehr vorhanden: aktualisieren und erneut versuchen."
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "the backup cannot be read: {error}"
+msgstr "die Sicherung kann nicht gelesen werden: {error}"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "restored on {system}: {device}"
+msgstr "wiederhergestellt auf {system}: {device}"
+
+#: btsync/backend.py
+msgid "invalid request from the GUI."
+msgstr "ungültige Anfrage von der Oberfläche."
+
+#: btsync/backend.py
 #, python-brace-format
 msgid "could not enable the background scan: {error}"
 msgstr "die Hintergrundsuche konnte nicht aktiviert werden: {error}"
@@ -257,10 +287,6 @@ msgstr "Suche abgeschlossen."
 #: btsync/backend.py
 msgid "Scan completed with errors."
 msgstr "Suche mit Fehlern abgeschlossen."
-
-#: btsync/backend.py
-msgid "invalid request from the GUI."
-msgstr "ungültige Anfrage von der Oberfläche."
 
 #: btsync/backend.py
 #, python-brace-format
@@ -368,6 +394,47 @@ msgstr "ab jetzt ignorieren"
 
 #: btsync/backend.py
 #, python-brace-format
+msgid "{device}: cannot tell which key is newer, use 'bt-sync apply'"
+msgstr ""
+"{device}: nicht erkennbar, welcher Schlüssel neuer ist, 'bt-sync apply' "
+"verwenden"
+
+#: btsync/backend.py
+#, python-brace-format
+msgid "{device}: from {system} to {targets}"
+msgstr "{device}: von {system} nach {targets}"
+
+#: btsync/backend.py
+msgid "Copy these keys? [y/N] "
+msgstr "Diese Schlüssel kopieren? [j/N] "
+
+#: btsync/backend.py
+msgid "Nothing was changed."
+msgstr "Es wurde nichts geändert."
+
+#: btsync/backend.py
+msgid "Nothing to restore: the keys are already as in the backup."
+msgstr ""
+"Nichts wiederherzustellen: Die Schlüssel sind bereits wie in der Sicherung."
+
+#: btsync/backend.py
+msgid "put back"
+msgstr "zurückgeholt"
+
+#: btsync/backend.py
+msgid "previous key"
+msgstr "vorheriger Schlüssel"
+
+#: btsync/backend.py
+msgid "remove"
+msgstr "entfernen"
+
+#: btsync/backend.py
+msgid "Restore? [y/N] "
+msgstr "Wiederherstellen? [j/N] "
+
+#: btsync/backend.py
+#, python-brace-format
 msgid "bt-sync: error: {message}"
 msgstr "bt-sync: Fehler: {message}"
 
@@ -460,6 +527,118 @@ msgid "The file contains secret keys: keep it private."
 msgstr "Die Datei enthält geheime Schlüssel: halte sie privat."
 
 #: btsync/gui.py
+msgid "Align all the systems"
+msgstr "Alle Systeme angleichen"
+
+#: btsync/gui.py
+msgid ""
+"The key of each device is copied from one system to all the others. The "
+"right one is that of the system where you paired the device last."
+msgstr ""
+"Der Schlüssel jedes Geräts wird von einem System auf alle anderen kopiert. "
+"Der richtige ist der des Systems, auf dem du das Gerät zuletzt gekoppelt "
+"hast."
+
+#: btsync/gui.py
+msgid "Device"
+msgstr "Gerät"
+
+#: btsync/gui.py
+msgid "Copy from"
+msgstr "Kopieren von"
+
+#: btsync/gui.py
+msgid "To"
+msgstr "Nach"
+
+#: btsync/gui.py
+msgid "different keys"
+msgstr "unterschiedliche Schlüssel"
+
+#: btsync/gui.py
+msgid "Choose…"
+msgstr "Auswählen…"
+
+#: btsync/gui.py
+msgid ""
+"For the devices without a tick the dates do not tell for certain which key "
+"is newer: choose the system where you paired them last, then tick them."
+msgstr ""
+"Bei den Geräten ohne Häkchen zeigen die Daten nicht sicher, welcher "
+"Schlüssel neuer ist: Wähle das System, auf dem du sie zuletzt gekoppelt "
+"hast, und setze dann das Häkchen."
+
+#: btsync/gui.py
+msgid "Copy the ticked ones"
+msgstr "Ausgewählte kopieren"
+
+#: btsync/gui.py
+msgid "Undo a change"
+msgstr "Änderung rückgängig machen"
+
+#: btsync/gui.py
+msgid ""
+"bt-sync saves the keys of a system before changing them. Choose the change "
+"to undo: you will see what is put back before anything is written."
+msgstr ""
+"bt-sync sichert die Schlüssel eines Systems, bevor es sie ändert. Wähle die "
+"Änderung, die rückgängig gemacht werden soll: Bevor etwas geschrieben wird, "
+"siehst du, was wiederhergestellt wird."
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Copy to {systems}"
+msgstr "Kopie nach {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Deletion from {systems}"
+msgstr "Löschung aus {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Import into {systems}"
+msgstr "Import in {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Undo on {systems}"
+msgstr "Rücknahme auf {systems}"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Change to {systems}"
+msgstr "Änderung an {systems}"
+
+#: btsync/gui.py
+msgid "Continue…"
+msgstr "Weiter…"
+
+#: btsync/gui.py
+msgid ""
+"Only the ticked devices change. The current keys are saved first, so this "
+"can be undone too."
+msgstr ""
+"Nur die Geräte mit Häkchen werden geändert. Die aktuellen Schlüssel werden "
+"vorher gesichert, also lässt sich auch das rückgängig machen."
+
+#: btsync/gui.py
+msgid "the pairing is put back"
+msgstr "die Kopplung wird wiederhergestellt"
+
+#: btsync/gui.py
+msgid "goes back to the previous key"
+msgstr "kehrt zum vorherigen Schlüssel zurück"
+
+#: btsync/gui.py
+msgid "the pairing is removed: it was not there before"
+msgstr "die Kopplung wird entfernt: Sie war vorher nicht vorhanden"
+
+#: btsync/gui.py
+msgid "Put back"
+msgstr "Wiederherstellen"
+
+#: btsync/gui.py
 msgid "Bluetooth devices"
 msgstr "Bluetooth-Geräte"
 
@@ -470,6 +649,26 @@ msgstr "Aktualisieren"
 #: btsync/gui.py
 msgid "Rescan all the systems now"
 msgstr "Alle Systeme jetzt neu scannen"
+
+#: btsync/gui.py
+msgid "Align all…"
+msgstr "Alle angleichen…"
+
+#: btsync/gui.py
+msgid ""
+"Copy the newest key of every device to all the systems. The list is shown "
+"first"
+msgstr ""
+"Den neuesten Schlüssel jedes Geräts auf alle Systeme kopieren. Zuerst wird "
+"die Liste angezeigt"
+
+#: btsync/gui.py
+msgid "Undo…"
+msgstr "Rückgängig…"
+
+#: btsync/gui.py
+msgid "Put back the keys as they were before a change"
+msgstr "Die Schlüssel von vor einer Änderung wiederherstellen"
 
 #: btsync/gui.py
 msgid "Enable now"
@@ -640,10 +839,6 @@ msgid "To sync: {devices}"
 msgstr "Zu synchronisieren: {devices}"
 
 #: btsync/gui.py
-msgid "different keys"
-msgstr "unterschiedliche Schlüssel"
-
-#: btsync/gui.py
 msgid "newer key"
 msgstr "neuerer Schlüssel"
 
@@ -654,11 +849,13 @@ msgstr "älterer Schlüssel"
 #: btsync/gui.py
 #, python-brace-format
 msgid "{kind} key changed on {system}: {time}, on {other}: {other_time}"
-msgstr "{kind}-Schlüssel geändert auf {system}: {time}, auf {other}: {other_time}"
+msgstr ""
+"{kind}-Schlüssel geändert auf {system}: {time}, auf {other}: {other_time}"
 
 #: btsync/gui.py
 msgid "The date is only a hint: Linux also updates it without a new pairing."
-msgstr "Das Datum ist nur ein Hinweis: Linux aktualisiert es auch ohne neue Kopplung."
+msgstr ""
+"Das Datum ist nur ein Hinweis: Linux aktualisiert es auch ohne neue Kopplung."
 
 #: btsync/gui.py
 msgid ""
@@ -685,7 +882,9 @@ msgstr "synchron"
 msgid ""
 "{system} and {other} use different Bluetooth adapters (different adapter "
 "addresses): nothing can be synced."
-msgstr "{system} und {other} verwenden verschiedene Bluetooth-Adapter (unterschiedliche Adapteradressen): Es kann nichts synchronisiert werden."
+msgstr ""
+"{system} und {other} verwenden verschiedene Bluetooth-Adapter "
+"(unterschiedliche Adapteradressen): Es kann nichts synchronisiert werden."
 
 #: btsync/gui.py
 #, python-brace-format
@@ -774,6 +973,21 @@ msgstr "Schlüssel überschreiben?"
 #: btsync/gui.py
 msgid "Continue?"
 msgstr "Fortfahren?"
+
+#: btsync/gui.py
+#, python-brace-format
+msgid "Left out: {system}."
+msgstr "Ausgelassen: {system}."
+
+#: btsync/gui.py
+msgid "The devices in the archive are left out."
+msgstr "Die Geräte im Archiv werden ausgelassen."
+
+#: btsync/gui.py
+msgid "Nothing to undo: the keys are already as they were before this change."
+msgstr ""
+"Nichts rückgängig zu machen: Die Schlüssel sind bereits wie vor dieser "
+"Änderung."
 
 #: btsync/gui.py
 #, python-brace-format

@@ -40,7 +40,7 @@ both systems without pairing it again.
 
 | Distribution | Package |
 |---|---|
-| Arch Linux, CachyOS, EndeavourOS, Manjaro | AUR (coming soon), or [manual installation](#manual-installation) |
+| Arch Linux, CachyOS, EndeavourOS, Manjaro | [manual installation](#manual-installation) |
 | Debian 12+, Ubuntu 22.04+, Linux Mint 21+, Pop!_OS, Zorin OS | `.deb` from the [releases page](https://github.com/Eraser-025/bt-sync/releases) |
 | Fedora 43+ | `.rpm` from the [releases page](https://github.com/Eraser-025/bt-sync/releases) |
 | openSUSE Tumbleweed, Leap 16 | the same `.rpm` as Fedora |
@@ -61,7 +61,7 @@ The packages install all of them.
 
 ### Arch Linux and derivatives
 
-The AUR package is on its way (`paru -S bt-sync`). Until then use the
+There is no AUR package yet: new AUR accounts are closed for now. Use the
 [manual installation](#manual-installation).
 
 ### Debian, Ubuntu, Linux Mint, Pop!_OS, Zorin OS
@@ -208,6 +208,22 @@ Copying keys requires your administrator password (polkit). When keys are
 copied to the running Linux, the Bluetooth service restarts, so connected devices
 drop for a moment.
 
+### Align all and Undo
+
+**Align all…** puts the same keys on all the systems in one go. It lists the
+devices that differ, the system each key is copied from (the newest one) and
+where it goes. Change the source or untick a device if needed, then confirm. A
+device is left unticked when the dates are not reliable: Windows, for example, has a
+single date for all its Classic keys. Archived devices and systems that cannot be
+written to are left out.
+
+**Undo…** lists the changes made by bt-sync (copies, deletions, imports), the last
+one first, and puts back the keys as they were before. A change to several systems
+is undone on all of them. You choose the devices before anything is written, and
+devices paired after that change are left alone. On Windows only the Bluetooth
+keys go back, not the rest of the registry. The last five changes of each system
+are kept (`keep_backups` in the [configuration](#configuration)).
+
 ### Settings (⚙)
 
 ![bt-sync settings](docs/settings.png)
@@ -253,6 +269,9 @@ sudo bt-sync systems                      # list the systems found
 sudo bt-sync status                       # show the differences
 sudo bt-sync apply                        # interactive sync in the terminal
 sudo bt-sync status --between windows mint     # choose the two systems (also apply)
+sudo bt-sync align                        # newest keys to all the systems (asks first)
+sudo bt-sync backups                      # list the backups made before every change
+sudo bt-sync restore NAME                 # undo a change (asks first)
 sudo bt-sync scan                         # rescan now (what the timer does)
 sudo bt-sync delete linux AA:BB:CC:DD:EE:FF    # delete a pairing from the running Linux
 sudo bt-sync delete windows AA:BB:CC:DD:EE:FF  # ... from Windows, or another system
@@ -282,8 +301,8 @@ keep_backups = 5
 > bt-sync writes to the Windows registry when you copy keys to Windows. A
 > backup of the `SYSTEM` hive is saved in `/var/lib/bt-sync/backups` before
 > every write, but **use it at your own risk** and keep your own backups of
-> important data. The same goes for the disk of another Linux: its Bluetooth
-> keys are backed up in the same folder first.
+> important data. The same goes for Linux systems, the running one included: their
+> Bluetooth keys are backed up in the same folder first.
 
 ### Fast Startup and hibernation
 
@@ -328,7 +347,8 @@ reports a different address on two systems, bt-sync has nothing to match.
   `/run/bt-sync`, one at a time and without touching their journal, reads the keys
   and unmounts them. Partitions you had already mounted are read where they are.
 - It writes `/var/lib/bt-sync/state.json`, which is **world-readable** and
-  contains device names, MAC addresses and the dates the keys changed, but
+  contains device names, MAC addresses, the dates the keys changed and the list of
+  the backups, but
   **never the keys**.
 - `/var/lib/bt-sync/refresh.trigger` is **world-writable** so that the GUI can
   request a rescan: any local user can trigger a scan, nothing else.
