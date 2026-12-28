@@ -1,6 +1,6 @@
 {
  "language": "de",
- "revision": 2,
+ "revision": 3,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Das bedeutet meist, dass Windows im Ruhezustand ist oder der Schnellstart aktiviert ist: Führe in Windows 'powercfg /h off' in einer Administrator-Eingabeaufforderung aus und verwende dann Herunterfahren (nicht Neu starten), bevor du Linux startest."
@@ -677,7 +677,7 @@
    "Übersetzen und hinzufügen"
   ],
   "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "Die Texte der App werden mit Ihrem Schlüssel an den von Ihnen gewählten Dienst gesendet; anfallende Kosten tragen Sie. Die Sprache verbleibt auf diesem Computer."
+   "Die Texte der App gehen mit deinem Schlüssel an den von dir gewählten Dienst; etwaige Kosten trägst du. Die Sprache bleibt auf diesem Computer."
   ],
   "Change the key…": [
    "Schlüssel ändern…"
@@ -749,16 +749,16 @@
    "Sprache gespeichert."
   ],
   "bt-sync runs from a source tree: update it with git pull.": [
-   "bt-sync läuft aus einem Quellcodeverzeichnis: aktualisieren Sie es mit git pull."
+   "bt-sync läuft aus einem Quellcodeverzeichnis: Aktualisiere es mit git pull."
   ],
   "Update it with your AUR helper (for example: yay -Syu bt-sync).": [
-   "Aktualisieren Sie es mit Ihrem AUR-Helfer (zum Beispiel: yay -Syu bt-sync)."
+   "Aktualisiere es mit deinem AUR-Helfer (zum Beispiel: yay -Syu bt-sync)."
   ],
   "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'.": [
-   "Laden Sie das neue .rpm von GitHub herunter und installieren Sie es mit 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
+   "Lade das neue .rpm von GitHub herunter und installiere es mit 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
   ],
   "Download the new version from GitHub and install it.": [
-   "Laden Sie die neue Version von GitHub herunter und installieren Sie sie."
+   "Lade die neue Version von GitHub herunter und installiere sie."
   ],
   "No version of bt-sync has been published on GitHub yet.": [
    "Auf GitHub wurde noch keine Version von bt-sync veröffentlicht."
@@ -797,7 +797,7 @@
    "Download fehlgeschlagen: {error}"
   ],
   "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand.": [
-   "Das neueste Release enthält keine SHA256SUMS-Datei: Laden Sie es von GitHub herunter und installieren Sie es manuell."
+   "Das neueste Release enthält keine SHA256SUMS-Datei: Lade es von GitHub herunter und installiere es von Hand."
   ],
   "bt-sync-update is missing in {path}.": [
    "bt-sync-update fehlt in {path}."

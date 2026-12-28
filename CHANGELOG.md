@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+
+- German: the whole app now addresses you in the same informal way.
+
 ## 1.5.1
 
 - New translations now come from a public place that holds only the language files:

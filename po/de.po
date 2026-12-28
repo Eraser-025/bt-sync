@@ -906,7 +906,7 @@ msgstr "Übersetzen und hinzufügen"
 
 #: btsync/languages_qt.py
 msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
-msgstr "Die Texte der App werden mit Ihrem Schlüssel an den von Ihnen gewählten Dienst gesendet; anfallende Kosten tragen Sie. Die Sprache verbleibt auf diesem Computer."
+msgstr "Die Texte der App gehen mit deinem Schlüssel an den von dir gewählten Dienst; etwaige Kosten trägst du. Die Sprache bleibt auf diesem Computer."
 
 #: btsync/languages_qt.py
 msgid "Change the key…"
@@ -1002,19 +1002,19 @@ msgstr "Sprache gespeichert."
 
 #: btsync/selfupdate.py
 msgid "bt-sync runs from a source tree: update it with git pull."
-msgstr "bt-sync läuft aus einem Quellcodeverzeichnis: aktualisieren Sie es mit git pull."
+msgstr "bt-sync läuft aus einem Quellcodeverzeichnis: Aktualisiere es mit git pull."
 
 #: btsync/selfupdate.py
 msgid "Update it with your AUR helper (for example: yay -Syu bt-sync)."
-msgstr "Aktualisieren Sie es mit Ihrem AUR-Helfer (zum Beispiel: yay -Syu bt-sync)."
+msgstr "Aktualisiere es mit deinem AUR-Helfer (zum Beispiel: yay -Syu bt-sync)."
 
 #: btsync/selfupdate.py
 msgid "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
-msgstr "Laden Sie das neue .rpm von GitHub herunter und installieren Sie es mit 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
+msgstr "Lade das neue .rpm von GitHub herunter und installiere es mit 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
 
 #: btsync/selfupdate.py
 msgid "Download the new version from GitHub and install it."
-msgstr "Laden Sie die neue Version von GitHub herunter und installieren Sie sie."
+msgstr "Lade die neue Version von GitHub herunter und installiere sie."
 
 #: btsync/selfupdate.py
 msgid "No version of bt-sync has been published on GitHub yet."
@@ -1066,7 +1066,7 @@ msgstr "Download fehlgeschlagen: {error}"
 
 #: btsync/selfupdate.py
 msgid "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand."
-msgstr "Das neueste Release enthält keine SHA256SUMS-Datei: Laden Sie es von GitHub herunter und installieren Sie es manuell."
+msgstr "Das neueste Release enthält keine SHA256SUMS-Datei: Lade es von GitHub herunter und installiere es von Hand."
 
 #: btsync/selfupdate.py
 msgid "bt-sync-update is missing in {path}."
