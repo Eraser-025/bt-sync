@@ -2,7 +2,7 @@
  "slug": "bt-sync",
  "name": "BT-Sync",
  "about": "a Linux app that keeps the Bluetooth pairing keys the same on all the systems installed on the computer (Linux and Windows), so that keyboards, mice and headphones work everywhere without pairing them again.",
- "path": "btsync/lang",
+ "path": "bt-sync",
  "names": [
   "Eraser",
   "Eraser Launcher",
@@ -41,8 +41,7 @@
   "BitLocker"
  ],
  "repositories": [
-  "Eraser-025/bt-sync",
-  "eraser-launcher/bt-sync"
+  "eraser-launcher/eraser-languages"
  ],
  "languages": {
   "ar": 3,

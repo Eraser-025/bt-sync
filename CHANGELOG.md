@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+
+- New translations now come from a public place that holds only the language files:
+  no GitHub account is needed to receive them.
+
 ## 1.5.0
 
 - **Portuguese (Portugal) and Arabic**: the app is now in eleven languages.
