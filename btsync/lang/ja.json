@@ -1,0 +1,816 @@
+{
+ "language": "ja",
+ "revision": 2,
+ "texts": {
+  "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
+   "通常、Windows が休止状態になっているか高速スタートアップが有効になっています。Windows の管理者コマンドプロンプトで 'powercfg /h off' を実行し、Linux を起動する前に「再起動」ではなく「シャットダウン」を使ってください。"
+  ],
+  "unexpected error: {error}": [
+   "予期しないエラー: {error}"
+  ],
+  "bt-sync: warning: {message}": [
+   "bt-sync: 警告: {message}"
+  ],
+  "ignoring invalid {path}: {error}": [
+   "無効な {path} を無視します: {error}"
+  ],
+  "this command must be run as root (try: sudo bt-sync ...).": [
+   "このコマンドは root で実行する必要があります (例: sudo bt-sync ...)。"
+  ],
+  "another bt-sync operation is still running; try again in a minute.": [
+   "別の bt-sync の処理がまだ実行中です。1 分後にもう一度お試しください。"
+  ],
+  "lsblk failed: {error}": [
+   "lsblk が失敗しました: {error}"
+  ],
+  "{partition} could not be mounted: {error}": [
+   "{partition} をマウントできませんでした: {error}"
+  ],
+  "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE).": [
+   "hivex の Python バインディングがありません。'hivex' (Arch) または 'python3-hivex' (Debian、Ubuntu、Fedora、openSUSE) をインストールしてください。"
+  ],
+  "cannot open the Windows registry {path}: {error}": [
+   "Windows レジストリ {path} を開けません: {error}"
+  ],
+  "unexpected Windows registry layout (SYSTEM\\Select\\Current is missing).": [
+   "Windows レジストリの構造が想定外です (SYSTEM\\Select\\Current がありません)。"
+  ],
+  "Windows registry key not found: {key}. Has Bluetooth ever been used on this Windows install?": [
+   "Windows のレジストリキーが見つかりません: {key}。この Windows で Bluetooth を使ったことはありますか？"
+  ],
+  "no Bluetooth pairing keys in the Windows registry (pair at least one device in Windows first).": [
+   "Windows レジストリに Bluetooth のペアリングキーがありません (先に Windows でデバイスを 1 台以上ペアリングしてください)。"
+  ],
+  "Bluetooth adapter {adapter} is not in the Windows registry.": [
+   "Bluetooth アダプター {adapter} が Windows レジストリにありません。"
+  ],
+  "writing the Windows registry failed: {error}": [
+   "Windows レジストリへの書き込みに失敗しました: {error}"
+  ],
+  "skipping unreadable {path}: {error}": [
+   "読み取れない {path} をスキップします: {error}"
+  ],
+  "{path} is a link: nothing was written there.": [
+   "{path} はリンクです。何も書き込みませんでした。"
+  ],
+  "could not stop bluetooth.service: {error}": [
+   "bluetooth.service を停止できませんでした: {error}"
+  ],
+  "could not restart bluetooth.service, run 'sudo systemctl start bluetooth': {error}": [
+   "bluetooth.service を再起動できませんでした。'sudo systemctl start bluetooth' を実行してください: {error}"
+  ],
+  "{system} is on a partition mounted read-only ({path}).": [
+   "{system} は読み取り専用でマウントされたパーティションにあります ({path})。"
+  ],
+  "the Bluetooth folder of {system} was not found.": [
+   "{system} の Bluetooth フォルダーが見つかりませんでした。"
+  ],
+  "Windows is mounted read-only.": [
+   "Windows は読み取り専用でマウントされています。"
+  ],
+  "Windows is mounted read-only (it is already mounted at {path}).": [
+   "Windows は読み取り専用でマウントされています ({path} に既にマウントされています)。"
+  ],
+  "its /var folder is on another partition, which bt-sync does not support.": [
+   "/var フォルダーが別のパーティションにあり、bt-sync は対応していません。"
+  ],
+  "Bluetooth was never used on it.": [
+   "このシステムでは Bluetooth が一度も使われていません。"
+  ],
+  "{system} is hibernated: writing to its disk now could damage it. Start it and shut it down normally first.": [
+   "{system} は休止状態です。今そのディスクに書き込むと破損するおそれがあります。先に起動して、通常どおりシャットダウンしてください。"
+  ],
+  "the system chosen was not found: refresh and try again.": [
+   "選択したシステムが見つかりませんでした。更新してからやり直してください。"
+  ],
+  "Could not read {system}:": [
+   "{system} を読み取れませんでした:"
+  ],
+  "more than one system is called {name}: use the id printed by 'bt-sync systems'.": [
+   "{name} という名前のシステムが複数あります。'bt-sync systems' が表示する ID を使ってください。"
+  ],
+  "no system called {name}: 'bt-sync systems' lists them.": [
+   "{name} という名前のシステムはありません。'bt-sync systems' で一覧を表示できます。"
+  ],
+  "A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn off BitLocker (or device encryption) on the Windows system drive.": [
+   "BitLocker で暗号化されたパーティションが見つかりました。bt-sync は読み取れません。Windows のシステムドライブで BitLocker (またはデバイスの暗号化) を無効にしてください。"
+  ],
+  "An encrypted disk is locked: a system installed on it is not listed. Unlock it and refresh.": [
+   "暗号化されたディスクがロックされています。そこにインストールされたシステムは表示されません。ロックを解除して更新してください。"
+  ],
+  "No other system was found on this computer.": [
+   "このコンピューターに他のシステムは見つかりませんでした。"
+  ],
+  "bt-sync: scan failed: {error}": [
+   "bt-sync: スキャンに失敗しました: {error}"
+  ],
+  "{device}: nothing to copy in that direction (already in sync?).": [
+   "{device}: その方向にコピーするものはありません (既に同期済み？)。"
+  ],
+  "copied to {system}: {device} ({kind})": [
+   "{system} にコピーしました: {device} ({kind})"
+  ],
+  "{device}: not paired on {system}.": [
+   "{device}: {system} ではペアリングされていません。"
+  ],
+  "removed from {system}: {device}": [
+   "{system} から削除しました: {device}"
+  ],
+  "this backup is no longer there: refresh and try again.": [
+   "このバックアップはもうありません。更新してからやり直してください。"
+  ],
+  "the backup cannot be read: {error}": [
+   "バックアップを読み取れません: {error}"
+  ],
+  "restored on {system}: {device}": [
+   "{system} に復元しました: {device}"
+  ],
+  "invalid request from the GUI.": [
+   "GUI からの要求が無効です。"
+  ],
+  "could not enable the background scan: {error}": [
+   "バックグラウンドスキャンを有効にできませんでした: {error}"
+  ],
+  "Background scan enabled.": [
+   "バックグラウンドスキャンを有効にしました。"
+  ],
+  "bt-sync: another operation is running, scan skipped.": [
+   "bt-sync: 別の処理が実行中のため、スキャンをスキップしました。"
+  ],
+  "Scan completed with errors.": [
+   "スキャンは完了しましたが、エラーがあります。"
+  ],
+  "Scan completed.": [
+   "スキャンが完了しました。"
+  ],
+  "invalid Bluetooth address: {mac}": [
+   "無効な Bluetooth アドレス: {mac}"
+  ],
+  "Delete the pairing of {devices} from {system}? [y/N] ": [
+   "{system} から {devices} のペアリングを削除しますか？ [y/N] "
+  ],
+  "Nothing was deleted.": [
+   "何も削除していません。"
+  ],
+  "the output contains secret pairing keys: keep it private.": [
+   "出力には秘密のペアリングキーが含まれています。他人に見せないでください。"
+  ],
+  "this is not a valid bt-sync key backup file.": [
+   "有効な bt-sync のキーバックアップファイルではありません。"
+  ],
+  "imported into {system}: {device} ({kind})": [
+   "{system} にインポートしました: {device} ({kind})"
+  ],
+  "Adapters not present on this computer (skipped): {list}": [
+   "このコンピューターにないアダプター (スキップ): {list}"
+  ],
+  "Already present: {n}": [
+   "既に存在: {n}"
+  ],
+  "Different from this computer": [
+   "このコンピューターと異なる"
+  ],
+  "New": [
+   "新規"
+  ],
+  "Dry run: nothing was changed.": [
+   "ドライラン: 何も変更していません。"
+  ],
+  "Keys that differ were kept; use --overwrite to replace them.": [
+   "異なるキーはそのままにしました。置き換えるには --overwrite を使ってください。"
+  ],
+  "error: {message}": [
+   "エラー: {message}"
+  ],
+  "backup saved to {path}": [
+   "バックアップを {path} に保存しました"
+  ],
+  "DIFFERENT keys on the two systems": [
+   "2 つのシステムでキーが異なります"
+  ],
+  "on {system}, missing on {other}": [
+   "{system} にあり、{other} にない"
+  ],
+  "the {system} key is newer": [
+   "{system} のキーの方が新しいです"
+  ],
+  "choose two different systems.": [
+   "異なる 2 つのシステムを選んでください。"
+  ],
+  "running": [
+   "実行中"
+  ],
+  "Everything is in sync.": [
+   "すべて同期されています。"
+  ],
+  "copy to {system}": [
+   "{system} にコピー"
+  ],
+  "ignore from now on": [
+   "今後は無視"
+  ],
+  "skip": [
+   "スキップ"
+  ],
+  "{device}: cannot tell which key is newer, use 'bt-sync apply'": [
+   "{device}: どちらのキーが新しいか判断できません。'bt-sync apply' を使ってください"
+  ],
+  "{device}: from {system} to {targets}": [
+   "{device}: {system} から {targets} へ"
+  ],
+  "Copy these keys? [y/N] ": [
+   "これらのキーをコピーしますか? [y/N] "
+  ],
+  "Nothing was changed.": [
+   "何も変更されませんでした。"
+  ],
+  "Nothing to restore: the keys are already as in the backup.": [
+   "復元するものはありません。キーはすでにバックアップと同じです。"
+  ],
+  "previous key": [
+   "以前のキー"
+  ],
+  "put back": [
+   "元に戻す"
+  ],
+  "remove": [
+   "削除"
+  ],
+  "Restore? [y/N] ": [
+   "復元しますか? [y/N] "
+  ],
+  "bt-sync: error: {message}": [
+   "bt-sync: エラー: {message}"
+  ],
+  "Aborted, nothing was changed.": [
+   "中止しました。何も変更していません。"
+  ],
+  "Unexpected error": [
+   "予期しないエラー"
+  ],
+  "Something went wrong, but the program keeps running.": [
+   "問題が発生しましたが、プログラムは引き続き動作します。"
+  ],
+  "Settings": [
+   "設定"
+  ],
+  "General": [
+   "一般"
+  ],
+  "More languages…": [
+   "その他の言語…"
+  ],
+  "Language:": [
+   "言語:"
+  ],
+  "Start in tray at login": [
+   "ログイン時にトレイで起動"
+  ],
+  "No system tray available on this desktop": [
+   "このデスクトップにはシステムトレイがありません"
+  ],
+  "Show desktop notifications": [
+   "デスクトップ通知を表示"
+  ],
+  "Closing the window keeps the app in the tray": [
+   "ウィンドウを閉じてもアプリをトレイに残す"
+  ],
+  "Updates": [
+   "アップデート"
+  ],
+  "Check for updates when the app starts": [
+   "アプリの起動時にアップデートを確認する"
+  ],
+  "Installed version: {version}": [
+   "インストール済みのバージョン: {version}"
+  ],
+  "Check for updates": [
+   "アップデートを確認"
+  ],
+  "Pairing keys backup": [
+   "ペアリングキーのバックアップ"
+  ],
+  "Save the pairing keys of this Linux system to a file and restore them later, for example after reinstalling Linux or on another Linux system installed on this computer.": [
+   "この Linux のペアリングキーをファイルに保存し、後で復元できます。たとえば Linux を再インストールした後や、このコンピューターにインストールした別の Linux で使えます。"
+  ],
+  "Export keys…": [
+   "キーをエクスポート…"
+  ],
+  "Import keys…": [
+   "キーをインポート…"
+  ],
+  "The file contains secret keys: keep it private.": [
+   "このファイルには秘密のキーが含まれています。他人に渡さないでください。"
+  ],
+  "Align all the systems": [
+   "すべてのシステムを揃える"
+  ],
+  "The key of each device is copied from one system to all the others. The right one is that of the system where you paired the device last.": [
+   "各デバイスのキーを 1 つのシステムから他のすべてにコピーします。正しいのは、最後にデバイスをペアリングしたシステムのキーです。"
+  ],
+  "Copy from": [
+   "コピー元"
+  ],
+  "Device": [
+   "デバイス"
+  ],
+  "To": [
+   "コピー先"
+  ],
+  "different keys": [
+   "キーが異なる"
+  ],
+  "Choose…": [
+   "選択…"
+  ],
+  "For the devices without a tick the dates do not tell for certain which key is newer: choose the system where you paired them last, then tick them.": [
+   "チェックのないデバイスは、日付からはどのキーが新しいか確実に判断できません。最後にペアリングしたシステムを選んでからチェックしてください。"
+  ],
+  "Copy the ticked ones": [
+   "チェックしたものをコピー"
+  ],
+  "Undo a change": [
+   "変更を元に戻す"
+  ],
+  "bt-sync saves the keys of a system before changing them. Choose the change to undo: you will see what is put back before anything is written.": [
+   "bt-sync はキーを変更する前に保存します。元に戻す変更を選んでください。書き込む前に、何が戻るかを確認できます。"
+  ],
+  "Copy to {systems}": [
+   "{systems} へのコピー"
+  ],
+  "Deletion from {systems}": [
+   "{systems} からの削除"
+  ],
+  "Import into {systems}": [
+   "{systems} へのインポート"
+  ],
+  "Undo on {systems}": [
+   "{systems} での取り消し"
+  ],
+  "Change to {systems}": [
+   "{systems} の変更"
+  ],
+  "Continue…": [
+   "続ける…"
+  ],
+  "Only the ticked devices change. The current keys are saved first, so this can be undone too.": [
+   "チェックしたデバイスだけが変わります。現在のキーは先に保存されるので、これも元に戻せます。"
+  ],
+  "the pairing is put back": [
+   "ペアリングを元に戻します"
+  ],
+  "goes back to the previous key": [
+   "以前のキーに戻します"
+  ],
+  "the pairing is removed: it was not there before": [
+   "ペアリングを削除します（以前はありませんでした）"
+  ],
+  "Put back": [
+   "元に戻す"
+  ],
+  "Bluetooth devices": [
+   "Bluetooth デバイス"
+  ],
+  "Refresh": [
+   "更新"
+  ],
+  "Rescan all the systems now": [
+   "すべてのシステムを今すぐ再スキャン"
+  ],
+  "Align all…": [
+   "すべて揃える…"
+  ],
+  "Copy the newest key of every device to all the systems. The list is shown first": [
+   "各デバイスの最新のキーをすべてのシステムにコピーします。先に一覧を表示します"
+  ],
+  "Undo…": [
+   "元に戻す…"
+  ],
+  "Put back the keys as they were before a change": [
+   "キーを変更前の状態に戻します"
+  ],
+  "Enable now": [
+   "今すぐ有効にする"
+  ],
+  "✔ in sync     → only on one system     ⚠ different keys (★ = newer key)": [
+   "✔ 同期済み     → 片方のシステムのみ     ⚠ キーが異なる (★ = 新しい方のキー)"
+  ],
+  "Archive: never sync these and don't notify me": [
+   "アーカイブ: これらは同期せず、通知もしない"
+  ],
+  "Archive selected ↓": [
+   "選択をアーカイブ ↓"
+  ],
+  "↑ Restore selected": [
+   "↑ 選択を元に戻す"
+  ],
+  "Enjoying bt-sync? Buy me a 1UP!": [
+   "bt-sync を気に入ってくれましたか？ 1UP をおごってください！"
+  ],
+  "Support me ☕": [
+   "応援する ☕"
+  ],
+  "The system shown in this column": [
+   "この列に表示するシステム"
+  ],
+  "Delete…": [
+   "削除…"
+  ],
+  "Copy the selected devices from {source} to {target}": [
+   "選択したデバイスを {source} から {target} にコピー"
+  ],
+  "to {system}": [
+   "{system} へ"
+  ],
+  "Delete the pairing of the selected devices from {system}": [
+   "選択したデバイスのペアリングを {system} から削除"
+  ],
+  "Open Bluetooth Sync": [
+   "Bluetooth Sync を開く"
+  ],
+  "Refresh now": [
+   "今すぐ更新"
+  ],
+  "Settings…": [
+   "設定…"
+  ],
+  "Check for updates…": [
+   "アップデートを確認…"
+  ],
+  "Quit": [
+   "終了"
+  ],
+  "The background scan is not enabled, so the device lists are not updated.": [
+   "バックグラウンドスキャンが有効になっていないため、デバイス一覧は更新されません。"
+  ],
+  "Cannot change the login autostart:": [
+   "ログイン時の自動起動を変更できません:"
+  ],
+  "Checking GitHub for updates…": [
+   "GitHub でアップデートを確認しています…"
+  ],
+  "Cannot check for updates:": [
+   "アップデートを確認できません:"
+  ],
+  "bt-sync is up to date (version {version}).": [
+   "bt-sync は最新です (バージョン {version})。"
+  ],
+  "Update available": [
+   "アップデートがあります"
+  ],
+  "bt-sync {latest} is available (installed: {installed}).": [
+   "bt-sync {latest} が利用できます (インストール済み: {installed})。"
+  ],
+  "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
+   "今すぐアップデートしますか？システムが管理者パスワードを求め、その後 bt-sync が再起動します。"
+  ],
+  "Update": [
+   "アップデート"
+  ],
+  "Open GitHub": [
+   "GitHub を開く"
+  ],
+  "Downloading and installing the update…": [
+   "アップデートをダウンロードしてインストールしています…"
+  ],
+  "The update was not installed:": [
+   "アップデートはインストールされませんでした:"
+  ],
+  "Updated to bt-sync {version}: restarting…": [
+   "bt-sync {version} にアップデートしました: 再起動しています…"
+  ],
+  "Could not open the browser: {url}": [
+   "ブラウザーを開けませんでした: {url}"
+  ],
+  "No scan available yet": [
+   "まだスキャン結果がありません"
+  ],
+  "The background scan has not run yet. If this persists, make sure it is enabled:": [
+   "バックグラウンドスキャンがまだ実行されていません。この状態が続く場合は、有効になっているか確認してください:"
+  ],
+  "{n} device to sync": [
+   "同期が必要なデバイス: {n} 台"
+  ],
+  "everything in sync": [
+   "すべて同期済み"
+  ],
+  "To sync: {devices}": [
+   "同期が必要: {devices}"
+  ],
+  "newer key": [
+   "新しい方のキー"
+  ],
+  "older key": [
+   "古い方のキー"
+  ],
+  "{kind} key changed on {system}: {time}, on {other}: {other_time}": [
+   "{kind} キーの変更日時 — {system}: {time}、{other}: {other_time}"
+  ],
+  "The date is only a hint: Linux also updates it without a new pairing.": [
+   "日時は目安です。Linux は再ペアリングしなくても更新することがあります。"
+  ],
+  "Cannot tell which key is newer: copy from the system where you paired the device last.": [
+   "どちらのキーが新しいか判断できません。最後にデバイスをペアリングしたシステムからコピーしてください。"
+  ],
+  "only here": [
+   "ここだけ"
+  ],
+  "partially synced": [
+   "一部同期済み"
+  ],
+  "in sync": [
+   "同期済み"
+  ],
+  "{system} and {other} use different Bluetooth adapters (different adapter addresses): nothing can be synced.": [
+   "{system} と {other} は異なる Bluetooth アダプターを使用しています (アダプターのアドレスが異なります)。同期できるものはありません。"
+  ],
+  "Last scan: {time}": [
+   "最終スキャン: {time}"
+  ],
+  "{devices}: the key on {system} is newer. You probably want to copy in the other direction.": [
+   "{devices}: {system} のキーの方が新しいです。おそらく逆方向にコピーするべきです。"
+  ],
+  "The selected key is the newer one: copying it is probably right.": [
+   "選択したキーの方が新しいです。これをコピーするのがおそらく正解です。"
+  ],
+  "Cannot start a scan": [
+   "スキャンを開始できません"
+  ],
+  "Cannot request a scan ({error}). Try:": [
+   "スキャンを要求できません ({error})。次を試してください:"
+  ],
+  "Scanning…": [
+   "スキャン中…"
+  ],
+  "The scan did not answer": [
+   "スキャンが応答しませんでした"
+  ],
+  "The scan service did not answer. Make sure it is enabled:": [
+   "スキャンサービスが応答しませんでした。有効になっているか確認してください:"
+  ],
+  "Could not start pkexec. Is polkit installed and is a polkit authentication agent running?": [
+   "pkexec を起動できませんでした。polkit がインストールされ、polkit 認証エージェントが動作していますか？"
+  ],
+  "Authentication cancelled or not authorized": [
+   "認証がキャンセルされたか、許可されていません"
+  ],
+  "Unexpected answer from {helper} (exit code {code}).": [
+   "{helper} から予期しない応答がありました (終了コード {code})。"
+  ],
+  "Working…": [
+   "処理中…"
+  ],
+  "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
+   "{devices} のキーは 2 つのシステムで異なります。\n{system} のキーが上書きされます。"
+  ],
+  "Careful: for {devices} the key you are about to overwrite is the newer one.": [
+   "注意: {devices} では、上書きしようとしているキーの方が新しいです。"
+  ],
+  "Overwrite the keys?": [
+   "キーを上書きしますか？"
+  ],
+  "Continue?": [
+   "続行しますか？"
+  ],
+  "Left out: {system}.": [
+   "除外: {system}。"
+  ],
+  "The devices in the archive are left out.": [
+   "アーカイブ内のデバイスは除外されます。"
+  ],
+  "Nothing to undo: the keys are already as they were before this change.": [
+   "元に戻すものはありません。キーはすでにこの変更前の状態です。"
+  ],
+  "The pairing keys of {devices} will be deleted from {system}. The device will have to be paired again there, or you can copy the key from the other system.": [
+   "{devices} のペアリングキーを {system} から削除します。そちらでは再度ペアリングするか、もう一方のシステムからキーをコピーする必要があります。"
+  ],
+  "Windows may still list the device in its Bluetooth settings: remove it there too if needed. A backup of the Windows registry is made first.": [
+   "Windows の Bluetooth 設定にはデバイスが表示されたままになることがあります。必要に応じてそちらからも削除してください。先に Windows レジストリのバックアップを作成します。"
+  ],
+  "Bluetooth will restart for a moment.": [
+   "Bluetooth が少しの間再起動します。"
+  ],
+  "A backup of its keys is made first.": [
+   "先にそのキーのバックアップを作成します。"
+  ],
+  "Delete the pairing?": [
+   "ペアリングを削除しますか？"
+  ],
+  "Delete": [
+   "削除"
+  ],
+  "Done:": [
+   "完了:"
+  ],
+  "Problems:": [
+   "問題:"
+  ],
+  "Export pairing keys": [
+   "ペアリングキーのエクスポート"
+  ],
+  "bt-sync key backup": [
+   "bt-sync キーバックアップ"
+  ],
+  "Cannot write {path}: {error}": [
+   "{path} に書き込めません: {error}"
+  ],
+  "Exported {n} pairing key to:": [
+   "{n} 個のペアリングキーをエクスポートしました:"
+  ],
+  "Import pairing keys": [
+   "ペアリングキーのインポート"
+  ],
+  "This is not a valid bt-sync key backup file.": [
+   "有効な bt-sync のキーバックアップファイルではありません。"
+  ],
+  "Skipped: these Bluetooth adapters are not on this computer: {list}": [
+   "スキップ: 次の Bluetooth アダプターはこのコンピューターにありません: {list}"
+  ],
+  "Nothing to import: the {n} key in the file is already present.": [
+   "インポートするものはありません: ファイル内の {n} 個のキーはすべて既に存在します。"
+  ],
+  "{n} new key will be imported:": [
+   "{n} 個の新しいキーをインポートします:"
+  ],
+  "{n} key is different from the one on this computer:": [
+   "{n} 個のキーがこのコンピューターのものと異なります:"
+  ],
+  "Import new keys only": [
+   "新しいキーのみインポート"
+  ],
+  "Import and overwrite": [
+   "インポートして上書き"
+  ],
+  "System default ({language})": [
+   "システムの既定 ({language})"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "GitHubから新しい修正された翻訳を取得する"
+  ],
+  "Look for them now": [
+   "今すぐ確認する"
+  ],
+  "Add a language": [
+   "言語を追加"
+  ],
+  "New language:": [
+   "新しい言語:"
+  ],
+  "Translated by:": [
+   "翻訳者:"
+  ],
+  "Forget the key": [
+   "キーを忘れる"
+  ],
+  "Get one": [
+   "取得する"
+  ],
+  "Your key:": [
+   "あなたのキー:"
+  ],
+  "Translate and add": [
+   "翻訳して追加"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "アプリのテキストは、お使いのキーを使用して選択したサービスに送信されます。費用は自己負担となります。言語はこのコンピューター上に保持されます。"
+  ],
+  "Change the key…": [
+   "キーを変更…"
+  ],
+  "Enter the key…": [
+   "キーを入力…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (英語テキスト: %2)"
+  ],
+  "Complete": [
+   "残りを翻訳"
+  ],
+  "Save to a file…": [
+   "ファイルに保存…"
+  ],
+  "Remove": [
+   "削除"
+  ],
+  "The key is not valid.": [
+   "キーが無効です。"
+  ],
+  "The service is overloaded: try again in a while.": [
+   "サービスが混雑しています。しばらくしてからもう一度お試しください。"
+  ],
+  "The credit is over.": [
+   "クレジットが終了しました。"
+  ],
+  "The key is missing.": [
+   "キーがありません。"
+  ],
+  "The limit of this key is reached: try again later.": [
+   "このキーの制限に達しました。後で再度お試しください。"
+  ],
+  "It did not work: try again, or with another service.": [
+   "機能しませんでした。もう一度試すか、別のサービスを使用してください。"
+  ],
+  "No answer: check the connection.": [
+   "応答がありません。接続を確認してください。"
+  ],
+  "Updated: %1": [
+   "更新日: %1"
+  ],
+  "The translations are up to date.": [
+   "翻訳は最新の状態です。"
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "%1 が追加されました。まだ英語のテキスト: %2。"
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 の準備ができました: 上から選択してください。"
+  ],
+  "API key of %1:": [
+   "%1 のAPIキー:"
+  ],
+  "Key saved in the keyring.": [
+   "キーがキーリングに保存されました。"
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "キーリングがありません。キーはあなただけが読み取れるファイルに保存されます。"
+  ],
+  "Where should the language be saved?": [
+   "言語をどこに保存しますか？"
+  ],
+  "Language": [
+   "言語"
+  ],
+  "Language saved.": [
+   "言語が保存されました。"
+  ],
+  "bt-sync runs from a source tree: update it with git pull.": [
+   "bt-sync はソースツリーから実行されています: git pull でアップデートしてください。"
+  ],
+  "Update it with your AUR helper (for example: yay -Syu bt-sync).": [
+   "AUR ヘルパーでアップデートしてください (例: yay -Syu bt-sync)。"
+  ],
+  "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'.": [
+   "GitHub から新しい .rpm をダウンロードし、'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm' でインストールしてください。"
+  ],
+  "Download the new version from GitHub and install it.": [
+   "GitHub から新しいバージョンをダウンロードしてインストールしてください。"
+  ],
+  "No version of bt-sync has been published on GitHub yet.": [
+   "bt-sync のバージョンはまだ GitHub で公開されていません。"
+  ],
+  "GitHub answered with error {code}.": [
+   "GitHub がエラー {code} を返しました。"
+  ],
+  "Cannot reach GitHub: {error}": [
+   "GitHub に接続できません: {error}"
+  ],
+  "GitHub did not answer in time.": [
+   "GitHub が時間内に応答しませんでした。"
+  ],
+  "Cannot run git: {error}": [
+   "git を実行できません: {error}"
+  ],
+  "The latest release has no package for this system.": [
+   "最新のリリースにはこのシステム用のパッケージがありません。"
+  ],
+  "{name} is not listed in SHA256SUMS: update cancelled.": [
+   "{name} が SHA256SUMS に記載されていません: アップデートを中止しました。"
+  ],
+  "The downloaded package has the wrong checksum: update cancelled.": [
+   "ダウンロードしたパッケージのチェックサムが一致しません: アップデートを中止しました。"
+  ],
+  "pkexec or sudo is needed to install the update.": [
+   "アップデートのインストールには pkexec または sudo が必要です。"
+  ],
+  "Update cancelled: the administrator password was not entered.": [
+   "アップデートを中止しました: 管理者パスワードが入力されませんでした。"
+  ],
+  "The update failed (code {code}):": [
+   "アップデートに失敗しました (コード {code}):"
+  ],
+  "Download failed: {error}": [
+   "ダウンロードに失敗しました: {error}"
+  ],
+  "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand.": [
+   "最新のリリースには SHA256SUMS ファイルがありません: GitHub からダウンロードして手動でインストールしてください。"
+  ],
+  "bt-sync-update is missing in {path}.": [
+   "{path} に bt-sync-update がありません。"
+  ],
+  "The update did not finish in 15 minutes.": [
+   "アップデートが 15 分以内に終わりませんでした。"
+  ],
+  "To install it: bt-sync-gui --update": [
+   "インストールするには: bt-sync-gui --update"
+  ],
+  "Install it now? The administrator password is needed. [y/N] ": [
+   "今すぐインストールしますか？管理者パスワードが必要です。[y/N] "
+  ],
+  "y": [
+   "y"
+  ],
+  "Updated to bt-sync {version}.": [
+   "bt-sync {version} にアップデートしました。"
+  ]
+ }
+}

@@ -16,7 +16,7 @@ jobs:
     container: debian:12
     steps:
       - name: Install build tools
-        run: apt-get update && apt-get install -y make gettext dpkg-dev git
+        run: apt-get update && apt-get install -y make dpkg-dev git
       - uses: actions/checkout@v4
       - run: packaging/deb/build-deb.sh
       - uses: softprops/action-gh-release@v2
@@ -28,7 +28,7 @@ jobs:
     container: fedora:latest
     steps:
       - name: Install build tools
-        run: dnf -y install rpm-build make gettext desktop-file-utils systemd-rpm-macros python3 tar gzip git
+        run: dnf -y install rpm-build make desktop-file-utils systemd-rpm-macros python3 tar gzip git
       - uses: actions/checkout@v4
       - run: packaging/rpm/build-rpm.sh
       - uses: softprops/action-gh-release@v2

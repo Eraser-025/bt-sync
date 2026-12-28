@@ -4,7 +4,7 @@
 #
 # Build dist/bt-sync-<version>-1.<dist>.noarch.rpm and the .src.rpm from the
 # current source tree (the same thing COPR does from the release tarball).
-# Needs: rpm-build, make, gettext, desktop-file-utils, systemd-rpm-macros.
+# Needs: rpm-build, make, desktop-file-utils, systemd-rpm-macros.
 set -eu
 cd "$(dirname "$0")/../.."
 VERSION=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' btsync/__init__.py)

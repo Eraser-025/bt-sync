@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Eraser-025
 #
 # Build dist/bt-sync_<version>-1_all.deb (for Debian, Ubuntu, Linux Mint,
-# Pop!_OS, Zorin...). Needs: make, gettext, dpkg-deb.
+# Pop!_OS, Zorin...). Needs: make, dpkg-deb.
 set -eu
 cd "$(dirname "$0")/../.."
 VERSION=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' btsync/__init__.py)

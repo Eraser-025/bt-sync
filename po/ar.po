@@ -1,0 +1,1113 @@
+# BT-Sync - العربية
+msgid ""
+msgstr "Project-Id-Version: bt-sync\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: btsync/backend.py
+msgid "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux."
+msgstr "يعني هذا عادةً أن نظام Windows في وضع الإسبات أو أن ميزة «الترسيم السريع» (Fast Startup) مفعلة: نفذ في Windows الأمر 'powercfg /h off' من موجه الأوامر بصلاحيات المسؤول، ثم استخدم خيار «إيقاف التشغيل» (وليس «إعادة التشغيل») قبل الإقلاع إلى Linux."
+
+#: btsync/backend.py
+msgid "unexpected error: {error}"
+msgstr "خطأ غير متوقع: {error}"
+
+#: btsync/backend.py
+msgid "bt-sync: warning: {message}"
+msgstr "bt-sync: تحذير: {message}"
+
+#: btsync/backend.py
+msgid "ignoring invalid {path}: {error}"
+msgstr "تجاهل مسار غير صالح {path}: {error}"
+
+#: btsync/backend.py
+msgid "this command must be run as root (try: sudo bt-sync ...)."
+msgstr "يجب تشغيل هذا الأمر بصلاحيات الجذر (جرب: sudo bt-sync ...)."
+
+#: btsync/backend.py
+msgid "another bt-sync operation is still running; try again in a minute."
+msgstr "هناك عملية أخرى لـ bt-sync قيد التشغيل حالياً؛ حاول مرة أخرى خلال دقيقة."
+
+#: btsync/backend.py
+msgid "lsblk failed: {error}"
+msgstr "فشل الأمر lsblk: {error}"
+
+#: btsync/backend.py
+msgid "{partition} could not be mounted: {error}"
+msgstr "تعذر ضم (تثبيت) القسم {partition}: {error}"
+
+#: btsync/backend.py
+msgid "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE)."
+msgstr "حزم بايثون لـ hivex مفقودة: ثبت 'hivex' (لنظام Arch) أو 'python3-hivex' (أنظمة Debian وUbuntu وFedora وopenSUSE)."
+
+#: btsync/backend.py
+msgid "cannot open the Windows registry {path}: {error}"
+msgstr "تعذر فتح سجل Windows للمسار {path}: {error}"
+
+#: btsync/backend.py
+msgid "unexpected Windows registry layout (SYSTEM\\Select\\Current is missing)."
+msgstr "تخطيط سجل Windows غير متوقع (المفتاح SYSTEM\\Select\\Current مفقود)."
+
+#: btsync/backend.py
+msgid "Windows registry key not found: {key}. Has Bluetooth ever been used on this Windows install?"
+msgstr "لم يتم العثور على مفتاح سجل Windows: {key}. هل تم استخدام Bluetooth على تثبيت Windows هذا من قبل؟"
+
+#: btsync/backend.py
+msgid "no Bluetooth pairing keys in the Windows registry (pair at least one device in Windows first)."
+msgstr "لا توجد مفاتيح اقتران Bluetooth في سجل Windows (قم باقتران جهاز واحد على الأقل في Windows أولاً)."
+
+#: btsync/backend.py
+msgid "Bluetooth adapter {adapter} is not in the Windows registry."
+msgstr "محول Bluetooth المعين {adapter} غير موجود في سجل Windows."
+
+#: btsync/backend.py
+msgid "writing the Windows registry failed: {error}"
+msgstr "فشل الكتابة إلى سجل Windows: {error}"
+
+#: btsync/backend.py
+msgid "skipping unreadable {path}: {error}"
+msgstr "تخطي المسار غير القابل للقراءة {path}: {error}"
+
+#: btsync/backend.py
+msgid "{path} is a link: nothing was written there."
+msgstr "المسار {path} هو رابط: لم يتم كتابة أي شيء هناك."
+
+#: btsync/backend.py
+msgid "could not stop bluetooth.service: {error}"
+msgstr "تعذر إيقاف خدمة bluetooth.service: {error}"
+
+#: btsync/backend.py
+msgid "could not restart bluetooth.service, run 'sudo systemctl start bluetooth': {error}"
+msgstr "تعذر إعادة تشغيل خدمة bluetooth.service، شغّل 'sudo systemctl start bluetooth': {error}"
+
+#: btsync/backend.py
+msgid "{system} is on a partition mounted read-only ({path})."
+msgstr "النظام {system} موجود على قسم مدمج للقراءة فقط ({path})."
+
+#: btsync/backend.py
+msgid "the Bluetooth folder of {system} was not found."
+msgstr "لم يتم العثور على مجلد Bluetooth الخاص بالنظام {system}."
+
+#: btsync/backend.py
+msgid "Windows is mounted read-only."
+msgstr "نظام Windows مدمج للقراءة فقط."
+
+#: btsync/backend.py
+msgid "Windows is mounted read-only (it is already mounted at {path})."
+msgstr "نظام Windows مدمج للقراءة فقط (هو مدمج بالفعل في {path})."
+
+#: btsync/backend.py
+msgid "its /var folder is on another partition, which bt-sync does not support."
+msgstr "مجلد /var الخاص به موجود على قسم آخر، وهو أمر لا يدعمه bt-sync."
+
+#: btsync/backend.py
+msgid "Bluetooth was never used on it."
+msgstr "لم يتم استخدام Bluetooth عليه مطلقاً."
+
+#: btsync/backend.py
+msgid "{system} is hibernated: writing to its disk now could damage it. Start it and shut it down normally first."
+msgstr "النظام {system} في وضع الإسبات: الكتابة إلى قرصه الآن قد تتسبب في تلفه. قم بتشغيله وإيقاف تشغيله بشكل طبيعي أولاً."
+
+#: btsync/backend.py
+msgid "the system chosen was not found: refresh and try again."
+msgstr "النظام الذي تم اختياره غير موجود: قم بالتحديث وحاول مرة أخرى."
+
+#: btsync/backend.py btsync/gui.py
+msgid "Could not read {system}:"
+msgstr "تعذر قراءة {system}:"
+
+#: btsync/backend.py
+msgid "more than one system is called {name}: use the id printed by 'bt-sync systems'."
+msgstr "يوجد أكثر من نظام يحمل الاسم {name}: استخدم المعرف الذي يظهره الأمر 'bt-sync systems'."
+
+#: btsync/backend.py
+msgid "no system called {name}: 'bt-sync systems' lists them."
+msgstr "لا يوجد نظام بهذا الاسم {name}: يعرض الأمر 'bt-sync systems' قائمة بالأنظمة المتاحة."
+
+#: btsync/backend.py
+msgid "A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn off BitLocker (or device encryption) on the Windows system drive."
+msgstr "تم اكتشاف قسم مشفر بـ BitLocker: لا يمكن لـ bt-sync قراءته. قم بإيقاف تشغيل BitLocker (أو تشفير الجهاز) على محرك أقراص نظام Windows."
+
+#: btsync/backend.py
+msgid "An encrypted disk is locked: a system installed on it is not listed. Unlock it and refresh."
+msgstr "قرص مشفر مقفل: النظام المثبت عليه غير مدرج. قم إلغاء قفله وتحديث القائمة."
+
+#: btsync/backend.py
+msgid "No other system was found on this computer."
+msgstr "لم يتم العثور على أي نظام آخر على هذا الحاسوب."
+
+#: btsync/backend.py
+msgid "bt-sync: scan failed: {error}"
+msgstr "bt-sync: فُشل الفحص: {error}"
+
+#: btsync/backend.py
+msgid "{device}: nothing to copy in that direction (already in sync?)."
+msgstr "{device}: لا يوجد شيء للنسخ في هذا الاتجاه (هل تمت المزامنة مسبقاً؟)."
+
+#: btsync/backend.py
+msgid "copied to {system}: {device} ({kind})"
+msgstr "تم النسخ إلى {system}: {device} ({kind})"
+
+#: btsync/backend.py
+msgid "{device}: not paired on {system}."
+msgstr "{device}: غير مقترن على {system}."
+
+#: btsync/backend.py
+msgid "removed from {system}: {device}"
+msgstr "تمت الإزالة من {system}: {device}"
+
+#: btsync/backend.py
+msgid "this backup is no longer there: refresh and try again."
+msgstr "هذه النسخة الاحتياطية لم تعد موجودة: قم بالتحديث وحاول مرة أخرى."
+
+#: btsync/backend.py
+msgid "the backup cannot be read: {error}"
+msgstr "تعذر قراءة النسخة الاحتياطية: {error}"
+
+#: btsync/backend.py
+msgid "restored on {system}: {device}"
+msgstr "تمت الاستعادة على {system}: {device}"
+
+#: btsync/backend.py
+msgid "invalid request from the GUI."
+msgstr "طلب غير صالح من واجهة المستخدم الرسومية."
+
+#: btsync/backend.py
+msgid "could not enable the background scan: {error}"
+msgstr "تعذر تمكين الفحص في الخلفية: {error}"
+
+#: btsync/backend.py btsync/gui.py
+msgid "Background scan enabled."
+msgstr "تم تمكين الفحص في الخلفية."
+
+#: btsync/backend.py
+msgid "bt-sync: another operation is running, scan skipped."
+msgstr "bt-sync: هناك عملية أخرى قيد التشغيل، تم تخطي الفحص."
+
+#: btsync/backend.py
+msgid "Scan completed with errors."
+msgstr "اكتمل الفحص مع وجود أخطاء."
+
+#: btsync/backend.py
+msgid "Scan completed."
+msgstr "اكتمل الفحص."
+
+#: btsync/backend.py
+msgid "invalid Bluetooth address: {mac}"
+msgstr "عنوان Bluetooth غير صالح: {mac}"
+
+#: btsync/backend.py
+msgid "Delete the pairing of {devices} from {system}? [y/N] "
+msgstr "حذف اقتران {devices} من {system}؟ [y/N] "
+
+#: btsync/backend.py
+msgid "Nothing was deleted."
+msgstr "لم يتم حذف أي شيء."
+
+#: btsync/backend.py
+msgid "the output contains secret pairing keys: keep it private."
+msgstr "الناتج يحتوي على مفاتيح اقتران سرية: حافظ على سرية هذه البيانات."
+
+#: btsync/backend.py
+msgid "this is not a valid bt-sync key backup file."
+msgstr "هذا ليس ملف نسخة احتياطية صالح لمفاتيح bt-sync."
+
+#: btsync/backend.py
+msgid "imported into {system}: {device} ({kind})"
+msgstr "تم الاستيراد إلى {system}: {device} ({kind})"
+
+#: btsync/backend.py
+msgid "Adapters not present on this computer (skipped): {list}"
+msgstr "المحولات غير موجودة على هذا الحاسوب (تم التخطي): {list}"
+
+#: btsync/backend.py
+msgid "Already present: {n}"
+msgstr "موجود بالفعل: {n}"
+
+#: btsync/backend.py
+msgid "Different from this computer"
+msgstr "مختلف عن هذا الحاسوب"
+
+#: btsync/backend.py
+msgid "New"
+msgstr "جديد"
+
+#: btsync/backend.py
+msgid "Dry run: nothing was changed."
+msgstr "تشغيل تجريبي (Dry run): لم يتم تغيير أي شيء."
+
+#: btsync/backend.py
+msgid "Keys that differ were kept; use --overwrite to replace them."
+msgstr "تم الاحتفاظ بالمفاتيح التي بها اختلافات؛ استخدم الوسيط --overwrite لاستبدالها."
+
+#: btsync/backend.py
+msgid "error: {message}"
+msgstr "خطأ: {message}"
+
+#: btsync/backend.py
+msgid "backup saved to {path}"
+msgstr "تم حفظ النسخة الاحتياطية في {path}"
+
+#: btsync/backend.py
+msgid "DIFFERENT keys on the two systems"
+msgstr "مفاتيح مختلفة على النظامين"
+
+#: btsync/backend.py
+msgid "on {system}, missing on {other}"
+msgstr "موجود على {system}، ومفقود على {other}"
+
+#: btsync/backend.py
+msgid "the {system} key is newer"
+msgstr "مفتاح {system} أحدث"
+
+#: btsync/backend.py
+msgid "choose two different systems."
+msgstr "اختر نظامين مختلفين."
+
+#: btsync/backend.py
+msgid "running"
+msgstr "قيد التشغيل"
+
+#: btsync/backend.py
+msgid "Everything is in sync."
+msgstr "كل شيء متزامن."
+
+#: btsync/backend.py
+msgid "copy to {system}"
+msgstr "نسخ إلى {system}"
+
+#: btsync/backend.py
+msgid "ignore from now on"
+msgstr "تجاهل من الآن فصاعداً"
+
+#: btsync/backend.py
+msgid "skip"
+msgstr "تخطي"
+
+#: btsync/backend.py
+msgid "{device}: cannot tell which key is newer, use 'bt-sync apply'"
+msgstr "{device}: تعذر معرفة أي مفتاح أحدث، استعمل 'bt-sync apply'"
+
+#: btsync/backend.py
+msgid "{device}: from {system} to {targets}"
+msgstr "{device}: من {system} إلى {targets}"
+
+#: btsync/backend.py
+msgid "Copy these keys? [y/N] "
+msgstr "نسخ هذه المفاتيح؟ [y/N] "
+
+#: btsync/backend.py
+msgid "Nothing was changed."
+msgstr "لم يتم تغيير أي شيء."
+
+#: btsync/backend.py
+msgid "Nothing to restore: the keys are already as in the backup."
+msgstr "لا يوجد شيء لاستعادته: المفاتيح مطابقة لما في النسخة الاحتياطية بالفعل."
+
+#: btsync/backend.py
+msgid "previous key"
+msgstr "المفتاح السابق"
+
+#: btsync/backend.py
+msgid "put back"
+msgstr "إعادة"
+
+#: btsync/backend.py
+msgid "remove"
+msgstr "إزالة"
+
+#: btsync/backend.py
+msgid "Restore? [y/N] "
+msgstr "استعادة؟ [y/N] "
+
+#: btsync/backend.py
+msgid "bt-sync: error: {message}"
+msgstr "bt-sync: خطأ: {message}"
+
+#: btsync/backend.py
+msgid "Aborted, nothing was changed."
+msgstr "تم الإلغاء، لم يتم تغيير أي شيء."
+
+#: btsync/errors.py
+msgid "Unexpected error"
+msgstr "خطأ غير متوقع"
+
+#: btsync/errors.py
+msgid "Something went wrong, but the program keeps running."
+msgstr "حدث خطأ ما، لكن البرنامج يستمر في العمل."
+
+#: btsync/gui.py
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: btsync/gui.py
+msgid "General"
+msgstr "عام"
+
+#: btsync/gui.py
+msgid "More languages…"
+msgstr "المزيد من اللغات…"
+
+#: btsync/gui.py
+msgid "Language:"
+msgstr "اللغة:"
+
+#: btsync/gui.py
+msgid "Start in tray at login"
+msgstr "البتء في صينية النظام عند تسجيل الدخول"
+
+#: btsync/gui.py
+msgid "No system tray available on this desktop"
+msgstr "صينية النظام غير متوفرة على سطح المكتب هذا"
+
+#: btsync/gui.py
+msgid "Show desktop notifications"
+msgstr "إظهار إشعارات سطح المكتب"
+
+#: btsync/gui.py
+msgid "Closing the window keeps the app in the tray"
+msgstr "إغلاق النافذة يبقي التطبيق في صينية النظام"
+
+#: btsync/gui.py
+msgid "Updates"
+msgstr "التحديثات"
+
+#: btsync/gui.py
+msgid "Check for updates when the app starts"
+msgstr "التحقق من وجود تحديثات عند بدء تشغيل التطبيق"
+
+#: btsync/gui.py
+msgid "Installed version: {version}"
+msgstr "الإصدار المثبت: {version}"
+
+#: btsync/gui.py
+msgid "Check for updates"
+msgstr "التحقق من وجود تحديثات"
+
+#: btsync/gui.py
+msgid "Pairing keys backup"
+msgstr "نسخة احتياطية لمفاتيح الاقتران"
+
+#: btsync/gui.py
+msgid "Save the pairing keys of this Linux system to a file and restore them later, for example after reinstalling Linux or on another Linux system installed on this computer."
+msgstr "احفظ مفاتيح الاقتران لنظام Linux هذا في ملف واستعدها لاحقاً، مثلاً بعد إعادة تثبيت Linux أو على نظام Linux آخر مثبت على هذا الحاسوب."
+
+#: btsync/gui.py
+msgid "Export keys…"
+msgstr "تصدير المفاتيح…"
+
+#: btsync/gui.py
+msgid "Import keys…"
+msgstr "استيراد المفاتيح…"
+
+#: btsync/gui.py
+msgid "The file contains secret keys: keep it private."
+msgstr "الملف يحتوي على مفاتيح سرية: حافظ على سريته."
+
+#: btsync/gui.py
+msgid "Align all the systems"
+msgstr "موازنة جميع الأنظمة"
+
+#: btsync/gui.py
+msgid "The key of each device is copied from one system to all the others. The right one is that of the system where you paired the device last."
+msgstr "يتم نسخ مفتاح كل جهاز من نظام إلى جميع الأنظمة الأخرى. المفتاح الصحيح هو الخاص بالنظام الذي قمت بإقتران الجهاز عليه آخر مرة."
+
+#: btsync/gui.py
+msgid "Copy from"
+msgstr "نسخ من"
+
+#: btsync/gui.py
+msgid "Device"
+msgstr "الجهاز"
+
+#: btsync/gui.py
+msgid "To"
+msgstr "إلى"
+
+#: btsync/gui.py
+msgid "different keys"
+msgstr "مفاتيح مختلفة"
+
+#: btsync/gui.py
+msgid "Choose…"
+msgstr "اختر…"
+
+#: btsync/gui.py
+msgid "For the devices without a tick the dates do not tell for certain which key is newer: choose the system where you paired them last, then tick them."
+msgstr "بالنسبة للأجهزة التي ليس لها علامة اختيار، لا توضح التواريخ على وجه اليقين أي المفتاحين أحدث: اختر النظام الذي قمت بإقرانها عليه آخر مرة، ثم حددها."
+
+#: btsync/gui.py
+msgid "Copy the ticked ones"
+msgstr "نسخ المحدد"
+
+#: btsync/gui.py
+msgid "Undo a change"
+msgstr "التراجع عن تغيير"
+
+#: btsync/gui.py
+msgid "bt-sync saves the keys of a system before changing them. Choose the change to undo: you will see what is put back before anything is written."
+msgstr "يحفظ bt-sync مفاتيح النظام قبل تغييرها. اختر التغيير المراد التراجع عنه: سترى ما سيتم إرجاعه قبل كتابة أي شيء."
+
+#: btsync/gui.py
+msgid "Copy to {systems}"
+msgstr "نسخ إلى {systems}"
+
+#: btsync/gui.py
+msgid "Deletion from {systems}"
+msgstr "حذف من {systems}"
+
+#: btsync/gui.py
+msgid "Import into {systems}"
+msgstr "استيراد إلى {systems}"
+
+#: btsync/gui.py
+msgid "Undo on {systems}"
+msgstr "التراجع على {systems}"
+
+#: btsync/gui.py
+msgid "Change to {systems}"
+msgstr "التغيير إلى {systems}"
+
+#: btsync/gui.py
+msgid "Continue…"
+msgstr "متابعة…"
+
+#: btsync/gui.py
+msgid "Only the ticked devices change. The current keys are saved first, so this can be undone too."
+msgstr "تتغير الأجهزة المحددة فقط. يتم حفظ المفاتيح الحالية أولاً، لذا يمكن التراجع عن هذا أيضاً."
+
+#: btsync/gui.py
+msgid "the pairing is put back"
+msgstr "تمت إعادة الاقتران"
+
+#: btsync/gui.py
+msgid "goes back to the previous key"
+msgstr "يعود إلى المفتاح السابق"
+
+#: btsync/gui.py
+msgid "the pairing is removed: it was not there before"
+msgstr "تمت إزالة الاقتران: لم يكن موجوداً من قبل"
+
+#: btsync/gui.py
+msgid "Put back"
+msgstr "إعادة"
+
+#: btsync/gui.py
+msgid "Bluetooth devices"
+msgstr "أجهزة Bluetooth"
+
+#: btsync/gui.py
+msgid "Refresh"
+msgstr "تحديث"
+
+#: btsync/gui.py
+msgid "Rescan all the systems now"
+msgstr "إعادة فحص جميع الأنظمة الآن"
+
+#: btsync/gui.py
+msgid "Align all…"
+msgstr "مواءومة الكل…"
+
+#: btsync/gui.py
+msgid "Copy the newest key of every device to all the systems. The list is shown first"
+msgstr "نسخ أحدث مفتاح لكل جهاز إلى جميع الأنظمة. تظهر القائمة أولاً"
+
+#: btsync/gui.py
+msgid "Undo…"
+msgstr "تراجع…"
+
+#: btsync/gui.py
+msgid "Put back the keys as they were before a change"
+msgstr "استعادة المفاتيح كما كانت عليه قبل التغيير"
+
+#: btsync/gui.py
+msgid "Enable now"
+msgstr "تفعيل الآن"
+
+#: btsync/gui.py
+msgid "✔ in sync     → only on one system     ⚠ different keys (★ = newer key)"
+msgstr "✔ متزامن     → على نظام واحد فقط     ⚠ مفاتيح مختلفة (★ = مفتاح أحدث)"
+
+#: btsync/gui.py
+msgid "Archive: never sync these and don't notify me"
+msgstr "الأرشيف: لا تقم بمزامنة هذه العناصر أبدًا ولا ترسل لي إشعارات"
+
+#: btsync/gui.py
+msgid "Archive selected ↓"
+msgstr "أرشفة المحدد ↓"
+
+#: btsync/gui.py
+msgid "↑ Restore selected"
+msgstr "↑ استعادة المحدد"
+
+#: btsync/gui.py
+msgid "Enjoying bt-sync? Buy me a 1UP!"
+msgstr "هل تستمتع بـ bt-sync؟ ادعمني بـ 1UP!"
+
+#: btsync/gui.py
+msgid "Support me ☕"
+msgstr "ادعمني ☕"
+
+#: btsync/gui.py
+msgid "The system shown in this column"
+msgstr "النظام الظاهر في هذا العمود"
+
+#: btsync/gui.py
+msgid "Delete…"
+msgstr "حذف…"
+
+#: btsync/gui.py
+msgid "Copy the selected devices from {source} to {target}"
+msgstr "نسخ الأجهزة المحددة من {source} إلى {target}"
+
+#: btsync/gui.py
+msgid "to {system}"
+msgstr "إلى {system}"
+
+#: btsync/gui.py
+msgid "Delete the pairing of the selected devices from {system}"
+msgstr "حذف اقتران الأجهزة المحددة من {system}"
+
+#: btsync/gui.py
+msgid "Open Bluetooth Sync"
+msgstr "فتح Bluetooth Sync"
+
+#: btsync/gui.py
+msgid "Refresh now"
+msgstr "تحديث الآن"
+
+#: btsync/gui.py
+msgid "Settings…"
+msgstr "الإعدادات…"
+
+#: btsync/gui.py
+msgid "Check for updates…"
+msgstr "التحقق من وجود تحديثات…"
+
+#: btsync/gui.py
+msgid "Quit"
+msgstr "إنهاء"
+
+#: btsync/gui.py
+msgid "The background scan is not enabled, so the device lists are not updated."
+msgstr "الفحص في الخلفية غير مفعل، لذلك لا يتم تحديث قوائم الأجهزة."
+
+#: btsync/gui.py
+msgid "Cannot change the login autostart:"
+msgstr "تعذر تغيير التشغيل التلقائي عند تسجيل الدخول:"
+
+#: btsync/gui.py
+msgid "Checking GitHub for updates…"
+msgstr "التحقق من وجود تحديثات على GitHub…"
+
+#: btsync/gui.py
+msgid "Cannot check for updates:"
+msgstr "تعذر التحقق من وجود تحديثات:"
+
+#: btsync/gui.py btsync/selfupdate.py
+msgid "bt-sync is up to date (version {version})."
+msgstr "bt-sync محدث (الإصدار {version})."
+
+#: btsync/gui.py
+msgid "Update available"
+msgstr "يتوفر تحديث"
+
+#: btsync/gui.py btsync/selfupdate.py
+msgid "bt-sync {latest} is available (installed: {installed})."
+msgstr "التحديث bt-sync {latest} متوفر ( المثبت: {installed})."
+
+#: btsync/gui.py
+msgid "Update now? The system will ask for the administrator password, then bt-sync restarts."
+msgstr "التحديث الآن؟ سيطلب النظام كلمة مرور المسؤول، ثم يعاد تشغيل bt-sync."
+
+#: btsync/gui.py
+msgid "Update"
+msgstr "تحديث"
+
+#: btsync/gui.py
+msgid "Open GitHub"
+msgstr "فتح GitHub"
+
+#: btsync/gui.py
+msgid "Downloading and installing the update…"
+msgstr "جاري تنزيل وتثبيت التحديث…"
+
+#: btsync/gui.py
+msgid "The update was not installed:"
+msgstr "لم يتم تثبيت التحديث:"
+
+#: btsync/gui.py
+msgid "Updated to bt-sync {version}: restarting…"
+msgstr "تم التحديث إلى bt-sync {version}: جاري إعادة التشغيل…"
+
+#: btsync/gui.py
+msgid "Could not open the browser: {url}"
+msgstr "تعذر فتح المتصفح: {url}"
+
+#: btsync/gui.py
+msgid "No scan available yet"
+msgstr "لا يوجد فحص متاح حتى الآن"
+
+#: btsync/gui.py
+msgid "The background scan has not run yet. If this persists, make sure it is enabled:"
+msgstr "لم يتم تشغيل الفحص في الخلفية بعد. إذا استمر هذا الأمر، فتأكد من تفعيله:"
+
+#: btsync/gui.py
+msgid "{n} device to sync"
+msgid_plural "{n} devices to sync"
+msgstr[0] "لا توجد أجهزة للمزامنة"
+msgstr[1] "جهاز واحد للمزامنة"
+msgstr[2] "جهازان للمزامنة"
+msgstr[3] "{n} أجهزة للمزامنة"
+msgstr[4] "{n} جهازاً للمزامنة"
+msgstr[5] "{n} جهاز للمزامنة"
+
+#: btsync/gui.py
+msgid "everything in sync"
+msgstr "كل شيء متزامن"
+
+#: btsync/gui.py
+msgid "To sync: {devices}"
+msgstr "للمزامنة: {devices}"
+
+#: btsync/gui.py
+msgid "newer key"
+msgstr "مفتاح أحدث"
+
+#: btsync/gui.py
+msgid "older key"
+msgstr "مفتاح أقدم"
+
+#: btsync/gui.py
+msgid "{kind} key changed on {system}: {time}, on {other}: {other_time}"
+msgstr "تغير مفتاح {kind} على {system}: {time}، على {other}: {other_time}"
+
+#: btsync/gui.py
+msgid "The date is only a hint: Linux also updates it without a new pairing."
+msgstr "التاريخ هو مجرد تلميح: يقوم Linux بتحديثه أيضًا دون اقتران جديد."
+
+#: btsync/gui.py
+msgid "Cannot tell which key is newer: copy from the system where you paired the device last."
+msgstr "تعذر معرفة أي مفتاح أحدث: قم بالنسخ من النظام الذي قمت بإقران الجهاز عليه آخر مرة."
+
+#: btsync/gui.py
+msgid "only here"
+msgstr "هنا فقط"
+
+#: btsync/gui.py
+msgid "partially synced"
+msgstr "متزامن جزئيًا"
+
+#: btsync/gui.py
+msgid "in sync"
+msgstr "متزامن"
+
+#: btsync/gui.py
+msgid "{system} and {other} use different Bluetooth adapters (different adapter addresses): nothing can be synced."
+msgstr "يستخدِم {system} و{other} محولات Bluetooth مختلفة (عناوين محولات مختلفة): لا يمكن مزامنة أي شيء."
+
+#: btsync/gui.py
+msgid "Last scan: {time}"
+msgstr "آخر فحص: {time}"
+
+#: btsync/gui.py
+msgid "{devices}: the key on {system} is newer. You probably want to copy in the other direction."
+msgstr "{devices}: المفتاح الموجود على {system} أحدث. قد ترغب في النسخ في الاتجاه الآخر."
+
+#: btsync/gui.py
+msgid "The selected key is the newer one: copying it is probably right."
+msgstr "المفتاح المحدد هو الأحدث: نسخه هو على الأرجح الإجراء الصحيح."
+
+#: btsync/gui.py
+msgid "Cannot start a scan"
+msgstr "تعذر بدء الفحص"
+
+#: btsync/gui.py
+msgid "Cannot request a scan ({error}). Try:"
+msgstr "تعذر طلب إجراء فحص ({error}). جرب:"
+
+#: btsync/gui.py
+msgid "Scanning…"
+msgstr "جاري الفحص…"
+
+#: btsync/gui.py
+msgid "The scan did not answer"
+msgstr "لم يستجب الفحص"
+
+#: btsync/gui.py
+msgid "The scan service did not answer. Make sure it is enabled:"
+msgstr "لم يستجب خدمة الفحص. تأكد من تفعيلها:"
+
+#: btsync/gui.py
+msgid "Could not start pkexec. Is polkit installed and is a polkit authentication agent running?"
+msgstr "تعذر بدء pkexec. هل polkit مثبت وهل يعمل وكيل المصادقة لـ polkit؟"
+
+#: btsync/gui.py
+msgid "Authentication cancelled or not authorized"
+msgstr "تم إلغاء المصادقة أو لم يتم الترخيص"
+
+#: btsync/gui.py
+msgid "Unexpected answer from {helper} (exit code {code})."
+msgstr "استجابة غير متوقعة من {helper} (رمز الخروج {code})."
+
+#: btsync/gui.py btsync/languages_qt.py
+msgid "Working…"
+msgstr "جاري العمل…"
+
+#: btsync/gui.py
+msgid "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten."
+msgstr "مفاتيح {devices} تختلف بين النظامين.\nسيتم الكتابة فوق المفاتيح الموجودة في {system}."
+
+#: btsync/gui.py
+msgid "Careful: for {devices} the key you are about to overwrite is the newer one."
+msgstr "تنبيه: بالنسبة لـ {devices}، المفتاح الذي وشك الكتابة فوقه هو الأحدث."
+
+#: btsync/gui.py
+msgid "Overwrite the keys?"
+msgstr "الكتابة فوق المفاتيح؟"
+
+#: btsync/gui.py
+msgid "Continue?"
+msgstr "متابعة؟"
+
+#: btsync/gui.py
+msgid "Left out: {system}."
+msgstr "تم استثناء: {system}."
+
+#: btsync/gui.py
+msgid "The devices in the archive are left out."
+msgstr "الأجهزة الموجودة في الأرشيف مستثناة."
+
+#: btsync/gui.py
+msgid "Nothing to undo: the keys are already as they were before this change."
+msgstr "لا يوجد شيء للتراجع عنه: المفاتيح كما كانت عليه قبل هذا التغيير تماماً."
+
+#: btsync/gui.py
+msgid "The pairing keys of {devices} will be deleted from {system}. The device will have to be paired again there, or you can copy the key from the other system."
+msgstr "سيتم حذف مفاتيح اقتران {devices} من {system}. سيتعين إقران الجهاز مرة أخرى هناك، أو يمكنك نسخ المفتاح من النظام الآخر."
+
+#: btsync/gui.py
+msgid "Windows may still list the device in its Bluetooth settings: remove it there too if needed. A backup of the Windows registry is made first."
+msgstr "قد يظل Windows يعرض الجهاز في إعدادات Bluetooth الخاصة به: قم بإزالته من هناك أيضاً إذا لزم الأمر. يتم إجراء نسخة احتياطية لسجل Windows أولاً."
+
+#: btsync/gui.py
+msgid "Bluetooth will restart for a moment."
+msgstr "سيتم إعادة تشغيل Bluetooth لفترة قصيرة."
+
+#: btsync/gui.py
+msgid "A backup of its keys is made first."
+msgstr "يتم إجراء نسخة احتياطية لمفاتيحه أولاً."
+
+#: btsync/gui.py
+msgid "Delete the pairing?"
+msgstr "حذف الاقتران؟"
+
+#: btsync/gui.py
+msgid "Delete"
+msgstr "حذف"
+
+#: btsync/gui.py
+msgid "Done:"
+msgstr "تم:"
+
+#: btsync/gui.py
+msgid "Problems:"
+msgstr "مشاكل:"
+
+#: btsync/gui.py
+msgid "Export pairing keys"
+msgstr "تصدير مفاتيح الاقتران"
+
+#: btsync/gui.py
+msgid "bt-sync key backup"
+msgstr "نسخة احتياطية لمفاتيح bt-sync"
+
+#: btsync/gui.py
+msgid "Cannot write {path}: {error}"
+msgstr "تعذر الكتابة إلى {path}: {error}"
+
+#: btsync/gui.py
+msgid "Exported {n} pairing key to:"
+msgid_plural "Exported {n} pairing keys to:"
+msgstr[0] "تم تصدير {n} مفتاح اقتران إلى:"
+msgstr[1] "تم تصدير مفتاح اقتران واحد ({n}) إلى:"
+msgstr[2] "تم تصدير مفتاحي اقتران ({n}) إلى:"
+msgstr[3] "تم تصدير {n} مفاتيح اقتران إلى:"
+msgstr[4] "تم تصدير {n} مفتاح اقتران إلى:"
+msgstr[5] "تم تصدير {n} مفتاح اقتران إلى:"
+
+#: btsync/gui.py
+msgid "Import pairing keys"
+msgstr "استيراد مفاتيح الاقتران"
+
+#: btsync/gui.py
+msgid "This is not a valid bt-sync key backup file."
+msgstr "هذا ليس ملف نسخة احتياطية صالح لمفاتيح bt-sync."
+
+#: btsync/gui.py
+msgid "Skipped: these Bluetooth adapters are not on this computer: {list}"
+msgstr "تم التخطي: محولات Bluetooth هذه ليست موجودة على هذا الحاسوب: {list}"
+
+#: btsync/gui.py
+msgid "Nothing to import: the {n} key in the file is already present."
+msgid_plural "Nothing to import: the {n} keys in the file are already present."
+msgstr[0] "لا يوجد شيء للاستيراد: المفتاح {n} الموجود في الملف موجود مسبقاً."
+msgstr[1] "لا يوجد شيء للاستيراد: المفتاح {n} الموجود في الملف موجود مسبقاً."
+msgstr[2] "لا يوجد شيء للاستيراد: المفتاحان {n} الموجودان في الملف موجودان مسبقاً."
+msgstr[3] "لا يوجد شيء للاستيراد: المفاتيح {n} الموجودة في الملف موجودة مسبقاً."
+msgstr[4] "لا يوجد شيء للاستيراد: المفاتيح {n} الموجودة في الملف موجودة مسبقاً."
+msgstr[5] "لا يوجد شيء للاستيراد: المفاتيح {n} الموجودة في الملف موجودة مسبقاً."
+
+#: btsync/gui.py
+msgid "{n} new key will be imported:"
+msgid_plural "{n} new keys will be imported:"
+msgstr[0] "سيتم استيراد {n} مفتاح جديد:"
+msgstr[1] "سيتم استيراد مفتاح جديد واحد ({n}):"
+msgstr[2] "سيتم استيراد مفتاحي اقتران جديدين ({n}):"
+msgstr[3] "سيتم استيراد {n} مفاتيح جديدة:"
+msgstr[4] "سيتم استيراد {n} مفتاحاً جديداً:"
+msgstr[5] "سيتم استيراد {n} مفتاحاً جديداً:"
+
+#: btsync/gui.py
+msgid "{n} key is different from the one on this computer:"
+msgid_plural "{n} keys are different from the ones on this computer:"
+msgstr[0] "{n} مفتاح يختلف عن المفتاح الموجود على هذا الحاسوب:"
+msgstr[1] "مفتاح واحد ({n}) يختلف عن المفتاح الموجود على هذا الحاسوب:"
+msgstr[2] "مفتاحان ({n}) يختلفان عن المفاتيح الموجودة على هذا الحاسوب:"
+msgstr[3] "{n} مفاتيح تختلف عن المفاتيح الموجودة على هذا الحاسوب:"
+msgstr[4] "{n} مفتاحاً تختلف عن المفاتيح الموجودة على هذا الحاسوب:"
+msgstr[5] "{n} مفتاحاً تختلف عن المفاتيح الموجودة على هذا الحاسوب:"
+
+#: btsync/gui.py
+msgid "Import new keys only"
+msgstr "استيراد المفاتيح الجديدة فقط"
+
+#: btsync/gui.py
+msgid "Import and overwrite"
+msgstr "استيراد والكتابة فوق الموجود"
+
+#: btsync/gui.py
+msgid "System default ({language})"
+msgstr "اللغة الافتراضية للنظام ({language})"
+
+#: btsync/languages_qt.py
+msgid "Get new and corrected translations from GitHub"
+msgstr "احصل على ترجمات جديدة ومصححة من GitHub"
+
+#: btsync/languages_qt.py
+msgid "Look for them now"
+msgstr "البحث عنها الآن"
+
+#: btsync/languages_qt.py
+msgid "Add a language"
+msgstr "إضافة لغة"
+
+#: btsync/languages_qt.py
+msgid "New language:"
+msgstr "لغة جديدة:"
+
+#: btsync/languages_qt.py
+msgid "Translated by:"
+msgstr "ترجمة:"
+
+#: btsync/languages_qt.py
+msgid "Forget the key"
+msgstr "نسيان المفتاح"
+
+#: btsync/languages_qt.py
+msgid "Get one"
+msgstr "احصل على واحد"
+
+#: btsync/languages_qt.py
+msgid "Your key:"
+msgstr "مفتاحك:"
+
+#: btsync/languages_qt.py
+msgid "Translate and add"
+msgstr "ترجمة وإضافة"
+
+#: btsync/languages_qt.py
+msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
+msgstr "نصوص التطبيق تذهب إلى الخدمة التي تختارها، باستخدام مفتاحك: أي تكلفة تقع على عاتقك. لغة التطبيق تبقى على هذا الحاسوب."
+
+#: btsync/languages_qt.py
+msgid "Change the key…"
+msgstr "تغيير المفتاح…"
+
+#: btsync/languages_qt.py
+msgid "Enter the key…"
+msgstr "أدخل المفتاح…"
+
+#: btsync/languages_qt.py
+msgid "%1 (texts in English: %2)"
+msgstr "%1 (النصوص بالإنجليزية: %2)"
+
+#: btsync/languages_qt.py
+msgid "Complete"
+msgstr "إكمال"
+
+#: btsync/languages_qt.py
+msgid "Save to a file…"
+msgstr "الحفظ إلى ملف…"
+
+#: btsync/languages_qt.py
+msgid "Remove"
+msgstr "إزالة"
+
+#: btsync/languages_qt.py
+msgid "The key is not valid."
+msgstr "المفتاح غير صالح."
+
+#: btsync/languages_qt.py
+msgid "The service is overloaded: try again in a while."
+msgstr "الخدمة مشغولة جداً: حاول مرة أخرى لاحقاً."
+
+#: btsync/languages_qt.py
+msgid "The credit is over."
+msgstr "انتهى الرصيد."
+
+#: btsync/languages_qt.py
+msgid "The key is missing."
+msgstr "المفتاح مفقود."
+
+#: btsync/languages_qt.py
+msgid "The limit of this key is reached: try again later."
+msgstr "تم بلوغ الحد الأقصى لهذا المفتاح: حاول مرة أخرى لاحقاً."
+
+#: btsync/languages_qt.py
+msgid "It did not work: try again, or with another service."
+msgstr "لم ينجح الأمر: حاول مرة أخرى، أو استخدم خدمة أخرى."
+
+#: btsync/languages_qt.py
+msgid "No answer: check the connection."
+msgstr "لا توجد استجابة: تحقق من الاتصال."
+
+#: btsync/languages_qt.py
+msgid "Updated: %1"
+msgstr "المحدث: %1"
+
+#: btsync/languages_qt.py
+msgid "The translations are up to date."
+msgstr "الترجمات محدثة."
+
+#: btsync/languages_qt.py
+msgid "%1 added. Texts still in English: %2."
+msgstr "تمت إضافة %1. النصوص التي لا تزال بالإنجليزية: %2."
+
+#: btsync/languages_qt.py
+msgid "%1 is ready: choose it above."
+msgstr "%1 جاهز: اختره أعلاه."
+
+#: btsync/languages_qt.py
+msgid "API key of %1:"
+msgstr "مفتاح API الخاص بـ %1:"
+
+#: btsync/languages_qt.py
+msgid "Key saved in the keyring."
+msgstr "تم حفظ المفتاح في سلسلة المفاتيح."
+
+#: btsync/languages_qt.py
+msgid "There is no keyring: the key is in a file only you can read."
+msgstr "لا توجد سلسلة مفاتيح: تم حفظ المفتاح في ملف لا يمكن لأحد سواك قراءته."
+
+#: btsync/languages_qt.py
+msgid "Where should the language be saved?"
+msgstr "أين تريد حفظ اللغة؟"
+
+#: btsync/languages_qt.py
+msgid "Language"
+msgstr "اللغة"
+
+#: btsync/languages_qt.py
+msgid "Language saved."
+msgstr "تم حفظ اللغة."
+
+#: btsync/selfupdate.py
+msgid "bt-sync runs from a source tree: update it with git pull."
+msgstr "يقيع تشغيل bt-sync من شجرة المصدر: قم بتحديثه باستخدام الأمر git pull."
+
+#: btsync/selfupdate.py
+msgid "Update it with your AUR helper (for example: yay -Syu bt-sync)."
+msgstr "قم بتحديثه باستخدام مساعد AUR الخاص بك (على سبيل المثال: yay -Syu bt-sync)."
+
+#: btsync/selfupdate.py
+msgid "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
+msgstr "قم بتنزيل حزمة .rpm الجديدة من GitHub وثبتها باستخدام 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
+
+#: btsync/selfupdate.py
+msgid "Download the new version from GitHub and install it."
+msgstr "قم بتنزيل الإصدار الجديد من GitHub وثبته."
+
+#: btsync/selfupdate.py
+msgid "No version of bt-sync has been published on GitHub yet."
+msgstr "لم يتم نشر أي إصدار من bt-sync على GitHub حتى الآن."
+
+#: btsync/selfupdate.py
+msgid "GitHub answered with error {code}."
+msgstr "استجاب GitHub بالخطأ {code}."
+
+#: btsync/selfupdate.py
+msgid "Cannot reach GitHub: {error}"
+msgstr "تعذر الوصول إلى GitHub: {error}"
+
+#: btsync/selfupdate.py
+msgid "GitHub did not answer in time."
+msgstr "لم يستجب GitHub في الوقت المحدد."
+
+#: btsync/selfupdate.py
+msgid "Cannot run git: {error}"
+msgstr "تعذر تشغيل git: {error}"
+
+#: btsync/selfupdate.py
+msgid "The latest release has no package for this system."
+msgstr "الإصدار الأخير لا يحتوي على حزمة لهذا النظام."
+
+#: btsync/selfupdate.py
+msgid "{name} is not listed in SHA256SUMS: update cancelled."
+msgstr "{name} غير مدرج في SHA256SUMS: تم إلغاء التحديث."
+
+#: btsync/selfupdate.py
+msgid "The downloaded package has the wrong checksum: update cancelled."
+msgstr "الحزمة التي تم تنزيلها تحتوي على قيمة تحقق (checksum) خاطئة: تم إلغاء التحديث."
+
+#: btsync/selfupdate.py
+msgid "pkexec or sudo is needed to install the update."
+msgstr "مطلوب pkexec أو sudo لتثبيت التحديث."
+
+#: btsync/selfupdate.py
+msgid "Update cancelled: the administrator password was not entered."
+msgstr "تم إلغاء التحديث: لم يتم إدخال كلمة مرور المسؤول."
+
+#: btsync/selfupdate.py
+msgid "The update failed (code {code}):"
+msgstr "فشل التحديث (الرمز {code}):"
+
+#: btsync/selfupdate.py
+msgid "Download failed: {error}"
+msgstr "فشل التنزيل: {error}"
+
+#: btsync/selfupdate.py
+msgid "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand."
+msgstr "الإصدار الأخير لا يحتوي على ملف SHA256SUMS: قم بتنزيله من GitHub وثبته يدوياً."
+
+#: btsync/selfupdate.py
+msgid "bt-sync-update is missing in {path}."
+msgstr "bt-sync-update مفقود في {path}."
+
+#: btsync/selfupdate.py
+msgid "The update did not finish in 15 minutes."
+msgstr "لم ينته التحديث خلال 15 دقيقة."
+
+#: btsync/selfupdate.py
+msgid "To install it: bt-sync-gui --update"
+msgstr "لتثبيته: bt-sync-gui --update"
+
+#: btsync/selfupdate.py
+msgid "Install it now? The administrator password is needed. [y/N] "
+msgstr "التثبيت الآن؟ كلمة مرور المسؤول مطلوبة. [y/N] "
+
+#: btsync/selfupdate.py
+msgid "y"
+msgstr "y"
+
+#: btsync/selfupdate.py
+msgid "Updated to bt-sync {version}."
+msgstr "تم التحديث إلى الإصدار bt-sync {version}."

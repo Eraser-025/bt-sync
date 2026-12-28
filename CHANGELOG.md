@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0
+
+- **Portuguese (Portugal) and Arabic**: the app is now in eleven languages.
+- **New and corrected translations arrive by themselves** from GitHub, once a day,
+  without waiting for a new version. You can turn it off.
+- **Add a language** (⚙ → *More languages…*): it is translated by the AI service you
+  choose (Gemini, Groq, Mistral, DeepL and others) with your own key, which stays in
+  the keyring of your desktop. You can save the language to a file.
+- Installing from source no longer needs `gettext`.
+
 ## 1.4.0
 
 - **Align all…**: copies the newest key of every device to all the systems at

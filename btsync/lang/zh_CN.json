@@ -1,0 +1,816 @@
+{
+ "language": "zh_CN",
+ "revision": 2,
+ "texts": {
+  "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
+   "这通常表示 Windows 处于休眠状态或启用了快速启动：请在 Windows 的管理员命令提示符中运行 'powercfg /h off'，然后在启动 Linux 前使用“关机”（而不是“重启”）。"
+  ],
+  "unexpected error: {error}": [
+   "意外错误：{error}"
+  ],
+  "bt-sync: warning: {message}": [
+   "bt-sync：警告：{message}"
+  ],
+  "ignoring invalid {path}: {error}": [
+   "忽略无效的 {path}：{error}"
+  ],
+  "this command must be run as root (try: sudo bt-sync ...).": [
+   "此命令必须以 root 身份运行（试试：sudo bt-sync ...）。"
+  ],
+  "another bt-sync operation is still running; try again in a minute.": [
+   "另一个 bt-sync 操作仍在运行；请一分钟后重试。"
+  ],
+  "lsblk failed: {error}": [
+   "lsblk 失败：{error}"
+  ],
+  "{partition} could not be mounted: {error}": [
+   "无法挂载 {partition}：{error}"
+  ],
+  "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE).": [
+   "缺少 hivex 的 Python 绑定：请安装 'hivex'（Arch）或 'python3-hivex'（Debian、Ubuntu、Fedora、openSUSE）。"
+  ],
+  "cannot open the Windows registry {path}: {error}": [
+   "无法打开 Windows 注册表 {path}：{error}"
+  ],
+  "unexpected Windows registry layout (SYSTEM\\Select\\Current is missing).": [
+   "Windows 注册表结构异常（缺少 SYSTEM\\Select\\Current）。"
+  ],
+  "Windows registry key not found: {key}. Has Bluetooth ever been used on this Windows install?": [
+   "未找到 Windows 注册表项：{key}。这个 Windows 系统中使用过蓝牙吗？"
+  ],
+  "no Bluetooth pairing keys in the Windows registry (pair at least one device in Windows first).": [
+   "Windows 注册表中没有蓝牙配对密钥（请先在 Windows 中配对至少一个设备）。"
+  ],
+  "Bluetooth adapter {adapter} is not in the Windows registry.": [
+   "蓝牙适配器 {adapter} 不在 Windows 注册表中。"
+  ],
+  "writing the Windows registry failed: {error}": [
+   "写入 Windows 注册表失败：{error}"
+  ],
+  "skipping unreadable {path}: {error}": [
+   "跳过无法读取的 {path}：{error}"
+  ],
+  "{path} is a link: nothing was written there.": [
+   "{path} 是一个链接：没有写入任何内容。"
+  ],
+  "could not stop bluetooth.service: {error}": [
+   "无法停止 bluetooth.service：{error}"
+  ],
+  "could not restart bluetooth.service, run 'sudo systemctl start bluetooth': {error}": [
+   "无法重新启动 bluetooth.service，请运行 'sudo systemctl start bluetooth'：{error}"
+  ],
+  "{system} is on a partition mounted read-only ({path}).": [
+   "{system} 所在的分区以只读方式挂载（{path}）。"
+  ],
+  "the Bluetooth folder of {system} was not found.": [
+   "未找到 {system} 的蓝牙文件夹。"
+  ],
+  "Windows is mounted read-only.": [
+   "Windows 以只读方式挂载。"
+  ],
+  "Windows is mounted read-only (it is already mounted at {path}).": [
+   "Windows 以只读方式挂载（已挂载在 {path}）。"
+  ],
+  "its /var folder is on another partition, which bt-sync does not support.": [
+   "它的 /var 文件夹位于另一个分区，bt-sync 不支持这种情况。"
+  ],
+  "Bluetooth was never used on it.": [
+   "该系统从未使用过蓝牙。"
+  ],
+  "{system} is hibernated: writing to its disk now could damage it. Start it and shut it down normally first.": [
+   "{system} 处于休眠状态：现在写入其磁盘可能会造成损坏。请先启动该系统并正常关机。"
+  ],
+  "the system chosen was not found: refresh and try again.": [
+   "未找到所选系统：请刷新后重试。"
+  ],
+  "Could not read {system}:": [
+   "无法读取 {system}："
+  ],
+  "more than one system is called {name}: use the id printed by 'bt-sync systems'.": [
+   "有多个系统名为 {name}：请使用 'bt-sync systems' 显示的标识符。"
+  ],
+  "no system called {name}: 'bt-sync systems' lists them.": [
+   "没有名为 {name} 的系统：可用 'bt-sync systems' 列出所有系统。"
+  ],
+  "A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn off BitLocker (or device encryption) on the Windows system drive.": [
+   "检测到 BitLocker 加密的分区：bt-sync 无法读取。请在 Windows 系统盘上关闭 BitLocker（或设备加密）。"
+  ],
+  "An encrypted disk is locked: a system installed on it is not listed. Unlock it and refresh.": [
+   "有一个加密磁盘处于锁定状态：安装在其中的系统不会列出。请解锁后刷新。"
+  ],
+  "No other system was found on this computer.": [
+   "在这台计算机上未找到其他系统。"
+  ],
+  "bt-sync: scan failed: {error}": [
+   "bt-sync：扫描失败：{error}"
+  ],
+  "{device}: nothing to copy in that direction (already in sync?).": [
+   "{device}：该方向没有需要复制的内容（已经同步了？）。"
+  ],
+  "copied to {system}: {device} ({kind})": [
+   "已复制到 {system}：{device}（{kind}）"
+  ],
+  "{device}: not paired on {system}.": [
+   "{device}：未在 {system} 上配对。"
+  ],
+  "removed from {system}: {device}": [
+   "已从 {system} 删除：{device}"
+  ],
+  "this backup is no longer there: refresh and try again.": [
+   "此备份已不存在：请刷新后重试。"
+  ],
+  "the backup cannot be read: {error}": [
+   "无法读取备份：{error}"
+  ],
+  "restored on {system}: {device}": [
+   "已在 {system} 上还原：{device}"
+  ],
+  "invalid request from the GUI.": [
+   "来自图形界面的请求无效。"
+  ],
+  "could not enable the background scan: {error}": [
+   "无法启用后台扫描：{error}"
+  ],
+  "Background scan enabled.": [
+   "后台扫描已启用。"
+  ],
+  "bt-sync: another operation is running, scan skipped.": [
+   "bt-sync：另一个操作正在运行，已跳过扫描。"
+  ],
+  "Scan completed with errors.": [
+   "扫描完成，但有错误。"
+  ],
+  "Scan completed.": [
+   "扫描完成。"
+  ],
+  "invalid Bluetooth address: {mac}": [
+   "无效的蓝牙地址：{mac}"
+  ],
+  "Delete the pairing of {devices} from {system}? [y/N] ": [
+   "要从 {system} 删除 {devices} 的配对吗？[y/N] "
+  ],
+  "Nothing was deleted.": [
+   "未删除任何内容。"
+  ],
+  "the output contains secret pairing keys: keep it private.": [
+   "输出包含机密的配对密钥：请妥善保管。"
+  ],
+  "this is not a valid bt-sync key backup file.": [
+   "这不是有效的 bt-sync 密钥备份文件。"
+  ],
+  "imported into {system}: {device} ({kind})": [
+   "已导入到 {system}：{device}（{kind}）"
+  ],
+  "Adapters not present on this computer (skipped): {list}": [
+   "本机上不存在的适配器（已跳过）：{list}"
+  ],
+  "Already present: {n}": [
+   "已存在：{n}"
+  ],
+  "Different from this computer": [
+   "与本机不同"
+  ],
+  "New": [
+   "新增"
+  ],
+  "Dry run: nothing was changed.": [
+   "试运行：未做任何更改。"
+  ],
+  "Keys that differ were kept; use --overwrite to replace them.": [
+   "不同的密钥已保留；使用 --overwrite 可替换它们。"
+  ],
+  "error: {message}": [
+   "错误：{message}"
+  ],
+  "backup saved to {path}": [
+   "备份已保存到 {path}"
+  ],
+  "DIFFERENT keys on the two systems": [
+   "两个系统上的密钥不同"
+  ],
+  "on {system}, missing on {other}": [
+   "{system} 上有，{other} 上没有"
+  ],
+  "the {system} key is newer": [
+   "{system} 上的密钥更新"
+  ],
+  "choose two different systems.": [
+   "请选择两个不同的系统。"
+  ],
+  "running": [
+   "正在运行"
+  ],
+  "Everything is in sync.": [
+   "全部已同步。"
+  ],
+  "copy to {system}": [
+   "复制到 {system}"
+  ],
+  "ignore from now on": [
+   "以后忽略"
+  ],
+  "skip": [
+   "跳过"
+  ],
+  "{device}: cannot tell which key is newer, use 'bt-sync apply'": [
+   "{device}：无法判断哪个密钥较新，请使用 'bt-sync apply'"
+  ],
+  "{device}: from {system} to {targets}": [
+   "{device}：从 {system} 到 {targets}"
+  ],
+  "Copy these keys? [y/N] ": [
+   "复制这些密钥？[y/N] "
+  ],
+  "Nothing was changed.": [
+   "未做任何更改。"
+  ],
+  "Nothing to restore: the keys are already as in the backup.": [
+   "无需还原：密钥已与备份一致。"
+  ],
+  "previous key": [
+   "之前的密钥"
+  ],
+  "put back": [
+   "恢复"
+  ],
+  "remove": [
+   "移除"
+  ],
+  "Restore? [y/N] ": [
+   "还原？[y/N] "
+  ],
+  "bt-sync: error: {message}": [
+   "bt-sync：错误：{message}"
+  ],
+  "Aborted, nothing was changed.": [
+   "已中止，未做任何更改。"
+  ],
+  "Unexpected error": [
+   "意外错误"
+  ],
+  "Something went wrong, but the program keeps running.": [
+   "出现了问题，但程序会继续运行。"
+  ],
+  "Settings": [
+   "设置"
+  ],
+  "General": [
+   "常规"
+  ],
+  "More languages…": [
+   "更多语言…"
+  ],
+  "Language:": [
+   "语言："
+  ],
+  "Start in tray at login": [
+   "登录时在托盘中启动"
+  ],
+  "No system tray available on this desktop": [
+   "此桌面没有系统托盘"
+  ],
+  "Show desktop notifications": [
+   "显示桌面通知"
+  ],
+  "Closing the window keeps the app in the tray": [
+   "关闭窗口后应用保留在托盘中"
+  ],
+  "Updates": [
+   "更新"
+  ],
+  "Check for updates when the app starts": [
+   "应用启动时检查更新"
+  ],
+  "Installed version: {version}": [
+   "已安装版本：{version}"
+  ],
+  "Check for updates": [
+   "检查更新"
+  ],
+  "Pairing keys backup": [
+   "配对密钥备份"
+  ],
+  "Save the pairing keys of this Linux system to a file and restore them later, for example after reinstalling Linux or on another Linux system installed on this computer.": [
+   "将此 Linux 系统的配对密钥保存到文件中，以后再恢复，例如重装 Linux 之后，或在本机安装的另一个 Linux 系统上。"
+  ],
+  "Export keys…": [
+   "导出密钥…"
+  ],
+  "Import keys…": [
+   "导入密钥…"
+  ],
+  "The file contains secret keys: keep it private.": [
+   "该文件包含机密密钥：请妥善保管。"
+  ],
+  "Align all the systems": [
+   "统一所有系统"
+  ],
+  "The key of each device is copied from one system to all the others. The right one is that of the system where you paired the device last.": [
+   "每个设备的密钥会从一个系统复制到所有其他系统。正确的密钥来自您最后一次配对该设备的系统。"
+  ],
+  "Copy from": [
+   "复制来源"
+  ],
+  "Device": [
+   "设备"
+  ],
+  "To": [
+   "目标"
+  ],
+  "different keys": [
+   "密钥不同"
+  ],
+  "Choose…": [
+   "请选择…"
+  ],
+  "For the devices without a tick the dates do not tell for certain which key is newer: choose the system where you paired them last, then tick them.": [
+   "对于未勾选的设备，日期无法确定哪个密钥较新：请选择您最后一次配对它们的系统，然后勾选。"
+  ],
+  "Copy the ticked ones": [
+   "复制已勾选的设备"
+  ],
+  "Undo a change": [
+   "撤销更改"
+  ],
+  "bt-sync saves the keys of a system before changing them. Choose the change to undo: you will see what is put back before anything is written.": [
+   "bt-sync 在更改系统密钥之前会先保存它们。请选择要撤销的更改：写入任何内容之前，您会看到将恢复的内容。"
+  ],
+  "Copy to {systems}": [
+   "复制到 {systems}"
+  ],
+  "Deletion from {systems}": [
+   "从 {systems} 删除"
+  ],
+  "Import into {systems}": [
+   "导入到 {systems}"
+  ],
+  "Undo on {systems}": [
+   "在 {systems} 上撤销"
+  ],
+  "Change to {systems}": [
+   "对 {systems} 的更改"
+  ],
+  "Continue…": [
+   "继续…"
+  ],
+  "Only the ticked devices change. The current keys are saved first, so this can be undone too.": [
+   "只会更改已勾选的设备。当前密钥会先保存，因此此操作也可以撤销。"
+  ],
+  "the pairing is put back": [
+   "恢复配对"
+  ],
+  "goes back to the previous key": [
+   "恢复为之前的密钥"
+  ],
+  "the pairing is removed: it was not there before": [
+   "移除配对：之前并不存在"
+  ],
+  "Put back": [
+   "恢复"
+  ],
+  "Bluetooth devices": [
+   "蓝牙设备"
+  ],
+  "Refresh": [
+   "刷新"
+  ],
+  "Rescan all the systems now": [
+   "立即重新扫描所有系统"
+  ],
+  "Align all…": [
+   "全部统一…"
+  ],
+  "Copy the newest key of every device to all the systems. The list is shown first": [
+   "将每个设备的最新密钥复制到所有系统。会先显示列表"
+  ],
+  "Undo…": [
+   "撤销…"
+  ],
+  "Put back the keys as they were before a change": [
+   "将密钥恢复到更改之前的状态"
+  ],
+  "Enable now": [
+   "立即启用"
+  ],
+  "✔ in sync     → only on one system     ⚠ different keys (★ = newer key)": [
+   "✔ 已同步     → 仅在一个系统上     ⚠ 密钥不同（★ = 较新的密钥）"
+  ],
+  "Archive: never sync these and don't notify me": [
+   "归档：不同步这些设备，也不通知我"
+  ],
+  "Archive selected ↓": [
+   "归档所选 ↓"
+  ],
+  "↑ Restore selected": [
+   "↑ 恢复所选"
+  ],
+  "Enjoying bt-sync? Buy me a 1UP!": [
+   "喜欢 bt-sync 吗？请我吃个 1UP 蘑菇吧！"
+  ],
+  "Support me ☕": [
+   "支持我 ☕"
+  ],
+  "The system shown in this column": [
+   "此列显示的系统"
+  ],
+  "Delete…": [
+   "删除…"
+  ],
+  "Copy the selected devices from {source} to {target}": [
+   "将所选设备从 {source} 复制到 {target}"
+  ],
+  "to {system}": [
+   "到 {system}"
+  ],
+  "Delete the pairing of the selected devices from {system}": [
+   "从 {system} 删除所选设备的配对"
+  ],
+  "Open Bluetooth Sync": [
+   "打开 Bluetooth Sync"
+  ],
+  "Refresh now": [
+   "立即刷新"
+  ],
+  "Settings…": [
+   "设置…"
+  ],
+  "Check for updates…": [
+   "检查更新…"
+  ],
+  "Quit": [
+   "退出"
+  ],
+  "The background scan is not enabled, so the device lists are not updated.": [
+   "后台扫描未启用，因此设备列表不会更新。"
+  ],
+  "Cannot change the login autostart:": [
+   "无法更改登录时自动启动："
+  ],
+  "Checking GitHub for updates…": [
+   "正在 GitHub 上检查更新…"
+  ],
+  "Cannot check for updates:": [
+   "无法检查更新："
+  ],
+  "bt-sync is up to date (version {version}).": [
+   "bt-sync 已是最新版本（版本 {version}）。"
+  ],
+  "Update available": [
+   "有可用更新"
+  ],
+  "bt-sync {latest} is available (installed: {installed}).": [
+   "bt-sync {latest} 已发布（已安装：{installed}）。"
+  ],
+  "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
+   "现在更新吗？系统会要求输入管理员密码，然后 bt-sync 将重新启动。"
+  ],
+  "Update": [
+   "更新"
+  ],
+  "Open GitHub": [
+   "打开 GitHub"
+  ],
+  "Downloading and installing the update…": [
+   "正在下载并安装更新…"
+  ],
+  "The update was not installed:": [
+   "更新未安装："
+  ],
+  "Updated to bt-sync {version}: restarting…": [
+   "已更新到 bt-sync {version}：正在重新启动…"
+  ],
+  "Could not open the browser: {url}": [
+   "无法打开浏览器：{url}"
+  ],
+  "No scan available yet": [
+   "尚无扫描结果"
+  ],
+  "The background scan has not run yet. If this persists, make sure it is enabled:": [
+   "后台扫描尚未运行。如果一直如此，请确认已启用："
+  ],
+  "{n} device to sync": [
+   "{n} 个设备待同步"
+  ],
+  "everything in sync": [
+   "全部已同步"
+  ],
+  "To sync: {devices}": [
+   "待同步：{devices}"
+  ],
+  "newer key": [
+   "较新的密钥"
+  ],
+  "older key": [
+   "较旧的密钥"
+  ],
+  "{kind} key changed on {system}: {time}, on {other}: {other_time}": [
+   "{kind} 密钥更改时间：{system}：{time}，{other}：{other_time}"
+  ],
+  "The date is only a hint: Linux also updates it without a new pairing.": [
+   "日期仅供参考：即使没有重新配对，Linux 也会更新它。"
+  ],
+  "Cannot tell which key is newer: copy from the system where you paired the device last.": [
+   "无法判断哪个密钥更新：请从最后一次配对该设备的系统复制。"
+  ],
+  "only here": [
+   "仅在此处"
+  ],
+  "partially synced": [
+   "部分同步"
+  ],
+  "in sync": [
+   "已同步"
+  ],
+  "{system} and {other} use different Bluetooth adapters (different adapter addresses): nothing can be synced.": [
+   "{system} 和 {other} 使用不同的蓝牙适配器（适配器地址不同）：无法同步任何内容。"
+  ],
+  "Last scan: {time}": [
+   "上次扫描：{time}"
+  ],
+  "{devices}: the key on {system} is newer. You probably want to copy in the other direction.": [
+   "{devices}：{system} 上的密钥更新。你可能需要反方向复制。"
+  ],
+  "The selected key is the newer one: copying it is probably right.": [
+   "所选密钥是较新的：复制它可能是正确的。"
+  ],
+  "Cannot start a scan": [
+   "无法开始扫描"
+  ],
+  "Cannot request a scan ({error}). Try:": [
+   "无法请求扫描（{error}）。试试："
+  ],
+  "Scanning…": [
+   "正在扫描…"
+  ],
+  "The scan did not answer": [
+   "扫描没有响应"
+  ],
+  "The scan service did not answer. Make sure it is enabled:": [
+   "扫描服务没有响应。请确认已启用："
+  ],
+  "Could not start pkexec. Is polkit installed and is a polkit authentication agent running?": [
+   "无法启动 pkexec。是否已安装 polkit 并运行了 polkit 认证代理？"
+  ],
+  "Authentication cancelled or not authorized": [
+   "认证已取消或未获授权"
+  ],
+  "Unexpected answer from {helper} (exit code {code}).": [
+   "{helper} 返回了意外结果（退出码 {code}）。"
+  ],
+  "Working…": [
+   "处理中…"
+  ],
+  "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
+   "{devices} 的密钥在两个系统上不同。\n{system} 上的密钥将被覆盖。"
+  ],
+  "Careful: for {devices} the key you are about to overwrite is the newer one.": [
+   "注意：对于 {devices}，你将要覆盖的是较新的密钥。"
+  ],
+  "Overwrite the keys?": [
+   "覆盖密钥？"
+  ],
+  "Continue?": [
+   "继续吗？"
+  ],
+  "Left out: {system}.": [
+   "已排除：{system}。"
+  ],
+  "The devices in the archive are left out.": [
+   "归档中的设备已排除。"
+  ],
+  "Nothing to undo: the keys are already as they were before this change.": [
+   "无需撤销：密钥已与此更改之前一致。"
+  ],
+  "The pairing keys of {devices} will be deleted from {system}. The device will have to be paired again there, or you can copy the key from the other system.": [
+   "{devices} 的配对密钥将从 {system} 删除。之后需要在那里重新配对该设备，或者从另一个系统复制密钥。"
+  ],
+  "Windows may still list the device in its Bluetooth settings: remove it there too if needed. A backup of the Windows registry is made first.": [
+   "Windows 的蓝牙设置中可能仍会显示该设备：如有需要，也请在那里将其删除。操作前会先备份 Windows 注册表。"
+  ],
+  "Bluetooth will restart for a moment.": [
+   "蓝牙将短暂重启。"
+  ],
+  "A backup of its keys is made first.": [
+   "会先备份其密钥。"
+  ],
+  "Delete the pairing?": [
+   "删除配对？"
+  ],
+  "Delete": [
+   "删除"
+  ],
+  "Done:": [
+   "已完成："
+  ],
+  "Problems:": [
+   "问题："
+  ],
+  "Export pairing keys": [
+   "导出配对密钥"
+  ],
+  "bt-sync key backup": [
+   "bt-sync 密钥备份"
+  ],
+  "Cannot write {path}: {error}": [
+   "无法写入 {path}：{error}"
+  ],
+  "Exported {n} pairing key to:": [
+   "已将 {n} 个配对密钥导出到："
+  ],
+  "Import pairing keys": [
+   "导入配对密钥"
+  ],
+  "This is not a valid bt-sync key backup file.": [
+   "这不是有效的 bt-sync 密钥备份文件。"
+  ],
+  "Skipped: these Bluetooth adapters are not on this computer: {list}": [
+   "已跳过：本机上没有这些蓝牙适配器：{list}"
+  ],
+  "Nothing to import: the {n} key in the file is already present.": [
+   "没有需要导入的内容：文件中的 {n} 个密钥都已存在。"
+  ],
+  "{n} new key will be imported:": [
+   "将导入 {n} 个新密钥："
+  ],
+  "{n} key is different from the one on this computer:": [
+   "{n} 个密钥与本机上的不同："
+  ],
+  "Import new keys only": [
+   "仅导入新密钥"
+  ],
+  "Import and overwrite": [
+   "导入并覆盖"
+  ],
+  "System default ({language})": [
+   "系统默认（{language}）"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "从 GitHub 获取最新及更正的翻译"
+  ],
+  "Look for them now": [
+   "立即检查"
+  ],
+  "Add a language": [
+   "添加语言"
+  ],
+  "New language:": [
+   "新语言："
+  ],
+  "Translated by:": [
+   "翻译者："
+  ],
+  "Forget the key": [
+   "清除密钥"
+  ],
+  "Get one": [
+   "获取密钥"
+  ],
+  "Your key:": [
+   "您的密钥："
+  ],
+  "Translate and add": [
+   "翻译并添加"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
+  ],
+  "Change the key…": [
+   "更改密钥…"
+  ],
+  "Enter the key…": [
+   "输入密钥…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1（英文文本：%2）"
+  ],
+  "Complete": [
+   "补全"
+  ],
+  "Save to a file…": [
+   "保存到文件…"
+  ],
+  "Remove": [
+   "移除"
+  ],
+  "The key is not valid.": [
+   "密钥无效。"
+  ],
+  "The service is overloaded: try again in a while.": [
+   "服务负载过高：请稍后重试。"
+  ],
+  "The credit is over.": [
+   "额度已用完。"
+  ],
+  "The key is missing.": [
+   "缺少密钥。"
+  ],
+  "The limit of this key is reached: try again later.": [
+   "此密钥已达到使用限制：请稍后重试。"
+  ],
+  "It did not work: try again, or with another service.": [
+   "操作失败：请重试，或更换其他服务。"
+  ],
+  "No answer: check the connection.": [
+   "无响应：请检查网络连接。"
+  ],
+  "Updated: %1": [
+   "已更新：%1"
+  ],
+  "The translations are up to date.": [
+   "翻译已是最新。"
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "已添加 %1。仍为英文的文本：%2。"
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 已就绪：请在上方选择。"
+  ],
+  "API key of %1:": [
+   "%1 的 API 密钥："
+  ],
+  "Key saved in the keyring.": [
+   "密钥已保存在密钥环中。"
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "未找到密钥环：密钥已保存在仅您可读的文件中。"
+  ],
+  "Where should the language be saved?": [
+   "语言文件应保存到哪里？"
+  ],
+  "Language": [
+   "语言"
+  ],
+  "Language saved.": [
+   "语言已保存。"
+  ],
+  "bt-sync runs from a source tree: update it with git pull.": [
+   "bt-sync 从源代码目录运行：请用 git pull 更新。"
+  ],
+  "Update it with your AUR helper (for example: yay -Syu bt-sync).": [
+   "请用你的 AUR 助手更新（例如：yay -Syu bt-sync）。"
+  ],
+  "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'.": [
+   "从 GitHub 下载新的 .rpm，然后用 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm' 安装。"
+  ],
+  "Download the new version from GitHub and install it.": [
+   "从 GitHub 下载新版本并安装。"
+  ],
+  "No version of bt-sync has been published on GitHub yet.": [
+   "GitHub 上尚未发布任何 bt-sync 版本。"
+  ],
+  "GitHub answered with error {code}.": [
+   "GitHub 返回错误 {code}。"
+  ],
+  "Cannot reach GitHub: {error}": [
+   "无法连接 GitHub：{error}"
+  ],
+  "GitHub did not answer in time.": [
+   "GitHub 未及时响应。"
+  ],
+  "Cannot run git: {error}": [
+   "无法运行 git：{error}"
+  ],
+  "The latest release has no package for this system.": [
+   "最新发布版本中没有适用于此系统的软件包。"
+  ],
+  "{name} is not listed in SHA256SUMS: update cancelled.": [
+   "{name} 不在 SHA256SUMS 中：已取消更新。"
+  ],
+  "The downloaded package has the wrong checksum: update cancelled.": [
+   "下载的软件包校验和不正确：已取消更新。"
+  ],
+  "pkexec or sudo is needed to install the update.": [
+   "安装更新需要 pkexec 或 sudo。"
+  ],
+  "Update cancelled: the administrator password was not entered.": [
+   "已取消更新：未输入管理员密码。"
+  ],
+  "The update failed (code {code}):": [
+   "更新失败（代码 {code}）："
+  ],
+  "Download failed: {error}": [
+   "下载失败：{error}"
+  ],
+  "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand.": [
+   "最新发布版本中没有 SHA256SUMS 文件：请从 GitHub 下载并手动安装。"
+  ],
+  "bt-sync-update is missing in {path}.": [
+   "{path} 中缺少 bt-sync-update。"
+  ],
+  "The update did not finish in 15 minutes.": [
+   "更新未在 15 分钟内完成。"
+  ],
+  "To install it: bt-sync-gui --update": [
+   "安装方法：bt-sync-gui --update"
+  ],
+  "Install it now? The administrator password is needed. [y/N] ": [
+   "现在安装吗？需要管理员密码。[y/N] "
+  ],
+  "y": [
+   "y"
+  ],
+  "Updated to bt-sync {version}.": [
+   "已更新到 bt-sync {version}。"
+  ]
+ }
+}

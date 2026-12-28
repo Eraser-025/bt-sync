@@ -5,7 +5,7 @@
 # Kinoite...) and openSUSE. One package, built on Fedora, serves them all: where
 # the names of the dependencies differ, both are accepted.
 Name:           bt-sync
-Version:        1.4.0
+Version:        1.5.0
 Release:        1%{?dist}
 Summary:        Sync Bluetooth pairing keys between Linux and Windows or other Linux
 License:        GPL-3.0-or-later
@@ -14,7 +14,6 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  make
-BuildRequires:  gettext
 BuildRequires:  desktop-file-utils
 BuildRequires:  systemd-rpm-macros
 
@@ -55,7 +54,6 @@ the pairing keys.
 %make_install PREFIX=%{_prefix}
 # README is shipped with %%doc below
 rm -rf %{buildroot}%{_docdir}/%{name}
-%find_lang %{name}
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
@@ -70,7 +68,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %postun
 %systemd_postun bt-sync-scan.service
 
-%files -f %{name}.lang
+%files
 %license LICENSE
 %doc README.md
 %{_bindir}/bt-sync
@@ -86,6 +84,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/polkit-1/actions/io.github.eraser025.btsync.policy
 
 %changelog
+* Mon Dec 28 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.5.0-1
+- Portuguese and Arabic; new translations from GitHub; add your own language
+
 * Sun Dec 27 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.4.0-1
 - Align all the systems at once; undo a copy, a deletion or an import
 

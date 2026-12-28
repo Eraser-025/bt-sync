@@ -2,16 +2,20 @@
 # Copyright (C) 2026 Eraser-025
 """Unit tests for the parts of bt-sync that do not need root, a Windows
 partition or Bluetooth hardware.  Run with:  python3 -m unittest -v"""
+import ast
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from btsync import backend as m  # noqa: E402
 from btsync import i18n  # noqa: E402
@@ -357,18 +361,31 @@ class TestI18n(unittest.TestCase):
         i18n.set_language("en")
 
     def test_locale_matching(self):
-        self.assertEqual(i18n._match("it_IT.UTF-8"), "it")
-        self.assertEqual(i18n._match("pt_PT.UTF-8"), "pt_BR")
-        self.assertEqual(i18n._match("zh_CN.UTF-8"), "zh_CN")
-        self.assertIsNone(i18n._match("zh_TW.UTF-8"))
-        self.assertIsNone(i18n._match("xx_YY"))
+        for name, code in (("it_IT.UTF-8", "it"), ("pt_PT.UTF-8", "pt"), ("pt_BR.UTF-8", "pt_BR"),
+                           ("zh_CN.UTF-8", "zh_CN"), ("zh_TW.UTF-8", "en"), ("xx_YY", "en")):
+            with mock.patch.dict(os.environ, {"LANGUAGE": name, "LC_ALL": "", "LC_MESSAGES": "", "LANG": ""}):
+                self.assertEqual(i18n.system_language(), code, name)
+
+    def test_every_text_is_in_the_catalog(self):
+        """A new text needs the tool of the languages: otherwise nobody can translate it."""
+        known = {x[k] for x in i18n.texts.app.entries for k in ("text", "plural") if k in x}
+        for path in (ROOT / "btsync").glob("*.py"):
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                if isinstance(node, ast.Call) and getattr(node.func, "id", "") in ("_", "N_", "ngettext"):
+                    for arg in node.args[:2 if node.func.id == "ngettext" else 1]:
+                        if isinstance(arg, ast.Constant):
+                            self.assertIn(arg.value, known, path.name)
+
+    def test_every_language_is_sound(self):
+        app = i18n.texts.app
+        for code in app.codes("inside"):
+            self.assertEqual(len(app.read("inside", code)[1]), len(app.entries), code)
 
     def test_structured_errors_render(self):
         e = m.BtSyncError(m.N_("lsblk failed: {error}"), error="boom")
         self.assertEqual(str(e), "lsblk failed: boom")
         self.assertEqual(e.to_json(), [{"id": "lsblk failed: {error}", "args": {"error": "boom"}}])
 
-    @unittest.skipUnless(i18n.locale_dir(), "translations not compiled (run make)")
     def test_translation_is_used(self):
         i18n.set_language("it")
         self.assertEqual(i18n._("Settings"), "Impostazioni")

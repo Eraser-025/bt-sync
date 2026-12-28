@@ -1,0 +1,826 @@
+{
+ "language": "ru",
+ "revision": 2,
+ "texts": {
+  "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
+   "Обычно это значит, что Windows была переведена в гибернацию или включён быстрый запуск: в Windows выполните 'powercfg /h off' в командной строке от имени администратора и используйте «Завершение работы» (а не «Перезагрузку») перед загрузкой Linux."
+  ],
+  "unexpected error: {error}": [
+   "непредвиденная ошибка: {error}"
+  ],
+  "bt-sync: warning: {message}": [
+   "bt-sync: предупреждение: {message}"
+  ],
+  "ignoring invalid {path}: {error}": [
+   "некорректный файл {path} пропущен: {error}"
+  ],
+  "this command must be run as root (try: sudo bt-sync ...).": [
+   "эту команду нужно запускать от root (попробуйте: sudo bt-sync ...)."
+  ],
+  "another bt-sync operation is still running; try again in a minute.": [
+   "другая операция bt-sync ещё выполняется; повторите попытку через минуту."
+  ],
+  "lsblk failed: {error}": [
+   "ошибка lsblk: {error}"
+  ],
+  "{partition} could not be mounted: {error}": [
+   "Не удалось смонтировать {partition}: {error}"
+  ],
+  "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE).": [
+   "отсутствуют привязки Python для hivex: установите 'hivex' (Arch) или 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE)."
+  ],
+  "cannot open the Windows registry {path}: {error}": [
+   "не удаётся открыть реестр Windows {path}: {error}"
+  ],
+  "unexpected Windows registry layout (SYSTEM\\Select\\Current is missing).": [
+   "неожиданная структура реестра Windows (отсутствует SYSTEM\\Select\\Current)."
+  ],
+  "Windows registry key not found: {key}. Has Bluetooth ever been used on this Windows install?": [
+   "Раздел реестра Windows не найден: {key}. Использовался ли Bluetooth в этой установке Windows?"
+  ],
+  "no Bluetooth pairing keys in the Windows registry (pair at least one device in Windows first).": [
+   "в реестре Windows нет ключей сопряжения Bluetooth (сначала выполните сопряжение хотя бы одного устройства в Windows)."
+  ],
+  "Bluetooth adapter {adapter} is not in the Windows registry.": [
+   "Адаптера Bluetooth {adapter} нет в реестре Windows."
+  ],
+  "writing the Windows registry failed: {error}": [
+   "не удалось записать реестр Windows: {error}"
+  ],
+  "skipping unreadable {path}: {error}": [
+   "пропуск нечитаемого файла {path}: {error}"
+  ],
+  "{path} is a link: nothing was written there.": [
+   "{path} — это ссылка: туда ничего не записано."
+  ],
+  "could not stop bluetooth.service: {error}": [
+   "не удалось остановить bluetooth.service: {error}"
+  ],
+  "could not restart bluetooth.service, run 'sudo systemctl start bluetooth': {error}": [
+   "не удалось перезапустить bluetooth.service, выполните 'sudo systemctl start bluetooth': {error}"
+  ],
+  "{system} is on a partition mounted read-only ({path}).": [
+   "{system} находится на разделе, смонтированном только для чтения ({path})."
+  ],
+  "the Bluetooth folder of {system} was not found.": [
+   "папка Bluetooth системы {system} не найдена."
+  ],
+  "Windows is mounted read-only.": [
+   "Windows смонтирована только для чтения."
+  ],
+  "Windows is mounted read-only (it is already mounted at {path}).": [
+   "Windows смонтирована только для чтения (она уже смонтирована в {path})."
+  ],
+  "its /var folder is on another partition, which bt-sync does not support.": [
+   "его папка /var находится на другом разделе, bt-sync это не поддерживает."
+  ],
+  "Bluetooth was never used on it.": [
+   "Bluetooth там никогда не использовался."
+  ],
+  "{system} is hibernated: writing to its disk now could damage it. Start it and shut it down normally first.": [
+   "{system} находится в режиме гибернации: запись на его диск сейчас может его повредить. Сначала запустите систему и выключите её обычным образом."
+  ],
+  "the system chosen was not found: refresh and try again.": [
+   "выбранная система не найдена: обновите список и попробуйте снова."
+  ],
+  "Could not read {system}:": [
+   "Не удалось прочитать {system}:"
+  ],
+  "more than one system is called {name}: use the id printed by 'bt-sync systems'.": [
+   "несколько систем называются {name}: используйте идентификатор из 'bt-sync systems'."
+  ],
+  "no system called {name}: 'bt-sync systems' lists them.": [
+   "нет системы с именем {name}: список выводит 'bt-sync systems'."
+  ],
+  "A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn off BitLocker (or device encryption) on the Windows system drive.": [
+   "Обнаружен раздел, зашифрованный BitLocker: bt-sync не может его прочитать. Отключите BitLocker (или шифрование устройства) на системном диске Windows."
+  ],
+  "An encrypted disk is locked: a system installed on it is not listed. Unlock it and refresh.": [
+   "Зашифрованный диск заблокирован: установленная на нём система не показана. Разблокируйте его и обновите список."
+  ],
+  "No other system was found on this computer.": [
+   "На этом компьютере не найдено других систем."
+  ],
+  "bt-sync: scan failed: {error}": [
+   "bt-sync: сканирование не удалось: {error}"
+  ],
+  "{device}: nothing to copy in that direction (already in sync?).": [
+   "{device}: в этом направлении нечего копировать (уже синхронизировано?)."
+  ],
+  "copied to {system}: {device} ({kind})": [
+   "скопировано в {system}: {device} ({kind})"
+  ],
+  "{device}: not paired on {system}.": [
+   "{device}: не сопряжено в {system}."
+  ],
+  "removed from {system}: {device}": [
+   "удалено из {system}: {device}"
+  ],
+  "this backup is no longer there: refresh and try again.": [
+   "этой резервной копии больше нет: обновите список и попробуйте снова."
+  ],
+  "the backup cannot be read: {error}": [
+   "не удаётся прочитать резервную копию: {error}"
+  ],
+  "restored on {system}: {device}": [
+   "восстановлено в {system}: {device}"
+  ],
+  "invalid request from the GUI.": [
+   "недопустимый запрос от интерфейса."
+  ],
+  "could not enable the background scan: {error}": [
+   "не удалось включить фоновое сканирование: {error}"
+  ],
+  "Background scan enabled.": [
+   "Фоновое сканирование включено."
+  ],
+  "bt-sync: another operation is running, scan skipped.": [
+   "bt-sync: выполняется другая операция, сканирование пропущено."
+  ],
+  "Scan completed with errors.": [
+   "Сканирование завершено с ошибками."
+  ],
+  "Scan completed.": [
+   "Сканирование завершено."
+  ],
+  "invalid Bluetooth address: {mac}": [
+   "недопустимый адрес Bluetooth: {mac}"
+  ],
+  "Delete the pairing of {devices} from {system}? [y/N] ": [
+   "Удалить сопряжение {devices} из {system}? [д/N] "
+  ],
+  "Nothing was deleted.": [
+   "Ничего не удалено."
+  ],
+  "the output contains secret pairing keys: keep it private.": [
+   "вывод содержит секретные ключи сопряжения: никому его не передавайте."
+  ],
+  "this is not a valid bt-sync key backup file.": [
+   "это не корректный файл резервной копии ключей bt-sync."
+  ],
+  "imported into {system}: {device} ({kind})": [
+   "импортировано в {system}: {device} ({kind})"
+  ],
+  "Adapters not present on this computer (skipped): {list}": [
+   "Адаптеры, отсутствующие на этом компьютере (пропущены): {list}"
+  ],
+  "Already present: {n}": [
+   "Уже есть: {n}"
+  ],
+  "Different from this computer": [
+   "Отличается от этого компьютера"
+  ],
+  "New": [
+   "Новый"
+  ],
+  "Dry run: nothing was changed.": [
+   "Пробный запуск: ничего не изменено."
+  ],
+  "Keys that differ were kept; use --overwrite to replace them.": [
+   "Отличающиеся ключи сохранены; используйте --overwrite, чтобы заменить их."
+  ],
+  "error: {message}": [
+   "ошибка: {message}"
+  ],
+  "backup saved to {path}": [
+   "резервная копия сохранена в {path}"
+  ],
+  "DIFFERENT keys on the two systems": [
+   "РАЗНЫЕ ключи в двух системах"
+  ],
+  "on {system}, missing on {other}": [
+   "есть в {system}, нет в {other}"
+  ],
+  "the {system} key is newer": [
+   "ключ {system} новее"
+  ],
+  "choose two different systems.": [
+   "выберите две разные системы."
+  ],
+  "running": [
+   "запущена"
+  ],
+  "Everything is in sync.": [
+   "Всё синхронизировано."
+  ],
+  "copy to {system}": [
+   "копировать в {system}"
+  ],
+  "ignore from now on": [
+   "больше не спрашивать"
+  ],
+  "skip": [
+   "пропустить"
+  ],
+  "{device}: cannot tell which key is newer, use 'bt-sync apply'": [
+   "{device}: неясно, какой ключ новее, используйте 'bt-sync apply'"
+  ],
+  "{device}: from {system} to {targets}": [
+   "{device}: из {system} в {targets}"
+  ],
+  "Copy these keys? [y/N] ": [
+   "Скопировать эти ключи? [д/N] "
+  ],
+  "Nothing was changed.": [
+   "Ничего не изменено."
+  ],
+  "Nothing to restore: the keys are already as in the backup.": [
+   "Восстанавливать нечего: ключи уже такие же, как в резервной копии."
+  ],
+  "previous key": [
+   "прежний ключ"
+  ],
+  "put back": [
+   "вернуть"
+  ],
+  "remove": [
+   "удалить"
+  ],
+  "Restore? [y/N] ": [
+   "Восстановить? [д/N] "
+  ],
+  "bt-sync: error: {message}": [
+   "bt-sync: ошибка: {message}"
+  ],
+  "Aborted, nothing was changed.": [
+   "Прервано, ничего не изменено."
+  ],
+  "Unexpected error": [
+   "Непредвиденная ошибка"
+  ],
+  "Something went wrong, but the program keeps running.": [
+   "Что-то пошло не так, но программа продолжает работать."
+  ],
+  "Settings": [
+   "Настройки"
+  ],
+  "General": [
+   "Общие"
+  ],
+  "More languages…": [
+   "Другие языки…"
+  ],
+  "Language:": [
+   "Язык:"
+  ],
+  "Start in tray at login": [
+   "Запускать в трее при входе в систему"
+  ],
+  "No system tray available on this desktop": [
+   "На этом рабочем столе нет системного трея"
+  ],
+  "Show desktop notifications": [
+   "Показывать уведомления"
+  ],
+  "Closing the window keeps the app in the tray": [
+   "При закрытии окна приложение остаётся в трее"
+  ],
+  "Updates": [
+   "Обновления"
+  ],
+  "Check for updates when the app starts": [
+   "Проверять обновления при запуске приложения"
+  ],
+  "Installed version: {version}": [
+   "Установленная версия: {version}"
+  ],
+  "Check for updates": [
+   "Проверить обновления"
+  ],
+  "Pairing keys backup": [
+   "Резервная копия ключей сопряжения"
+  ],
+  "Save the pairing keys of this Linux system to a file and restore them later, for example after reinstalling Linux or on another Linux system installed on this computer.": [
+   "Сохраните ключи сопряжения этой системы Linux в файл и восстановите их позже, например после переустановки Linux или в другой системе Linux на этом компьютере."
+  ],
+  "Export keys…": [
+   "Экспорт ключей…"
+  ],
+  "Import keys…": [
+   "Импорт ключей…"
+  ],
+  "The file contains secret keys: keep it private.": [
+   "Файл содержит секретные ключи: никому его не передавайте."
+  ],
+  "Align all the systems": [
+   "Выровнять все системы"
+  ],
+  "The key of each device is copied from one system to all the others. The right one is that of the system where you paired the device last.": [
+   "Ключ каждого устройства копируется из одной системы во все остальные. Верный ключ — из той системы, где вы сопрягали устройство последним."
+  ],
+  "Copy from": [
+   "Копировать из"
+  ],
+  "Device": [
+   "Устройство"
+  ],
+  "To": [
+   "В"
+  ],
+  "different keys": [
+   "разные ключи"
+  ],
+  "Choose…": [
+   "Выберите…"
+  ],
+  "For the devices without a tick the dates do not tell for certain which key is newer: choose the system where you paired them last, then tick them.": [
+   "Для устройств без галочки даты не позволяют точно сказать, какой ключ новее: выберите систему, где вы сопрягали их последними, и поставьте галочку."
+  ],
+  "Copy the ticked ones": [
+   "Копировать отмеченные"
+  ],
+  "Undo a change": [
+   "Отменить изменение"
+  ],
+  "bt-sync saves the keys of a system before changing them. Choose the change to undo: you will see what is put back before anything is written.": [
+   "bt-sync сохраняет ключи системы, прежде чем их менять. Выберите изменение для отмены: вы увидите, что будет возвращено, до какой-либо записи."
+  ],
+  "Copy to {systems}": [
+   "Копирование в {systems}"
+  ],
+  "Deletion from {systems}": [
+   "Удаление из {systems}"
+  ],
+  "Import into {systems}": [
+   "Импорт в {systems}"
+  ],
+  "Undo on {systems}": [
+   "Отмена в {systems}"
+  ],
+  "Change to {systems}": [
+   "Изменение в {systems}"
+  ],
+  "Continue…": [
+   "Продолжить…"
+  ],
+  "Only the ticked devices change. The current keys are saved first, so this can be undone too.": [
+   "Изменятся только отмеченные устройства. Текущие ключи сначала сохраняются, поэтому и это можно отменить."
+  ],
+  "the pairing is put back": [
+   "сопряжение возвращается"
+  ],
+  "goes back to the previous key": [
+   "возвращается прежний ключ"
+  ],
+  "the pairing is removed: it was not there before": [
+   "сопряжение удаляется: раньше его не было"
+  ],
+  "Put back": [
+   "Вернуть"
+  ],
+  "Bluetooth devices": [
+   "Устройства Bluetooth"
+  ],
+  "Refresh": [
+   "Обновить"
+  ],
+  "Rescan all the systems now": [
+   "Просканировать все системы сейчас"
+  ],
+  "Align all…": [
+   "Выровнять все…"
+  ],
+  "Copy the newest key of every device to all the systems. The list is shown first": [
+   "Скопировать самый новый ключ каждого устройства во все системы. Сначала показывается список"
+  ],
+  "Undo…": [
+   "Отменить…"
+  ],
+  "Put back the keys as they were before a change": [
+   "Вернуть ключи в состояние до изменения"
+  ],
+  "Enable now": [
+   "Включить"
+  ],
+  "✔ in sync     → only on one system     ⚠ different keys (★ = newer key)": [
+   "✔ синхронизировано     → только в одной системе     ⚠ разные ключи (★ = более новый ключ)"
+  ],
+  "Archive: never sync these and don't notify me": [
+   "Архив: не синхронизировать эти устройства и не уведомлять"
+  ],
+  "Archive selected ↓": [
+   "Архивировать выбранные ↓"
+  ],
+  "↑ Restore selected": [
+   "↑ Вернуть выбранные"
+  ],
+  "Enjoying bt-sync? Buy me a 1UP!": [
+   "Нравится bt-sync? Подарите мне 1UP!"
+  ],
+  "Support me ☕": [
+   "Поддержать ☕"
+  ],
+  "The system shown in this column": [
+   "Система, показанная в этом столбце"
+  ],
+  "Delete…": [
+   "Удалить…"
+  ],
+  "Copy the selected devices from {source} to {target}": [
+   "Скопировать выбранные устройства из {source} в {target}"
+  ],
+  "to {system}": [
+   "в {system}"
+  ],
+  "Delete the pairing of the selected devices from {system}": [
+   "Удалить сопряжение выбранных устройств из {system}"
+  ],
+  "Open Bluetooth Sync": [
+   "Открыть Bluetooth Sync"
+  ],
+  "Refresh now": [
+   "Обновить сейчас"
+  ],
+  "Settings…": [
+   "Настройки…"
+  ],
+  "Check for updates…": [
+   "Проверить обновления…"
+  ],
+  "Quit": [
+   "Выход"
+  ],
+  "The background scan is not enabled, so the device lists are not updated.": [
+   "Фоновое сканирование не включено, поэтому списки устройств не обновляются."
+  ],
+  "Cannot change the login autostart:": [
+   "Не удалось изменить автозапуск при входе:"
+  ],
+  "Checking GitHub for updates…": [
+   "Поиск обновлений на GitHub…"
+  ],
+  "Cannot check for updates:": [
+   "Не удалось проверить обновления:"
+  ],
+  "bt-sync is up to date (version {version}).": [
+   "bt-sync обновлён (версия {version})."
+  ],
+  "Update available": [
+   "Доступно обновление"
+  ],
+  "bt-sync {latest} is available (installed: {installed}).": [
+   "Доступна версия bt-sync {latest} (установлена: {installed})."
+  ],
+  "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
+   "Обновить сейчас? Система запросит пароль администратора, затем bt-sync перезапустится."
+  ],
+  "Update": [
+   "Обновить"
+  ],
+  "Open GitHub": [
+   "Открыть GitHub"
+  ],
+  "Downloading and installing the update…": [
+   "Загрузка и установка обновления…"
+  ],
+  "The update was not installed:": [
+   "Обновление не установлено:"
+  ],
+  "Updated to bt-sync {version}: restarting…": [
+   "Обновлено до bt-sync {version}: перезапуск…"
+  ],
+  "Could not open the browser: {url}": [
+   "Не удалось открыть браузер: {url}"
+  ],
+  "No scan available yet": [
+   "Сканирований пока нет"
+  ],
+  "The background scan has not run yet. If this persists, make sure it is enabled:": [
+   "Фоновое сканирование ещё не запускалось. Если так и останется, проверьте, что оно включено:"
+  ],
+  "{n} device to sync": [
+   "{n} устройство для синхронизации",
+   "{n} устройства для синхронизации",
+   "{n} устройств для синхронизации"
+  ],
+  "everything in sync": [
+   "всё синхронизировано"
+  ],
+  "To sync: {devices}": [
+   "Нужно синхронизировать: {devices}"
+  ],
+  "newer key": [
+   "более новый ключ"
+  ],
+  "older key": [
+   "более старый ключ"
+  ],
+  "{kind} key changed on {system}: {time}, on {other}: {other_time}": [
+   "Ключ {kind} изменён в {system}: {time}, в {other}: {other_time}"
+  ],
+  "The date is only a hint: Linux also updates it without a new pairing.": [
+   "Дата — лишь подсказка: Linux обновляет её и без нового сопряжения."
+  ],
+  "Cannot tell which key is newer: copy from the system where you paired the device last.": [
+   "Невозможно определить, какой ключ новее: копируйте из системы, в которой устройство было сопряжено последним."
+  ],
+  "only here": [
+   "только здесь"
+  ],
+  "partially synced": [
+   "синхронизировано частично"
+  ],
+  "in sync": [
+   "синхронизировано"
+  ],
+  "{system} and {other} use different Bluetooth adapters (different adapter addresses): nothing can be synced.": [
+   "{system} и {other} используют разные адаптеры Bluetooth (разные адреса адаптеров): синхронизировать нечего."
+  ],
+  "Last scan: {time}": [
+   "Последнее сканирование: {time}"
+  ],
+  "{devices}: the key on {system} is newer. You probably want to copy in the other direction.": [
+   "{devices}: ключ в {system} новее. Вероятно, копировать нужно в обратном направлении."
+  ],
+  "The selected key is the newer one: copying it is probably right.": [
+   "Выбранный ключ новее: скорее всего, копировать нужно именно его."
+  ],
+  "Cannot start a scan": [
+   "Не удаётся запустить сканирование"
+  ],
+  "Cannot request a scan ({error}). Try:": [
+   "Не удаётся запросить сканирование ({error}). Попробуйте:"
+  ],
+  "Scanning…": [
+   "Сканирование…"
+  ],
+  "The scan did not answer": [
+   "Сканирование не ответило"
+  ],
+  "The scan service did not answer. Make sure it is enabled:": [
+   "Служба сканирования не ответила. Проверьте, что она включена:"
+  ],
+  "Could not start pkexec. Is polkit installed and is a polkit authentication agent running?": [
+   "Не удалось запустить pkexec. Установлен ли polkit и запущен ли агент аутентификации polkit?"
+  ],
+  "Authentication cancelled or not authorized": [
+   "Аутентификация отменена или не разрешена"
+  ],
+  "Unexpected answer from {helper} (exit code {code}).": [
+   "Неожиданный ответ от {helper} (код выхода {code})."
+  ],
+  "Working…": [
+   "Выполняется…"
+  ],
+  "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
+   "Ключи {devices} в двух системах различаются.\nКлючи в {system} будут перезаписаны."
+  ],
+  "Careful: for {devices} the key you are about to overwrite is the newer one.": [
+   "Осторожно: для {devices} ключ, который вы перезапишете, новее."
+  ],
+  "Overwrite the keys?": [
+   "Перезаписать ключи?"
+  ],
+  "Continue?": [
+   "Продолжить?"
+  ],
+  "Left out: {system}.": [
+   "Исключено: {system}."
+  ],
+  "The devices in the archive are left out.": [
+   "Устройства из архива исключены."
+  ],
+  "Nothing to undo: the keys are already as they were before this change.": [
+   "Отменять нечего: ключи уже такие, какими были до этого изменения."
+  ],
+  "The pairing keys of {devices} will be deleted from {system}. The device will have to be paired again there, or you can copy the key from the other system.": [
+   "Ключи сопряжения {devices} будут удалены из {system}. Там устройство придётся сопрячь заново, либо можно скопировать ключ из другой системы."
+  ],
+  "Windows may still list the device in its Bluetooth settings: remove it there too if needed. A backup of the Windows registry is made first.": [
+   "Windows может по-прежнему показывать устройство в настройках Bluetooth: при необходимости удалите его и там. Перед этим создаётся резервная копия реестра Windows."
+  ],
+  "Bluetooth will restart for a moment.": [
+   "Bluetooth ненадолго перезапустится."
+  ],
+  "A backup of its keys is made first.": [
+   "Сначала создаётся резервная копия его ключей."
+  ],
+  "Delete the pairing?": [
+   "Удалить сопряжение?"
+  ],
+  "Delete": [
+   "Удалить"
+  ],
+  "Done:": [
+   "Готово:"
+  ],
+  "Problems:": [
+   "Проблемы:"
+  ],
+  "Export pairing keys": [
+   "Экспорт ключей сопряжения"
+  ],
+  "bt-sync key backup": [
+   "Резервная копия ключей bt-sync"
+  ],
+  "Cannot write {path}: {error}": [
+   "Не удаётся записать {path}: {error}"
+  ],
+  "Exported {n} pairing key to:": [
+   "Экспортирован {n} ключ сопряжения в:",
+   "Экспортировано {n} ключа сопряжения в:",
+   "Экспортировано {n} ключей сопряжения в:"
+  ],
+  "Import pairing keys": [
+   "Импорт ключей сопряжения"
+  ],
+  "This is not a valid bt-sync key backup file.": [
+   "Это не корректный файл резервной копии ключей bt-sync."
+  ],
+  "Skipped: these Bluetooth adapters are not on this computer: {list}": [
+   "Пропущено: этих адаптеров Bluetooth нет на этом компьютере: {list}"
+  ],
+  "Nothing to import: the {n} key in the file is already present.": [
+   "Нечего импортировать: {n} ключ из файла уже есть.",
+   "Нечего импортировать: {n} ключа из файла уже есть.",
+   "Нечего импортировать: {n} ключей из файла уже есть."
+  ],
+  "{n} new key will be imported:": [
+   "Будет импортирован {n} новый ключ:",
+   "Будет импортировано {n} новых ключа:",
+   "Будет импортировано {n} новых ключей:"
+  ],
+  "{n} key is different from the one on this computer:": [
+   "{n} ключ отличается от ключа на этом компьютере:",
+   "{n} ключа отличаются от ключей на этом компьютере:",
+   "{n} ключей отличаются от ключей на этом компьютере:"
+  ],
+  "Import new keys only": [
+   "Импортировать только новые ключи"
+  ],
+  "Import and overwrite": [
+   "Импортировать и перезаписать"
+  ],
+  "System default ({language})": [
+   "Как в системе ({language})"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "Получить новые и исправленные переводы с GitHub"
+  ],
+  "Look for them now": [
+   "Проверить сейчас"
+  ],
+  "Add a language": [
+   "Добавить язык"
+  ],
+  "New language:": [
+   "Новый язык:"
+  ],
+  "Translated by:": [
+   "Переводит:"
+  ],
+  "Forget the key": [
+   "Забыть ключ"
+  ],
+  "Get one": [
+   "Получить"
+  ],
+  "Your key:": [
+   "Ваш ключ:"
+  ],
+  "Translate and add": [
+   "Перевести и добавить"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "Тексты приложения отправляются в выбранный вами сервис с вашим ключом: все расходы за ваш счёт. Язык остаётся на этом компьютере."
+  ],
+  "Change the key…": [
+   "Изменить ключ…"
+  ],
+  "Enter the key…": [
+   "Введите ключ…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (тексты на английском: %2)"
+  ],
+  "Complete": [
+   "Дополнить"
+  ],
+  "Save to a file…": [
+   "Сохранить в файл…"
+  ],
+  "Remove": [
+   "Удалить"
+  ],
+  "The key is not valid.": [
+   "Ключ недействителен."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "Служба перегружена: повторите попытку позже."
+  ],
+  "The credit is over.": [
+   "Кредит исчерпан."
+  ],
+  "The key is missing.": [
+   "Ключ отсутствует."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "Достигнут лимит этого ключа: повторите попытку позже."
+  ],
+  "It did not work: try again, or with another service.": [
+   "Не удалось выполнить: повторите попытку или воспользуйтесь другой службой."
+  ],
+  "No answer: check the connection.": [
+   "Нет ответа: проверьте подключение."
+  ],
+  "Updated: %1": [
+   "Обновлено: %1"
+  ],
+  "The translations are up to date.": [
+   "Переводы актуальны."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "Добавлено: %1. Текстов на английском: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 готов: выберите его выше."
+  ],
+  "API key of %1:": [
+   "API-ключ для %1:"
+  ],
+  "Key saved in the keyring.": [
+   "Ключ сохранен в связке ключей."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "Связки ключей нет: ключ хранится в файле, который можете прочитать только вы."
+  ],
+  "Where should the language be saved?": [
+   "Где следует сохранить язык?"
+  ],
+  "Language": [
+   "Язык"
+  ],
+  "Language saved.": [
+   "Язык сохранен."
+  ],
+  "bt-sync runs from a source tree: update it with git pull.": [
+   "bt-sync запущен из каталога исходного кода: обновите его командой git pull."
+  ],
+  "Update it with your AUR helper (for example: yay -Syu bt-sync).": [
+   "Обновите его с помощью вашего помощника AUR (например: yay -Syu bt-sync)."
+  ],
+  "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'.": [
+   "Скачайте новый .rpm с GitHub и установите его командой 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
+  ],
+  "Download the new version from GitHub and install it.": [
+   "Скачайте новую версию с GitHub и установите её."
+  ],
+  "No version of bt-sync has been published on GitHub yet.": [
+   "На GitHub ещё не опубликовано ни одной версии bt-sync."
+  ],
+  "GitHub answered with error {code}.": [
+   "GitHub ответил ошибкой {code}."
+  ],
+  "Cannot reach GitHub: {error}": [
+   "Не удалось связаться с GitHub: {error}"
+  ],
+  "GitHub did not answer in time.": [
+   "GitHub не ответил вовремя."
+  ],
+  "Cannot run git: {error}": [
+   "Не удалось запустить git: {error}"
+  ],
+  "The latest release has no package for this system.": [
+   "В последнем выпуске нет пакета для этой системы."
+  ],
+  "{name} is not listed in SHA256SUMS: update cancelled.": [
+   "{name} отсутствует в SHA256SUMS: обновление отменено."
+  ],
+  "The downloaded package has the wrong checksum: update cancelled.": [
+   "У загруженного пакета неверная контрольная сумма: обновление отменено."
+  ],
+  "pkexec or sudo is needed to install the update.": [
+   "Для установки обновления нужен pkexec или sudo."
+  ],
+  "Update cancelled: the administrator password was not entered.": [
+   "Обновление отменено: пароль администратора не введён."
+  ],
+  "The update failed (code {code}):": [
+   "Обновление не удалось (код {code}):"
+  ],
+  "Download failed: {error}": [
+   "Ошибка загрузки: {error}"
+  ],
+  "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand.": [
+   "В последнем выпуске нет файла SHA256SUMS: скачайте его с GitHub и установите вручную."
+  ],
+  "bt-sync-update is missing in {path}.": [
+   "В {path} нет bt-sync-update."
+  ],
+  "The update did not finish in 15 minutes.": [
+   "Обновление не завершилось за 15 минут."
+  ],
+  "To install it: bt-sync-gui --update": [
+   "Чтобы установить: bt-sync-gui --update"
+  ],
+  "Install it now? The administrator password is needed. [y/N] ": [
+   "Установить сейчас? Нужен пароль администратора. [д/N] "
+  ],
+  "y": [
+   "д"
+  ],
+  "Updated to bt-sync {version}.": [
+   "Обновлено до bt-sync {version}."
+  ]
+ }
+}

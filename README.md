@@ -26,9 +26,10 @@ both systems without pairing it again.
   right direction
 - **Key backup**: export the Linux pairing keys to a file and import them after
   reinstalling Linux, or into another Linux system on the same computer
-- Translated into English, Italian, German, Spanish, French, Brazilian
-  Portuguese, Russian, Simplified Chinese and Japanese. It follows the system
-  language, and you can change it in the settings (⚙)
+- Translated into English, Italian, German, Spanish, French, Portuguese, Brazilian
+  Portuguese, Russian, Simplified Chinese, Japanese and Arabic. It follows the
+  system language, and you can change it in the settings (⚙) or **add another
+  language** there, translated with your own AI key
 - A background scan mounts the other systems **read-only**; a partition is only
   mounted read-write when you ask to copy keys *to* that system or to delete them
 - Backs up the Windows registry, or the keys of the other Linux, before every
@@ -128,7 +129,7 @@ sudo bt-sync setup
 
 ### Manual installation
 
-You need `make` and `gettext`, plus the runtime dependencies listed above.
+You need `make`, plus the runtime dependencies listed above.
 
 ```sh
 git clone https://github.com/Eraser-025/bt-sync.git
@@ -228,7 +229,10 @@ are kept (`keep_backups` in the [configuration](#configuration)).
 
 ![bt-sync settings](docs/settings.png)
 
-- **Language**: system default or any of the available translations.
+- **Language**: system default or any of the available translations. *More
+  languages…* gets new and corrected translations from GitHub, and adds a language
+  translated by an AI service (Gemini, Groq, Mistral, DeepL…) with your own key,
+  which stays in the keyring of your desktop.
 - **Start in tray at login** and **Show desktop notifications**.
 - **Closing the window keeps the app in the tray**: turned off, closing the window
   quits the app.
@@ -379,19 +383,14 @@ reports a different address on two systems, bt-sync has nothing to match.
 
 ## Translations
 
-The translations live in [`po/`](po/) as standard gettext files. To fix a
-translation or add a language:
-
-1. Run `make update-po` to refresh the template `po/bt-sync.pot`.
-2. Edit `po/<language>.po`. For a new language, copy `po/bt-sync.pot` to
-   `po/<language>.po` and add the language to `LANGUAGES` in
-   [`btsync/i18n.py`](btsync/i18n.py).
-3. Run `make` to check it compiles, then open a pull request.
+The translations live in [`po/`](po/) as standard gettext files; the app reads
+them from `btsync/lang/`, which is written from there. To fix a translation, edit
+`po/<language>.po` and open a pull request. To propose a new language, add it in the
+settings (⚙ → *More languages…*), save it to a file and attach it to an issue.
 
 ## Development
 
 ```sh
-make                                    # compile the translations
 python3 -m unittest discover -s tests   # unit tests (no root or hardware needed)
 ./bt-sync-gui                           # run the GUI from the source tree
 BT_SYNC_STATE=docs/demo-state.json ./bt-sync-gui   # GUI with fake devices

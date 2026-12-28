@@ -55,7 +55,8 @@ except ImportError:   # e.g. Ubuntu 22.04 / Linux Mint 21 have no PyQt6
     QT6 = False
 
 from . import KOFI_URL, PROJECT_URL, __version__, align, errors, i18n, os_name, selfupdate, sizes
-from .i18n import LANGUAGES, _, ngettext
+from .i18n import _, ngettext
+from .languages_qt import LanguagePanel, look_for_news
 
 # BT_SYNC_STATE lets developers point the GUI at a fake state file.
 STATE = Path(os.environ.get("BT_SYNC_STATE") or "/var/lib/bt-sync/state.json")
@@ -116,6 +117,7 @@ def load_cfg():
     cfg.setdefault("notified", [])   # signatures of items already notified
     cfg.setdefault("notify", True)
     cfg.setdefault("language", None)  # None = system language
+    cfg.setdefault("language_updates", True)   # new translations from GitHub
     cfg.setdefault("check_updates", True)   # look for a new version at startup
     cfg.setdefault("right_system", None)    # id of the system chosen for the right column
     cfg.setdefault("close_to_tray", True)   # closing the window leaves the tray icon
@@ -284,13 +286,20 @@ class SettingsDialog(QDialog):
         general = QGroupBox(_("General"))
         form = QFormLayout(general)
         self.lang = QComboBox()
-        self.lang.addItem(_("System default ({language})").format(
-            language=LANGUAGES[i18n.system_language()]), "")
-        for code, name in LANGUAGES.items():
-            self.lang.addItem(name, code)
-        self.lang.setCurrentIndex(max(0, self.lang.findData(win.cfg.get("language") or "")))
+        self._fill_languages()
         self.lang.currentIndexChanged.connect(self._language_changed)
-        form.addRow(_("Language:"), self.lang)
+        row = QHBoxLayout()
+        row.addWidget(self.lang, 1)
+        self.btn_languages = QPushButton(_("More languages…"))
+        self.btn_languages.setCheckable(True)
+        row.addWidget(self.btn_languages)
+        form.addRow(_("Language:"), row)
+        self.languages = LanguagePanel(i18n.texts, bool(win.cfg["language_updates"]))
+        self.languages.hide()
+        self.btn_languages.toggled.connect(self.languages.setVisible)
+        self.languages.changed.connect(self._languages_available)
+        self.languages.updates_changed.connect(win.set_language_updates)
+        form.addRow(self.languages)
         self.chk_autostart = QCheckBox(_("Start in tray at login"))
         self.chk_autostart.setChecked(AUTOSTART.exists())
         if win.tray is None:
@@ -360,6 +369,19 @@ class SettingsDialog(QDialog):
         bottom.addStretch(1)
         bottom.addWidget(bb)
         lay.addLayout(bottom)
+
+    def _fill_languages(self):
+        self.lang.blockSignals(True)
+        self.lang.clear()
+        for code, name in language_choices():
+            self.lang.addItem(name, code)
+        self.lang.setCurrentIndex(max(0, self.lang.findData(self.win.cfg.get("language") or "")))
+        self.lang.blockSignals(False)
+
+    def _languages_available(self):
+        """One was added, removed or corrected: this window stays open."""
+        self._fill_languages()
+        self.win.apply_language()
 
     def _language_changed(self):
         self.win.cfg["language"] = self.lang.currentData() or None
@@ -572,6 +594,9 @@ class MainWindow(QMainWindow):
         self._update_busy = False
         if self.cfg["check_updates"]:
             QTimer.singleShot(UPDATE_CHECK_DELAY_MS, lambda: self.check_updates(quiet=True))
+        if self.cfg["language_updates"]:
+            QTimer.singleShot(UPDATE_CHECK_DELAY_MS,
+                              lambda: look_for_news(i18n.texts, self.apply_language))
 
     # ---- language
     def apply_language(self):
@@ -895,6 +920,10 @@ class MainWindow(QMainWindow):
             self.cfg[key] = new[key]
         if self.cfg["language"] != language:
             self.apply_language()
+
+    def set_language_updates(self, on):
+        self.cfg["language_updates"] = bool(on)
+        save_cfg(self.cfg)
 
     def set_check_updates(self, on):
         self.cfg["check_updates"] = bool(on)
@@ -1509,14 +1538,17 @@ class MainWindow(QMainWindow):
 
 
 # ---------------------------------------------------------------- options
+def language_choices():
+    names = i18n.available()
+    system = _("System default ({language})").format(language=names[i18n.system_language()])
+    return [["", system]] + [[code, name] for code, name in names.items()]
+
+
 def describe_options(cfg):
     """The simple settings, in the format read by launchers."""
     def switch(key, label, value):
         return {"id": key, "label": label, "type": "bool", "value": bool(value)}
 
-    languages = [["", _("System default ({language})").format(
-        language=LANGUAGES[i18n.system_language()])]]
-    languages += [[code, name] for code, name in LANGUAGES.items()]
     return [
         switch("autostart", _("Start in tray at login"), AUTOSTART.exists()),
         switch("close_to_tray", _("Closing the window keeps the app in the tray"),
@@ -1524,7 +1556,8 @@ def describe_options(cfg):
         switch("notify", _("Show desktop notifications"), cfg["notify"]),
         switch("check_updates", _("Check for updates when the app starts"), cfg["check_updates"]),
         {"id": "language", "label": _("Language:").rstrip(":： "), "type": "choice",
-         "value": cfg["language"] if cfg["language"] in LANGUAGES else "", "choices": languages},
+         "value": cfg["language"] if cfg["language"] in i18n.available() else "",
+         "choices": language_choices()},
     ]
 
 
@@ -1537,7 +1570,7 @@ def options(args):
     try:
         for arg in args:
             key, _sep, value = arg.partition("=")
-            if key == "language" and (value in LANGUAGES or not value):
+            if key == "language" and (value in i18n.available() or not value):
                 changes[key] = value or None
             elif (key in ("autostart", "close_to_tray", "notify", "check_updates")
                   and value in ("true", "false")):

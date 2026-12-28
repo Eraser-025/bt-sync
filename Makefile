@@ -1,11 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Eraser-025
 #
-#   make                                  # compile the translations
 #   make DESTDIR=/tmp/pkg install         # what the distro packages do (PREFIX=/usr)
 #   sudo make PREFIX=/usr/local install   # manual install (also on Bazzite/Silverblue)
 #   sudo make PREFIX=/usr/local uninstall
-#   make update-po                        # refresh po/bt-sync.pot and the .po files
 
 VERSION     := $(shell sed -n 's/^__version__ = "\(.*\)"/\1/p' btsync/__init__.py)
 PREFIX      ?= /usr
@@ -27,27 +25,12 @@ TMPFILESDIR ?= /etc/tmpfiles.d
 endif
 POLKITDIR   ?= $(DATADIR)/polkit-1/actions
 
-PO_FILES    := $(wildcard po/*.po)
-MO_FILES    := $(patsubst po/%.po,build/locale/%/LC_MESSAGES/bt-sync.mo,$(PO_FILES))
 FIXPATH      = sed 's|/usr/bin/|$(BINDIR)/|g'
 
-.PHONY: all install uninstall pot update-po clean check
+.PHONY: all install uninstall clean check
 
-all: $(MO_FILES)
-
-build/locale/%/LC_MESSAGES/bt-sync.mo: po/%.po
-	@mkdir -p $(dir $@)
-	msgfmt --check -o $@ $<
-
-pot:
-	xgettext --from-code=UTF-8 -L Python --keyword=_ --keyword=N_ \
-		--keyword=ngettext:1,2 --add-comments=TRANSLATORS: --add-location=file \
-		--package-name=bt-sync --package-version=$(VERSION) \
-		--msgid-bugs-address=https://github.com/Eraser-025/bt-sync/issues \
-		-o po/bt-sync.pot btsync/*.py
-
-update-po: pot
-	for po in $(PO_FILES); do msgmerge --quiet --update --backup=none $$po po/bt-sync.pot; done
+all:
+	@:   # nothing to build: the translations are ready in btsync/lang
 
 check: all
 	python3 -m py_compile btsync/*.py && rm -rf btsync/__pycache__
@@ -58,8 +41,7 @@ install: all
 	install -Dm755 bt-sync     $(DESTDIR)$(BINDIR)/bt-sync
 	install -Dm755 bt-sync-gui $(DESTDIR)$(BINDIR)/bt-sync-gui
 	install -Dm644 -t $(DESTDIR)$(LIBDIR)/btsync btsync/*.py
-	for mo in $(MO_FILES); do \
-		install -Dm644 $$mo $(DESTDIR)$(DATADIR)/$${mo#build/}; done
+	install -Dm644 -t $(DESTDIR)$(LIBDIR)/btsync/lang btsync/lang/*.json
 	install -dm755 $(DESTDIR)$(UNITDIR) $(DESTDIR)$(POLKITDIR)
 	$(FIXPATH) data/bt-sync-scan.service > $(DESTDIR)$(UNITDIR)/bt-sync-scan.service
 	$(FIXPATH) data/io.github.eraser025.btsync.policy \

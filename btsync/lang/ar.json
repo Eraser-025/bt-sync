@@ -1,0 +1,841 @@
+{
+ "language": "ar",
+ "revision": 3,
+ "texts": {
+  "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
+   "يعني هذا عادةً أن نظام Windows في وضع الإسبات أو أن ميزة «الترسيم السريع» (Fast Startup) مفعلة: نفذ في Windows الأمر 'powercfg /h off' من موجه الأوامر بصلاحيات المسؤول، ثم استخدم خيار «إيقاف التشغيل» (وليس «إعادة التشغيل») قبل الإقلاع إلى Linux."
+  ],
+  "unexpected error: {error}": [
+   "خطأ غير متوقع: {error}"
+  ],
+  "bt-sync: warning: {message}": [
+   "bt-sync: تحذير: {message}"
+  ],
+  "ignoring invalid {path}: {error}": [
+   "تجاهل مسار غير صالح {path}: {error}"
+  ],
+  "this command must be run as root (try: sudo bt-sync ...).": [
+   "يجب تشغيل هذا الأمر بصلاحيات الجذر (جرب: sudo bt-sync ...)."
+  ],
+  "another bt-sync operation is still running; try again in a minute.": [
+   "هناك عملية أخرى لـ bt-sync قيد التشغيل حالياً؛ حاول مرة أخرى خلال دقيقة."
+  ],
+  "lsblk failed: {error}": [
+   "فشل الأمر lsblk: {error}"
+  ],
+  "{partition} could not be mounted: {error}": [
+   "تعذر ضم (تثبيت) القسم {partition}: {error}"
+  ],
+  "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE).": [
+   "حزم بايثون لـ hivex مفقودة: ثبت 'hivex' (لنظام Arch) أو 'python3-hivex' (أنظمة Debian وUbuntu وFedora وopenSUSE)."
+  ],
+  "cannot open the Windows registry {path}: {error}": [
+   "تعذر فتح سجل Windows للمسار {path}: {error}"
+  ],
+  "unexpected Windows registry layout (SYSTEM\\Select\\Current is missing).": [
+   "تخطيط سجل Windows غير متوقع (المفتاح SYSTEM\\Select\\Current مفقود)."
+  ],
+  "Windows registry key not found: {key}. Has Bluetooth ever been used on this Windows install?": [
+   "لم يتم العثور على مفتاح سجل Windows: {key}. هل تم استخدام Bluetooth على تثبيت Windows هذا من قبل؟"
+  ],
+  "no Bluetooth pairing keys in the Windows registry (pair at least one device in Windows first).": [
+   "لا توجد مفاتيح اقتران Bluetooth في سجل Windows (قم باقتران جهاز واحد على الأقل في Windows أولاً)."
+  ],
+  "Bluetooth adapter {adapter} is not in the Windows registry.": [
+   "محول Bluetooth المعين {adapter} غير موجود في سجل Windows."
+  ],
+  "writing the Windows registry failed: {error}": [
+   "فشل الكتابة إلى سجل Windows: {error}"
+  ],
+  "skipping unreadable {path}: {error}": [
+   "تخطي المسار غير القابل للقراءة {path}: {error}"
+  ],
+  "{path} is a link: nothing was written there.": [
+   "المسار {path} هو رابط: لم يتم كتابة أي شيء هناك."
+  ],
+  "could not stop bluetooth.service: {error}": [
+   "تعذر إيقاف خدمة bluetooth.service: {error}"
+  ],
+  "could not restart bluetooth.service, run 'sudo systemctl start bluetooth': {error}": [
+   "تعذر إعادة تشغيل خدمة bluetooth.service، شغّل 'sudo systemctl start bluetooth': {error}"
+  ],
+  "{system} is on a partition mounted read-only ({path}).": [
+   "النظام {system} موجود على قسم مدمج للقراءة فقط ({path})."
+  ],
+  "the Bluetooth folder of {system} was not found.": [
+   "لم يتم العثور على مجلد Bluetooth الخاص بالنظام {system}."
+  ],
+  "Windows is mounted read-only.": [
+   "نظام Windows مدمج للقراءة فقط."
+  ],
+  "Windows is mounted read-only (it is already mounted at {path}).": [
+   "نظام Windows مدمج للقراءة فقط (هو مدمج بالفعل في {path})."
+  ],
+  "its /var folder is on another partition, which bt-sync does not support.": [
+   "مجلد /var الخاص به موجود على قسم آخر، وهو أمر لا يدعمه bt-sync."
+  ],
+  "Bluetooth was never used on it.": [
+   "لم يتم استخدام Bluetooth عليه مطلقاً."
+  ],
+  "{system} is hibernated: writing to its disk now could damage it. Start it and shut it down normally first.": [
+   "النظام {system} في وضع الإسبات: الكتابة إلى قرصه الآن قد تتسبب في تلفه. قم بتشغيله وإيقاف تشغيله بشكل طبيعي أولاً."
+  ],
+  "the system chosen was not found: refresh and try again.": [
+   "النظام الذي تم اختياره غير موجود: قم بالتحديث وحاول مرة أخرى."
+  ],
+  "Could not read {system}:": [
+   "تعذر قراءة {system}:"
+  ],
+  "more than one system is called {name}: use the id printed by 'bt-sync systems'.": [
+   "يوجد أكثر من نظام يحمل الاسم {name}: استخدم المعرف الذي يظهره الأمر 'bt-sync systems'."
+  ],
+  "no system called {name}: 'bt-sync systems' lists them.": [
+   "لا يوجد نظام بهذا الاسم {name}: يعرض الأمر 'bt-sync systems' قائمة بالأنظمة المتاحة."
+  ],
+  "A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn off BitLocker (or device encryption) on the Windows system drive.": [
+   "تم اكتشاف قسم مشفر بـ BitLocker: لا يمكن لـ bt-sync قراءته. قم بإيقاف تشغيل BitLocker (أو تشفير الجهاز) على محرك أقراص نظام Windows."
+  ],
+  "An encrypted disk is locked: a system installed on it is not listed. Unlock it and refresh.": [
+   "قرص مشفر مقفل: النظام المثبت عليه غير مدرج. قم إلغاء قفله وتحديث القائمة."
+  ],
+  "No other system was found on this computer.": [
+   "لم يتم العثور على أي نظام آخر على هذا الحاسوب."
+  ],
+  "bt-sync: scan failed: {error}": [
+   "bt-sync: فُشل الفحص: {error}"
+  ],
+  "{device}: nothing to copy in that direction (already in sync?).": [
+   "{device}: لا يوجد شيء للنسخ في هذا الاتجاه (هل تمت المزامنة مسبقاً؟)."
+  ],
+  "copied to {system}: {device} ({kind})": [
+   "تم النسخ إلى {system}: {device} ({kind})"
+  ],
+  "{device}: not paired on {system}.": [
+   "{device}: غير مقترن على {system}."
+  ],
+  "removed from {system}: {device}": [
+   "تمت الإزالة من {system}: {device}"
+  ],
+  "this backup is no longer there: refresh and try again.": [
+   "هذه النسخة الاحتياطية لم تعد موجودة: قم بالتحديث وحاول مرة أخرى."
+  ],
+  "the backup cannot be read: {error}": [
+   "تعذر قراءة النسخة الاحتياطية: {error}"
+  ],
+  "restored on {system}: {device}": [
+   "تمت الاستعادة على {system}: {device}"
+  ],
+  "invalid request from the GUI.": [
+   "طلب غير صالح من واجهة المستخدم الرسومية."
+  ],
+  "could not enable the background scan: {error}": [
+   "تعذر تمكين الفحص في الخلفية: {error}"
+  ],
+  "Background scan enabled.": [
+   "تم تمكين الفحص في الخلفية."
+  ],
+  "bt-sync: another operation is running, scan skipped.": [
+   "bt-sync: هناك عملية أخرى قيد التشغيل، تم تخطي الفحص."
+  ],
+  "Scan completed with errors.": [
+   "اكتمل الفحص مع وجود أخطاء."
+  ],
+  "Scan completed.": [
+   "اكتمل الفحص."
+  ],
+  "invalid Bluetooth address: {mac}": [
+   "عنوان Bluetooth غير صالح: {mac}"
+  ],
+  "Delete the pairing of {devices} from {system}? [y/N] ": [
+   "حذف اقتران {devices} من {system}؟ [y/N] "
+  ],
+  "Nothing was deleted.": [
+   "لم يتم حذف أي شيء."
+  ],
+  "the output contains secret pairing keys: keep it private.": [
+   "الناتج يحتوي على مفاتيح اقتران سرية: حافظ على سرية هذه البيانات."
+  ],
+  "this is not a valid bt-sync key backup file.": [
+   "هذا ليس ملف نسخة احتياطية صالح لمفاتيح bt-sync."
+  ],
+  "imported into {system}: {device} ({kind})": [
+   "تم الاستيراد إلى {system}: {device} ({kind})"
+  ],
+  "Adapters not present on this computer (skipped): {list}": [
+   "المحولات غير موجودة على هذا الحاسوب (تم التخطي): {list}"
+  ],
+  "Already present: {n}": [
+   "موجود بالفعل: {n}"
+  ],
+  "Different from this computer": [
+   "مختلف عن هذا الحاسوب"
+  ],
+  "New": [
+   "جديد"
+  ],
+  "Dry run: nothing was changed.": [
+   "تشغيل تجريبي (Dry run): لم يتم تغيير أي شيء."
+  ],
+  "Keys that differ were kept; use --overwrite to replace them.": [
+   "تم الاحتفاظ بالمفاتيح التي بها اختلافات؛ استخدم الوسيط --overwrite لاستبدالها."
+  ],
+  "error: {message}": [
+   "خطأ: {message}"
+  ],
+  "backup saved to {path}": [
+   "تم حفظ النسخة الاحتياطية في {path}"
+  ],
+  "DIFFERENT keys on the two systems": [
+   "مفاتيح مختلفة على النظامين"
+  ],
+  "on {system}, missing on {other}": [
+   "موجود على {system}، ومفقود على {other}"
+  ],
+  "the {system} key is newer": [
+   "مفتاح {system} أحدث"
+  ],
+  "choose two different systems.": [
+   "اختر نظامين مختلفين."
+  ],
+  "running": [
+   "قيد التشغيل"
+  ],
+  "Everything is in sync.": [
+   "كل شيء متزامن."
+  ],
+  "copy to {system}": [
+   "نسخ إلى {system}"
+  ],
+  "ignore from now on": [
+   "تجاهل من الآن فصاعداً"
+  ],
+  "skip": [
+   "تخطي"
+  ],
+  "{device}: cannot tell which key is newer, use 'bt-sync apply'": [
+   "{device}: تعذر معرفة أي مفتاح أحدث، استعمل 'bt-sync apply'"
+  ],
+  "{device}: from {system} to {targets}": [
+   "{device}: من {system} إلى {targets}"
+  ],
+  "Copy these keys? [y/N] ": [
+   "نسخ هذه المفاتيح؟ [y/N] "
+  ],
+  "Nothing was changed.": [
+   "لم يتم تغيير أي شيء."
+  ],
+  "Nothing to restore: the keys are already as in the backup.": [
+   "لا يوجد شيء لاستعادته: المفاتيح مطابقة لما في النسخة الاحتياطية بالفعل."
+  ],
+  "previous key": [
+   "المفتاح السابق"
+  ],
+  "put back": [
+   "إعادة"
+  ],
+  "remove": [
+   "إزالة"
+  ],
+  "Restore? [y/N] ": [
+   "استعادة؟ [y/N] "
+  ],
+  "bt-sync: error: {message}": [
+   "bt-sync: خطأ: {message}"
+  ],
+  "Aborted, nothing was changed.": [
+   "تم الإلغاء، لم يتم تغيير أي شيء."
+  ],
+  "Unexpected error": [
+   "خطأ غير متوقع"
+  ],
+  "Something went wrong, but the program keeps running.": [
+   "حدث خطأ ما، لكن البرنامج يستمر في العمل."
+  ],
+  "Settings": [
+   "الإعدادات"
+  ],
+  "General": [
+   "عام"
+  ],
+  "More languages…": [
+   "المزيد من اللغات…"
+  ],
+  "Language:": [
+   "اللغة:"
+  ],
+  "Start in tray at login": [
+   "البتء في صينية النظام عند تسجيل الدخول"
+  ],
+  "No system tray available on this desktop": [
+   "صينية النظام غير متوفرة على سطح المكتب هذا"
+  ],
+  "Show desktop notifications": [
+   "إظهار إشعارات سطح المكتب"
+  ],
+  "Closing the window keeps the app in the tray": [
+   "إغلاق النافذة يبقي التطبيق في صينية النظام"
+  ],
+  "Updates": [
+   "التحديثات"
+  ],
+  "Check for updates when the app starts": [
+   "التحقق من وجود تحديثات عند بدء تشغيل التطبيق"
+  ],
+  "Installed version: {version}": [
+   "الإصدار المثبت: {version}"
+  ],
+  "Check for updates": [
+   "التحقق من وجود تحديثات"
+  ],
+  "Pairing keys backup": [
+   "نسخة احتياطية لمفاتيح الاقتران"
+  ],
+  "Save the pairing keys of this Linux system to a file and restore them later, for example after reinstalling Linux or on another Linux system installed on this computer.": [
+   "احفظ مفاتيح الاقتران لنظام Linux هذا في ملف واستعدها لاحقاً، مثلاً بعد إعادة تثبيت Linux أو على نظام Linux آخر مثبت على هذا الحاسوب."
+  ],
+  "Export keys…": [
+   "تصدير المفاتيح…"
+  ],
+  "Import keys…": [
+   "استيراد المفاتيح…"
+  ],
+  "The file contains secret keys: keep it private.": [
+   "الملف يحتوي على مفاتيح سرية: حافظ على سريته."
+  ],
+  "Align all the systems": [
+   "موازنة جميع الأنظمة"
+  ],
+  "The key of each device is copied from one system to all the others. The right one is that of the system where you paired the device last.": [
+   "يتم نسخ مفتاح كل جهاز من نظام إلى جميع الأنظمة الأخرى. المفتاح الصحيح هو الخاص بالنظام الذي قمت بإقتران الجهاز عليه آخر مرة."
+  ],
+  "Copy from": [
+   "نسخ من"
+  ],
+  "Device": [
+   "الجهاز"
+  ],
+  "To": [
+   "إلى"
+  ],
+  "different keys": [
+   "مفاتيح مختلفة"
+  ],
+  "Choose…": [
+   "اختر…"
+  ],
+  "For the devices without a tick the dates do not tell for certain which key is newer: choose the system where you paired them last, then tick them.": [
+   "بالنسبة للأجهزة التي ليس لها علامة اختيار، لا توضح التواريخ على وجه اليقين أي المفتاحين أحدث: اختر النظام الذي قمت بإقرانها عليه آخر مرة، ثم حددها."
+  ],
+  "Copy the ticked ones": [
+   "نسخ المحدد"
+  ],
+  "Undo a change": [
+   "التراجع عن تغيير"
+  ],
+  "bt-sync saves the keys of a system before changing them. Choose the change to undo: you will see what is put back before anything is written.": [
+   "يحفظ bt-sync مفاتيح النظام قبل تغييرها. اختر التغيير المراد التراجع عنه: سترى ما سيتم إرجاعه قبل كتابة أي شيء."
+  ],
+  "Copy to {systems}": [
+   "نسخ إلى {systems}"
+  ],
+  "Deletion from {systems}": [
+   "حذف من {systems}"
+  ],
+  "Import into {systems}": [
+   "استيراد إلى {systems}"
+  ],
+  "Undo on {systems}": [
+   "التراجع على {systems}"
+  ],
+  "Change to {systems}": [
+   "التغيير إلى {systems}"
+  ],
+  "Continue…": [
+   "متابعة…"
+  ],
+  "Only the ticked devices change. The current keys are saved first, so this can be undone too.": [
+   "تتغير الأجهزة المحددة فقط. يتم حفظ المفاتيح الحالية أولاً، لذا يمكن التراجع عن هذا أيضاً."
+  ],
+  "the pairing is put back": [
+   "تمت إعادة الاقتران"
+  ],
+  "goes back to the previous key": [
+   "يعود إلى المفتاح السابق"
+  ],
+  "the pairing is removed: it was not there before": [
+   "تمت إزالة الاقتران: لم يكن موجوداً من قبل"
+  ],
+  "Put back": [
+   "إعادة"
+  ],
+  "Bluetooth devices": [
+   "أجهزة Bluetooth"
+  ],
+  "Refresh": [
+   "تحديث"
+  ],
+  "Rescan all the systems now": [
+   "إعادة فحص جميع الأنظمة الآن"
+  ],
+  "Align all…": [
+   "مواءومة الكل…"
+  ],
+  "Copy the newest key of every device to all the systems. The list is shown first": [
+   "نسخ أحدث مفتاح لكل جهاز إلى جميع الأنظمة. تظهر القائمة أولاً"
+  ],
+  "Undo…": [
+   "تراجع…"
+  ],
+  "Put back the keys as they were before a change": [
+   "استعادة المفاتيح كما كانت عليه قبل التغيير"
+  ],
+  "Enable now": [
+   "تفعيل الآن"
+  ],
+  "✔ in sync     → only on one system     ⚠ different keys (★ = newer key)": [
+   "✔ متزامن     → على نظام واحد فقط     ⚠ مفاتيح مختلفة (★ = مفتاح أحدث)"
+  ],
+  "Archive: never sync these and don't notify me": [
+   "الأرشيف: لا تقم بمزامنة هذه العناصر أبدًا ولا ترسل لي إشعارات"
+  ],
+  "Archive selected ↓": [
+   "أرشفة المحدد ↓"
+  ],
+  "↑ Restore selected": [
+   "↑ استعادة المحدد"
+  ],
+  "Enjoying bt-sync? Buy me a 1UP!": [
+   "هل تستمتع بـ bt-sync؟ ادعمني بـ 1UP!"
+  ],
+  "Support me ☕": [
+   "ادعمني ☕"
+  ],
+  "The system shown in this column": [
+   "النظام الظاهر في هذا العمود"
+  ],
+  "Delete…": [
+   "حذف…"
+  ],
+  "Copy the selected devices from {source} to {target}": [
+   "نسخ الأجهزة المحددة من {source} إلى {target}"
+  ],
+  "to {system}": [
+   "إلى {system}"
+  ],
+  "Delete the pairing of the selected devices from {system}": [
+   "حذف اقتران الأجهزة المحددة من {system}"
+  ],
+  "Open Bluetooth Sync": [
+   "فتح Bluetooth Sync"
+  ],
+  "Refresh now": [
+   "تحديث الآن"
+  ],
+  "Settings…": [
+   "الإعدادات…"
+  ],
+  "Check for updates…": [
+   "التحقق من وجود تحديثات…"
+  ],
+  "Quit": [
+   "إنهاء"
+  ],
+  "The background scan is not enabled, so the device lists are not updated.": [
+   "الفحص في الخلفية غير مفعل، لذلك لا يتم تحديث قوائم الأجهزة."
+  ],
+  "Cannot change the login autostart:": [
+   "تعذر تغيير التشغيل التلقائي عند تسجيل الدخول:"
+  ],
+  "Checking GitHub for updates…": [
+   "التحقق من وجود تحديثات على GitHub…"
+  ],
+  "Cannot check for updates:": [
+   "تعذر التحقق من وجود تحديثات:"
+  ],
+  "bt-sync is up to date (version {version}).": [
+   "bt-sync محدث (الإصدار {version})."
+  ],
+  "Update available": [
+   "يتوفر تحديث"
+  ],
+  "bt-sync {latest} is available (installed: {installed}).": [
+   "التحديث bt-sync {latest} متوفر ( المثبت: {installed})."
+  ],
+  "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
+   "التحديث الآن؟ سيطلب النظام كلمة مرور المسؤول، ثم يعاد تشغيل bt-sync."
+  ],
+  "Update": [
+   "تحديث"
+  ],
+  "Open GitHub": [
+   "فتح GitHub"
+  ],
+  "Downloading and installing the update…": [
+   "جاري تنزيل وتثبيت التحديث…"
+  ],
+  "The update was not installed:": [
+   "لم يتم تثبيت التحديث:"
+  ],
+  "Updated to bt-sync {version}: restarting…": [
+   "تم التحديث إلى bt-sync {version}: جاري إعادة التشغيل…"
+  ],
+  "Could not open the browser: {url}": [
+   "تعذر فتح المتصفح: {url}"
+  ],
+  "No scan available yet": [
+   "لا يوجد فحص متاح حتى الآن"
+  ],
+  "The background scan has not run yet. If this persists, make sure it is enabled:": [
+   "لم يتم تشغيل الفحص في الخلفية بعد. إذا استمر هذا الأمر، فتأكد من تفعيله:"
+  ],
+  "{n} device to sync": [
+   "لا توجد أجهزة للمزامنة",
+   "جهاز واحد للمزامنة",
+   "جهازان للمزامنة",
+   "{n} أجهزة للمزامنة",
+   "{n} جهازاً للمزامنة",
+   "{n} جهاز للمزامنة"
+  ],
+  "everything in sync": [
+   "كل شيء متزامن"
+  ],
+  "To sync: {devices}": [
+   "للمزامنة: {devices}"
+  ],
+  "newer key": [
+   "مفتاح أحدث"
+  ],
+  "older key": [
+   "مفتاح أقدم"
+  ],
+  "{kind} key changed on {system}: {time}, on {other}: {other_time}": [
+   "تغير مفتاح {kind} على {system}: {time}، على {other}: {other_time}"
+  ],
+  "The date is only a hint: Linux also updates it without a new pairing.": [
+   "التاريخ هو مجرد تلميح: يقوم Linux بتحديثه أيضًا دون اقتران جديد."
+  ],
+  "Cannot tell which key is newer: copy from the system where you paired the device last.": [
+   "تعذر معرفة أي مفتاح أحدث: قم بالنسخ من النظام الذي قمت بإقران الجهاز عليه آخر مرة."
+  ],
+  "only here": [
+   "هنا فقط"
+  ],
+  "partially synced": [
+   "متزامن جزئيًا"
+  ],
+  "in sync": [
+   "متزامن"
+  ],
+  "{system} and {other} use different Bluetooth adapters (different adapter addresses): nothing can be synced.": [
+   "يستخدِم {system} و{other} محولات Bluetooth مختلفة (عناوين محولات مختلفة): لا يمكن مزامنة أي شيء."
+  ],
+  "Last scan: {time}": [
+   "آخر فحص: {time}"
+  ],
+  "{devices}: the key on {system} is newer. You probably want to copy in the other direction.": [
+   "{devices}: المفتاح الموجود على {system} أحدث. قد ترغب في النسخ في الاتجاه الآخر."
+  ],
+  "The selected key is the newer one: copying it is probably right.": [
+   "المفتاح المحدد هو الأحدث: نسخه هو على الأرجح الإجراء الصحيح."
+  ],
+  "Cannot start a scan": [
+   "تعذر بدء الفحص"
+  ],
+  "Cannot request a scan ({error}). Try:": [
+   "تعذر طلب إجراء فحص ({error}). جرب:"
+  ],
+  "Scanning…": [
+   "جاري الفحص…"
+  ],
+  "The scan did not answer": [
+   "لم يستجب الفحص"
+  ],
+  "The scan service did not answer. Make sure it is enabled:": [
+   "لم يستجب خدمة الفحص. تأكد من تفعيلها:"
+  ],
+  "Could not start pkexec. Is polkit installed and is a polkit authentication agent running?": [
+   "تعذر بدء pkexec. هل polkit مثبت وهل يعمل وكيل المصادقة لـ polkit؟"
+  ],
+  "Authentication cancelled or not authorized": [
+   "تم إلغاء المصادقة أو لم يتم الترخيص"
+  ],
+  "Unexpected answer from {helper} (exit code {code}).": [
+   "استجابة غير متوقعة من {helper} (رمز الخروج {code})."
+  ],
+  "Working…": [
+   "جاري العمل…"
+  ],
+  "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
+   "مفاتيح {devices} تختلف بين النظامين.\nسيتم الكتابة فوق المفاتيح الموجودة في {system}."
+  ],
+  "Careful: for {devices} the key you are about to overwrite is the newer one.": [
+   "تنبيه: بالنسبة لـ {devices}، المفتاح الذي وشك الكتابة فوقه هو الأحدث."
+  ],
+  "Overwrite the keys?": [
+   "الكتابة فوق المفاتيح؟"
+  ],
+  "Continue?": [
+   "متابعة؟"
+  ],
+  "Left out: {system}.": [
+   "تم استثناء: {system}."
+  ],
+  "The devices in the archive are left out.": [
+   "الأجهزة الموجودة في الأرشيف مستثناة."
+  ],
+  "Nothing to undo: the keys are already as they were before this change.": [
+   "لا يوجد شيء للتراجع عنه: المفاتيح كما كانت عليه قبل هذا التغيير تماماً."
+  ],
+  "The pairing keys of {devices} will be deleted from {system}. The device will have to be paired again there, or you can copy the key from the other system.": [
+   "سيتم حذف مفاتيح اقتران {devices} من {system}. سيتعين إقران الجهاز مرة أخرى هناك، أو يمكنك نسخ المفتاح من النظام الآخر."
+  ],
+  "Windows may still list the device in its Bluetooth settings: remove it there too if needed. A backup of the Windows registry is made first.": [
+   "قد يظل Windows يعرض الجهاز في إعدادات Bluetooth الخاصة به: قم بإزالته من هناك أيضاً إذا لزم الأمر. يتم إجراء نسخة احتياطية لسجل Windows أولاً."
+  ],
+  "Bluetooth will restart for a moment.": [
+   "سيتم إعادة تشغيل Bluetooth لفترة قصيرة."
+  ],
+  "A backup of its keys is made first.": [
+   "يتم إجراء نسخة احتياطية لمفاتيحه أولاً."
+  ],
+  "Delete the pairing?": [
+   "حذف الاقتران؟"
+  ],
+  "Delete": [
+   "حذف"
+  ],
+  "Done:": [
+   "تم:"
+  ],
+  "Problems:": [
+   "مشاكل:"
+  ],
+  "Export pairing keys": [
+   "تصدير مفاتيح الاقتران"
+  ],
+  "bt-sync key backup": [
+   "نسخة احتياطية لمفاتيح bt-sync"
+  ],
+  "Cannot write {path}: {error}": [
+   "تعذر الكتابة إلى {path}: {error}"
+  ],
+  "Exported {n} pairing key to:": [
+   "تم تصدير {n} مفتاح اقتران إلى:",
+   "تم تصدير مفتاح اقتران واحد ({n}) إلى:",
+   "تم تصدير مفتاحي اقتران ({n}) إلى:",
+   "تم تصدير {n} مفاتيح اقتران إلى:",
+   "تم تصدير {n} مفتاح اقتران إلى:",
+   "تم تصدير {n} مفتاح اقتران إلى:"
+  ],
+  "Import pairing keys": [
+   "استيراد مفاتيح الاقتران"
+  ],
+  "This is not a valid bt-sync key backup file.": [
+   "هذا ليس ملف نسخة احتياطية صالح لمفاتيح bt-sync."
+  ],
+  "Skipped: these Bluetooth adapters are not on this computer: {list}": [
+   "تم التخطي: محولات Bluetooth هذه ليست موجودة على هذا الحاسوب: {list}"
+  ],
+  "Nothing to import: the {n} key in the file is already present.": [
+   "لا يوجد شيء للاستيراد: المفتاح {n} الموجود في الملف موجود مسبقاً.",
+   "لا يوجد شيء للاستيراد: المفتاح {n} الموجود في الملف موجود مسبقاً.",
+   "لا يوجد شيء للاستيراد: المفتاحان {n} الموجودان في الملف موجودان مسبقاً.",
+   "لا يوجد شيء للاستيراد: المفاتيح {n} الموجودة في الملف موجودة مسبقاً.",
+   "لا يوجد شيء للاستيراد: المفاتيح {n} الموجودة في الملف موجودة مسبقاً.",
+   "لا يوجد شيء للاستيراد: المفاتيح {n} الموجودة في الملف موجودة مسبقاً."
+  ],
+  "{n} new key will be imported:": [
+   "سيتم استيراد {n} مفتاح جديد:",
+   "سيتم استيراد مفتاح جديد واحد ({n}):",
+   "سيتم استيراد مفتاحي اقتران جديدين ({n}):",
+   "سيتم استيراد {n} مفاتيح جديدة:",
+   "سيتم استيراد {n} مفتاحاً جديداً:",
+   "سيتم استيراد {n} مفتاحاً جديداً:"
+  ],
+  "{n} key is different from the one on this computer:": [
+   "{n} مفتاح يختلف عن المفتاح الموجود على هذا الحاسوب:",
+   "مفتاح واحد ({n}) يختلف عن المفتاح الموجود على هذا الحاسوب:",
+   "مفتاحان ({n}) يختلفان عن المفاتيح الموجودة على هذا الحاسوب:",
+   "{n} مفاتيح تختلف عن المفاتيح الموجودة على هذا الحاسوب:",
+   "{n} مفتاحاً تختلف عن المفاتيح الموجودة على هذا الحاسوب:",
+   "{n} مفتاحاً تختلف عن المفاتيح الموجودة على هذا الحاسوب:"
+  ],
+  "Import new keys only": [
+   "استيراد المفاتيح الجديدة فقط"
+  ],
+  "Import and overwrite": [
+   "استيراد والكتابة فوق الموجود"
+  ],
+  "System default ({language})": [
+   "اللغة الافتراضية للنظام ({language})"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "احصل على ترجمات جديدة ومصححة من GitHub"
+  ],
+  "Look for them now": [
+   "البحث عنها الآن"
+  ],
+  "Add a language": [
+   "إضافة لغة"
+  ],
+  "New language:": [
+   "لغة جديدة:"
+  ],
+  "Translated by:": [
+   "ترجمة:"
+  ],
+  "Forget the key": [
+   "نسيان المفتاح"
+  ],
+  "Get one": [
+   "احصل على واحد"
+  ],
+  "Your key:": [
+   "مفتاحك:"
+  ],
+  "Translate and add": [
+   "ترجمة وإضافة"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "نصوص التطبيق تذهب إلى الخدمة التي تختارها، باستخدام مفتاحك: أي تكلفة تقع على عاتقك. لغة التطبيق تبقى على هذا الحاسوب."
+  ],
+  "Change the key…": [
+   "تغيير المفتاح…"
+  ],
+  "Enter the key…": [
+   "أدخل المفتاح…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (النصوص بالإنجليزية: %2)"
+  ],
+  "Complete": [
+   "إكمال"
+  ],
+  "Save to a file…": [
+   "الحفظ إلى ملف…"
+  ],
+  "Remove": [
+   "إزالة"
+  ],
+  "The key is not valid.": [
+   "المفتاح غير صالح."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "الخدمة مشغولة جداً: حاول مرة أخرى لاحقاً."
+  ],
+  "The credit is over.": [
+   "انتهى الرصيد."
+  ],
+  "The key is missing.": [
+   "المفتاح مفقود."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "تم بلوغ الحد الأقصى لهذا المفتاح: حاول مرة أخرى لاحقاً."
+  ],
+  "It did not work: try again, or with another service.": [
+   "لم ينجح الأمر: حاول مرة أخرى، أو استخدم خدمة أخرى."
+  ],
+  "No answer: check the connection.": [
+   "لا توجد استجابة: تحقق من الاتصال."
+  ],
+  "Updated: %1": [
+   "المحدث: %1"
+  ],
+  "The translations are up to date.": [
+   "الترجمات محدثة."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "تمت إضافة %1. النصوص التي لا تزال بالإنجليزية: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 جاهز: اختره أعلاه."
+  ],
+  "API key of %1:": [
+   "مفتاح API الخاص بـ %1:"
+  ],
+  "Key saved in the keyring.": [
+   "تم حفظ المفتاح في سلسلة المفاتيح."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "لا توجد سلسلة مفاتيح: تم حفظ المفتاح في ملف لا يمكن لأحد سواك قراءته."
+  ],
+  "Where should the language be saved?": [
+   "أين تريد حفظ اللغة؟"
+  ],
+  "Language": [
+   "اللغة"
+  ],
+  "Language saved.": [
+   "تم حفظ اللغة."
+  ],
+  "bt-sync runs from a source tree: update it with git pull.": [
+   "يقيع تشغيل bt-sync من شجرة المصدر: قم بتحديثه باستخدام الأمر git pull."
+  ],
+  "Update it with your AUR helper (for example: yay -Syu bt-sync).": [
+   "قم بتحديثه باستخدام مساعد AUR الخاص بك (على سبيل المثال: yay -Syu bt-sync)."
+  ],
+  "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'.": [
+   "قم بتنزيل حزمة .rpm الجديدة من GitHub وثبتها باستخدام 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
+  ],
+  "Download the new version from GitHub and install it.": [
+   "قم بتنزيل الإصدار الجديد من GitHub وثبته."
+  ],
+  "No version of bt-sync has been published on GitHub yet.": [
+   "لم يتم نشر أي إصدار من bt-sync على GitHub حتى الآن."
+  ],
+  "GitHub answered with error {code}.": [
+   "استجاب GitHub بالخطأ {code}."
+  ],
+  "Cannot reach GitHub: {error}": [
+   "تعذر الوصول إلى GitHub: {error}"
+  ],
+  "GitHub did not answer in time.": [
+   "لم يستجب GitHub في الوقت المحدد."
+  ],
+  "Cannot run git: {error}": [
+   "تعذر تشغيل git: {error}"
+  ],
+  "The latest release has no package for this system.": [
+   "الإصدار الأخير لا يحتوي على حزمة لهذا النظام."
+  ],
+  "{name} is not listed in SHA256SUMS: update cancelled.": [
+   "{name} غير مدرج في SHA256SUMS: تم إلغاء التحديث."
+  ],
+  "The downloaded package has the wrong checksum: update cancelled.": [
+   "الحزمة التي تم تنزيلها تحتوي على قيمة تحقق (checksum) خاطئة: تم إلغاء التحديث."
+  ],
+  "pkexec or sudo is needed to install the update.": [
+   "مطلوب pkexec أو sudo لتثبيت التحديث."
+  ],
+  "Update cancelled: the administrator password was not entered.": [
+   "تم إلغاء التحديث: لم يتم إدخال كلمة مرور المسؤول."
+  ],
+  "The update failed (code {code}):": [
+   "فشل التحديث (الرمز {code}):"
+  ],
+  "Download failed: {error}": [
+   "فشل التنزيل: {error}"
+  ],
+  "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand.": [
+   "الإصدار الأخير لا يحتوي على ملف SHA256SUMS: قم بتنزيله من GitHub وثبته يدوياً."
+  ],
+  "bt-sync-update is missing in {path}.": [
+   "bt-sync-update مفقود في {path}."
+  ],
+  "The update did not finish in 15 minutes.": [
+   "لم ينته التحديث خلال 15 دقيقة."
+  ],
+  "To install it: bt-sync-gui --update": [
+   "لتثبيته: bt-sync-gui --update"
+  ],
+  "Install it now? The administrator password is needed. [y/N] ": [
+   "التثبيت الآن؟ كلمة مرور المسؤول مطلوبة. [y/N] "
+  ],
+  "y": [
+   "y"
+  ],
+  "Updated to bt-sync {version}.": [
+   "تم التحديث إلى الإصدار bt-sync {version}."
+  ]
+ }
+}

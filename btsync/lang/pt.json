@@ -1,0 +1,821 @@
+{
+ "language": "pt",
+ "revision": 2,
+ "texts": {
+  "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
+   "Isto significa habitualmente que o Windows entrou em hibernação ou que o Início Rápido está ativo: no Windows, execute 'powercfg /h off' a partir de uma linha de comandos de administrador e, em seguida, utilize Encerrar (não Reiniciar) antes de iniciar o Linux."
+  ],
+  "unexpected error: {error}": [
+   "erro inesperado: {error}"
+  ],
+  "bt-sync: warning: {message}": [
+   "bt-sync: aviso: {message}"
+  ],
+  "ignoring invalid {path}: {error}": [
+   "a ignorar {path} inválido: {error}"
+  ],
+  "this command must be run as root (try: sudo bt-sync ...).": [
+   "este comando tem de ser executado como root (tente: sudo bt-sync ...)."
+  ],
+  "another bt-sync operation is still running; try again in a minute.": [
+   "já está a decorrer outra operação bt-sync; tente novamente daqui a um minuto."
+  ],
+  "lsblk failed: {error}": [
+   "falha no lsblk: {error}"
+  ],
+  "{partition} could not be mounted: {error}": [
+   "não foi possível montar {partition}: {error}"
+  ],
+  "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE).": [
+   "faltam as ligações Python do hivex: instale 'hivex' (Arch) ou 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE)."
+  ],
+  "cannot open the Windows registry {path}: {error}": [
+   "não é possível abrir o registo do Windows {path}: {error}"
+  ],
+  "unexpected Windows registry layout (SYSTEM\\Select\\Current is missing).": [
+   "disposição do registo do Windows inesperada (falta SYSTEM\\Select\\Current)."
+  ],
+  "Windows registry key not found: {key}. Has Bluetooth ever been used on this Windows install?": [
+   "chave do registo do Windows não encontrada: {key}. O Bluetooth alguma vez foi utilizado nesta instalação do Windows?"
+  ],
+  "no Bluetooth pairing keys in the Windows registry (pair at least one device in Windows first).": [
+   "sem chaves de emparelhamento Bluetooth no registo do Windows (emparelhe primeiro pelo menos um dispositivo no Windows)."
+  ],
+  "Bluetooth adapter {adapter} is not in the Windows registry.": [
+   "o adaptador Bluetooth {adapter} não se encontra no registo do Windows."
+  ],
+  "writing the Windows registry failed: {error}": [
+   "falha ao escrever no registo do Windows: {error}"
+  ],
+  "skipping unreadable {path}: {error}": [
+   "a ignorar {path} ilegível: {error}"
+  ],
+  "{path} is a link: nothing was written there.": [
+   "{path} é uma ligação: nada foi escrito lá."
+  ],
+  "could not stop bluetooth.service: {error}": [
+   "não foi possível parar o bluetooth.service: {error}"
+  ],
+  "could not restart bluetooth.service, run 'sudo systemctl start bluetooth': {error}": [
+   "não foi possível reiniciar o bluetooth.service, execute 'sudo systemctl start bluetooth': {error}"
+  ],
+  "{system} is on a partition mounted read-only ({path}).": [
+   "{system} está numa partição montada apenas de leitura ({path})."
+  ],
+  "the Bluetooth folder of {system} was not found.": [
+   "a pasta Bluetooth de {system} não foi encontrada."
+  ],
+  "Windows is mounted read-only.": [
+   "O Windows está montado apenas de leitura."
+  ],
+  "Windows is mounted read-only (it is already mounted at {path}).": [
+   "O Windows está montado apenas de leitura (já está montado em {path})."
+  ],
+  "its /var folder is on another partition, which bt-sync does not support.": [
+   "a sua pasta /var encontra-se noutra partição, o que o bt-sync não suporta."
+  ],
+  "Bluetooth was never used on it.": [
+   "O Bluetooth nunca foi utilizado nele."
+  ],
+  "{system} is hibernated: writing to its disk now could damage it. Start it and shut it down normally first.": [
+   "{system} está em hibernação: escrever no respetivo disco agora poderá danificá-lo. Inicie-o e encerre-o normalmente primeiro."
+  ],
+  "the system chosen was not found: refresh and try again.": [
+   "o sistema escolhido não foi encontrado: atualize e tente novamente."
+  ],
+  "Could not read {system}:": [
+   "Não foi possível ler {system}:"
+  ],
+  "more than one system is called {name}: use the id printed by 'bt-sync systems'.": [
+   "existe mais do que um sistema com o nome {name}: utilize o ID indicado por 'bt-sync systems'."
+  ],
+  "no system called {name}: 'bt-sync systems' lists them.": [
+   "nenhum sistema chamado {name}: 'bt-sync systems' lista-os."
+  ],
+  "A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn off BitLocker (or device encryption) on the Windows system drive.": [
+   "Foi detetada uma partição encriptada com BitLocker: o bt-sync não consegue lê-la. Desative o BitLocker (ou a encriptação de dispositivos) na unidade do sistema Windows."
+  ],
+  "An encrypted disk is locked: a system installed on it is not listed. Unlock it and refresh.": [
+   "Um disco encriptado está bloqueado: um sistema instalado no mesmo não está listado. Desbloqueie-o e atualize."
+  ],
+  "No other system was found on this computer.": [
+   "Não foi encontrado nenhum outro sistema neste computador."
+  ],
+  "bt-sync: scan failed: {error}": [
+   "bt-sync: falha na verificação: {error}"
+  ],
+  "{device}: nothing to copy in that direction (already in sync?).": [
+   "{device}: nada a copiar nessa direção (já sincronizado?)."
+  ],
+  "copied to {system}: {device} ({kind})": [
+   "copiado para {system}: {device} ({kind})"
+  ],
+  "{device}: not paired on {system}.": [
+   "{device}: não emparelhado em {system}."
+  ],
+  "removed from {system}: {device}": [
+   "removido de {system}: {device}"
+  ],
+  "this backup is no longer there: refresh and try again.": [
+   "esta cópia de segurança já não existe: atualize e tente novamente."
+  ],
+  "the backup cannot be read: {error}": [
+   "não é possível ler a cópia de segurança: {error}"
+  ],
+  "restored on {system}: {device}": [
+   "restaurado em {system}: {device}"
+  ],
+  "invalid request from the GUI.": [
+   "pedido inválido a partir da interface gráfica."
+  ],
+  "could not enable the background scan: {error}": [
+   "não foi possível ativar a verificação em segundo plano: {error}"
+  ],
+  "Background scan enabled.": [
+   "Verificação em segundo plano ativada."
+  ],
+  "bt-sync: another operation is running, scan skipped.": [
+   "bt-sync: outra operação em execução, verificação ignorada."
+  ],
+  "Scan completed with errors.": [
+   "Verificação concluída com erros."
+  ],
+  "Scan completed.": [
+   "Verificação concluída."
+  ],
+  "invalid Bluetooth address: {mac}": [
+   "endereço Bluetooth inválido: {mac}"
+  ],
+  "Delete the pairing of {devices} from {system}? [y/N] ": [
+   "Eliminar o emparelhamento de {devices} de {system}? [s/N] "
+  ],
+  "Nothing was deleted.": [
+   "Nada foi eliminado."
+  ],
+  "the output contains secret pairing keys: keep it private.": [
+   "o resultado contém chaves de emparelhamento secretas: mantenha-o privado."
+  ],
+  "this is not a valid bt-sync key backup file.": [
+   "este não é um ficheiro de cópia de segurança de chaves bt-sync válido."
+  ],
+  "imported into {system}: {device} ({kind})": [
+   "importado para {system}: {device} ({kind})"
+  ],
+  "Adapters not present on this computer (skipped): {list}": [
+   "Adaptadores ausentes neste computador (ignorados): {list}"
+  ],
+  "Already present: {n}": [
+   "Já presente: {n}"
+  ],
+  "Different from this computer": [
+   "Diferente deste computador"
+  ],
+  "New": [
+   "Novo"
+  ],
+  "Dry run: nothing was changed.": [
+   "Simulação: nada foi alterado."
+  ],
+  "Keys that differ were kept; use --overwrite to replace them.": [
+   "As chaves que diferem foram mantidas; utilize --overwrite para as substituir."
+  ],
+  "error: {message}": [
+   "erro: {message}"
+  ],
+  "backup saved to {path}": [
+   "cópia de segurança guardada em {path}"
+  ],
+  "DIFFERENT keys on the two systems": [
+   "chaves DIFERENTES nos dois sistemas"
+  ],
+  "on {system}, missing on {other}": [
+   "em {system}, em falta em {other}"
+  ],
+  "the {system} key is newer": [
+   "a chave de {system} é mais recente"
+  ],
+  "choose two different systems.": [
+   "escolha dois sistemas diferentes."
+  ],
+  "running": [
+   "a executar"
+  ],
+  "Everything is in sync.": [
+   "Tudo sincronizado."
+  ],
+  "copy to {system}": [
+   "copiar para {system}"
+  ],
+  "ignore from now on": [
+   "ignorar a partir de agora"
+  ],
+  "skip": [
+   "ignorar"
+  ],
+  "{device}: cannot tell which key is newer, use 'bt-sync apply'": [
+   "{device}: não é possível determinar qual a chave mais recente, utilize 'bt-sync apply'"
+  ],
+  "{device}: from {system} to {targets}": [
+   "{device}: de {system} para {targets}"
+  ],
+  "Copy these keys? [y/N] ": [
+   "Copiar estas chaves? [s/N] "
+  ],
+  "Nothing was changed.": [
+   "Nada foi alterado."
+  ],
+  "Nothing to restore: the keys are already as in the backup.": [
+   "Nada a restaurar: as chaves já estão como na cópia de segurança."
+  ],
+  "previous key": [
+   "chave anterior"
+  ],
+  "put back": [
+   "restaurar"
+  ],
+  "remove": [
+   "remover"
+  ],
+  "Restore? [y/N] ": [
+   "Restaurar? [s/N] "
+  ],
+  "bt-sync: error: {message}": [
+   "bt-sync: erro: {message}"
+  ],
+  "Aborted, nothing was changed.": [
+   "Anulado, nada foi alterado."
+  ],
+  "Unexpected error": [
+   "Erro inesperado"
+  ],
+  "Something went wrong, but the program keeps running.": [
+   "Algo correu mal, mas o programa continua a funcionar."
+  ],
+  "Settings": [
+   "Definições"
+  ],
+  "General": [
+   "Geral"
+  ],
+  "More languages…": [
+   "Mais idiomas…"
+  ],
+  "Language:": [
+   "Idioma:"
+  ],
+  "Start in tray at login": [
+   "Iniciar na área de notificação ao iniciar sessão"
+  ],
+  "No system tray available on this desktop": [
+   "Nenhuma área de notificação disponível neste ambiente de trabalho"
+  ],
+  "Show desktop notifications": [
+   "Mostrar notificações do ambiente de trabalho"
+  ],
+  "Closing the window keeps the app in the tray": [
+   "Fechar a janela mantém a aplicação na área de notificação"
+  ],
+  "Updates": [
+   "Atualizações"
+  ],
+  "Check for updates when the app starts": [
+   "Verificar se há atualizações ao iniciar a aplicação"
+  ],
+  "Installed version: {version}": [
+   "Versão instalada: {version}"
+  ],
+  "Check for updates": [
+   "Verificar atualizações"
+  ],
+  "Pairing keys backup": [
+   "Cópia de segurança das chaves de emparelhamento"
+  ],
+  "Save the pairing keys of this Linux system to a file and restore them later, for example after reinstalling Linux or on another Linux system installed on this computer.": [
+   "Guarde as chaves de emparelhamento deste sistema Linux num ficheiro e restaure-as mais tarde, por exemplo após reinstalar o Linux ou noutro sistema Linux instalado neste computador."
+  ],
+  "Export keys…": [
+   "Exportar chaves…"
+  ],
+  "Import keys…": [
+   "Importar chaves…"
+  ],
+  "The file contains secret keys: keep it private.": [
+   "O ficheiro contém chaves secretas: mantenha-o privado."
+  ],
+  "Align all the systems": [
+   "Alinhar todos os sistemas"
+  ],
+  "The key of each device is copied from one system to all the others. The right one is that of the system where you paired the device last.": [
+   "A chave de cada dispositivo é copiada de um sistema para todos os outros. A correta é a do sistema onde emparelhou o dispositivo pela última vez."
+  ],
+  "Copy from": [
+   "Copiar de"
+  ],
+  "Device": [
+   "Dispositivo"
+  ],
+  "To": [
+   "Para"
+  ],
+  "different keys": [
+   "chaves diferentes"
+  ],
+  "Choose…": [
+   "Escolher…"
+  ],
+  "For the devices without a tick the dates do not tell for certain which key is newer: choose the system where you paired them last, then tick them.": [
+   "Para os dispositivos sem marca de seleção, as datas não indicam com certeza qual a chave mais recente: escolha o sistema onde os emparelhou pela última vez e, em seguida, selecione-os."
+  ],
+  "Copy the ticked ones": [
+   "Copiar os selecionados"
+  ],
+  "Undo a change": [
+   "Desfazer uma alteração"
+  ],
+  "bt-sync saves the keys of a system before changing them. Choose the change to undo: you will see what is put back before anything is written.": [
+   "O bt-sync guarda as chaves de um sistema antes de as alterar. Escolha a alteração a desfazer: verá o que será restaurado antes de qualquer gravação."
+  ],
+  "Copy to {systems}": [
+   "Copiar para {systems}"
+  ],
+  "Deletion from {systems}": [
+   "Eliminação de {systems}"
+  ],
+  "Import into {systems}": [
+   "Importar para {systems}"
+  ],
+  "Undo on {systems}": [
+   "Desfazer em {systems}"
+  ],
+  "Change to {systems}": [
+   "Alterar para {systems}"
+  ],
+  "Continue…": [
+   "Continuar…"
+  ],
+  "Only the ticked devices change. The current keys are saved first, so this can be undone too.": [
+   "Apenas os dispositivos selecionados são alterados. As chaves atuais são guardadas primeiro, pelo que isto também pode ser desfeito."
+  ],
+  "the pairing is put back": [
+   "o emparelhamento é restaurado"
+  ],
+  "goes back to the previous key": [
+   "volta à chave anterior"
+  ],
+  "the pairing is removed: it was not there before": [
+   "o emparelhamento é removido: não estava lá antes"
+  ],
+  "Put back": [
+   "Restaurar"
+  ],
+  "Bluetooth devices": [
+   "Dispositivos Bluetooth"
+  ],
+  "Refresh": [
+   "Atualizar"
+  ],
+  "Rescan all the systems now": [
+   "Procurar novamente em todos os sistemas agora"
+  ],
+  "Align all…": [
+   "Alinhar todos…"
+  ],
+  "Copy the newest key of every device to all the systems. The list is shown first": [
+   "Copiar a chave mais recente de cada dispositivo para todos os sistemas. A lista é mostrada primeiro"
+  ],
+  "Undo…": [
+   "Desfazer…"
+  ],
+  "Put back the keys as they were before a change": [
+   "Restaurar as chaves tal como estavam antes de uma alteração"
+  ],
+  "Enable now": [
+   "Ativar agora"
+  ],
+  "✔ in sync     → only on one system     ⚠ different keys (★ = newer key)": [
+   "✔ sincronizado     → apenas num sistema     ⚠ chaves diferentes (★ = chave mais recente)"
+  ],
+  "Archive: never sync these and don't notify me": [
+   "Arquivo: nunca sincronizar estes e não notificar"
+  ],
+  "Archive selected ↓": [
+   "Arquivar selecionados ↓"
+  ],
+  "↑ Restore selected": [
+   "↑ Restaurar selecionados"
+  ],
+  "Enjoying bt-sync? Buy me a 1UP!": [
+   "Gosta do bt-sync? Pague-me um 1UP!"
+  ],
+  "Support me ☕": [
+   "Apoie-me ☕"
+  ],
+  "The system shown in this column": [
+   "O sistema mostrado nesta coluna"
+  ],
+  "Delete…": [
+   "Eliminar…"
+  ],
+  "Copy the selected devices from {source} to {target}": [
+   "Copiar os dispositivos selecionados de {source} para {target}"
+  ],
+  "to {system}": [
+   "para {system}"
+  ],
+  "Delete the pairing of the selected devices from {system}": [
+   "Eliminar o emparelhamento dos dispositivos selecionados de {system}"
+  ],
+  "Open Bluetooth Sync": [
+   "Abrir o Bluetooth Sync"
+  ],
+  "Refresh now": [
+   "Atualizar agora"
+  ],
+  "Settings…": [
+   "Definições…"
+  ],
+  "Check for updates…": [
+   "Procurar atualizações…"
+  ],
+  "Quit": [
+   "Sair"
+  ],
+  "The background scan is not enabled, so the device lists are not updated.": [
+   "A verificação em segundo plano não está ativada, pelo que as listas de dispositivos não são atualizadas."
+  ],
+  "Cannot change the login autostart:": [
+   "Não é possível alterar o início automático ao iniciar sessão:"
+  ],
+  "Checking GitHub for updates…": [
+   "A procurar atualizações no GitHub…"
+  ],
+  "Cannot check for updates:": [
+   "Não foi possível procurar atualizações:"
+  ],
+  "bt-sync is up to date (version {version}).": [
+   "O bt-sync está atualizado (versão {version})."
+  ],
+  "Update available": [
+   "Atualização disponível"
+  ],
+  "bt-sync {latest} is available (installed: {installed}).": [
+   "O bt-sync {latest} está disponível (instalado: {installed})."
+  ],
+  "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
+   "Atualizar agora? O sistema pedirá a palavra-passe de administrador e o bt-sync será reiniciado."
+  ],
+  "Update": [
+   "Atualizar"
+  ],
+  "Open GitHub": [
+   "Abrir o GitHub"
+  ],
+  "Downloading and installing the update…": [
+   "A descarregar e a instalar a atualização…"
+  ],
+  "The update was not installed:": [
+   "A atualização não foi instalada:"
+  ],
+  "Updated to bt-sync {version}: restarting…": [
+   "Atualizado para o bt-sync {version}: a reiniciar…"
+  ],
+  "Could not open the browser: {url}": [
+   "Não foi possível abrir o navegador: {url}"
+  ],
+  "No scan available yet": [
+   "Ainda sem verificações disponíveis"
+  ],
+  "The background scan has not run yet. If this persists, make sure it is enabled:": [
+   "A verificação em segundo plano ainda não foi executada. Se isto persistir, certifique-se de que está ativada:"
+  ],
+  "{n} device to sync": [
+   "{n} dispositivo para sincronizar",
+   "{n} dispositivos para sincronizar"
+  ],
+  "everything in sync": [
+   "tudo sincronizado"
+  ],
+  "To sync: {devices}": [
+   "Para sincronizar: {devices}"
+  ],
+  "newer key": [
+   "chave mais recente"
+  ],
+  "older key": [
+   "chave mais antiga"
+  ],
+  "{kind} key changed on {system}: {time}, on {other}: {other_time}": [
+   "A chave {kind} foi alterada em {system}: {time}, em {other}: {other_time}"
+  ],
+  "The date is only a hint: Linux also updates it without a new pairing.": [
+   "A data é apenas uma indicação: o Linux também a atualiza sem um novo emparelhamento."
+  ],
+  "Cannot tell which key is newer: copy from the system where you paired the device last.": [
+   "Não é possível determinar qual é a chave mais recente: copie a partir do sistema onde emparelhou o dispositivo pela última vez."
+  ],
+  "only here": [
+   "apenas aqui"
+  ],
+  "partially synced": [
+   "parcialmente sincronizado"
+  ],
+  "in sync": [
+   "sincronizado"
+  ],
+  "{system} and {other} use different Bluetooth adapters (different adapter addresses): nothing can be synced.": [
+   "{system} e {other} utilizam adaptadores Bluetooth diferentes (endereços de adaptador diferentes): nada pode ser sincronizado."
+  ],
+  "Last scan: {time}": [
+   "Última verificação: {time}"
+  ],
+  "{devices}: the key on {system} is newer. You probably want to copy in the other direction.": [
+   "{devices}: a chave em {system} é mais recente. Provavelmente pretende copiar na outra direção."
+  ],
+  "The selected key is the newer one: copying it is probably right.": [
+   "A chave selecionada é a mais recente: copiá-la é provavelmente o correto."
+  ],
+  "Cannot start a scan": [
+   "Não é possível iniciar uma verificação"
+  ],
+  "Cannot request a scan ({error}). Try:": [
+   "Não é possível solicitar uma verificação ({error}). Tente:"
+  ],
+  "Scanning…": [
+   "A verificar…"
+  ],
+  "The scan did not answer": [
+   "A verificação não respondeu"
+  ],
+  "The scan service did not answer. Make sure it is enabled:": [
+   "O serviço de verificação não respondeu. Certifique-se de que está ativado:"
+  ],
+  "Could not start pkexec. Is polkit installed and is a polkit authentication agent running?": [
+   "Não foi possível iniciar o pkexec. O polkit está instalado e há um agente de autenticação do polkit em execução?"
+  ],
+  "Authentication cancelled or not authorized": [
+   "Autenticação cancelada ou não autorizada"
+  ],
+  "Unexpected answer from {helper} (exit code {code}).": [
+   "Resposta inesperada de {helper} (código de saída {code})."
+  ],
+  "Working…": [
+   "A trabalhar…"
+  ],
+  "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
+   "As chaves de {devices} diferem entre os dois sistemas.\nAs de {system} serão substituídas."
+  ],
+  "Careful: for {devices} the key you are about to overwrite is the newer one.": [
+   "Cuidado: para {devices} a chave que está prestes a substituir é a mais recente."
+  ],
+  "Overwrite the keys?": [
+   "Substituir as chaves?"
+  ],
+  "Continue?": [
+   "Continuar?"
+  ],
+  "Left out: {system}.": [
+   "Excluído: {system}."
+  ],
+  "The devices in the archive are left out.": [
+   "Os dispositivos no arquivo foram excluídos."
+  ],
+  "Nothing to undo: the keys are already as they were before this change.": [
+   "Nada a anular: as chaves já estão como estavam antes desta alteração."
+  ],
+  "The pairing keys of {devices} will be deleted from {system}. The device will have to be paired again there, or you can copy the key from the other system.": [
+   "As chaves de emparelhamento de {devices} serão eliminadas de {system}. O dispositivo terá de ser emparelhado novamente aí, ou pode copiar a chave do outro sistema."
+  ],
+  "Windows may still list the device in its Bluetooth settings: remove it there too if needed. A backup of the Windows registry is made first.": [
+   "O Windows ainda poderá listar o dispositivo nas suas definições de Bluetooth: remova-o aí também, se necessário. É feita primeiro uma cópia de segurança do registo do Windows."
+  ],
+  "Bluetooth will restart for a moment.": [
+   "O Bluetooth seráreiniciado por um momento."
+  ],
+  "A backup of its keys is made first.": [
+   "É feita primeiro uma cópia de segurança das respetivas chaves."
+  ],
+  "Delete the pairing?": [
+   "Eliminar o emparelhamento?"
+  ],
+  "Delete": [
+   "Eliminar"
+  ],
+  "Done:": [
+   "Concluído:"
+  ],
+  "Problems:": [
+   "Problemas:"
+  ],
+  "Export pairing keys": [
+   "Exportar chaves de emparelhamento"
+  ],
+  "bt-sync key backup": [
+   "cópia de segurança de chaves bt-sync"
+  ],
+  "Cannot write {path}: {error}": [
+   "Não é possível escrever {path}: {error}"
+  ],
+  "Exported {n} pairing key to:": [
+   "Exportada {n} chave de emparelhamento para:",
+   "Exportadas {n} chaves de emparelhamento para:"
+  ],
+  "Import pairing keys": [
+   "Importar chaves de emparelhamento"
+  ],
+  "This is not a valid bt-sync key backup file.": [
+   "Este não é um ficheiro de cópia de segurança de chaves bt-sync válido."
+  ],
+  "Skipped: these Bluetooth adapters are not on this computer: {list}": [
+   "Ignorados: estes adaptadores Bluetooth não estão neste computador: {list}"
+  ],
+  "Nothing to import: the {n} key in the file is already present.": [
+   "Nada a importar: a {n} chave no ficheiro já está presente.",
+   "Nada a importar: as {n} chaves no ficheiro já estão presentes."
+  ],
+  "{n} new key will be imported:": [
+   "Será importada {n} nova chave:",
+   "Serão importadas {n} novas chaves:"
+  ],
+  "{n} key is different from the one on this computer:": [
+   "{n} chave é diferente da existente neste computador:",
+   "{n} chaves são diferentes das existentes neste computador:"
+  ],
+  "Import new keys only": [
+   "Importar apenas chaves novas"
+  ],
+  "Import and overwrite": [
+   "Importar e substituir"
+  ],
+  "System default ({language})": [
+   "Predefinição do sistema ({language})"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "Obter traduções novas e corrigidas do GitHub"
+  ],
+  "Look for them now": [
+   "Procurar agora"
+  ],
+  "Add a language": [
+   "Adicionar um idioma"
+  ],
+  "New language:": [
+   "Novo idioma:"
+  ],
+  "Translated by:": [
+   "Traduzido por:"
+  ],
+  "Forget the key": [
+   "Esquecer a chave"
+  ],
+  "Get one": [
+   "Obter uma"
+  ],
+  "Your key:": [
+   "A sua chave:"
+  ],
+  "Translate and add": [
+   "Traduzir e adicionar"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "Os textos da aplicação vão para o serviço que escolher, com a sua chave: qualquer custo é da sua responsabilidade. O idioma permanece neste computador."
+  ],
+  "Change the key…": [
+   "Alterar a chave…"
+  ],
+  "Enter the key…": [
+   "Introduzir a chave…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (textos em inglês: %2)"
+  ],
+  "Complete": [
+   "Completar"
+  ],
+  "Save to a file…": [
+   "Guardar num ficheiro…"
+  ],
+  "Remove": [
+   "Remover"
+  ],
+  "The key is not valid.": [
+   "A chave não é válida."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "O serviço está sobrecarregado: tente novamente mais tarde."
+  ],
+  "The credit is over.": [
+   "O crédito terminou."
+  ],
+  "The key is missing.": [
+   "A chave está em falta."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "O limite desta chave foi atingido: tente novamente mais tarde."
+  ],
+  "It did not work: try again, or with another service.": [
+   "Não funcionou: tente novamente, ou com outro serviço."
+  ],
+  "No answer: check the connection.": [
+   "Sem resposta: verifique a ligação."
+  ],
+  "Updated: %1": [
+   "Atualizado: %1"
+  ],
+  "The translations are up to date.": [
+   "As traduções estão atualizadas."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "%1 adicionado. Textos ainda em inglês: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 está pronto: escolha-o acima."
+  ],
+  "API key of %1:": [
+   "Chave API de %1:"
+  ],
+  "Key saved in the keyring.": [
+   "Chave guardada no chaveiro."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "Não existe nenhum chaveiro: a chave está num ficheiro que só você pode ler."
+  ],
+  "Where should the language be saved?": [
+   "Onde deve o idioma ser guardado?"
+  ],
+  "Language": [
+   "Idioma"
+  ],
+  "Language saved.": [
+   "Idioma guardado."
+  ],
+  "bt-sync runs from a source tree: update it with git pull.": [
+   "O bt-sync é executado a partir de uma árvore de código fonte: atualize-o com git pull."
+  ],
+  "Update it with your AUR helper (for example: yay -Syu bt-sync).": [
+   "Atualize-o com o seu assistente AUR (por exemplo: yay -Syu bt-sync)."
+  ],
+  "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'.": [
+   "Descarregue o novo .rpm do GitHub e instale-o com 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'."
+  ],
+  "Download the new version from GitHub and install it.": [
+   "Descarregue a nova versão do GitHub e instale-a."
+  ],
+  "No version of bt-sync has been published on GitHub yet.": [
+   "Ainda não foi publicada nenhuma versão do bt-sync no GitHub."
+  ],
+  "GitHub answered with error {code}.": [
+   "O GitHub respondeu com o erro {code}."
+  ],
+  "Cannot reach GitHub: {error}": [
+   "Não foi possível contactar o GitHub: {error}"
+  ],
+  "GitHub did not answer in time.": [
+   "O GitHub não respondeu a tempo."
+  ],
+  "Cannot run git: {error}": [
+   "Não é possível executar o git: {error}"
+  ],
+  "The latest release has no package for this system.": [
+   "A versão mais recente não tem nenhum pacote para este sistema."
+  ],
+  "{name} is not listed in SHA256SUMS: update cancelled.": [
+   "{name} não está listado em SHA256SUMS: atualização cancelada."
+  ],
+  "The downloaded package has the wrong checksum: update cancelled.": [
+   "O pacote descarregado tem a soma de verificação incorreta: atualização cancelada."
+  ],
+  "pkexec or sudo is needed to install the update.": [
+   "É necessário pkexec ou sudo para instalar a atualização."
+  ],
+  "Update cancelled: the administrator password was not entered.": [
+   "Atualização cancelada: a palavra-passe de administrador não foi introduzida."
+  ],
+  "The update failed (code {code}):": [
+   "A atualização falhou (código {code}):"
+  ],
+  "Download failed: {error}": [
+   "O descarregamento falhou: {error}"
+  ],
+  "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand.": [
+   "A versão mais recente não tem nenhum ficheiro SHA256SUMS: descarregue-o do GitHub e instale-o manualmente."
+  ],
+  "bt-sync-update is missing in {path}.": [
+   "O bt-sync-update falta em {path}."
+  ],
+  "The update did not finish in 15 minutes.": [
+   "A atualização não terminou em 15 minutos."
+  ],
+  "To install it: bt-sync-gui --update": [
+   "Para instalá-la: bt-sync-gui --update"
+  ],
+  "Install it now? The administrator password is needed. [y/N] ": [
+   "Instalar agora? É necessária a palavra-passe de administrador. [s/N] "
+  ],
+  "y": [
+   "s"
+  ],
+  "Updated to bt-sync {version}.": [
+   "Atualizado para o bt-sync {version}."
+  ]
+ }
+}

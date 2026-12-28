@@ -15,16 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install tools
-        run: sudo apt-get update && sudo apt-get install -y gettext desktop-file-utils libxml2-utils
-      - name: Compile translations and check data files
+        run: sudo apt-get update && sudo apt-get install -y make desktop-file-utils libxml2-utils
+      - name: Check data files
         run: |
           make check
           xmllint --noout data/io.github.eraser025.btsync.policy
-          for po in po/*.po; do msgfmt -c -o /dev/null "$po"; done
-      - name: Check that the .pot file is up to date
-        run: |
-          make pot
-          git diff --ignore-matching-lines='POT-Creation-Date' --exit-code po/bt-sync.pot
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
 
@@ -36,7 +31,7 @@ jobs:
       - name: Build the .rpm on Fedora
         run: |
           docker run --rm -v "$PWD:/src" -w /src fedora:latest sh -ec '
-            dnf -y install rpm-build make gettext desktop-file-utils systemd-rpm-macros python3 tar gzip
+            dnf -y install rpm-build make desktop-file-utils systemd-rpm-macros python3 tar gzip
             packaging/rpm/build-rpm.sh'
       - name: Install it on Fedora
         run: |

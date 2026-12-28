@@ -1,0 +1,1093 @@
+{
+ "language": "en",
+ "texts": [
+  {
+   "text": "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "unexpected error: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "bt-sync: warning: {message}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "ignoring invalid {path}: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "this command must be run as root (try: sudo bt-sync ...).",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "another bt-sync operation is still running; try again in a minute.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "lsblk failed: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "{partition} could not be mounted: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "the Python bindings of hivex are missing: install 'hivex' (Arch) or 'python3-hivex' (Debian, Ubuntu, Fedora, openSUSE).",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "cannot open the Windows registry {path}: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "unexpected Windows registry layout (SYSTEM\\Select\\Current is missing).",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Windows registry key not found: {key}. Has Bluetooth ever been used on this Windows install?",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "no Bluetooth pairing keys in the Windows registry (pair at least one device in Windows first).",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Bluetooth adapter {adapter} is not in the Windows registry.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "writing the Windows registry failed: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "skipping unreadable {path}: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "{path} is a link: nothing was written there.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "could not stop bluetooth.service: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "could not restart bluetooth.service, run 'sudo systemctl start bluetooth': {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "{system} is on a partition mounted read-only ({path}).",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "the Bluetooth folder of {system} was not found.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Windows is mounted read-only.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Windows is mounted read-only (it is already mounted at {path}).",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "its /var folder is on another partition, which bt-sync does not support.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Bluetooth was never used on it.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "{system} is hibernated: writing to its disk now could damage it. Start it and shut it down normally first.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "the system chosen was not found: refresh and try again.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Could not read {system}:",
+   "where": "btsync/backend.py btsync/gui.py"
+  },
+  {
+   "text": "more than one system is called {name}: use the id printed by 'bt-sync systems'.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "no system called {name}: 'bt-sync systems' lists them.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "A BitLocker-encrypted partition was detected: bt-sync cannot read it. Turn off BitLocker (or device encryption) on the Windows system drive.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "An encrypted disk is locked: a system installed on it is not listed. Unlock it and refresh.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "No other system was found on this computer.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "bt-sync: scan failed: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "{device}: nothing to copy in that direction (already in sync?).",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "copied to {system}: {device} ({kind})",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "{device}: not paired on {system}.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "removed from {system}: {device}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "this backup is no longer there: refresh and try again.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "the backup cannot be read: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "restored on {system}: {device}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "invalid request from the GUI.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "could not enable the background scan: {error}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Background scan enabled.",
+   "where": "btsync/backend.py btsync/gui.py"
+  },
+  {
+   "text": "bt-sync: another operation is running, scan skipped.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Scan completed with errors.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Scan completed.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "invalid Bluetooth address: {mac}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Delete the pairing of {devices} from {system}? [y/N] ",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Nothing was deleted.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "the output contains secret pairing keys: keep it private.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "this is not a valid bt-sync key backup file.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "imported into {system}: {device} ({kind})",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Adapters not present on this computer (skipped): {list}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Already present: {n}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Different from this computer",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "New",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Dry run: nothing was changed.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Keys that differ were kept; use --overwrite to replace them.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "error: {message}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "backup saved to {path}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "DIFFERENT keys on the two systems",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "on {system}, missing on {other}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "the {system} key is newer",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "choose two different systems.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "running",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Everything is in sync.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "copy to {system}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "ignore from now on",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "skip",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "{device}: cannot tell which key is newer, use 'bt-sync apply'",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "{device}: from {system} to {targets}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Copy these keys? [y/N] ",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Nothing was changed.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Nothing to restore: the keys are already as in the backup.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "previous key",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "put back",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "remove",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Restore? [y/N] ",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "bt-sync: error: {message}",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Aborted, nothing was changed.",
+   "where": "btsync/backend.py"
+  },
+  {
+   "text": "Unexpected error",
+   "where": "btsync/errors.py"
+  },
+  {
+   "text": "Something went wrong, but the program keeps running.",
+   "where": "btsync/errors.py"
+  },
+  {
+   "text": "Settings",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "General",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "More languages…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Language:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Start in tray at login",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "No system tray available on this desktop",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Show desktop notifications",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Closing the window keeps the app in the tray",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Updates",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Check for updates when the app starts",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Installed version: {version}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Check for updates",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Pairing keys backup",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Save the pairing keys of this Linux system to a file and restore them later, for example after reinstalling Linux or on another Linux system installed on this computer.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Export keys…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Import keys…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The file contains secret keys: keep it private.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Align all the systems",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The key of each device is copied from one system to all the others. The right one is that of the system where you paired the device last.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Copy from",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Device",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "To",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "different keys",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Choose…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "For the devices without a tick the dates do not tell for certain which key is newer: choose the system where you paired them last, then tick them.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Copy the ticked ones",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Undo a change",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "bt-sync saves the keys of a system before changing them. Choose the change to undo: you will see what is put back before anything is written.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Copy to {systems}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Deletion from {systems}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Import into {systems}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Undo on {systems}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Change to {systems}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Continue…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Only the ticked devices change. The current keys are saved first, so this can be undone too.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "the pairing is put back",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "goes back to the previous key",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "the pairing is removed: it was not there before",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Put back",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Bluetooth devices",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Refresh",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Rescan all the systems now",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Align all…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Copy the newest key of every device to all the systems. The list is shown first",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Undo…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Put back the keys as they were before a change",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Enable now",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "✔ in sync     → only on one system     ⚠ different keys (★ = newer key)",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Archive: never sync these and don't notify me",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Archive selected ↓",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "↑ Restore selected",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Enjoying bt-sync? Buy me a 1UP!",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Support me ☕",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The system shown in this column",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Delete…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Copy the selected devices from {source} to {target}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "to {system}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Delete the pairing of the selected devices from {system}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Open Bluetooth Sync",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Refresh now",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Settings…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Check for updates…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Quit",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The background scan is not enabled, so the device lists are not updated.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Cannot change the login autostart:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Checking GitHub for updates…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Cannot check for updates:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "bt-sync is up to date (version {version}).",
+   "where": "btsync/gui.py btsync/selfupdate.py"
+  },
+  {
+   "text": "Update available",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "bt-sync {latest} is available (installed: {installed}).",
+   "where": "btsync/gui.py btsync/selfupdate.py"
+  },
+  {
+   "text": "Update now? The system will ask for the administrator password, then bt-sync restarts.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Update",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Open GitHub",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Downloading and installing the update…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The update was not installed:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Updated to bt-sync {version}: restarting…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Could not open the browser: {url}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "No scan available yet",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The background scan has not run yet. If this persists, make sure it is enabled:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "{n} device to sync",
+   "plural": "{n} devices to sync",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "everything in sync",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "To sync: {devices}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "newer key",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "older key",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "{kind} key changed on {system}: {time}, on {other}: {other_time}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The date is only a hint: Linux also updates it without a new pairing.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Cannot tell which key is newer: copy from the system where you paired the device last.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "only here",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "partially synced",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "in sync",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "{system} and {other} use different Bluetooth adapters (different adapter addresses): nothing can be synced.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Last scan: {time}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "{devices}: the key on {system} is newer. You probably want to copy in the other direction.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The selected key is the newer one: copying it is probably right.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Cannot start a scan",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Cannot request a scan ({error}). Try:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Scanning…",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The scan did not answer",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The scan service did not answer. Make sure it is enabled:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Could not start pkexec. Is polkit installed and is a polkit authentication agent running?",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Authentication cancelled or not authorized",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Unexpected answer from {helper} (exit code {code}).",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Working…",
+   "where": "btsync/gui.py btsync/languages_qt.py"
+  },
+  {
+   "text": "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Careful: for {devices} the key you are about to overwrite is the newer one.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Overwrite the keys?",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Continue?",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Left out: {system}.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The devices in the archive are left out.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Nothing to undo: the keys are already as they were before this change.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "The pairing keys of {devices} will be deleted from {system}. The device will have to be paired again there, or you can copy the key from the other system.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Windows may still list the device in its Bluetooth settings: remove it there too if needed. A backup of the Windows registry is made first.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Bluetooth will restart for a moment.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "A backup of its keys is made first.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Delete the pairing?",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Delete",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Done:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Problems:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Export pairing keys",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "bt-sync key backup",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Cannot write {path}: {error}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Exported {n} pairing key to:",
+   "plural": "Exported {n} pairing keys to:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Import pairing keys",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "This is not a valid bt-sync key backup file.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Skipped: these Bluetooth adapters are not on this computer: {list}",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Nothing to import: the {n} key in the file is already present.",
+   "plural": "Nothing to import: the {n} keys in the file are already present.",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "{n} new key will be imported:",
+   "plural": "{n} new keys will be imported:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "{n} key is different from the one on this computer:",
+   "plural": "{n} keys are different from the ones on this computer:",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Import new keys only",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Import and overwrite",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "System default ({language})",
+   "where": "btsync/gui.py"
+  },
+  {
+   "text": "Get new and corrected translations from GitHub",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Look for them now",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Add a language",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "New language:",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Translated by:",
+   "note": "followed by the name of an AI service",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Forget the key",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Get one",
+   "note": "an API key: opens the web page where it is made",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Your key:",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Translate and add",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Change the key…",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Enter the key…",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "%1 (texts in English: %2)",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Complete",
+   "note": "verb: translate the texts still missing",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Save to a file…",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Remove",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "The key is not valid.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "The service is overloaded: try again in a while.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "The credit is over.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "The key is missing.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "The limit of this key is reached: try again later.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "It did not work: try again, or with another service.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "No answer: check the connection.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Updated: %1",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "The translations are up to date.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "%1 added. Texts still in English: %2.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "%1 is ready: choose it above.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "API key of %1:",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Key saved in the keyring.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "There is no keyring: the key is in a file only you can read.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Where should the language be saved?",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Language",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "Language saved.",
+   "where": "btsync/languages_qt.py"
+  },
+  {
+   "text": "bt-sync runs from a source tree: update it with git pull.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Update it with your AUR helper (for example: yay -Syu bt-sync).",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Download the new .rpm from GitHub and install it with 'sudo rpm-ostree install --apply-live ./bt-sync-*.noarch.rpm'.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Download the new version from GitHub and install it.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "No version of bt-sync has been published on GitHub yet.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "GitHub answered with error {code}.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Cannot reach GitHub: {error}",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "GitHub did not answer in time.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Cannot run git: {error}",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "The latest release has no package for this system.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "{name} is not listed in SHA256SUMS: update cancelled.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "The downloaded package has the wrong checksum: update cancelled.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "pkexec or sudo is needed to install the update.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Update cancelled: the administrator password was not entered.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "The update failed (code {code}):",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Download failed: {error}",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "The latest release has no SHA256SUMS file: download it from GitHub and install it by hand.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "bt-sync-update is missing in {path}.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "The update did not finish in 15 minutes.",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "To install it: bt-sync-gui --update",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Install it now? The administrator password is needed. [y/N] ",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "y",
+   "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Updated to bt-sync {version}.",
+   "where": "btsync/selfupdate.py"
+  }
+ ]
+}
