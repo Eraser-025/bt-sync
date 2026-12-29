@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.3
+
+- Corretto: cambiando tema l'app poteva chiudersi di colpo.
+
 ## 1.6.2
 
 - Aggiornata la base comune delle app (finestre, impostazioni, temi, lingue).

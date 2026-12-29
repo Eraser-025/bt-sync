@@ -5,7 +5,7 @@
 # Kinoite...) and openSUSE. One package, built on Fedora, serves them all: where
 # the names of the dependencies differ, both are accepted.
 Name:           bt-sync
-Version:        1.6.2
+Version:        1.6.3
 Release:        1%{?dist}
 Summary:        Sync Bluetooth pairing keys between Linux and Windows or other Linux
 License:        GPL-3.0-or-later AND OFL-1.1
@@ -88,6 +88,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/polkit-1/actions/io.github.eraser025.btsync.policy
 
 %changelog
+* Tue Dec 29 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.6.3-1
+- Corretto: cambiando tema l'app poteva chiudersi di colpo.
+
 * Tue Dec 29 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.6.2-1
 - Aggiornata la base comune delle app (finestre, impostazioni, temi, lingue).
 

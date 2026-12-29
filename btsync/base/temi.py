@@ -5,6 +5,8 @@
   temi.TEMA["primario"]              i colori di adesso, da leggere ogni volta che si disegna
   gestore.cambiato.connect(…)        il tema è cambiato a finestra aperta
 """
+import contextlib
+import gc
 import json
 import re
 import time
@@ -165,6 +167,19 @@ def scelto(sistema_scuro, i=None):
     return i["tema_scuro"] if scuro_adesso(sistema_scuro, i) else i["tema_chiaro"]
 
 
+@contextlib.contextmanager
+def _senza_pulizie():
+    """setStyleSheet passa in fila tutte le finestre e intanto fa girare codice Python: se in quel momento Python butta quelle già
+    chiuse (gc), Qt ne trova una che non c'è più e il programma si chiude di colpo."""
+    acceso = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if acceso:
+            gc.enable()
+
+
 class Gestore(QObject):
     """Applica il tema a tutta l'app e lo cambia da solo quando cambia l'ora o il desktop."""
     cambiato = pyqtSignal()
@@ -194,6 +209,10 @@ class Gestore(QObject):
 
     def applica(self, per_forza=False):
         """Legge le impostazioni e, se serve, cambia tema."""
+        with _senza_pulizie():
+            self._applica(per_forza)
+
+    def _applica(self, per_forza):
         global SCALA
         i = impostazioni.tutte()
         ida, tutti = scelto(self.sistema_scuro(), i), temi()
