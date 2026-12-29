@@ -144,7 +144,7 @@ def carica_caratteri():
     tutte = set(QFontDatabase.families())
     TITOLO = "Orbitron" if "Orbitron" in tutte else "Noto Sans Mono"
     UI = "Rajdhani" if "Rajdhani" in tutte else "Noto Sans"
-    MONO = next((m for m in ("Hack", "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono") if m in tutte), "Monospace")
+    MONO = next((m for m in ("Hack", "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Cascadia Mono", "Consolas") if m in tutte), "Monospace")
 
 
 # ---------------------------------------------------------------- quale tema, adesso

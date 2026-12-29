@@ -6,7 +6,7 @@ import re
 
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 
-from . import CONF, SLUG
+from . import CONF, SLUG, sistema
 
 _nome = f"{SLUG}-{hashlib.sha256(str(CONF).encode()).hexdigest()[:10]}"
 PRESA = os.path.join(os.environ["XDG_RUNTIME_DIR"], _nome) if os.path.isdir(os.environ.get("XDG_RUNTIME_DIR") or "") else _nome
@@ -18,6 +18,7 @@ def chiama(fai, file=()):
     s.connectToServer(PRESA)
     if not s.waitForConnected(500):
         return False
+    sistema.cedi_primo_piano()
     dati = {"fai": fai, "file": [f if re.match(r"file:|[a-z][a-z0-9+.-]*://", f) else os.path.abspath(f) for f in file],
             "token": os.environ.get("XDG_ACTIVATION_TOKEN", "")}
     s.write(json.dumps(dati).encode() + b"\n")

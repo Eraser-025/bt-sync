@@ -1,6 +1,6 @@
 {
  "language": "es",
- "revision": 5,
+ "revision": 6,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Normalmente significa que Windows se hibernó o que el inicio rápido está activado: en Windows ejecuta 'powercfg /h off' desde un símbolo del sistema como administrador y usa Apagar (no Reiniciar) antes de arrancar Linux."
@@ -463,6 +463,9 @@
   ],
   "Key": [
    "Clave"
+  ],
+  "On Windows only the password works, for now.": [
+   "En Windows solo funciona la contraseña, por ahora."
   ],
   "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
    "Faltan las herramientas de libfido2 (paquete «libfido2» o «fido2-tools»)."

@@ -620,6 +620,10 @@ msgid "Key"
 msgstr ""
 
 #: btsync/base/blocco_qt.py
+msgid "On Windows only the password works, for now."
+msgstr ""
+
+#: btsync/base/blocco_qt.py
 msgid "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”)."
 msgstr ""
 

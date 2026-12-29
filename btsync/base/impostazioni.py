@@ -3,6 +3,7 @@ import copy
 import json
 import os
 import threading
+import time
 
 from . import FILE_IMPOSTAZIONI as FILE
 from . import Errore
@@ -89,5 +90,12 @@ def imposta(**valori):
         tmp = FILE.with_name(f"{FILE.name}.{os.getpid()}.tmp")
         with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
             json.dump(nuove, f, indent=1, ensure_ascii=False)
-        os.replace(tmp, FILE)
+        for volta in range(20):                 # su Windows non si sostituisce un file che un altro sta leggendo
+            try:
+                os.replace(tmp, FILE)
+                break
+            except PermissionError:
+                if volta == 19:
+                    raise
+                time.sleep(0.05)
         _lette, _quando = nuove, _segno()

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+
+- Aggiornata la base comune delle app (finestre, impostazioni, temi, lingue).
+
 ## 1.6.1
 
 - **Closing no longer crashes**: on some systems (seen on Debian 13) the program could crash

@@ -10,7 +10,7 @@ from PyQt6.QtCore import QByteArray, QEvent, QProcess, Qt
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QHBoxLayout, QLabel, QMainWindow, QMenu, QMessageBox, QSystemTrayIcon, QVBoxLayout, QWidget
 
-from . import COMANDO, ICONA, NOME, RADICE, VERSIONE, aggiornamenti, blocco, cornice_qt, impostazioni
+from . import COMANDO, ICONA, NOME, RADICE, VERSIONE, aggiornamenti, blocco, cornice_qt, impostazioni, sistema
 from .lingua import _
 from .pezzi_qt import Nastro, Ponte, bottone, dopo, etichetta
 
@@ -181,6 +181,8 @@ class FinestraBase(QMainWindow):
                 self.setWindowTitle(NOME)
                 if not bene:
                     QMessageBox.warning(self, _("Updates"), testo)
+                elif sistema.WINDOWS:
+                    self.esci()                 # l'installatore aspetta che si chiuda, poi la riapre
                 elif QMessageBox.question(self, _("Updates"), _("Done. Open {nome} again now, to use the new version?").format(nome=NOME)) \
                         == QMessageBox.StandardButton.Yes and self.esci():
                     QProcess.startDetached(sys.executable, [str(RADICE / COMANDO)])

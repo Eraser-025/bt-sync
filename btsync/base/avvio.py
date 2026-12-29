@@ -10,7 +10,7 @@ import signal
 import sys
 import time
 
-from . import DESKTOP, ICONA, NOME, REGISTRO, SLUG, VERSIONE, Errore, accesso, impostazioni
+from . import DESKTOP, ICONA, NOME, REGISTRO, SLUG, VERSIONE, Errore, accesso, impostazioni, sistema
 
 
 def voci_opzioni(finestra=None):
@@ -37,6 +37,7 @@ def prepara(app):
     from . import cornice_qt, errori_qt, misure_qt, temi
     from .finestra_qt import direzione
     from .lingua import _, testi
+    sistema.identita(SLUG)
     app.setApplicationName(SLUG)
     app.setApplicationDisplayName(NOME)
     app.setDesktopFileName(DESKTOP)
@@ -54,6 +55,7 @@ def prepara(app):
 
 def main(finestra, argomenti=None):
     a = sys.argv[1:] if argomenti is None else list(argomenti)
+    sistema.uscita_leggibile()
     if a[:1] in (["--versione"], ["--version"]):
         print(VERSIONE)
         return 0

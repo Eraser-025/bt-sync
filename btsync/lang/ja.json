@@ -1,6 +1,6 @@
 {
  "language": "ja",
- "revision": 5,
+ "revision": 6,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "通常、Windows が休止状態になっているか高速スタートアップが有効になっています。Windows の管理者コマンドプロンプトで 'powercfg /h off' を実行し、Linux を起動する前に「再起動」ではなく「シャットダウン」を使ってください。"
@@ -463,6 +463,9 @@
   ],
   "Key": [
    "キー"
+  ],
+  "On Windows only the password works, for now.": [
+   "Windowsでは今のところパスワードのみ使用できます。"
   ],
   "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
    "libfido2 のツールが見つかりません（「libfido2」または「fido2-tools」パッケージが必要です）。"

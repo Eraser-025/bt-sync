@@ -3,7 +3,7 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QHBoxLayout, QInputDialog, QLineEdit, QMessageBox, QVBoxLayout,
                              QWidget)
 
-from . import NOME, Errore, blocco, impostazioni
+from . import NOME, Errore, blocco, impostazioni, sistema
 from .lingua import _
 from .pezzi_qt import Nastro, Ponte, bottone, dopo, etichetta, riga, svuota
 
@@ -256,7 +256,9 @@ class SchedaProtezione(QWidget):
             QMessageBox.warning(self, _("Password"), str(e))
 
     def _registra(self):
-        if not blocco.fido2_possibile():
+        if sistema.WINDOWS:
+            QMessageBox.information(self, _("Key"), _("On Windows only the password works, for now."))
+        elif not blocco.fido2_possibile():
             QMessageBox.warning(self, _("Key"), _("The tools of libfido2 are missing (package “libfido2” or “fido2-tools”)."))
         elif not (trovate := blocco.collegate()):
             QMessageBox.warning(self, _("Key"), _("No key plugged in: plug it in and try again."))

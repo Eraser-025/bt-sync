@@ -218,8 +218,11 @@ class Impostazioni(QDialog):
             w.setAutoFillBackground(False)
             area.viewport().setAutoFillBackground(False)
             self.t.addTab(area, nome)
-        self.t.tabBar().ensurePolished()
-        self.resize(max(820, self.t.tabBar().sizeHint().width() + 50), 720)          # tutte le schede senza frecce
+        for w in (self.t.tabBar(), *self.t.findChildren(QWidget)):
+            w.ensurePolished()                      # prima del tema le misure sono più strette
+        # tutte le schede senza frecce e, se lo schermo basta, senza scorrere di lato
+        largo = max(820, self.t.tabBar().sizeHint().width() + 50, *(self.t.widget(i).widget().minimumSizeHint().width() + 70 for i in range(self.t.count())))
+        self.resize(min(largo, finestra.screen().availableGeometry().width() - 40), 720)
         self.t.setCurrentIndex(scheda)
         r = riga(v)
         r.addWidget(bottone(_("Close"), self.accept, "primario"))

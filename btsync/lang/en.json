@@ -618,6 +618,10 @@
    "where": "btsync/base/blocco_qt.py"
   },
   {
+   "text": "On Windows only the password works, for now.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
    "text": "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).",
    "where": "btsync/base/blocco_qt.py"
   },

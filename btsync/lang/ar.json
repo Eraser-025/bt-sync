@@ -1,6 +1,6 @@
 {
  "language": "ar",
- "revision": 6,
+ "revision": 7,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "يعني هذا عادةً أن نظام Windows في وضع الإسبات أو أن ميزة «الترسيم السريع» (Fast Startup) مفعلة: نفذ في Windows الأمر 'powercfg /h off' من موجه الأوامر بصلاحيات المسؤول، ثم استخدم خيار «إيقاف التشغيل» (وليس «إعادة التشغيل») قبل الإقلاع إلى Linux."
@@ -463,6 +463,9 @@
   ],
   "Key": [
    "مفتاح"
+  ],
+  "On Windows only the password works, for now.": [
+   "على نظام Windows، تعمل كلمة المرور فقط في الوقت الحالي."
   ],
   "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
    "أدوات libfido2 غير موجودة (الحزمة “libfido2” أو “fido2-tools”)."
