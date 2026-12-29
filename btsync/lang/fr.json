@@ -1,6 +1,6 @@
 {
  "language": "fr",
- "revision": 2,
+ "revision": 5,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Cela signifie généralement que Windows a été mis en veille prolongée ou que le démarrage rapide est activé : dans Windows, exécutez 'powercfg /h off' dans une invite de commandes administrateur, puis utilisez Arrêter (et non Redémarrer) avant de démarrer Linux."
@@ -245,11 +245,353 @@
   "Aborted, nothing was changed.": [
    "Interrompu, rien n'a été modifié."
   ],
-  "Unexpected error": [
-   "Erreur inattendue"
+  "GitHub is not reachable: {e}": [
+   "GitHub ne répond pas : {e}"
   ],
-  "Something went wrong, but the program keeps running.": [
-   "Un problème est survenu, mais le programme reste ouvert."
+  "GitHub is not reachable or access denied:": [
+   "GitHub est injoignable ou l'accès est refusé :"
+  ],
+  "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)": [
+   "les versions sur GitHub ne peuvent pas être lues (l'invitation et « gh auth login » sont requises)"
+  ],
+  "this is the development folder: it does not update itself": [
+   "ceci est le dossier de développement : il ne se met pas à jour tout seul"
+  ],
+  "the update failed:": [
+   "échec de la mise à jour :"
+  ],
+  "Color theme": [
+   "Thème de couleurs"
+  ],
+  "Dark theme": [
+   "Thème sombre"
+  ],
+  "Light theme": [
+   "Thème clair"
+  ],
+  "Language": [
+   "Langue"
+  ],
+  "Language of the system": [
+   "Langue du système"
+  ],
+  "Start at system login (hidden in tray)": [
+   "Lancer à la connexion du système (masqué dans la zone de notification)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ le réduit dans la barre des tâches au lieu de le fermer"
+  ],
+  "Look for a new version every time the app opens": [
+   "Rechercher une nouvelle version à chaque ouverture de l'application"
+  ],
+  "Change of theme": [
+   "Changement de thème"
+  ],
+  "Title bar": [
+   "Barre de titre"
+  ],
+  "{nome} is protected: your authorization is needed to open it.": [
+   "{nome} est protégé : votre autorisation est requise pour l'ouvrir."
+  ],
+  "the password must have at least {MIN_PASSWORD} characters": [
+   "le mot de passe doit comporter au moins {MIN_PASSWORD} caractères"
+  ],
+  "time's up: the key was not touched": [
+   "temps écoulé : la clé n'a pas été touchée"
+  ],
+  "this key wants its PIN: write it and try again": [
+   "cette clé requiert son PIN : saisissez-le et réessayez"
+  ],
+  "wrong PIN (after too many attempts the key locks itself)": [
+   "PIN erroné (après trop de tentatives, la clé se verrouille)"
+  ],
+  "PIN locked: unplug the key and plug it in again, or it has to be reset": [
+   "PIN verrouillé : débranchez et rebranchez la clé, ou réinitialisez-la"
+  ],
+  "this key is not among the registered ones": [
+   "cette clé ne fait pas partie des clés enregistrées"
+  ],
+  "the key was not touched in time": [
+   "la clé n'a pas été touchée à temps"
+  ],
+  "no message": [
+   "aucun message"
+  ],
+  "the key did not reply: {x}": [
+   "la clé n'a pas répondu : {x}"
+  ],
+  "the reply of the key is not valid: {x}": [
+   "la réponse de la clé n'est pas valide : {x}"
+  ],
+  "this key is not among the registered ones (no PIN was sent)": [
+   "cette clé ne fait pas partie des clés enregistrées (aucun PIN envoyé)"
+  ],
+  "the PIN of the key is needed too": [
+   "le PIN de la clé est également requis"
+  ],
+  "the signature of the key is not valid": [
+   "la signature de la clé n'est pas valide"
+  ],
+  "authorization": [
+   "autorisation"
+  ],
+  "Authorization": [
+   "Autorisation"
+  ],
+  "Both are needed: the password and the security key.": [
+   "Les deux sont requis : le mot de passe et la clé de sécurité."
+  ],
+  "Password": [
+   "Mot de passe"
+  ],
+  "Unlock": [
+   "Déverrouiller"
+  ],
+  "Security key": [
+   "Clé de sécurité"
+  ],
+  "PIN of the key": [
+   "PIN de la clé"
+  ],
+  "Press the name of your key, then touch it when it blinks.": [
+   "Appuyez sur le nom de votre clé, puis touchez-la lorsqu'elle clignote."
+  ],
+  "↻ Look for the keys": [
+   "↻ Rechercher les clés"
+  ],
+  "I lost the password or the key": [
+   "J'ai perdu le mot de passe ou la clé"
+  ],
+  "Cancel": [
+   "Annuler"
+  ],
+  "Good. Now the password.": [
+   "Bien. Maintenant, le mot de passe."
+  ],
+  "Good. Now the security key.": [
+   "Bien. Maintenant, la clé de sécurité."
+  ],
+  "No key plugged in.": [
+   "Aucune clé branchée."
+  ],
+  "Wrong password.": [
+   "Mot de passe erroné."
+  ],
+  "Recovery code": [
+   "Code de récupération"
+  ],
+  "Write the recovery code you saved when you turned the protection on:": [
+   "Écrivez le code de récupération que vous avez enregistré lors de l'activation de la protection :"
+  ],
+  "Wrong recovery code.": [
+   "Code de récupération incorrect."
+  ],
+  "Touch the security key (it is blinking)…": [
+   "Touchez la clé de sécurité (elle clignote)…"
+  ],
+  "Set password": [
+   "Définir le mot de passe"
+  ],
+  "Remove password": [
+   "Supprimer le mot de passe"
+  ],
+  "Security keys (YubiKey, Token2…)": [
+   "Clés de sécurité (YubiKey, Token2…)"
+  ],
+  "+ Register a key": [
+   "+ Enregistrer une clé"
+  ],
+  "With the security key ask for the PIN too, not only the touch": [
+   "Avec la clé de sécurité, demander aussi le PIN, pas seulement le contact tactile"
+  ],
+  "When and how": [
+   "Quand et comment"
+  ],
+  "Ask to open {nome}": [
+   "Demander une autorisation pour ouvrir {nome}"
+  ],
+  "One is enough: password or key": [
+   "Un seul suffit : le mot de passe ou la clé"
+  ],
+  "Both are needed: password and key": [
+   "Les deux sont requis : le mot de passe et la clé"
+  ],
+  "New recovery code": [
+   "Nouveau code de récupération"
+  ],
+  "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.": [
+   "Elle tient à l'écart ceux qui utilisent votre ordinateur un instant. Elle ne chiffre pas les fichiers : ceux qui peuvent y accéder peuvent toujours les lire, et peuvent retirer la protection en supprimant {file}."
+  ],
+  "To change the protection your authorization is needed.": [
+   "Votre autorisation est requise pour modifier la protection."
+  ],
+  "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.": [
+   "Notez ce code et conservez-le dans un endroit sûr : il ouvre {nome} si vous perdez le mot de passe ou la clé. Il n'est affiché que maintenant."
+  ],
+  "Copy and close": [
+   "Copier et fermer"
+  ],
+  "I wrote it down": [
+   "Je l'ai noté"
+  ],
+  "No password": [
+   "Aucun mot de passe"
+  ],
+  "Password set": [
+   "Mot de passe défini"
+  ],
+  "Change password": [
+   "Modifier le mot de passe"
+  ],
+  "Remove": [
+   "Supprimer"
+  ],
+  "Protection off: set a password or register a key.": [
+   "Protection désactivée : définissez un mot de passe ou enregistrez une clé."
+  ],
+  "The box below is not ticked: the authorization is never asked for.": [
+   "La case ci-dessous n'est pas cochée : l'autorisation n'est jamais demandée."
+  ],
+  "New password (at least {MIN_PASSWORD} characters):": [
+   "Nouveau mot de passe (au moins {MIN_PASSWORD} caractères) :"
+  ],
+  "Write it again:": [
+   "Réécrivez-le :"
+  ],
+  "The two passwords are different.": [
+   "Les deux mots de passe sont différents."
+  ],
+  "Key": [
+   "Clé"
+  ],
+  "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
+   "Les outils libfido2 sont manquants (paquet « libfido2 » ou « fido2-tools »)."
+  ],
+  "No key plugged in: plug it in and try again.": [
+   "Aucune clé branchée : branchez-la et réessayez."
+  ],
+  "Register a key": [
+   "Enregistrer une clé"
+  ],
+  "Write the PIN if the key has one, then press its name and touch it when it blinks.": [
+   "Écrivez le PIN si la clé en a un, puis appuyez sur son nom et touchez-la lorsqu'elle clignote."
+  ],
+  "PIN of the key (empty if it has none)": [
+   "PIN de la clé (vide si elle n'en a pas)"
+  ],
+  "Name to give it, for example “YubiKey of the key ring”": [
+   "Nom à lui donner, par exemple « YubiKey du trousseau de clés »"
+  ],
+  "Close": [
+   "Fermer"
+  ],
+  "Maximize / restore": [
+   "Agrandir / Restaurer"
+  ],
+  "Minimize": [
+   "Minimiser"
+  ],
+  "{nome}: unexpected error": [
+   "{nome} : erreur inattendue"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "Un problème est survenu, mais {nome} reste ouvert.\n\n{breve}\n\nDétails dans {registro}"
+  ],
+  "⚙ Settings": [
+   "⚙ Paramètres"
+  ],
+  "Show / hide": [
+   "Afficher / masquer"
+  ],
+  "Settings…": [
+   "Paramètres…"
+  ],
+  "Exit": [
+   "Quitter"
+  ],
+  "Updates": [
+   "Mises à jour"
+  ],
+  "{nome} {versione} is up to date.": [
+   "{nome} {versione} est à jour."
+  ],
+  "New version": [
+   "Nouvelle version"
+  ],
+  "{nome} {ultima} is available (here: {versione}).": [
+   "{nome} {ultima} est disponible (ici : {versione})."
+  ],
+  "Update": [
+   "Mettre à jour"
+  ],
+  "updating…": [
+   "mise à jour…"
+  ],
+  "Done. Open {nome} again now, to use the new version?": [
+   "Terminé. Rouvrir {nome} maintenant pour utiliser la nouvelle version ?"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "En cours dans la zone de notification : cliquez sur l'icône pour rouvrir, clic droit → Quitter pour fermer."
+  ],
+  "Opening and closing": [
+   "Ouverture et fermeture"
+  ],
+  "To close it for good: right-click on the icon in the tray → Exit.": [
+   "Pour la fermer définitivement : clic droit sur l'icône dans la zone de notification → Quitter."
+  ],
+  "Change": [
+   "Modifier"
+  ],
+  "Theme": [
+   "Thème"
+  ],
+  "Dark from": [
+   "Sombre de"
+  ],
+  "until": [
+   "jusqu'à"
+  ],
+  "+ New theme from this one": [
+   "+ Nouveau thème à partir de celui-ci"
+  ],
+  "Folder of the themes": [
+   "Dossier des thèmes"
+  ],
+  "Window": [
+   "Fenêtre"
+  ],
+  "Size of the text (not with the theme of the system)": [
+   "Taille du texte (ne s'applique pas avec le thème du système)"
+  ],
+  "More languages…": [
+   "Plus de langues…"
+  ],
+  "Add a language with your own AI key, and look for corrected translations": [
+   "Ajouter une langue avec votre propre clé IA et rechercher des traductions corrigées"
+  ],
+  "Valid from the next time you open the app.": [
+   "Valable dès la prochaine ouverture de l'application."
+  ],
+  "Press a small square to change that color.": [
+   "Appuyez sur un petit carré pour changer cette couleur."
+  ],
+  "To change the colors create a theme of yours from this one.": [
+   "Pour changer les couleurs, créez votre propre thème à partir de celui-ci."
+  ],
+  "Name of the theme:": [
+   "Nom du thème :"
+  ],
+  "New theme": [
+   "Nouveau thème"
+  ],
+  "Languages": [
+   "Langues"
+  ],
+  "Look for updates now": [
+   "Rechercher des mises à jour maintenant"
+  ],
+  "This copy ({cartella}) does not update itself.": [
+   "Cette copie ({cartella}) ne se met pas à jour d'elle-même."
   ],
   "Settings": [
    "Paramètres"
@@ -257,35 +599,200 @@
   "General": [
    "Général"
   ],
-  "More languages…": [
-   "Plus de langues…"
+  "Keys": [
+   "Touches"
   ],
-  "Language:": [
-   "Langue :"
+  "Appearance": [
+   "Apparence"
   ],
-  "Start in tray at login": [
-   "Démarrer dans la zone de notification à la connexion"
+  "Protection": [
+   "Protection"
   ],
-  "No system tray available on this desktop": [
-   "Aucune zone de notification sur ce bureau"
+  "Version": [
+   "Version"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "Obtenir des traductions nouvelles et corrigées depuis GitHub"
+  ],
+  "Look for them now": [
+   "Rechercher maintenant"
+  ],
+  "Add a language": [
+   "Ajouter une langue"
+  ],
+  "New language:": [
+   "Nouvelle langue :"
+  ],
+  "Translated by:": [
+   "Traduit par :"
+  ],
+  "Forget the key": [
+   "Oublier la clé"
+  ],
+  "Get one": [
+   "En obtenir une"
+  ],
+  "Your key:": [
+   "Votre clé :"
+  ],
+  "Translate and add": [
+   "Traduire et ajouter"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "Les textes de l'application sont envoyés au service de votre choix, avec votre clé : les frais éventuels sont à votre charge. La langue reste sur cet ordinateur."
+  ],
+  "Change the key…": [
+   "Modifier la clé…"
+  ],
+  "Enter the key…": [
+   "Saisir la clé…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (textes en anglais : %2)"
+  ],
+  "Complete": [
+   "Compléter"
+  ],
+  "Save to a file…": [
+   "Enregistrer dans un fichier…"
+  ],
+  "The key is not valid.": [
+   "La clé n’est pas valide."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "Le service est surchargé : réessayez dans un moment."
+  ],
+  "The credit is over.": [
+   "Le crédit est épuisé."
+  ],
+  "The key is missing.": [
+   "La clé est manquante."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "La limite de cette clé est atteinte : réessayez plus tard."
+  ],
+  "It did not work: try again, or with another service.": [
+   "Échec de l’opération : réessayez ou utilisez un autre service."
+  ],
+  "No answer: check the connection.": [
+   "Aucune réponse : vérifiez la connexion."
+  ],
+  "Working…": [
+   "En cours…"
+  ],
+  "Updated: %1": [
+   "Mis à jour : %1"
+  ],
+  "The translations are up to date.": [
+   "Les traductions sont à jour."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "%1 ajouté. Textes encore en anglais : %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 est prêt : sélectionnez-le ci-dessus."
+  ],
+  "API key of %1:": [
+   "Clé API de %1 :"
+  ],
+  "Key saved in the keyring.": [
+   "Clé enregistrée dans le trousseau de clés."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "Aucun trousseau de clés disponible : la clé est enregistrée dans un fichier accessible uniquement par vous."
+  ],
+  "Where should the language be saved?": [
+   "Où enregistrer la langue ?"
+  ],
+  "Language saved.": [
+   "Langue enregistrée."
+  ],
+  "invalid value for {id}: {testo}": [
+   "valeur non valide pour {id} : {testo}"
+  ],
+  "unknown option: {a}": [
+   "option inconnue : {a}"
+  ],
+  "Click a box and press the keys you want. Two for each command; Delete empties the box.": [
+   "Cliquez sur une case et appuyez sur les touches souhaitées. Deux pour chaque commande ; Supprimer vide la case."
+  ],
+  "Command": [
+   "Commande"
+  ],
+  "Or": [
+   "Ou"
+  ],
+  "Back to the original keys": [
+   "Revenir aux touches d'origine"
+  ],
+  "Those keys were of “{nome}”: now it does not have them any more.": [
+   "Ces touches appartenaient à « {nome} » : elles ne lui sont plus attribuées."
+  ],
+  "Background": [
+   "Arrière-plan"
+  ],
+  "Borders": [
+   "Bordures"
+  ],
+  "Fields": [
+   "Champs"
+  ],
+  "Panels": [
+   "Panneaux"
+  ],
+  "Primary": [
+   "Principal"
+  ],
+  "Accent": [
+   "Accent"
+  ],
+  "Buttons": [
+   "Boutons"
+  ],
+  "Danger": [
+   "Danger"
+  ],
+  "Good": [
+   "Bien"
+  ],
+  "Warning": [
+   "Avertissement"
+  ],
+  "Faint text": [
+   "Texte atténué"
+  ],
+  "Text": [
+   "Texte"
+  ],
+  "Text on the primary color": [
+   "Texte sur la couleur principale"
+  ],
+  "Always the same": [
+   "Toujours le même"
+  ],
+  "Light or dark by the clock": [
+   "Clair ou sombre selon l'heure"
+  ],
+  "Light or dark like the system": [
+   "Clair ou sombre comme le système"
+  ],
+  "Like the theme": [
+   "Comme le thème"
+  ],
+  "Of the app": [
+   "De l'application"
+  ],
+  "Of the system": [
+   "Du système"
+  ],
+  "The one of the system": [
+   "Celui du système"
+  ],
+  "Notifications": [
+   "Notifications"
   ],
   "Show desktop notifications": [
    "Afficher les notifications du bureau"
-  ],
-  "Closing the window keeps the app in the tray": [
-   "La fermeture de la fenêtre laisse l'application dans la zone de notification"
-  ],
-  "Updates": [
-   "Mises à jour"
-  ],
-  "Check for updates when the app starts": [
-   "Rechercher les mises à jour au démarrage de l'application"
-  ],
-  "Installed version: {version}": [
-   "Version installée : {version}"
-  ],
-  "Check for updates": [
-   "Rechercher les mises à jour"
   ],
   "Pairing keys backup": [
    "Sauvegarde des clés d'appairage"
@@ -368,9 +875,6 @@
   "Put back": [
    "Rétablir"
   ],
-  "Bluetooth devices": [
-   "Appareils Bluetooth"
-  ],
   "Refresh": [
    "Actualiser"
   ],
@@ -425,26 +929,17 @@
   "Delete the pairing of the selected devices from {system}": [
    "Supprimer l'appairage des appareils sélectionnés sur {system}"
   ],
-  "Open Bluetooth Sync": [
-   "Ouvrir Bluetooth Sync"
-  ],
   "Refresh now": [
    "Actualiser maintenant"
-  ],
-  "Settings…": [
-   "Paramètres…"
   ],
   "Check for updates…": [
    "Rechercher les mises à jour…"
   ],
-  "Quit": [
-   "Quitter"
+  "Devices": [
+   "Périphériques"
   ],
   "The background scan is not enabled, so the device lists are not updated.": [
    "L'analyse en arrière-plan n'est pas activée : les listes d'appareils ne sont donc pas mises à jour."
-  ],
-  "Cannot change the login autostart:": [
-   "Impossible de modifier le démarrage automatique à la connexion :"
   ],
   "Checking GitHub for updates…": [
    "Recherche de mises à jour sur GitHub…"
@@ -463,9 +958,6 @@
   ],
   "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
    "Mettre à jour maintenant ? Le système demandera le mot de passe administrateur, puis bt-sync redémarrera."
-  ],
-  "Update": [
-   "Mettre à jour"
   ],
   "Open GitHub": [
    "Ouvrir GitHub"
@@ -558,9 +1050,6 @@
   "Unexpected answer from {helper} (exit code {code}).": [
    "Réponse inattendue de {helper} (code de sortie {code})."
   ],
-  "Working…": [
-   "En cours…"
-  ],
   "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
    "Les clés de {devices} diffèrent entre les deux systèmes.\nCelles de {system} seront écrasées."
   ],
@@ -646,108 +1135,6 @@
   "Import and overwrite": [
    "Importer et écraser"
   ],
-  "System default ({language})": [
-   "Langue du système ({language})"
-  ],
-  "Get new and corrected translations from GitHub": [
-   "Obtenir des traductions nouvelles et corrigées depuis GitHub"
-  ],
-  "Look for them now": [
-   "Rechercher maintenant"
-  ],
-  "Add a language": [
-   "Ajouter une langue"
-  ],
-  "New language:": [
-   "Nouvelle langue :"
-  ],
-  "Translated by:": [
-   "Traduit par :"
-  ],
-  "Forget the key": [
-   "Oublier la clé"
-  ],
-  "Get one": [
-   "En obtenir une"
-  ],
-  "Your key:": [
-   "Votre clé :"
-  ],
-  "Translate and add": [
-   "Traduire et ajouter"
-  ],
-  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "Les textes de l'application sont envoyés au service de votre choix, avec votre clé : les frais éventuels sont à votre charge. La langue reste sur cet ordinateur."
-  ],
-  "Change the key…": [
-   "Modifier la clé…"
-  ],
-  "Enter the key…": [
-   "Saisir la clé…"
-  ],
-  "%1 (texts in English: %2)": [
-   "%1 (textes en anglais : %2)"
-  ],
-  "Complete": [
-   "Compléter"
-  ],
-  "Save to a file…": [
-   "Enregistrer dans un fichier…"
-  ],
-  "Remove": [
-   "Supprimer"
-  ],
-  "The key is not valid.": [
-   "La clé n’est pas valide."
-  ],
-  "The service is overloaded: try again in a while.": [
-   "Le service est surchargé : réessayez dans un moment."
-  ],
-  "The credit is over.": [
-   "Le crédit est épuisé."
-  ],
-  "The key is missing.": [
-   "La clé est manquante."
-  ],
-  "The limit of this key is reached: try again later.": [
-   "La limite de cette clé est atteinte : réessayez plus tard."
-  ],
-  "It did not work: try again, or with another service.": [
-   "Échec de l’opération : réessayez ou utilisez un autre service."
-  ],
-  "No answer: check the connection.": [
-   "Aucune réponse : vérifiez la connexion."
-  ],
-  "Updated: %1": [
-   "Mis à jour : %1"
-  ],
-  "The translations are up to date.": [
-   "Les traductions sont à jour."
-  ],
-  "%1 added. Texts still in English: %2.": [
-   "%1 ajouté. Textes encore en anglais : %2."
-  ],
-  "%1 is ready: choose it above.": [
-   "%1 est prêt : sélectionnez-le ci-dessus."
-  ],
-  "API key of %1:": [
-   "Clé API de %1 :"
-  ],
-  "Key saved in the keyring.": [
-   "Clé enregistrée dans le trousseau de clés."
-  ],
-  "There is no keyring: the key is in a file only you can read.": [
-   "Aucun trousseau de clés disponible : la clé est enregistrée dans un fichier accessible uniquement par vous."
-  ],
-  "Where should the language be saved?": [
-   "Où enregistrer la langue ?"
-  ],
-  "Language": [
-   "Langue"
-  ],
-  "Language saved.": [
-   "Langue enregistrée."
-  ],
   "bt-sync runs from a source tree: update it with git pull.": [
    "bt-sync s'exécute depuis un dossier de sources : mettez-le à jour avec git pull."
   ],
@@ -816,6 +1203,27 @@
   ],
   "Updated to bt-sync {version}.": [
    "Mis à jour vers bt-sync {version}."
+  ],
+  "Red alert": [
+   "Alerte rouge"
+  ],
+  "Amber watch": [
+   "Surveillance orange"
+  ],
+  "Green phosphor": [
+   "Phosphore vert"
+  ],
+  "Purple magma": [
+   "Magma violet"
+  ],
+  "Cyberpunk light": [
+   "Cyberpunk clair"
+  ],
+  "Cyberpunk": [
+   "Cyberpunk"
+  ],
+  "Sync Bluetooth pairing keys between the systems installed on this computer": [
+   "Synchroniser les clés d'association Bluetooth entre les systèmes installés sur cet ordinateur"
   ]
  }
 }

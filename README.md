@@ -55,7 +55,8 @@ with or without LVM, including the atomic ones (Bazzite, Silverblue). See
 [Other Linux systems](#other-linux-systems) for the limits.
 
 bt-sync needs Python 3.8+, PyQt6 (PyQt5 is used automatically where PyQt6 is
-not available, e.g. Ubuntu 22.04 / Mint 21), hivex, BlueZ, polkit and systemd.
+not available, e.g. Ubuntu 22.04 / Mint 21), the SVG plugin of Qt, hivex, BlueZ,
+polkit and systemd.
 The packages install all of them.
 
 ## Installation
@@ -229,13 +230,20 @@ are kept (`keep_backups` in the [configuration](#configuration)).
 
 ![bt-sync settings](docs/settings.png)
 
-- **Language**: system default or any of the available translations. *More
-  languages…* gets new and corrected translations from GitHub, and adds a language
-  translated by an AI service (Gemini, Groq, Mistral, DeepL…) with your own key,
-  which stays in the keyring of your desktop.
-- **Start in tray at login** and **Show desktop notifications**.
-- **Closing the window keeps the app in the tray**: turned off, closing the window
-  quits the app.
+- **Devices**: desktop notifications and the backup of the pairing keys (below).
+- **General**: start hidden in the tray at login, and what closing the window does.
+- **Appearance**: the color theme (Cyberpunk, its light version, four others, or the
+  colors of your desktop), one theme by day and one by night, themes of your own,
+  text size, title bar and **language**. *More languages…* gets new and corrected
+  translations from GitHub, and adds a language translated by an AI service (Gemini,
+  Groq, Mistral, DeepL…) with your own key, which stays in the keyring of your
+  desktop. A new language is used from the next time you open the app.
+- **Protection** (off by default): opening the window can ask for a password, a FIDO2
+  security key (YubiKey, Token2…) or both, with a recovery code. It keeps out who uses
+  your computer for a moment; the administrator password is still needed to copy keys.
+  Security keys need the tools of libfido2 (package `fido2-tools`, `libfido2` on Arch,
+  `libfido2-utils` on openSUSE).
+- **Version**: automatic and manual check for updates.
 - **Pairing keys backup**: *Export keys…* saves the pairing keys of this Linux
   system to a file (readable only by you). *Import keys…* restores them, for
   example after reinstalling Linux or on another Linux system installed on the
@@ -404,7 +412,8 @@ run by GitHub Actions for every release).
 Copyright (C) 2026 Eraser-025
 
 bt-sync is free software, released under the
-[GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`).
+[GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`). The fonts
+Orbitron and Rajdhani are under the SIL Open Font License 1.1.
 
 ## Support
 

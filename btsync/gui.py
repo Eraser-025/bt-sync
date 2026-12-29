@@ -25,38 +25,29 @@ import json
 import os
 import subprocess
 import sys
-import threading
 import time
 from pathlib import Path
 
-try:
-    from PyQt6.QtCore import (QLibraryInfo, QObject, QProcess, Qt, QTimer, QTranslator,
-                              QUrl, pyqtSignal)
-    from PyQt6.QtGui import QBrush, QColor, QDesktopServices, QIcon, QPainter, QPixmap
-    from PyQt6.QtNetwork import QLocalServer, QLocalSocket
-    from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox,
-                                 QDialog, QDialogButtonBox, QFileDialog, QFormLayout,
-                                 QFrame, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLayout,
-                                 QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox,
-                                 QPushButton, QSystemTrayIcon, QTableWidget, QTableWidgetItem,
-                                 QToolButton, QVBoxLayout, QWidget)
-    QT6 = True
-except ImportError:   # e.g. Ubuntu 22.04 / Linux Mint 21 have no PyQt6
-    from PyQt5.QtCore import (QLibraryInfo, QObject, QProcess, Qt, QTimer, QTranslator,
-                              QUrl, pyqtSignal)
-    from PyQt5.QtGui import QBrush, QColor, QDesktopServices, QIcon, QPainter, QPixmap
-    from PyQt5.QtNetwork import QLocalServer, QLocalSocket
-    from PyQt5.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QComboBox,
-                                 QDialog, QDialogButtonBox, QFileDialog, QFormLayout,
-                                 QFrame, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLayout,
-                                 QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox,
-                                 QPushButton, QSystemTrayIcon, QTableWidget, QTableWidgetItem,
-                                 QToolButton, QVBoxLayout, QWidget)
-    QT6 = False
+from . import qt5
 
-from . import KOFI_URL, PROJECT_URL, __version__, align, errors, i18n, os_name, selfupdate, sizes
+qt5.use()   # PyQt5 where there is no PyQt6: before everything else
+from PyQt6.QtCore import QProcess, Qt, QTimer, QUrl
+from PyQt6.QtGui import QBrush, QColor, QDesktopServices, QIcon, QPainter
+from PyQt6.QtWidgets import (QAbstractItemView, QComboBox, QDialog, QDialogButtonBox,
+                             QFileDialog, QFrame, QGroupBox, QHBoxLayout, QHeaderView,
+                             QLabel, QListWidget, QListWidgetItem, QMessageBox, QPushButton,
+                             QSystemTrayIcon, QTableWidget, QTableWidgetItem, QVBoxLayout,
+                             QWidget)
+
+from . import KOFI_URL, PROJECT_URL, __version__, align, i18n, os_name, selfupdate
+from . import settings as _settings  # noqa: F401  (before base.temi: see there)
+from .base import CONF, ICONA, NOME, avvio, impostazioni, temi
+from .base.finestra_qt import FinestraBase
+from .base.impostazioni_qt import casella
+from .base.lingua import testi
+from .base.opzioni import voce
+from .base.pezzi_qt import dopo, etichetta
 from .i18n import _, ngettext
-from .languages_qt import LanguagePanel, look_for_news
 
 # BT_SYNC_STATE lets developers point the GUI at a fake state file.
 STATE = Path(os.environ.get("BT_SYNC_STATE") or "/var/lib/bt-sync/state.json")
@@ -75,71 +66,26 @@ def _find_helper():
 
 
 HELPER = _find_helper()
-XDG_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-CFG_DIR = XDG_CONFIG / "bt-sync"
-ERROR_LOG = CFG_DIR / "errors.log"
-CFG = CFG_DIR / "config.json"
-AUTOSTART = XDG_CONFIG / "autostart" / "bt-sync-gui.desktop"
-SERVER_NAME = f"bt-sync-gui-{os.getuid()}"
 POLL_MS = 10_000  # a plain stat() of the state file every 10 s: negligible cost
 ENABLE_CMD = "sudo systemctl enable --now bt-sync-scan.timer bt-sync-scan.path"
 KEYFILE_FORMAT = "bt-sync-keys"
 MAX_KEYFILE = 4 * 1024 * 1024
-UPDATE_CHECK_DELAY_MS = 10_000   # at startup, after the network is likely up
 LAUNCHER = os.path.abspath(sys.argv[0]) if sys.argv and sys.argv[0] else "bt-sync-gui"
 
-AUTOSTART_ENTRY = """[Desktop Entry]
-Type=Application
-Name=Bluetooth Sync
-Comment=Tray icon for bt-sync
-Exec=bt-sync-gui --tray
-Icon=bt-sync
-Terminal=false
-X-GNOME-Autostart-enabled=true
-"""
-
-GREEN, AMBER, BLUE = QColor("#2e9e5b"), QColor("#e08a00"), QColor("#3b82f6")
 ROLE = Qt.ItemDataRole.UserRole
-ARROW_STYLE = "font-size:26px;"
-ARROW_SUGGESTED = ("QPushButton { font-size:26px; border:2px solid #3b82f6; "
-                   "border-radius:6px; }")
-
 
 # ------------------------------------------------------------------ helpers
-def load_cfg():
-    try:
-        cfg = json.loads(CFG.read_text())
-        if not isinstance(cfg, dict):
-            cfg = {}
-    except (OSError, ValueError):
-        cfg = {}
-    cfg.setdefault("archive", {})    # "adapter|mac" -> {"name", "mac"}
-    cfg.setdefault("notified", [])   # signatures of items already notified
-    cfg.setdefault("notify", True)
-    cfg.setdefault("language", None)  # None = system language
-    cfg.setdefault("language_updates", True)   # new translations from GitHub
-    cfg.setdefault("check_updates", True)   # look for a new version at startup
-    cfg.setdefault("right_system", None)    # id of the system chosen for the right column
-    cfg.setdefault("close_to_tray", True)   # closing the window leaves the tray icon
-    return cfg
+def style(system):
+    """What the common style sheet does not cover."""
+    sheet = f"QGroupBox::title {{ color: {temi.TEMA['primario_testo']}; }}\n"
+    if not system:
+        sheet += f"""QFrame#line {{ border: none; background: {temi.TEMA['bordo']}; max-height: 1px; }}
+QListView {{ font-family: "{temi.UI}"; font-size: {temi.px(15)}px; }}
+"""
+    return sheet
 
 
-def save_cfg(cfg):
-    try:
-        CFG_DIR.mkdir(parents=True, exist_ok=True)
-        tmp = CFG.with_name(CFG.name + ".tmp")
-        tmp.write_text(json.dumps(cfg, indent=1))
-        os.replace(tmp, CFG)
-    except OSError as e:
-        print(f"bt-sync-gui: cannot save {CFG}: {e}", file=sys.stderr)
-
-
-def write_autostart(on):
-    if on:
-        AUTOSTART.parent.mkdir(parents=True, exist_ok=True)
-        AUTOSTART.write_text(AUTOSTART_ENTRY)
-    else:
-        AUTOSTART.unlink(missing_ok=True)
+temi.aggiunte(style)
 
 
 def upgrade_state(st):
@@ -186,36 +132,20 @@ def scan_units_enabled():
     return r.stdout.strip() in ("enabled", "enabled-runtime", "static", "indirect", "alias")
 
 
-def qt_translations_dir():
-    if QT6:
-        return QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
-    return QLibraryInfo.location(QLibraryInfo.TranslationsPath)
-
-
 def base_icon():
     # custom icon: ~/.config/bt-sync/icon.svg (or icon.png), if present
     for ext in ("svg", "png"):
-        custom = CFG_DIR / f"icon.{ext}"
+        custom = CONF / f"icon.{ext}"
         if custom.exists():
             ic = QIcon(str(custom))
             if not ic.isNull():
                 return ic
-    for name in ("bt-sync", "bluetooth", "preferences-system-bluetooth", "bluetooth-active"):
-        ic = QIcon.fromTheme(name)
-        if not ic.isNull():
-            return ic
-    bundled = _PKG.parent / "data" / "bt-sync.svg"     # running from the source tree
-    if bundled.exists():
-        return QIcon(str(bundled))
-    pm = QPixmap(64, 64)
-    pm.fill(Qt.GlobalColor.transparent)
-    p = QPainter(pm)
-    p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    p.setBrush(QColor("#2d7ff9"))
-    p.setPen(Qt.PenStyle.NoPen)
-    p.drawEllipse(4, 4, 56, 56)
-    p.end()
-    return QIcon(pm)
+    return QIcon(str(ICONA))
+
+
+def arrow_style(suggested):
+    border = f" border: 3px solid {temi.TEMA['ok']};" if suggested else ""
+    return "QPushButton { font-size: 26px; padding: 0; letter-spacing: 0;" + border + " }"
 
 
 def badge_icon(ic):
@@ -243,152 +173,39 @@ def bullets(lines):
     return "\n".join("• " + line for line in lines)
 
 
-class _Worker(QObject):
-    done = pyqtSignal(object, object)   # result, error message
-
-
-_workers: set = set()
-
-
-def run_in_thread(func, callback):
-    """Run func() in a thread, then callback(result, error) in the GUI thread."""
-    worker = _Worker()
-    _workers.add(worker)
-
-    def finished(result, error):
-        _workers.discard(worker)
-        callback(result, error)
-
-    worker.done.connect(finished)
-
-    def body():
-        try:
-            result, error = func(), None
-        except Exception as e:   # noqa: BLE001 - shown to the user
-            result, error = None, str(e) or e.__class__.__name__
-        worker.done.emit(result, error)
-
-    threading.Thread(target=body, daemon=True).start()
-
-
 # ------------------------------------------------------------ settings
-class SettingsDialog(QDialog):
+class DevicesTab(QWidget):
+    """The settings of bt-sync; the common ones are in the other tabs."""
+
     def __init__(self, win):
-        super().__init__(win)
-        self.win = win
-        self.setWindowTitle(_("Settings"))
+        super().__init__()
         lay = QVBoxLayout(self)
-        # The dialog always takes the size its content needs: wrapped labels
-        # (which Qt does not account for when a window is resized) can never
-        # be cut, whatever the language, font or scaling.
-        lay.setSizeConstraint(QLayout.SizeConstraint.SetFixedSize)
-
-        general = QGroupBox(_("General"))
-        form = QFormLayout(general)
-        self.lang = QComboBox()
-        self._fill_languages()
-        self.lang.currentIndexChanged.connect(self._language_changed)
+        lay.setContentsMargins(16, 10, 16, 14)
+        lay.setSpacing(10)
+        lay.addWidget(etichetta(_("Notifications"), "sezione"))
+        self.chk_notify = casella(lay, _("Show desktop notifications"), "notify")
+        lay.addWidget(etichetta(_("Pairing keys backup"), "sezione"))
+        lay.addWidget(etichetta(_(
+            "Save the pairing keys of this Linux system to a file and "
+            "restore them later, for example after reinstalling Linux "
+            "or on another Linux system installed on this computer.")))
         row = QHBoxLayout()
-        row.addWidget(self.lang, 1)
-        self.btn_languages = QPushButton(_("More languages…"))
-        self.btn_languages.setCheckable(True)
-        row.addWidget(self.btn_languages)
-        form.addRow(_("Language:"), row)
-        self.languages = LanguagePanel(i18n.texts, bool(win.cfg["language_updates"]))
-        self.languages.hide()
-        self.btn_languages.toggled.connect(self.languages.setVisible)
-        self.languages.changed.connect(self._languages_available)
-        self.languages.updates_changed.connect(win.set_language_updates)
-        form.addRow(self.languages)
-        self.chk_autostart = QCheckBox(_("Start in tray at login"))
-        self.chk_autostart.setChecked(AUTOSTART.exists())
-        if win.tray is None:
-            self.chk_autostart.setEnabled(False)
-            self.chk_autostart.setToolTip(_("No system tray available on this desktop"))
-        self.chk_autostart.toggled.connect(win.set_autostart)
-        self.chk_notify = QCheckBox(_("Show desktop notifications"))
-        self.chk_notify.setChecked(bool(win.cfg["notify"]))
-        self.chk_notify.toggled.connect(win.set_notify)
-        self.chk_close = QCheckBox(_("Closing the window keeps the app in the tray"))
-        self.chk_close.setChecked(bool(win.cfg["close_to_tray"]))
-        self.chk_close.setEnabled(win.tray is not None)
-        self.chk_close.toggled.connect(win.set_close_to_tray)
-        form.addRow(self.chk_autostart)
-        form.addRow(self.chk_close)
-        form.addRow(self.chk_notify)
-        lay.addWidget(general)
-
-        updates = QGroupBox(_("Updates"))
-        ul = QVBoxLayout(updates)
-        self.chk_updates = QCheckBox(_("Check for updates when the app starts"))
-        self.chk_updates.setChecked(bool(win.cfg["check_updates"]))
-        self.chk_updates.toggled.connect(win.set_check_updates)
-        ul.addWidget(self.chk_updates)
-        row = QHBoxLayout()
-        row.addWidget(QLabel(_("Installed version: {version}").format(version=__version__)))
-        row.addStretch(1)
-        btn_check = QPushButton(QIcon.fromTheme("system-software-update"),
-                                _("Check for updates"))
-        btn_check.clicked.connect(lambda: win.check_updates(quiet=False))
-        row.addWidget(btn_check)
-        ul.addLayout(row)
-        lay.addWidget(updates)
-
-        keys = QGroupBox(_("Pairing keys backup"))
-        kl = QVBoxLayout(keys)
-        info = QLabel(_("Save the pairing keys of this Linux system to a file and "
-                        "restore them later, for example after reinstalling Linux "
-                        "or on another Linux system installed on this computer."))
-        info.setWordWrap(True)
-        info.setMinimumWidth(440)
-        kl.addWidget(info)
-        row = QHBoxLayout()
-        btn_export = QPushButton(QIcon.fromTheme("document-export"), _("Export keys…"))
-        btn_import = QPushButton(QIcon.fromTheme("document-import"), _("Import keys…"))
+        btn_export = QPushButton(_("Export keys…"))
+        btn_import = QPushButton(_("Import keys…"))
         btn_export.clicked.connect(win.export_keys)
         btn_import.clicked.connect(win.import_keys)
         row.addWidget(btn_export)
         row.addWidget(btn_import)
         row.addStretch(1)
-        kl.addLayout(row)
-        note = QLabel(_("The file contains secret keys: keep it private."))
-        note.setStyleSheet("color:gray;")
-        note.setWordWrap(True)
-        note.setMinimumWidth(440)
-        kl.addWidget(note)
-        lay.addWidget(keys)
-
-        about = QLabel(f"bt-sync {__version__} · <a href='{PROJECT_URL}'>GitHub</a> · "
-                       "GPL-3.0-or-later")
+        lay.addLayout(row)
+        lay.addWidget(etichetta(_("The file contains secret keys: keep it private."), "avviso"))
+        lay.addStretch(1)
+        color = temi.TEMA["secondario"]
+        about = QLabel(f"bt-sync {__version__} · <a style='color:{color}' href='{PROJECT_URL}'>GitHub</a>"
+                       " · GPL-3.0-or-later")
+        about.setObjectName("nota")
         about.setOpenExternalLinks(True)
-        about.setStyleSheet("color:gray;")
-        bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
-        bb.rejected.connect(self.reject)
-        bottom = QHBoxLayout()
-        bottom.addWidget(about)
-        bottom.addStretch(1)
-        bottom.addWidget(bb)
-        lay.addLayout(bottom)
-
-    def _fill_languages(self):
-        self.lang.blockSignals(True)
-        self.lang.clear()
-        for code, name in language_choices():
-            self.lang.addItem(name, code)
-        self.lang.setCurrentIndex(max(0, self.lang.findData(self.win.cfg.get("language") or "")))
-        self.lang.blockSignals(False)
-
-    def _languages_available(self):
-        """One was added, removed or corrected: this window stays open."""
-        self._fill_languages()
-        self.win.apply_language()
-
-    def _language_changed(self):
-        self.win.cfg["language"] = self.lang.currentData() or None
-        save_cfg(self.win.cfg)
-        self.accept()
-        self.win.apply_language()
-        QTimer.singleShot(0, self.win.open_settings)   # reopen, translated
+        lay.addWidget(about)
 
 
 # ---------------------------------------------------- align all, undo
@@ -402,13 +219,6 @@ def _dialog_buttons(dialog, text):
     return ok
 
 
-def _wrapped(text, style=""):
-    label = QLabel(text)
-    label.setWordWrap(True)
-    label.setStyleSheet(style)
-    return label
-
-
 class AlignDialog(QDialog):
     """The copies that would put the same keys everywhere: one row for each
     device, with the system to copy from."""
@@ -420,7 +230,7 @@ class AlignDialog(QDialog):
         self.setWindowTitle(_("Align all the systems"))
         self.setMinimumSize(680, 420)
         lay = QVBoxLayout(self)
-        lay.addWidget(_wrapped(_(
+        lay.addWidget(etichetta(_(
             "The key of each device is copied from one system to all the others. The right "
             "one is that of the system where you paired the device last.")))
         self.table = QTableWidget(len(rows), 3)
@@ -435,7 +245,7 @@ class AlignDialog(QDialog):
             tip = row["mac"]
             if row["conflict"]:
                 tip += "\n" + _("different keys")
-                item.setForeground(QBrush(AMBER))
+                item.setForeground(QBrush(temi.colore("avviso")))
             item.setToolTip(tip)
             self.table.setItem(n, 0, item)
             combo = QComboBox()
@@ -460,12 +270,12 @@ class AlignDialog(QDialog):
         self.table.resizeRowsToContents()
         lay.addWidget(self.table, 1)
         if not all(r["sure"] for r in rows):
-            lay.addWidget(_wrapped("⚠ " + _(
+            lay.addWidget(etichetta("⚠ " + _(
                 "For the devices without a tick the dates do not tell for certain which key is "
                 "newer: choose the system where you paired them last, then tick them."),
-                "color:#e08a00;"))
+                "avviso"))
         for note in notes:
-            lay.addWidget(_wrapped(note, "color:gray;"))
+            lay.addWidget(etichetta(note, "nota"))
         self.ok = _dialog_buttons(self, _("Copy the ticked ones"))
         self.table.itemChanged.connect(lambda _item: self._update_ok())
         self._update_ok()
@@ -497,7 +307,7 @@ class UndoDialog(QDialog):
         self.setWindowTitle(_("Undo a change"))
         self.setMinimumSize(560, 380)
         lay = QVBoxLayout(self)
-        lay.addWidget(_wrapped(_(
+        lay.addWidget(etichetta(_(
             "bt-sync saves the keys of a system before changing them. Choose the change to "
             "undo: you will see what is put back before anything is written.")))
         self.list = QListWidget()
@@ -536,7 +346,7 @@ class RestoreDialog(QDialog):
         self.setWindowTitle(_("Undo a change"))
         self.setMinimumSize(560, 380)
         lay = QVBoxLayout(self)
-        lay.addWidget(_wrapped(_("Only the ticked devices change. The current keys are saved "
+        lay.addWidget(etichetta(_("Only the ticked devices change. The current keys are saved "
                                  "first, so this can be undone too.")))
         actions = {"add": _("the pairing is put back"),
                    "replace": _("goes back to the previous key"),
@@ -561,54 +371,28 @@ class RestoreDialog(QDialog):
 
 
 # ------------------------------------------------------------- window
-class MainWindow(QMainWindow):
-    def __init__(self, app):
-        super().__init__()
-        self.app = app
-        self.cfg = load_cfg()
+class MainWindow(FinestraBase):
+    def __init__(self, themes):
+        super().__init__(themes, misura=(980, 800), minima=(720, 560))
+        i18n.set_language(testi().code)
         self.state = None
         self._mtime = 0.0
         self._wait_since = None
         self._proc = None
-        self._quitting = False
-        self.qt_translator = None
         # what the two columns show: (system on the left, system on the right)
         self.pair = [{"id": "linux", "kind": "linux", "name": os_name(), "running": True,
                       "devices": {}, "problem": None}, None]
         self.scan_enabled = scan_units_enabled()
         self.icon = base_icon()
         self.setWindowIcon(self.icon)
-        self.setWindowTitle("Bluetooth Sync")
-        self.resize(900, 720)
-        self.tray = None
-        if QSystemTrayIcon.isSystemTrayAvailable():
-            self.tray = QSystemTrayIcon(self.icon, self)
-            self.tray.activated.connect(self._tray_activated)
-            self.tray.messageClicked.connect(self.show_window)
-        self.apply_language()
+        self.testata.logo.setPixmap(self.icon.pixmap(32, 32))
+        self._build_ui()
         if self.tray:
-            self.tray.show()
+            self._extend_tray_menu()
+        self.poll(force=True)
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.poll)
         self.timer.start(POLL_MS)
-        self._update_busy = False
-        if self.cfg["check_updates"]:
-            QTimer.singleShot(UPDATE_CHECK_DELAY_MS, lambda: self.check_updates(quiet=True))
-        if self.cfg["language_updates"]:
-            QTimer.singleShot(UPDATE_CHECK_DELAY_MS,
-                              lambda: look_for_news(i18n.texts, self.apply_language))
-
-    # ---- language
-    def apply_language(self):
-        code = i18n.set_language(self.cfg.get("language"))
-        if self.qt_translator:
-            self.app.removeTranslator(self.qt_translator)
-        self.qt_translator = QTranslator(self)
-        if code != "en" and self.qt_translator.load(f"qtbase_{code}", qt_translations_dir()):
-            self.app.installTranslator(self.qt_translator)
-        self._build_ui()
-        self._build_tray_menu()
-        self.poll(force=True)
 
     # ---- UI
     def _list(self):
@@ -629,44 +413,28 @@ class MainWindow(QMainWindow):
         return box
 
     def _build_ui(self):
-        central = QWidget()
-        self.setCentralWidget(central)
-        root = QVBoxLayout(central)
-
+        root = self.corpo
         top = QHBoxLayout()
-        title = QLabel("<span style='font-size:15pt; font-weight:600'>%s</span>"
-                       % _("Bluetooth devices"))
-        self.status = QLabel("")
-        self.btn_refresh = QPushButton(QIcon.fromTheme("view-refresh"), " " + _("Refresh"))
+        self.status = etichetta("", "nota")
+        self.btn_refresh = QPushButton(_("Refresh"))
         self.btn_refresh.setToolTip(_("Rescan all the systems now"))
         self.btn_refresh.clicked.connect(self.request_refresh)
         self.btn_align = QPushButton(_("Align all…"))
         self.btn_align.setToolTip(_("Copy the newest key of every device to all the systems. "
                                     "The list is shown first"))
         self.btn_align.clicked.connect(self.align_all)
-        self.btn_undo = QPushButton(QIcon.fromTheme("edit-undo"), _("Undo…"))
+        self.btn_undo = QPushButton(_("Undo…"))
         self.btn_undo.setToolTip(_("Put back the keys as they were before a change"))
         self.btn_undo.clicked.connect(self.undo_change)
-        self.btn_settings = QToolButton()
-        self.btn_settings.setText("⚙")      # same gear on every icon theme
-        self.btn_settings.setStyleSheet("font-size:20px; padding:0 4px;")
-        self.btn_settings.setToolTip(_("Settings"))
-        self.btn_settings.setAutoRaise(True)
-        self.btn_settings.clicked.connect(self.open_settings)
-        top.addWidget(title)
-        top.addStretch(1)
-        top.addWidget(self.status)
+        top.addWidget(self.status, 1)
         top.addWidget(self.btn_align)
         top.addWidget(self.btn_undo)
         top.addWidget(self.btn_refresh)
-        top.addWidget(self.btn_settings)
         root.addLayout(top)
 
         hint_row = QHBoxLayout()
-        self.banner = QLabel()
-        self.banner.setWordWrap(True)
+        self.banner = etichetta("", "avviso")
         self.banner.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.banner.setStyleSheet("color:#e08a00;")
         self.banner.hide()
         self.btn_setup = QPushButton(_("Enable now"))
         self.btn_setup.clicked.connect(self.setup_scan)
@@ -685,16 +453,14 @@ class MainWindow(QMainWindow):
         mid.addWidget(self.box_left, 1)
         arrows = QVBoxLayout()
         arrows.addStretch(1)
-        self.btn_l2r = QPushButton("→")
-        self.btn_r2l = QPushButton("←")
-        self.cap_l2r, self.cap_r2l = QLabel(), QLabel()
+        # in Arabic the first list is on the right
+        mirrored = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        self.btn_l2r, self.btn_r2l = (QPushButton(a) for a in ("←→" if mirrored else "→←"))
+        self.cap_l2r, self.cap_r2l = etichetta("", "nota"), etichetta("", "nota")
         for b, cap in ((self.btn_l2r, self.cap_l2r), (self.btn_r2l, self.cap_r2l)):
             b.setFixedSize(64, 56)
-            b.setStyleSheet(ARROW_STYLE)
             cap.setFixedWidth(96)
-            cap.setWordWrap(True)
             cap.setAlignment(Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
-            cap.setStyleSheet("color:gray; font-size:9pt;")
         self.btn_l2r.clicked.connect(lambda: self.sync(0))
         self.btn_r2l.clicked.connect(lambda: self.sync(1))
         for w in (self.btn_l2r, self.cap_l2r):
@@ -710,18 +476,13 @@ class MainWindow(QMainWindow):
         mid.addWidget(self.box_right, 1)
         root.addLayout(mid, 3)
 
-        self.sel_hint = QLabel()
-        self.sel_hint.setWordWrap(True)
+        self.sel_hint = etichetta()
         self.sel_hint.hide()
         root.addWidget(self.sel_hint)
 
-        legend = QLabel(_("✔ in sync     → only on one system     "
-                          "⚠ different keys (★ = newer key)"))
-        legend.setStyleSheet("color:gray;")
-        root.addWidget(legend)
-        self.notes = QLabel()       # what the scan left out, e.g. a locked disk
-        self.notes.setWordWrap(True)
-        self.notes.setStyleSheet("color:gray;")
+        root.addWidget(etichetta(_("✔ in sync     → only on one system     "
+                                   "⚠ different keys (★ = newer key)"), "nota"))
+        self.notes = etichetta("", "nota")       # what the scan left out, e.g. a locked disk
         self.notes.hide()
         root.addWidget(self.notes)
 
@@ -743,13 +504,13 @@ class MainWindow(QMainWindow):
 
         # ---- support (discreet footer)
         line = QFrame()
+        line.setObjectName("line")
         line.setFrameShape(QFrame.Shape.HLine)
         line.setFrameShadow(QFrame.Shadow.Sunken)
         root.addWidget(line)
         support = QHBoxLayout()
         support.addStretch(1)
-        msg = QLabel(_("Enjoying bt-sync? Buy me a 1UP!"))
-        msg.setStyleSheet("color:gray;")
+        msg = etichetta(_("Enjoying bt-sync? Buy me a 1UP!"), "nota", False)
         btn_support = QPushButton(_("Support me ☕"))
         btn_support.setToolTip(KOFI_URL)
         btn_support.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -773,8 +534,7 @@ class MainWindow(QMainWindow):
 
     def _system_chosen(self, side, ident):
         if side == 1:
-            self.cfg["right_system"] = ident    # the left one starts as the running system
-            save_cfg(self.cfg)
+            impostazioni.imposta(right_system=ident)    # the left one starts as the running system
         self._choose_pair(**{"left" if side == 0 else "right": ident})
         self.refresh_lists()
 
@@ -786,7 +546,7 @@ class MainWindow(QMainWindow):
         old = [s["id"] if s else None for s in self.pair]
         a = by_id.get(left or old[0]) or systems[0]
         others = [s for s in systems if s is not a]
-        b = by_id.get(right or self.cfg["right_system"] or old[1])
+        b = by_id.get(right or impostazioni.leggi("right_system") or old[1])
         if b is None or b is a:
             b = next((s for s in others if not s["problem"]), others[0] if others else None)
         self.pair = [a, b]
@@ -803,7 +563,7 @@ class MainWindow(QMainWindow):
         return [s["name"] if s else "" for s in self.pair]
 
     def _delete_button(self, box, side):
-        b = QPushButton(QIcon.fromTheme("edit-delete"), _("Delete…"))
+        b = QPushButton(_("Delete…"))
         b.clicked.connect(lambda: self.delete_selected(side))
         row = QHBoxLayout()
         row.addStretch(1)
@@ -825,48 +585,29 @@ class MainWindow(QMainWindow):
             btn.setToolTip(_("Delete the pairing of the selected devices from "
                              "{system}").format(system=name))
 
-    def _build_tray_menu(self):
-        if not self.tray:
-            return
-        menu = QMenu(self)
-        menu.addAction(_("Open Bluetooth Sync")).triggered.connect(self.show_window)
-        menu.addAction(QIcon.fromTheme("view-refresh"), _("Refresh now")) \
-            .triggered.connect(self.request_refresh)
-        menu.addAction(QIcon.fromTheme("configure"), _("Settings…")) \
-            .triggered.connect(self.open_settings)
-        menu.addAction(QIcon.fromTheme("system-software-update"), _("Check for updates…")) \
-            .triggered.connect(lambda: self.check_updates(quiet=False))
-        menu.addSeparator()
-        menu.addAction(QIcon.fromTheme("application-exit"), _("Quit")) \
-            .triggered.connect(self.quit_app)
-        self.tray.setContextMenu(menu)
-        self.menu = menu   # keep a reference
+    def _extend_tray_menu(self):
+        """The common menu (show, settings, exit) with the two entries of bt-sync."""
+        menu = self.tray.contextMenu()
+        settings = menu.actions()[1]
+        for text, action in ((_("Refresh now"), self.request_refresh),
+                             (_("Check for updates…"), lambda: self.cerca_aggiornamenti(False))):
+            entry = menu.addAction(text)
+            menu.removeAction(entry)
+            menu.insertAction(settings, entry)
+            entry.triggered.connect(lambda _on=False, action=action: action())
+        self.tray.messageClicked.connect(self.mostra)
 
-    # ---- window / tray
-    def show_window(self):
-        self.showNormal()
-        self.raise_()
-        self.activateWindow()
+    def tema_cambiato(self):
+        """The colors of the rows and of the arrows are those of the theme."""
+        self.refresh_lists()
+        self._selection_changed(None)
 
-    def _tray_activated(self, reason):
-        if reason == QSystemTrayIcon.ActivationReason.Trigger:
-            if self.isVisible():
-                self.hide()
-            else:
-                self.show_window()
+    def schede(self):
+        return [(_("Devices"), DevicesTab(self))]
 
-    def quit_app(self):
-        self._quitting = True
-        QApplication.quit()
-
-    def closeEvent(self, ev):
-        if self.tray and not self._quitting and self.cfg["close_to_tray"]:
-            ev.ignore()
-            self.hide()
-        else:
-            ev.accept()
-            if not self._quitting:
-                self.quit_app()
+    @staticmethod
+    def voci_opzioni():
+        return [voce("notify", _("Show desktop notifications"))]
 
     def show_hint(self, text, setup=False):
         """Orange message under the title; setup=True adds the 'Enable now' button."""
@@ -892,61 +633,29 @@ class MainWindow(QMainWindow):
         self.btn_refresh.setEnabled(False)
         QTimer.singleShot(90_000, self._refresh_timeout)
 
-    # ---- settings
-    def open_settings(self):
-        self.show_window()
-        SettingsDialog(self).exec()
-
-    def set_autostart(self, on):
-        try:
-            write_autostart(on)
-        except OSError as e:
-            QMessageBox.warning(self, "Bluetooth Sync",
-                                _("Cannot change the login autostart:") + f"\n{e}")
-
-    def set_notify(self, on):
-        self.cfg["notify"] = bool(on)
-        save_cfg(self.cfg)
-
-    def set_close_to_tray(self, on):
-        self.cfg["close_to_tray"] = bool(on)
-        save_cfg(self.cfg)
-
-    def reload_options(self):
-        """The settings were changed by `bt-sync-gui --options`: read them again."""
-        new = load_cfg()
-        language = self.cfg.get("language")
-        for key in ("notify", "check_updates", "close_to_tray", "language"):
-            self.cfg[key] = new[key]
-        if self.cfg["language"] != language:
-            self.apply_language()
-
-    def set_language_updates(self, on):
-        self.cfg["language_updates"] = bool(on)
-        save_cfg(self.cfg)
-
-    def set_check_updates(self, on):
-        self.cfg["check_updates"] = bool(on)
-        save_cfg(self.cfg)
-
     # ---- updates
-    def check_updates(self, quiet):
-        """Look for a new version on GitHub; quiet = automatic check at startup,
+    def si_aggiorna(self):
+        return True     # selfupdate knows what to do for every kind of installation
+
+    def cerca_aggiornamenti(self, silenzioso):
+        """Look for a new version on GitHub; silenzioso = automatic check at startup,
         which says nothing when there is no update or no network."""
-        if self._update_busy:
+        if self.cercando:
             return
-        self._update_busy = True
-        if not quiet:
+        self.cercando = True
+        if not silenzioso:
             self.status.setText(_("Checking GitHub for updates…"))
-        run_in_thread(selfupdate.check, lambda res, err: self._update_checked(res, err, quiet))
+        self.lavora(selfupdate.check, lambda info: self._update_checked(info, None, silenzioso),
+                    lambda error: self._update_checked(None, error, silenzioso))
 
     def _update_checked(self, info, error, quiet):
-        self._update_busy = False
+        self.cercando = False
         if quiet and (error or not info["available"]):
             return
         if not quiet:
             self.status.setText("")
-            self.show_window()
+            if not self.mostra():       # protected, and not authorized
+                return
         title = _("Updates")
         if error:
             QMessageBox.warning(self, title, _("Cannot check for updates:") + "\n" + error)
@@ -977,12 +686,14 @@ class MainWindow(QMainWindow):
         if not info["can_install"]:
             QDesktopServices.openUrl(QUrl(info["url"] or PROJECT_URL))
             return
-        self._update_busy = True
+        self.cercando = True
         self.status.setText(_("Downloading and installing the update…"))
-        run_in_thread(lambda: selfupdate.update(graphical=True), self._update_installed)
+        self.lavora(lambda: selfupdate.update(graphical=True),
+                    lambda res: self._update_installed(res, None),
+                    lambda error: self._update_installed(None, error))
 
     def _update_installed(self, res, error):
-        self._update_busy = False
+        self.cercando = False
         self.status.setText("")
         if error:
             QMessageBox.warning(self, _("Updates"), _("The update was not installed:")
@@ -1000,7 +711,7 @@ class MainWindow(QMainWindow):
         args = [] if self.isVisible() or not self.tray else ["--tray"]
         QProcess.startDetached("/bin/sh", ["-c", 'sleep 2; exec "$0" "$@" >/dev/null 2>&1',
                                            LAUNCHER] + args)
-        QTimer.singleShot(500, self.quit_app)
+        dopo(self, 500, self.esci)
 
     def open_support(self):
         if QDesktopServices.openUrl(QUrl(KOFI_URL)):
@@ -1037,7 +748,7 @@ class MainWindow(QMainWindow):
     def active_items(self):
         """The differences between the running system and the others: [(key, item)].
         Those between two systems that are off are only shown in the window."""
-        arch, st = self.cfg["archive"], self.state
+        arch, st = impostazioni.leggi("archive"), self.state
         running = {s["id"] for s in st["systems"] if s["running"]}
         return [(f"{i['adapter']}|{i['mac']}|{i['kind']}|{i['action']}|{p['b']}", i)
                 for p in st["pairs"] if p["a"] in running
@@ -1047,21 +758,23 @@ class MainWindow(QMainWindow):
         if self.state is None:
             return
         cur = dict(self.active_items())
-        notified = set(self.cfg["notified"])
+        before = impostazioni.leggi("notified")
+        notified = set(before)
         new = [k for k in cur if k not in notified]
-        self.cfg["notified"] = sorted((notified & set(cur)) | set(new))
-        save_cfg(self.cfg)
+        after = sorted((notified & set(cur)) | set(new))
+        if after != before:
+            impostazioni.imposta(notified=after)
         names = sorted({cur[k]["name"] for k in new})
         if self.tray:
             self.tray.setIcon(badge_icon(self.icon) if cur else self.icon)
             n = len({(i["adapter"], i["mac"]) for i in cur.values()})
             self.tray.setToolTip(
-                "Bluetooth Sync: " + (ngettext("{n} device to sync", "{n} devices to sync",
+                NOME + ": " + (ngettext("{n} device to sync", "{n} devices to sync",
                                                n).format(n=n) if n
                                       else _("everything in sync")))
-            if names and self.cfg["notify"] and not self.isVisible():
+            if names and impostazioni.leggi("notify") and not self.isVisible():
                 self.tray.showMessage(
-                    "Bluetooth Sync",
+                    NOME,
                     _("To sync: {devices}").format(devices=", ".join(names)),
                     QSystemTrayIcon.MessageIcon.Information, 10000)
 
@@ -1070,7 +783,7 @@ class MainWindow(QMainWindow):
         st = self.state
         if st is None:      # no scan has run yet
             return
-        arch = self.cfg["archive"]
+        arch = impostazioni.leggi("archive")
         items_of_pair, a_side = self._pair_items()
         by_dev = {}
         for it in items_of_pair:
@@ -1097,7 +810,7 @@ class MainWindow(QMainWindow):
                         conf = [i for i in items if i["action"] == "conflict"]
                         sides = {i.get("newer") for i in conf}
                         newer = sides.pop() if len(sides) == 1 else None
-                        status, mark, color = "conflict", "⚠", AMBER
+                        status, mark, color = "conflict", "⚠", "avviso"
                         txt = _("different keys")
                         if newer == here:
                             txt += " · ★ " + _("newer key")
@@ -1118,14 +831,14 @@ class MainWindow(QMainWindow):
                             tip += "\n" + _("Cannot tell which key is newer: copy from "
                                             "the system where you paired the device last.")
                     elif not present_other:
-                        status, mark, color, txt = "only", "→", BLUE, _("only here")
+                        status, mark, color, txt = "only", "→", "secondario", _("only here")
                     elif acts:
-                        status, mark, color, txt = "partial", "→", BLUE, _("partially synced")
+                        status, mark, color, txt = "partial", "→", "secondario", _("partially synced")
                     else:
-                        status, mark, color, txt = "sync", "✔", GREEN, _("in sync")
+                        status, mark, color, txt = "sync", "✔", "ok", _("in sync")
                     row = QListWidgetItem(f"{mark}  {info['name']}\n     {mac} · "
                                           f"{kinds_text(info)} · {txt}")
-                    row.setForeground(QBrush(color))
+                    row.setForeground(QBrush(temi.colore(color)))
                     if tip:
                         row.setToolTip(tip)
                     row.setData(ROLE, (ad, mac, status, info["name"], newer))
@@ -1195,7 +908,7 @@ class MainWindow(QMainWindow):
             conf = [s for s in sel if s[2] == "conflict"]
             older = [s[3] for s in conf if s[4] and s[4] != here]
             suggested = bool(conf) and not older and all(s[4] == here for s in conf)
-            b.setStyleSheet(ARROW_SUGGESTED if suggested and not busy else ARROW_STYLE)
+            b.setStyleSheet(arrow_style(suggested and not busy))
             if older:
                 hint = "⚠ " + _("{devices}: the key on {system} is newer. You probably "
                                 "want to copy in the other direction.").format(
@@ -1204,23 +917,25 @@ class MainWindow(QMainWindow):
                 hint, good = "✔ " + _("The selected key is the newer one: copying it is "
                                       "probably right."), True
         self.sel_hint.setText(hint or "")
-        self.sel_hint.setStyleSheet(f"color:{'#2e9e5b' if good else '#e08a00'};")
+        self.sel_hint.setStyleSheet(f"color:{temi.TEMA['ok' if good else 'avviso']};")
         self.sel_hint.setVisible(bool(hint))
 
     # ---- archive
     def archive_selected(self):
+        archive = impostazioni.leggi("archive")
         for lst in (self.left, self.right):
             for it in lst.selectedItems():
                 ad, mac, _status, name, _newer = it.data(ROLE)
-                self.cfg["archive"][f"{ad}|{mac}"] = {"name": name, "mac": mac}
-        save_cfg(self.cfg)
+                archive[f"{ad}|{mac}"] = {"name": name, "mac": mac}
+        impostazioni.imposta(archive=archive)
         self.refresh_lists()
         self.check_notifications()
 
     def restore_selected(self):
+        archive = impostazioni.leggi("archive")
         for it in self.archive.selectedItems():
-            self.cfg["archive"].pop(it.data(ROLE), None)
-        save_cfg(self.cfg)
+            archive.pop(it.data(ROLE), None)
+        impostazioni.imposta(archive=archive)
         self.refresh_lists()
         self.check_notifications()
 
@@ -1270,7 +985,7 @@ class MainWindow(QMainWindow):
         if not p.waitForStarted(5000):
             self._proc = None
             self.set_busy(False)
-            QMessageBox.warning(self, "Bluetooth Sync",
+            QMessageBox.warning(self, NOME,
                                 _("Could not start pkexec. Is polkit installed and is a "
                                   "polkit authentication agent running?"))
             return
@@ -1288,7 +1003,7 @@ class MainWindow(QMainWindow):
         callback(out, err, code)
 
     def _unexpected(self, out, err, code):
-        QMessageBox.warning(self, "Bluetooth Sync",
+        QMessageBox.warning(self, NOME,
                             _("Unexpected answer from {helper} (exit code {code}).")
                             .format(helper=HELPER, code=code)
                             + "\n\n" + (err or out or "-"))
@@ -1340,7 +1055,7 @@ class MainWindow(QMainWindow):
     def _align_rows(self):
         if self.state is None:
             return []
-        return align.align_plan(self.state, {tuple(k.split("|")) for k in self.cfg["archive"]})
+        return align.align_plan(self.state, {tuple(k.split("|")) for k in impostazioni.leggi("archive")})
 
     def align_all(self):
         rows = self._align_rows()
@@ -1351,7 +1066,7 @@ class MainWindow(QMainWindow):
             if s["problem"] or s.get("locked"):
                 notes.append(_("Left out: {system}.").format(system=s["name"]) + " "
                              + parts_text(s["problem"] or s["locked"]))
-        if self.cfg["archive"]:
+        if impostazioni.leggi("archive"):
             notes.append(_("The devices in the archive are left out."))
         dialog = AlignDialog(self, rows, notes)
         if dialog.exec():
@@ -1424,7 +1139,7 @@ class MainWindow(QMainWindow):
             if res["ok"]:
                 text += _("Done:") + "\n" + bullets(res["ok"]) + "\n\n"
             text += _("Problems:") + "\n" + bullets(res["errors"])
-            QMessageBox.warning(self, "Bluetooth Sync", text)
+            QMessageBox.warning(self, NOME, text)
         if res["ok"]:
             self.status.setText(_("Done:") + " " + "; ".join(res["ok"]))
         self.poll(force=True)
@@ -1454,7 +1169,7 @@ class MainWindow(QMainWindow):
             with os.fdopen(fd, "w") as f:
                 f.write(out + "\n")
         except OSError as e:
-            QMessageBox.warning(self, "Bluetooth Sync",
+            QMessageBox.warning(self, NOME,
                                 _("Cannot write {path}: {error}").format(path=path, error=e))
             return
         QMessageBox.information(
@@ -1537,123 +1252,21 @@ class MainWindow(QMainWindow):
         self.poll(force=True)
 
 
-# ---------------------------------------------------------------- options
-def language_choices():
-    names = i18n.available()
-    system = _("System default ({language})").format(language=names[i18n.system_language()])
-    return [["", system]] + [[code, name] for code, name in names.items()]
-
-
-def describe_options(cfg):
-    """The simple settings, in the format read by launchers."""
-    def switch(key, label, value):
-        return {"id": key, "label": label, "type": "bool", "value": bool(value)}
-
-    return [
-        switch("autostart", _("Start in tray at login"), AUTOSTART.exists()),
-        switch("close_to_tray", _("Closing the window keeps the app in the tray"),
-               cfg["close_to_tray"]),
-        switch("notify", _("Show desktop notifications"), cfg["notify"]),
-        switch("check_updates", _("Check for updates when the app starts"), cfg["check_updates"]),
-        {"id": "language", "label": _("Language:").rstrip(":： "), "type": "choice",
-         "value": cfg["language"] if cfg["language"] in i18n.available() else "",
-         "choices": language_choices()},
-    ]
-
-
-def options(args):
-    """--options [id=value ...]: print the simple settings as JSON, after changing
-    the given ones. All or nothing: a wrong value changes nothing."""
-    cfg = load_cfg()
-    i18n.set_language(cfg["language"])
-    changes = {}
-    try:
-        for arg in args:
-            key, _sep, value = arg.partition("=")
-            if key == "language" and (value in i18n.available() or not value):
-                changes[key] = value or None
-            elif (key in ("autostart", "close_to_tray", "notify", "check_updates")
-                  and value in ("true", "false")):
-                changes[key] = value == "true"
-            else:
-                raise ValueError("invalid option: " + arg)
-        if "autostart" in changes:
-            write_autostart(changes.pop("autostart"))
-        if changes:
-            cfg.update(changes)
-            save_cfg(cfg)
-            if load_cfg() != cfg:
-                raise OSError(f"cannot save {CFG}")
-            sock = QLocalSocket()           # a running window keeps its own copy
-            sock.connectToServer(SERVER_NAME)
-            if sock.waitForConnected(300):
-                sock.write(b"reload")
-                sock.waitForBytesWritten(300)
-                sock.disconnectFromServer()
-            i18n.set_language(cfg["language"])
-    except (OSError, ValueError) as e:
-        print(json.dumps({"error": str(e)}))
-        return 1
-    print(json.dumps({"options": describe_options(cfg)}))
-    return 0
-
-
 # ------------------------------------------------------------------- main
-def main():
-    if "--options" in sys.argv:
-        return options(sys.argv[sys.argv.index("--options") + 1:])
-    if "--version" in sys.argv:
+OLD_OPTIONS = {"autostart": "avvio", "close_to_tray": "chiudi_in_tray",
+               "check_updates": "cerca_aggiornamenti", "language": "lingua"}
+
+
+def main(args=None):
+    args = list(sys.argv[1:] if args is None else args)
+    if "--version" in args:
         print(f"bt-sync-gui {__version__}")
         return 0
-    if "-h" in sys.argv or "--help" in sys.argv:
+    if "-h" in args or "--help" in args:
         print(__doc__.strip())
         return 0
-    app = QApplication(sys.argv)
-    app.setApplicationName("bt-sync")
-    app.setApplicationVersion(__version__)
-    app.setDesktopFileName("bt-sync")
-    sizes.install(app)
-    errors.install(ERROR_LOG)
-    app.setQuitOnLastWindowClosed(False)
-    tray_only = "--tray" in sys.argv
-    settings = "--settings" in sys.argv
-
-    # single instance: a second launch asks the first one to show itself
-    sock = QLocalSocket()
-    sock.connectToServer(SERVER_NAME)
-    if sock.waitForConnected(300):
-        if not tray_only:
-            sock.write(b"settings" if settings else b"show")
-            sock.flush()
-            sock.waitForBytesWritten(300)
-        return 0
-    QLocalServer.removeServer(SERVER_NAME)
-    server = QLocalServer()
-    server.listen(SERVER_NAME)
-
-    win = MainWindow(app)
-
-    def open_settings():
-        win.show_window()
-        if QApplication.activeModalWidget() is None:
-            win.open_settings()
-
-    def on_connection():
-        conn = server.nextPendingConnection()
-
-        def got():
-            message = bytes(conn.readAll())
-            if message == b"show":
-                win.show_window()
-            elif message == b"settings":
-                open_settings()
-            elif message == b"reload":
-                win.reload_options()
-        conn.readyRead.connect(got)
-
-    server.newConnection.connect(on_connection)
-    if not (tray_only and win.tray):
-        win.show_window()
-    if settings:
-        QTimer.singleShot(0, open_settings)
-    return app.exec()
+    if "--options" in args:
+        changes = [a.partition("=") for a in args[args.index("--options") + 1:]]
+        return avvio.main(MainWindow, ["opzioni"] + [
+            OLD_OPTIONS.get(key, key) + sep + value for key, sep, value in changes])
+    return avvio.main(MainWindow, ["--impostazioni" if a == "--settings" else a for a in args])

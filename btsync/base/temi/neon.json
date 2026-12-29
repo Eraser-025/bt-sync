@@ -1,0 +1,16 @@
+{
+ "nome": "Cyberpunk",
+ "fondo": "#07080d",
+ "pannello": "#0d1019",
+ "pannello2": "#131829",
+ "bordo": "#222b46",
+ "primario": "#fcee09",
+ "accento": "#ff00a8",
+ "secondario": "#00f0ff",
+ "ok": "#39ff14",
+ "avviso": "#ff9600",
+ "pericolo": "#ff3355",
+ "testo": "#e6ecff",
+ "tenue": "#7d87a5",
+ "su_primario": "#07080d"
+}

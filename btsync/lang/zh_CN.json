@@ -1,6 +1,6 @@
 {
  "language": "zh_CN",
- "revision": 2,
+ "revision": 5,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "这通常表示 Windows 处于休眠状态或启用了快速启动：请在 Windows 的管理员命令提示符中运行 'powercfg /h off'，然后在启动 Linux 前使用“关机”（而不是“重启”）。"
@@ -245,11 +245,353 @@
   "Aborted, nothing was changed.": [
    "已中止，未做任何更改。"
   ],
-  "Unexpected error": [
-   "意外错误"
+  "GitHub is not reachable: {e}": [
+   "GitHub 无法访问：{e}"
   ],
-  "Something went wrong, but the program keeps running.": [
-   "出现了问题，但程序会继续运行。"
+  "GitHub is not reachable or access denied:": [
+   "GitHub 无法访问或访问被拒绝："
+  ],
+  "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)": [
+   "无法读取 GitHub 上的版本（需要邀请和 “gh auth login”）"
+  ],
+  "this is the development folder: it does not update itself": [
+   "这是开发文件夹：不会自动更新"
+  ],
+  "the update failed:": [
+   "更新失败："
+  ],
+  "Color theme": [
+   "颜色主题"
+  ],
+  "Dark theme": [
+   "深色主题"
+  ],
+  "Light theme": [
+   "浅色主题"
+  ],
+  "Language": [
+   "语言"
+  ],
+  "Language of the system": [
+   "系统语言"
+  ],
+  "Start at system login (hidden in tray)": [
+   "在系统登录时启动（在托盘中隐藏）"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "点击 ✕ 时最小化到系统托盘而不是关闭"
+  ],
+  "Look for a new version every time the app opens": [
+   "每次打开应用时检查新版本"
+  ],
+  "Change of theme": [
+   "更改主题"
+  ],
+  "Title bar": [
+   "标题栏"
+  ],
+  "{nome} is protected: your authorization is needed to open it.": [
+   "{nome} 已受保护：需要您的授权才能打开。"
+  ],
+  "the password must have at least {MIN_PASSWORD} characters": [
+   "密码必须包含至少 {MIN_PASSWORD} 个字符"
+  ],
+  "time's up: the key was not touched": [
+   "超时：安全密钥未被触摸"
+  ],
+  "this key wants its PIN: write it and try again": [
+   "此密钥需要输入 PIN：请输入后重试"
+  ],
+  "wrong PIN (after too many attempts the key locks itself)": [
+   "PIN 错误（尝试次数过多后密钥将被锁定）"
+  ],
+  "PIN locked: unplug the key and plug it in again, or it has to be reset": [
+   "PIN 已锁定：请拔下密钥并重新插入，或者需要重置"
+  ],
+  "this key is not among the registered ones": [
+   "此密钥不在已注册的密钥列表中"
+  ],
+  "the key was not touched in time": [
+   "未能在规定时间内触摸密钥"
+  ],
+  "no message": [
+   "无消息"
+  ],
+  "the key did not reply: {x}": [
+   "密钥未响应：{x}"
+  ],
+  "the reply of the key is not valid: {x}": [
+   "密钥的回复无效：{x}"
+  ],
+  "this key is not among the registered ones (no PIN was sent)": [
+   "此密钥不在已注册的密钥列表中（未发送 PIN）"
+  ],
+  "the PIN of the key is needed too": [
+   "同时需要该密钥的 PIN"
+  ],
+  "the signature of the key is not valid": [
+   "密钥签名无效"
+  ],
+  "authorization": [
+   "授权"
+  ],
+  "Authorization": [
+   "授权"
+  ],
+  "Both are needed: the password and the security key.": [
+   "两者均必需：密码和安全密钥。"
+  ],
+  "Password": [
+   "密码"
+  ],
+  "Unlock": [
+   "解锁"
+  ],
+  "Security key": [
+   "安全密钥"
+  ],
+  "PIN of the key": [
+   "密钥的 PIN"
+  ],
+  "Press the name of your key, then touch it when it blinks.": [
+   "点击你的密钥名称，然后在它闪烁时触摸它。"
+  ],
+  "↻ Look for the keys": [
+   "↻ 查找密钥"
+  ],
+  "I lost the password or the key": [
+   "我丢失了密码或密钥"
+  ],
+  "Cancel": [
+   "取消"
+  ],
+  "Good. Now the password.": [
+   "很好。现在请输入密码。"
+  ],
+  "Good. Now the security key.": [
+   "很好。现在请使用安全密钥。"
+  ],
+  "No key plugged in.": [
+   "未插入密钥。"
+  ],
+  "Wrong password.": [
+   "密码错误。"
+  ],
+  "Recovery code": [
+   "恢复代码"
+  ],
+  "Write the recovery code you saved when you turned the protection on:": [
+   "请填写您在启用保护时保存的恢复代码："
+  ],
+  "Wrong recovery code.": [
+   "恢复代码错误。"
+  ],
+  "Touch the security key (it is blinking)…": [
+   "请触摸安全密钥（它正在闪烁）…"
+  ],
+  "Set password": [
+   "设置密码"
+  ],
+  "Remove password": [
+   "移除密码"
+  ],
+  "Security keys (YubiKey, Token2…)": [
+   "安全密钥（YubiKey、Token2…）"
+  ],
+  "+ Register a key": [
+   "+ 注册密钥"
+  ],
+  "With the security key ask for the PIN too, not only the touch": [
+   "使用安全密钥时同时要求输入 PIN，而不只是触摸"
+  ],
+  "When and how": [
+   "何时及如何"
+  ],
+  "Ask to open {nome}": [
+   "打开 {nome} 时要求授权"
+  ],
+  "One is enough: password or key": [
+   "满足一个即可：密码或密钥"
+  ],
+  "Both are needed: password and key": [
+   "两者均必需：密码和密钥"
+  ],
+  "New recovery code": [
+   "新恢复代码"
+  ],
+  "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.": [
+   "这可以防止他人趁您离开电脑时临时访问。它不会加密文件：能够访问文件的人仍然可以读取它们，并且可以通过删除 {file} 来解除保护。"
+  ],
+  "To change the protection your authorization is needed.": [
+   "更改此保护需要您的授权。"
+  ],
+  "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.": [
+   "请记下此代码并妥善保管：如果您丢失了密码或密钥，可以用它来打开 {nome}。此代码仅显示这一次。"
+  ],
+  "Copy and close": [
+   "复制并关闭"
+  ],
+  "I wrote it down": [
+   "我已记录"
+  ],
+  "No password": [
+   "无密码"
+  ],
+  "Password set": [
+   "已设置密码"
+  ],
+  "Change password": [
+   "更改密码"
+  ],
+  "Remove": [
+   "移除"
+  ],
+  "Protection off: set a password or register a key.": [
+   "保护已关闭：请设置密码或注册密钥。"
+  ],
+  "The box below is not ticked: the authorization is never asked for.": [
+   "未勾选下方的复选框：将从不询问授权。"
+  ],
+  "New password (at least {MIN_PASSWORD} characters):": [
+   "新密码（至少 {MIN_PASSWORD} 个字符）："
+  ],
+  "Write it again:": [
+   "请再次输入："
+  ],
+  "The two passwords are different.": [
+   "两次输入的密码不一致。"
+  ],
+  "Key": [
+   "密钥"
+  ],
+  "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
+   "缺少 libfido2 工具（软件包“libfido2”或“fido2-tools”）。"
+  ],
+  "No key plugged in: plug it in and try again.": [
+   "未插入密钥：请插入密钥后重试。"
+  ],
+  "Register a key": [
+   "注册密钥"
+  ],
+  "Write the PIN if the key has one, then press its name and touch it when it blinks.": [
+   "如果密钥有 PIN 码请输入，然后点击其名称并在闪烁时触摸它。"
+  ],
+  "PIN of the key (empty if it has none)": [
+   "密钥的 PIN 码（如果没有则留空）"
+  ],
+  "Name to give it, for example “YubiKey of the key ring”": [
+   "为此密钥起个名字，例如“钥匙串上的 YubiKey”"
+  ],
+  "Close": [
+   "关闭"
+  ],
+  "Maximize / restore": [
+   "最大化 / 还原"
+  ],
+  "Minimize": [
+   "最小化"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}：发生意外错误"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "出错了，但 {nome} 保持打开状态。\n\n{breve}\n\n详细信息请参见 {registro}"
+  ],
+  "⚙ Settings": [
+   "⚙ 设置"
+  ],
+  "Show / hide": [
+   "显示 / 隐藏"
+  ],
+  "Settings…": [
+   "设置…"
+  ],
+  "Exit": [
+   "退出"
+  ],
+  "Updates": [
+   "更新"
+  ],
+  "{nome} {versione} is up to date.": [
+   "{nome} {versione} 已是最新版本。"
+  ],
+  "New version": [
+   "新版本"
+  ],
+  "{nome} {ultima} is available (here: {versione}).": [
+   "{nome} {ultima} 可用（当前版本：{versione}）。"
+  ],
+  "Update": [
+   "更新"
+  ],
+  "updating…": [
+   "正在更新…"
+  ],
+  "Done. Open {nome} again now, to use the new version?": [
+   "完成。现在重新打开 {nome} 以使用新版本吗？"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "正在系统托盘运行：点击图标重新打开，右键点击 → 退出以关闭。"
+  ],
+  "Opening and closing": [
+   "打开和关闭"
+  ],
+  "To close it for good: right-click on the icon in the tray → Exit.": [
+   "彻底关闭：右键点击托盘图标 → 退出。"
+  ],
+  "Change": [
+   "更改"
+  ],
+  "Theme": [
+   "主题"
+  ],
+  "Dark from": [
+   "深色模式开始时间"
+  ],
+  "until": [
+   "到"
+  ],
+  "+ New theme from this one": [
+   "+ 基于此主题创建新主题"
+  ],
+  "Folder of the themes": [
+   "主题文件夹"
+  ],
+  "Window": [
+   "窗口"
+  ],
+  "Size of the text (not with the theme of the system)": [
+   "文字大小（对系统主题无效）"
+  ],
+  "More languages…": [
+   "更多语言…"
+  ],
+  "Add a language with your own AI key, and look for corrected translations": [
+   "使用您自己的 AI 密钥添加语言，并查找更正后的翻译"
+  ],
+  "Valid from the next time you open the app.": [
+   "自下次打开应用时生效。"
+  ],
+  "Press a small square to change that color.": [
+   "点击一个小方块以更改该颜色。"
+  ],
+  "To change the colors create a theme of yours from this one.": [
+   "若要更改颜色，请基于当前主题创建您自己的主题。"
+  ],
+  "Name of the theme:": [
+   "主题名称："
+  ],
+  "New theme": [
+   "新主题"
+  ],
+  "Languages": [
+   "语言"
+  ],
+  "Look for updates now": [
+   "立即检查更新"
+  ],
+  "This copy ({cartella}) does not update itself.": [
+   "此副本 ({cartella}) 不会自动更新。"
   ],
   "Settings": [
    "设置"
@@ -257,35 +599,200 @@
   "General": [
    "常规"
   ],
-  "More languages…": [
-   "更多语言…"
+  "Keys": [
+   "快捷键"
   ],
-  "Language:": [
-   "语言："
+  "Appearance": [
+   "外观"
   ],
-  "Start in tray at login": [
-   "登录时在托盘中启动"
+  "Protection": [
+   "保护"
   ],
-  "No system tray available on this desktop": [
-   "此桌面没有系统托盘"
+  "Version": [
+   "版本"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "从 GitHub 获取最新及更正的翻译"
+  ],
+  "Look for them now": [
+   "立即检查"
+  ],
+  "Add a language": [
+   "添加语言"
+  ],
+  "New language:": [
+   "新语言："
+  ],
+  "Translated by:": [
+   "翻译者："
+  ],
+  "Forget the key": [
+   "清除密钥"
+  ],
+  "Get one": [
+   "获取密钥"
+  ],
+  "Your key:": [
+   "您的密钥："
+  ],
+  "Translate and add": [
+   "翻译并添加"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
+  ],
+  "Change the key…": [
+   "更改密钥…"
+  ],
+  "Enter the key…": [
+   "输入密钥…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1（英文文本：%2）"
+  ],
+  "Complete": [
+   "补全"
+  ],
+  "Save to a file…": [
+   "保存到文件…"
+  ],
+  "The key is not valid.": [
+   "密钥无效。"
+  ],
+  "The service is overloaded: try again in a while.": [
+   "服务负载过高：请稍后重试。"
+  ],
+  "The credit is over.": [
+   "额度已用完。"
+  ],
+  "The key is missing.": [
+   "缺少密钥。"
+  ],
+  "The limit of this key is reached: try again later.": [
+   "此密钥已达到使用限制：请稍后重试。"
+  ],
+  "It did not work: try again, or with another service.": [
+   "操作失败：请重试，或更换其他服务。"
+  ],
+  "No answer: check the connection.": [
+   "无响应：请检查网络连接。"
+  ],
+  "Working…": [
+   "处理中…"
+  ],
+  "Updated: %1": [
+   "已更新：%1"
+  ],
+  "The translations are up to date.": [
+   "翻译已是最新。"
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "已添加 %1。仍为英文的文本：%2。"
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 已就绪：请在上方选择。"
+  ],
+  "API key of %1:": [
+   "%1 的 API 密钥："
+  ],
+  "Key saved in the keyring.": [
+   "密钥已保存在密钥环中。"
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "未找到密钥环：密钥已保存在仅您可读的文件中。"
+  ],
+  "Where should the language be saved?": [
+   "语言文件应保存到哪里？"
+  ],
+  "Language saved.": [
+   "语言已保存。"
+  ],
+  "invalid value for {id}: {testo}": [
+   "{id} 的值无效：{testo}"
+  ],
+  "unknown option: {a}": [
+   "未知选项：{a}"
+  ],
+  "Click a box and press the keys you want. Two for each command; Delete empties the box.": [
+   "点击一个框并按下您想要的按键。每个命令两个按键；按 Delete 键可清空。"
+  ],
+  "Command": [
+   "命令"
+  ],
+  "Or": [
+   "或"
+  ],
+  "Back to the original keys": [
+   "恢复默认快捷键"
+  ],
+  "Those keys were of “{nome}”: now it does not have them any more.": [
+   "这些按键原属于 “{nome}”：现在它不再拥有这些按键了。"
+  ],
+  "Background": [
+   "背景"
+  ],
+  "Borders": [
+   "边框"
+  ],
+  "Fields": [
+   "字段"
+  ],
+  "Panels": [
+   "面板"
+  ],
+  "Primary": [
+   "主要"
+  ],
+  "Accent": [
+   "强调色"
+  ],
+  "Buttons": [
+   "按钮"
+  ],
+  "Danger": [
+   "危险"
+  ],
+  "Good": [
+   "好"
+  ],
+  "Warning": [
+   "警告"
+  ],
+  "Faint text": [
+   "淡色文本"
+  ],
+  "Text": [
+   "文本"
+  ],
+  "Text on the primary color": [
+   "主要颜色上的文本"
+  ],
+  "Always the same": [
+   "始终保持一致"
+  ],
+  "Light or dark by the clock": [
+   "根据时间自动切换浅色或深色"
+  ],
+  "Light or dark like the system": [
+   "跟随系统自动切换浅色或深色"
+  ],
+  "Like the theme": [
+   "跟随主题"
+  ],
+  "Of the app": [
+   "应用自带"
+  ],
+  "Of the system": [
+   "系统自带"
+  ],
+  "The one of the system": [
+   "系统默认"
+  ],
+  "Notifications": [
+   "通知"
   ],
   "Show desktop notifications": [
    "显示桌面通知"
-  ],
-  "Closing the window keeps the app in the tray": [
-   "关闭窗口后应用保留在托盘中"
-  ],
-  "Updates": [
-   "更新"
-  ],
-  "Check for updates when the app starts": [
-   "应用启动时检查更新"
-  ],
-  "Installed version: {version}": [
-   "已安装版本：{version}"
-  ],
-  "Check for updates": [
-   "检查更新"
   ],
   "Pairing keys backup": [
    "配对密钥备份"
@@ -368,9 +875,6 @@
   "Put back": [
    "恢复"
   ],
-  "Bluetooth devices": [
-   "蓝牙设备"
-  ],
   "Refresh": [
    "刷新"
   ],
@@ -425,26 +929,17 @@
   "Delete the pairing of the selected devices from {system}": [
    "从 {system} 删除所选设备的配对"
   ],
-  "Open Bluetooth Sync": [
-   "打开 Bluetooth Sync"
-  ],
   "Refresh now": [
    "立即刷新"
-  ],
-  "Settings…": [
-   "设置…"
   ],
   "Check for updates…": [
    "检查更新…"
   ],
-  "Quit": [
-   "退出"
+  "Devices": [
+   "设备"
   ],
   "The background scan is not enabled, so the device lists are not updated.": [
    "后台扫描未启用，因此设备列表不会更新。"
-  ],
-  "Cannot change the login autostart:": [
-   "无法更改登录时自动启动："
   ],
   "Checking GitHub for updates…": [
    "正在 GitHub 上检查更新…"
@@ -463,9 +958,6 @@
   ],
   "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
    "现在更新吗？系统会要求输入管理员密码，然后 bt-sync 将重新启动。"
-  ],
-  "Update": [
-   "更新"
   ],
   "Open GitHub": [
    "打开 GitHub"
@@ -557,9 +1049,6 @@
   "Unexpected answer from {helper} (exit code {code}).": [
    "{helper} 返回了意外结果（退出码 {code}）。"
   ],
-  "Working…": [
-   "处理中…"
-  ],
   "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
    "{devices} 的密钥在两个系统上不同。\n{system} 上的密钥将被覆盖。"
   ],
@@ -641,108 +1130,6 @@
   "Import and overwrite": [
    "导入并覆盖"
   ],
-  "System default ({language})": [
-   "系统默认（{language}）"
-  ],
-  "Get new and corrected translations from GitHub": [
-   "从 GitHub 获取最新及更正的翻译"
-  ],
-  "Look for them now": [
-   "立即检查"
-  ],
-  "Add a language": [
-   "添加语言"
-  ],
-  "New language:": [
-   "新语言："
-  ],
-  "Translated by:": [
-   "翻译者："
-  ],
-  "Forget the key": [
-   "清除密钥"
-  ],
-  "Get one": [
-   "获取密钥"
-  ],
-  "Your key:": [
-   "您的密钥："
-  ],
-  "Translate and add": [
-   "翻译并添加"
-  ],
-  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
-  ],
-  "Change the key…": [
-   "更改密钥…"
-  ],
-  "Enter the key…": [
-   "输入密钥…"
-  ],
-  "%1 (texts in English: %2)": [
-   "%1（英文文本：%2）"
-  ],
-  "Complete": [
-   "补全"
-  ],
-  "Save to a file…": [
-   "保存到文件…"
-  ],
-  "Remove": [
-   "移除"
-  ],
-  "The key is not valid.": [
-   "密钥无效。"
-  ],
-  "The service is overloaded: try again in a while.": [
-   "服务负载过高：请稍后重试。"
-  ],
-  "The credit is over.": [
-   "额度已用完。"
-  ],
-  "The key is missing.": [
-   "缺少密钥。"
-  ],
-  "The limit of this key is reached: try again later.": [
-   "此密钥已达到使用限制：请稍后重试。"
-  ],
-  "It did not work: try again, or with another service.": [
-   "操作失败：请重试，或更换其他服务。"
-  ],
-  "No answer: check the connection.": [
-   "无响应：请检查网络连接。"
-  ],
-  "Updated: %1": [
-   "已更新：%1"
-  ],
-  "The translations are up to date.": [
-   "翻译已是最新。"
-  ],
-  "%1 added. Texts still in English: %2.": [
-   "已添加 %1。仍为英文的文本：%2。"
-  ],
-  "%1 is ready: choose it above.": [
-   "%1 已就绪：请在上方选择。"
-  ],
-  "API key of %1:": [
-   "%1 的 API 密钥："
-  ],
-  "Key saved in the keyring.": [
-   "密钥已保存在密钥环中。"
-  ],
-  "There is no keyring: the key is in a file only you can read.": [
-   "未找到密钥环：密钥已保存在仅您可读的文件中。"
-  ],
-  "Where should the language be saved?": [
-   "语言文件应保存到哪里？"
-  ],
-  "Language": [
-   "语言"
-  ],
-  "Language saved.": [
-   "语言已保存。"
-  ],
   "bt-sync runs from a source tree: update it with git pull.": [
    "bt-sync 从源代码目录运行：请用 git pull 更新。"
   ],
@@ -811,6 +1198,27 @@
   ],
   "Updated to bt-sync {version}.": [
    "已更新到 bt-sync {version}。"
+  ],
+  "Red alert": [
+   "红色警报"
+  ],
+  "Amber watch": [
+   "琥珀色警示"
+  ],
+  "Green phosphor": [
+   "绿色荧光"
+  ],
+  "Purple magma": [
+   "紫色岩浆"
+  ],
+  "Cyberpunk light": [
+   "Cyberpunk 浅色"
+  ],
+  "Cyberpunk": [
+   "Cyberpunk"
+  ],
+  "Sync Bluetooth pairing keys between the systems installed on this computer": [
+   "在此计算机安装的系统之间同步 Bluetooth 配对密钥"
   ]
  }
 }

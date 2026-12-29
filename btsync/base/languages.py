@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Eraser-025
 """Languages of an Eraser-025 app. This file comes from the repository eraser-lingue: change it only there.
 
 The app carries its languages in a folder (index.json, en.json, de.json, …). On top of those there can be:

@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Eraser-025
-"""Translations: the texts are in btsync/lang, languages.py reads them."""
+"""Translations: the texts are in btsync/lang, base/languages.py reads them."""
 from pathlib import Path
 
-from . import languages
+from .base import languages
 
 texts = languages.Texts(Path(__file__).resolve().parent / "lang")
 

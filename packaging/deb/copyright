@@ -5,5 +5,12 @@ Source: https://github.com/Eraser-025/bt-sync
 Files: *
 Copyright: 2026 Eraser-025
 License: GPL-3.0-or-later
+
+Files: usr/lib/bt-sync/btsync/base/fonts/*
+Copyright: The Orbitron Project Authors, Indian Type Foundry (Rajdhani)
+License: OFL-1.1
+ The full text is next to the fonts, in OFL-Orbitron.txt and OFL-Rajdhani.txt.
+
+License: GPL-3.0-or-later
  On Debian systems, the full text of the GNU General Public License
  version 3 can be found in the file '/usr/share/common-licenses/GPL-3'.

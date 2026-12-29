@@ -13,14 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Runs in a process of its own: temporary home, no display, no real state file.
 SCRIPT = r'''
-import json, sys
+import json, os, sys
 sys.path.insert(0, ROOT)
-from btsync import gui, i18n
+from btsync import gui
+from btsync.base import impostazioni, temi
+from PyQt6.QtWidgets import QApplication
 gui.scan_units_enabled = lambda: True
-app = gui.QApplication([])
+app = QApplication([])
 gui.QSystemTrayIcon.isSystemTrayAvailable = staticmethod(lambda: False)
 gui.QMessageBox.question = staticmethod(lambda *a, **k: gui.QMessageBox.StandardButton.Yes)
-win = gui.MainWindow(app)
+win = gui.MainWindow(temi.avvia(app))
 sent = []
 win.run_helper = lambda args, data, done: sent.append((args[0], json.loads(data)["requests"]))
 win.show()
@@ -52,7 +54,8 @@ def look():
             "notes": win.notes.text(), "active": len(win.active_items())}
 out = {}
 exec(STEPS)
-print(json.dumps(out))
+print(json.dumps(out), flush=True)
+os._exit(0)     # with the window still open, taking PyQt apart can crash some versions
 '''
 
 
@@ -73,6 +76,7 @@ class TestWindow(unittest.TestCase):
         path = Path(self.tmp, "state.json")
         path.write_text(json.dumps(state or self.state))
         env = {"PATH": os.environ["PATH"], "HOME": self.tmp, "XDG_CONFIG_HOME": self.tmp,
+               "XDG_CACHE_HOME": self.tmp, "XDG_STATE_HOME": self.tmp, "XDG_DATA_HOME": self.tmp,
                "TMPDIR": self.tmp, "LANG": "C.UTF-8", "LANGUAGE": "en",
                "QT_QPA_PLATFORM": "offscreen", "BT_SYNC_STATE": str(path),
                "PYTHONDONTWRITEBYTECODE": "1"}
@@ -180,8 +184,8 @@ def answer(dialog):
 gui.AlignDialog.exec = answer
 win.btn_align.click()
 out["sent"] = sent[-1]
-win.cfg["archive"] = {"|".join((r["adapter"], r["mac"])): {"name": "x", "mac": r["mac"]}
-                      for r in sent[-1][1]}
+impostazioni.imposta(archive={"|".join((r["adapter"], r["mac"])): {"name": "x", "mac": r["mac"]}
+                              for r in sent[-1][1]})
 win.refresh_lists()
 out["enabled"] = win.btn_align.isEnabled()
 ''')
@@ -230,6 +234,16 @@ out["asked"] = asked
         self.assertEqual(out["asked"], [
             ["restore-json", {"backups": ["w", "m"], "devices": None}],
             ["restore-json", {"backups": ["w", "m"], "devices": [["w", "A", "M"]]}]])
+
+    def test_arrows_of_a_mirrored_window(self):
+        """In Arabic the first list is on the right: the arrows point the other way."""
+        out = self.run_steps('''
+out["arrows"] = [win.btn_l2r.text(), win.btn_r2l.text()]
+app.setLayoutDirection(gui.Qt.LayoutDirection.RightToLeft)
+other = gui.MainWindow(app._temi)
+out["mirrored"] = [other.btn_l2r.text(), other.btn_r2l.text()]
+''')
+        self.assertEqual((out["arrows"], out["mirrored"]), (["→", "←"], ["←", "→"]))
 
     def test_nothing_to_undo(self):
         self.assertFalse(self.run_steps('out["on"] = win.btn_undo.isEnabled()')["on"])

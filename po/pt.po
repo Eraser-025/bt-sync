@@ -326,61 +326,738 @@ msgstr "bt-sync: erro: {message}"
 msgid "Aborted, nothing was changed."
 msgstr "Anulado, nada foi alterado."
 
-#: btsync/errors.py
-msgid "Unexpected error"
-msgstr "Erro inesperado"
+#: btsync/base/aggiornamenti.py
+msgid "GitHub is not reachable: {e}"
+msgstr "O GitHub não está acessível: {e}"
 
-#: btsync/errors.py
-msgid "Something went wrong, but the program keeps running."
-msgstr "Algo correu mal, mas o programa continua a funcionar."
+#: btsync/base/aggiornamenti.py
+msgid "GitHub is not reachable or access denied:"
+msgstr "O GitHub está inacessível ou o acesso foi negado:"
 
-#: btsync/gui.py
-msgid "Settings"
-msgstr "Definições"
+#: btsync/base/aggiornamenti.py
+msgid "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)"
+msgstr "não é possível ler as versões no GitHub (são necessários o convite e \"gh auth login\")"
 
-#: btsync/gui.py
-msgid "General"
-msgstr "Geral"
+#: btsync/base/aggiornamenti.py
+msgid "this is the development folder: it does not update itself"
+msgstr "esta é a pasta de desenvolvimento: não se atualiza automaticamente"
 
-#: btsync/gui.py
+#: btsync/base/aggiornamenti.py
+msgid "the update failed:"
+msgstr "a atualização falhou:"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Color theme"
+msgstr "Tema de cores"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Dark theme"
+msgstr "Tema escuro"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Light theme"
+msgstr "Tema claro"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+#: btsync/base/languages_qt.py
+msgid "Language"
+msgstr "Idioma"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Language of the system"
+msgstr "Idioma do sistema"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Start at system login (hidden in tray)"
+msgstr "Iniciar no início de sessão do sistema (oculto na bandeja)"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "✕ hides it in the tray instead of closing it"
+msgstr "✕ oculta-o na bandeja em vez de o fechar"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Look for a new version every time the app opens"
+msgstr "Procurar uma nova versão sempre que a aplicação abrir"
+
+#: btsync/base/avvio.py
+msgid "Change of theme"
+msgstr "Alteração de tema"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Title bar"
+msgstr "Barra de título"
+
+#: btsync/base/avvio.py btsync/base/finestra_qt.py
+msgid "{nome} is protected: your authorization is needed to open it."
+msgstr "{nome} está protegida: a sua autorização é necessária para a abrir."
+
+#: btsync/base/blocco.py
+msgid "the password must have at least {MIN_PASSWORD} characters"
+msgstr "a palavra-passe tem de ter pelo menos {MIN_PASSWORD} caracteres"
+
+#: btsync/base/blocco.py
+msgid "time's up: the key was not touched"
+msgstr "tempo esgotado: a chave não foi tocada"
+
+#: btsync/base/blocco.py
+msgid "this key wants its PIN: write it and try again"
+msgstr "esta chave precisa do PIN: escreva-o e tente novamente"
+
+#: btsync/base/blocco.py
+msgid "wrong PIN (after too many attempts the key locks itself)"
+msgstr "PIN incorreto (após demasiadas tentativas, a chave bloqueia-se)"
+
+#: btsync/base/blocco.py
+msgid "PIN locked: unplug the key and plug it in again, or it has to be reset"
+msgstr "PIN bloqueado: desligue e volte a ligar a chave, ou terá de ser reinicializada"
+
+#: btsync/base/blocco.py
+msgid "this key is not among the registered ones"
+msgstr "esta chave não está entre as registadas"
+
+#: btsync/base/blocco.py
+msgid "the key was not touched in time"
+msgstr "a chave não foi tocada a tempo"
+
+#: btsync/base/blocco.py
+msgid "no message"
+msgstr "nenhuma mensagem"
+
+#: btsync/base/blocco.py
+msgid "the key did not reply: {x}"
+msgstr "a chave não respondeu: {x}"
+
+#: btsync/base/blocco.py
+msgid "the reply of the key is not valid: {x}"
+msgstr "a resposta da chave não é válida: {x}"
+
+#: btsync/base/blocco.py
+msgid "this key is not among the registered ones (no PIN was sent)"
+msgstr "esta chave não está entre as registadas (nenhum PIN foi enviado)"
+
+#: btsync/base/blocco.py
+msgid "the PIN of the key is needed too"
+msgstr "o PIN da chave também é necessário"
+
+#: btsync/base/blocco.py
+msgid "the signature of the key is not valid"
+msgstr "a assinatura da chave não é válida"
+
+#: btsync/base/blocco_qt.py
+msgid "authorization"
+msgstr "autorização"
+
+#: btsync/base/blocco_qt.py
+msgid "Authorization"
+msgstr "Autorização"
+
+#: btsync/base/blocco_qt.py
+msgid "Both are needed: the password and the security key."
+msgstr "São ambos necessários: a palavra-passe e a chave de segurança."
+
+#: btsync/base/blocco_qt.py
+msgid "Password"
+msgstr "Palavra-passe"
+
+#: btsync/base/blocco_qt.py
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#: btsync/base/blocco_qt.py
+msgid "Security key"
+msgstr "Chave de segurança"
+
+#: btsync/base/blocco_qt.py
+msgid "PIN of the key"
+msgstr "PIN da chave"
+
+#: btsync/base/blocco_qt.py
+msgid "Press the name of your key, then touch it when it blinks."
+msgstr "Prima o nome da sua chave e, em seguida, toque nela quando começar a piscar."
+
+#: btsync/base/blocco_qt.py
+msgid "↻ Look for the keys"
+msgstr "↻ Procurar chaves"
+
+#: btsync/base/blocco_qt.py
+msgid "I lost the password or the key"
+msgstr "Perdi a palavra-passe ou a chave"
+
+#: btsync/base/blocco_qt.py btsync/base/finestra_qt.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: btsync/base/blocco_qt.py
+msgid "Good. Now the password."
+msgstr "Bom. Agora a palavra-passe."
+
+#: btsync/base/blocco_qt.py
+msgid "Good. Now the security key."
+msgstr "Bom. Agora a chave de segurança."
+
+#: btsync/base/blocco_qt.py
+msgid "No key plugged in."
+msgstr "Nenhuma chave ligada."
+
+#: btsync/base/blocco_qt.py
+msgid "Wrong password."
+msgstr "Palavra-passe incorreta."
+
+#: btsync/base/blocco_qt.py
+msgid "Recovery code"
+msgstr "Código de recuperação"
+
+#: btsync/base/blocco_qt.py
+msgid "Write the recovery code you saved when you turned the protection on:"
+msgstr "Escreva o código de recuperação que guardou quando ativou a proteção:"
+
+#: btsync/base/blocco_qt.py
+msgid "Wrong recovery code."
+msgstr "Código de recuperação incorreto."
+
+#: btsync/base/blocco_qt.py
+msgid "Touch the security key (it is blinking)…"
+msgstr "Toque na chave de segurança (está a piscar)…"
+
+#: btsync/base/blocco_qt.py
+msgid "Set password"
+msgstr "Definir palavra-passe"
+
+#: btsync/base/blocco_qt.py
+msgid "Remove password"
+msgstr "Remover palavra-passe"
+
+#: btsync/base/blocco_qt.py
+msgid "Security keys (YubiKey, Token2…)"
+msgstr "Chaves de segurança (YubiKey, Token2…)"
+
+#: btsync/base/blocco_qt.py
+msgid "+ Register a key"
+msgstr "+ Registar uma chave"
+
+#: btsync/base/blocco_qt.py
+msgid "With the security key ask for the PIN too, not only the touch"
+msgstr "Com a chave de segurança, pedir também o PIN e não apenas o toque"
+
+#: btsync/base/blocco_qt.py
+msgid "When and how"
+msgstr "Quando e como"
+
+#: btsync/base/blocco_qt.py
+msgid "Ask to open {nome}"
+msgstr "Pedir autorização para abrir {nome}"
+
+#: btsync/base/blocco_qt.py
+msgid "One is enough: password or key"
+msgstr "Basta um: palavra-passe ou chave"
+
+#: btsync/base/blocco_qt.py
+msgid "Both are needed: password and key"
+msgstr "São ambos necessários: palavra-passe e chave"
+
+#: btsync/base/blocco_qt.py
+msgid "New recovery code"
+msgstr "Novo código de recuperação"
+
+#: btsync/base/blocco_qt.py
+msgid "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}."
+msgstr "Impede o acesso a quem usar o seu computador por um momento. Não encripta os ficheiros: quem conseguir aceder-lhes continuará a conseguir lê-los, e pode remover a proteção apagando {file}."
+
+#: btsync/base/blocco_qt.py
+msgid "To change the protection your authorization is needed."
+msgstr "Para alterar a proteção, é necessária a sua autorização."
+
+#: btsync/base/blocco_qt.py
+msgid "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now."
+msgstr "Anote este código e guarde-o num local seguro: abre {nome} se perder a palavra-passe ou a chave. Só é mostrado agora."
+
+#: btsync/base/blocco_qt.py
+msgid "Copy and close"
+msgstr "Copiar e fechar"
+
+#: btsync/base/blocco_qt.py
+msgid "I wrote it down"
+msgstr "Já o anotei"
+
+#: btsync/base/blocco_qt.py
+msgid "No password"
+msgstr "Sem palavra-passe"
+
+#: btsync/base/blocco_qt.py
+msgid "Password set"
+msgstr "Palavra-passe definida"
+
+#: btsync/base/blocco_qt.py
+msgid "Change password"
+msgstr "Alterar palavra-passe"
+
+#: btsync/base/blocco_qt.py btsync/base/languages_qt.py
+msgid "Remove"
+msgstr "Remover"
+
+#: btsync/base/blocco_qt.py
+msgid "Protection off: set a password or register a key."
+msgstr "Proteção desativada: defina uma palavra-passe ou registe uma chave."
+
+#: btsync/base/blocco_qt.py
+msgid "The box below is not ticked: the authorization is never asked for."
+msgstr "A caixa abaixo não está selecionada: nunca é pedida a autorização."
+
+#: btsync/base/blocco_qt.py
+msgid "New password (at least {MIN_PASSWORD} characters):"
+msgstr "Nova palavra-passe (pelo menos {MIN_PASSWORD} caracteres):"
+
+#: btsync/base/blocco_qt.py
+msgid "Write it again:"
+msgstr "Escreva novamente:"
+
+#: btsync/base/blocco_qt.py
+msgid "The two passwords are different."
+msgstr "As duas palavras-passe são diferentes."
+
+#: btsync/base/blocco_qt.py
+msgid "Key"
+msgstr "Chave"
+
+#: btsync/base/blocco_qt.py
+msgid "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”)."
+msgstr "Faltam as ferramentas do libfido2 (pacote “libfido2” ou “fido2-tools”)."
+
+#: btsync/base/blocco_qt.py
+msgid "No key plugged in: plug it in and try again."
+msgstr "Nenhuma chave ligada: ligue-a e tente novamente."
+
+#: btsync/base/blocco_qt.py
+msgid "Register a key"
+msgstr "Registar uma chave"
+
+#: btsync/base/blocco_qt.py
+msgid "Write the PIN if the key has one, then press its name and touch it when it blinks."
+msgstr "Escreva o PIN se a chave tiver um, depois prima o respetivo nome e toque nela quando piscar."
+
+#: btsync/base/blocco_qt.py
+msgid "PIN of the key (empty if it has none)"
+msgstr "PIN da chave (vazio se não tiver)"
+
+#: btsync/base/blocco_qt.py
+msgid "Name to give it, for example “YubiKey of the key ring”"
+msgstr "Nome a atribuir, por exemplo “YubiKey do porta-chaves”"
+
+#: btsync/base/cornice_qt.py btsync/base/impostazioni_qt.py
+msgid "Close"
+msgstr "Fechar"
+
+#: btsync/base/cornice_qt.py
+msgid "Maximize / restore"
+msgstr "Maximizar / restaurar"
+
+#: btsync/base/cornice_qt.py
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: btsync/base/errori_qt.py
+msgid "{nome}: unexpected error"
+msgstr "{nome}: erro inesperado"
+
+#: btsync/base/errori_qt.py
+msgid "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}"
+msgstr "Algo correu mal, mas {nome} continua aberto.\n\n{breve}\n\nDetalhes em {registro}"
+
+#: btsync/base/finestra_qt.py
+msgid "⚙ Settings"
+msgstr "⚙ Definições"
+
+#: btsync/base/finestra_qt.py
+msgid "Show / hide"
+msgstr "Mostrar / ocultar"
+
+#: btsync/base/finestra_qt.py
+msgid "Settings…"
+msgstr "Definições…"
+
+#: btsync/base/finestra_qt.py
+msgid "Exit"
+msgstr "Sair"
+
+#: btsync/base/finestra_qt.py btsync/gui.py
+msgid "Updates"
+msgstr "Atualizações"
+
+#: btsync/base/finestra_qt.py
+msgid "{nome} {versione} is up to date."
+msgstr "{nome} {versione} está atualizada."
+
+#: btsync/base/finestra_qt.py
+msgid "New version"
+msgstr "Nova versão"
+
+#: btsync/base/finestra_qt.py
+msgid "{nome} {ultima} is available (here: {versione})."
+msgstr "{nome} {ultima} está disponível (aqui: {versione})."
+
+#: btsync/base/finestra_qt.py btsync/gui.py
+msgid "Update"
+msgstr "Atualizar"
+
+#: btsync/base/finestra_qt.py
+msgid "updating…"
+msgstr "a atualizar…"
+
+#: btsync/base/finestra_qt.py
+msgid "Done. Open {nome} again now, to use the new version?"
+msgstr "Concluído. Reabrir {nome} agora para utilizar a nova versão?"
+
+#: btsync/base/finestra_qt.py
+msgid "Running in the tray: click the icon to reopen, right-click → Exit to close."
+msgstr "Em execução na bandeja: clique no ícone para reabrir, botão direito → Sair para fechar."
+
+#: btsync/base/impostazioni_qt.py
+msgid "Opening and closing"
+msgstr "Abertura e fecho"
+
+#: btsync/base/impostazioni_qt.py
+msgid "To close it for good: right-click on the icon in the tray → Exit."
+msgstr "Para a fechar definitivamente: clique com o botão direito no ícone na bandeja do sistema → Sair."
+
+#: btsync/base/impostazioni_qt.py
+msgid "Change"
+msgstr "Alterar"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Theme"
+msgstr "Tema"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Dark from"
+msgstr "Escuro das"
+
+#: btsync/base/impostazioni_qt.py
+msgid "until"
+msgstr "até às"
+
+#: btsync/base/impostazioni_qt.py
+msgid "+ New theme from this one"
+msgstr "+ Novo tema a partir deste"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Folder of the themes"
+msgstr "Pasta dos temas"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Window"
+msgstr "Janela"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Size of the text (not with the theme of the system)"
+msgstr "Tamanho do texto (não se aplica com o tema do sistema)"
+
+#: btsync/base/impostazioni_qt.py
 msgid "More languages…"
 msgstr "Mais idiomas…"
 
-#: btsync/gui.py
-msgid "Language:"
-msgstr "Idioma:"
+#: btsync/base/impostazioni_qt.py
+msgid "Add a language with your own AI key, and look for corrected translations"
+msgstr "Adicione um idioma com a sua própria chave de IA e procure traduções corrigidas"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Valid from the next time you open the app."
+msgstr "Válido a partir da próxima abertura da aplicação."
+
+#: btsync/base/impostazioni_qt.py
+msgid "Press a small square to change that color."
+msgstr "Prima um pequeno quadrado para alterar essa cor."
+
+#: btsync/base/impostazioni_qt.py
+msgid "To change the colors create a theme of yours from this one."
+msgstr "Para alterar as cores, crie o seu próprio tema a partir deste."
+
+#: btsync/base/impostazioni_qt.py
+msgid "Name of the theme:"
+msgstr "Nome do tema:"
+
+#: btsync/base/impostazioni_qt.py
+msgid "New theme"
+msgstr "Novo tema"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Languages"
+msgstr "Idiomas"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Look for updates now"
+msgstr "Procurar atualizações agora"
+
+#: btsync/base/impostazioni_qt.py
+msgid "This copy ({cartella}) does not update itself."
+msgstr "Esta cópia ({cartella}) não se atualiza automaticamente."
+
+#: btsync/base/impostazioni_qt.py
+msgid "Settings"
+msgstr "Definições"
+
+#: btsync/base/impostazioni_qt.py
+msgid "General"
+msgstr "Geral"
+
+#: btsync/base/impostazioni_qt.py btsync/base/scorciatoie_qt.py
+msgid "Keys"
+msgstr "Teclas"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Appearance"
+msgstr "Aspeto"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Protection"
+msgstr "Proteção"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Version"
+msgstr "Versão"
+
+#: btsync/base/languages_qt.py
+msgid "Get new and corrected translations from GitHub"
+msgstr "Obter traduções novas e corrigidas do GitHub"
+
+#: btsync/base/languages_qt.py
+msgid "Look for them now"
+msgstr "Procurar agora"
+
+#: btsync/base/languages_qt.py
+msgid "Add a language"
+msgstr "Adicionar um idioma"
+
+#: btsync/base/languages_qt.py
+msgid "New language:"
+msgstr "Novo idioma:"
+
+#: btsync/base/languages_qt.py
+msgid "Translated by:"
+msgstr "Traduzido por:"
+
+#: btsync/base/languages_qt.py
+msgid "Forget the key"
+msgstr "Esquecer a chave"
+
+#: btsync/base/languages_qt.py
+msgid "Get one"
+msgstr "Obter uma"
+
+#: btsync/base/languages_qt.py
+msgid "Your key:"
+msgstr "A sua chave:"
+
+#: btsync/base/languages_qt.py
+msgid "Translate and add"
+msgstr "Traduzir e adicionar"
+
+#: btsync/base/languages_qt.py
+msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
+msgstr "Os textos da aplicação vão para o serviço que escolher, com a sua chave: qualquer custo é da sua responsabilidade. O idioma permanece neste computador."
+
+#: btsync/base/languages_qt.py
+msgid "Change the key…"
+msgstr "Alterar a chave…"
+
+#: btsync/base/languages_qt.py
+msgid "Enter the key…"
+msgstr "Introduzir a chave…"
+
+#: btsync/base/languages_qt.py
+msgid "%1 (texts in English: %2)"
+msgstr "%1 (textos em inglês: %2)"
+
+#: btsync/base/languages_qt.py
+msgid "Complete"
+msgstr "Completar"
+
+#: btsync/base/languages_qt.py
+msgid "Save to a file…"
+msgstr "Guardar num ficheiro…"
+
+#: btsync/base/languages_qt.py
+msgid "The key is not valid."
+msgstr "A chave não é válida."
+
+#: btsync/base/languages_qt.py
+msgid "The service is overloaded: try again in a while."
+msgstr "O serviço está sobrecarregado: tente novamente mais tarde."
+
+#: btsync/base/languages_qt.py
+msgid "The credit is over."
+msgstr "O crédito terminou."
+
+#: btsync/base/languages_qt.py
+msgid "The key is missing."
+msgstr "A chave está em falta."
+
+#: btsync/base/languages_qt.py
+msgid "The limit of this key is reached: try again later."
+msgstr "O limite desta chave foi atingido: tente novamente mais tarde."
+
+#: btsync/base/languages_qt.py
+msgid "It did not work: try again, or with another service."
+msgstr "Não funcionou: tente novamente, ou com outro serviço."
+
+#: btsync/base/languages_qt.py
+msgid "No answer: check the connection."
+msgstr "Sem resposta: verifique a ligação."
+
+#: btsync/base/languages_qt.py btsync/gui.py
+msgid "Working…"
+msgstr "A trabalhar…"
+
+#: btsync/base/languages_qt.py
+msgid "Updated: %1"
+msgstr "Atualizado: %1"
+
+#: btsync/base/languages_qt.py
+msgid "The translations are up to date."
+msgstr "As traduções estão atualizadas."
+
+#: btsync/base/languages_qt.py
+msgid "%1 added. Texts still in English: %2."
+msgstr "%1 adicionado. Textos ainda em inglês: %2."
+
+#: btsync/base/languages_qt.py
+msgid "%1 is ready: choose it above."
+msgstr "%1 está pronto: escolha-o acima."
+
+#: btsync/base/languages_qt.py
+msgid "API key of %1:"
+msgstr "Chave API de %1:"
+
+#: btsync/base/languages_qt.py
+msgid "Key saved in the keyring."
+msgstr "Chave guardada no chaveiro."
+
+#: btsync/base/languages_qt.py
+msgid "There is no keyring: the key is in a file only you can read."
+msgstr "Não existe nenhum chaveiro: a chave está num ficheiro que só você pode ler."
+
+#: btsync/base/languages_qt.py
+msgid "Where should the language be saved?"
+msgstr "Onde deve o idioma ser guardado?"
+
+#: btsync/base/languages_qt.py
+msgid "Language saved."
+msgstr "Idioma guardado."
+
+#: btsync/base/opzioni.py
+msgid "invalid value for {id}: {testo}"
+msgstr "valor inválido para {id}: {testo}"
+
+#: btsync/base/opzioni.py
+msgid "unknown option: {a}"
+msgstr "opção desconhecida: {a}"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Click a box and press the keys you want. Two for each command; Delete empties the box."
+msgstr "Clique numa caixa e prima as teclas que pretende. Duas para cada comando; Delete esvazia a caixa."
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Command"
+msgstr "Comando"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Or"
+msgstr "Ou"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Back to the original keys"
+msgstr "Voltar às teclas originais"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Those keys were of “{nome}”: now it does not have them any more."
+msgstr "Essas teclas pertenciam a \"{nome}\": agora já não as tem."
+
+#: btsync/base/temi.py
+msgid "Background"
+msgstr "Fundo"
+
+#: btsync/base/temi.py
+msgid "Borders"
+msgstr "Bordos"
+
+#: btsync/base/temi.py
+msgid "Fields"
+msgstr "Campos"
+
+#: btsync/base/temi.py
+msgid "Panels"
+msgstr "Painéis"
+
+#: btsync/base/temi.py
+msgid "Primary"
+msgstr "Principal"
+
+#: btsync/base/temi.py
+msgid "Accent"
+msgstr "Acento"
+
+#: btsync/base/temi.py
+msgid "Buttons"
+msgstr "Botões"
+
+#: btsync/base/temi.py
+msgid "Danger"
+msgstr "Perigo"
+
+#: btsync/base/temi.py
+msgid "Good"
+msgstr "Bom"
+
+#: btsync/base/temi.py
+msgid "Warning"
+msgstr "Aviso"
+
+#: btsync/base/temi.py
+msgid "Faint text"
+msgstr "Texto ténue"
+
+#: btsync/base/temi.py
+msgid "Text"
+msgstr "Texto"
+
+#: btsync/base/temi.py
+msgid "Text on the primary color"
+msgstr "Texto sobre a cor principal"
+
+#: btsync/base/temi.py
+msgid "Always the same"
+msgstr "Sempre o mesmo"
+
+#: btsync/base/temi.py
+msgid "Light or dark by the clock"
+msgstr "Claro ou escuro conforme a hora"
+
+#: btsync/base/temi.py
+msgid "Light or dark like the system"
+msgstr "Claro ou escuro como o sistema"
+
+#: btsync/base/temi.py
+msgid "Like the theme"
+msgstr "Como o tema"
+
+#: btsync/base/temi.py
+msgid "Of the app"
+msgstr "Da aplicação"
+
+#: btsync/base/temi.py
+msgid "Of the system"
+msgstr "Do sistema"
+
+#: btsync/base/temi.py
+msgid "The one of the system"
+msgstr "O do sistema"
 
 #: btsync/gui.py
-msgid "Start in tray at login"
-msgstr "Iniciar na área de notificação ao iniciar sessão"
-
-#: btsync/gui.py
-msgid "No system tray available on this desktop"
-msgstr "Nenhuma área de notificação disponível neste ambiente de trabalho"
+msgid "Notifications"
+msgstr "Notificações"
 
 #: btsync/gui.py
 msgid "Show desktop notifications"
 msgstr "Mostrar notificações do ambiente de trabalho"
-
-#: btsync/gui.py
-msgid "Closing the window keeps the app in the tray"
-msgstr "Fechar a janela mantém a aplicação na área de notificação"
-
-#: btsync/gui.py
-msgid "Updates"
-msgstr "Atualizações"
-
-#: btsync/gui.py
-msgid "Check for updates when the app starts"
-msgstr "Verificar se há atualizações ao iniciar a aplicação"
-
-#: btsync/gui.py
-msgid "Installed version: {version}"
-msgstr "Versão instalada: {version}"
-
-#: btsync/gui.py
-msgid "Check for updates"
-msgstr "Verificar atualizações"
 
 #: btsync/gui.py
 msgid "Pairing keys backup"
@@ -491,10 +1168,6 @@ msgid "Put back"
 msgstr "Restaurar"
 
 #: btsync/gui.py
-msgid "Bluetooth devices"
-msgstr "Dispositivos Bluetooth"
-
-#: btsync/gui.py
 msgid "Refresh"
 msgstr "Atualizar"
 
@@ -567,32 +1240,20 @@ msgid "Delete the pairing of the selected devices from {system}"
 msgstr "Eliminar o emparelhamento dos dispositivos selecionados de {system}"
 
 #: btsync/gui.py
-msgid "Open Bluetooth Sync"
-msgstr "Abrir o Bluetooth Sync"
-
-#: btsync/gui.py
 msgid "Refresh now"
 msgstr "Atualizar agora"
-
-#: btsync/gui.py
-msgid "Settings…"
-msgstr "Definições…"
 
 #: btsync/gui.py
 msgid "Check for updates…"
 msgstr "Procurar atualizações…"
 
 #: btsync/gui.py
-msgid "Quit"
-msgstr "Sair"
+msgid "Devices"
+msgstr "Dispositivos"
 
 #: btsync/gui.py
 msgid "The background scan is not enabled, so the device lists are not updated."
 msgstr "A verificação em segundo plano não está ativada, pelo que as listas de dispositivos não são atualizadas."
-
-#: btsync/gui.py
-msgid "Cannot change the login autostart:"
-msgstr "Não é possível alterar o início automático ao iniciar sessão:"
 
 #: btsync/gui.py
 msgid "Checking GitHub for updates…"
@@ -617,10 +1278,6 @@ msgstr "O bt-sync {latest} está disponível (instalado: {installed})."
 #: btsync/gui.py
 msgid "Update now? The system will ask for the administrator password, then bt-sync restarts."
 msgstr "Atualizar agora? O sistema pedirá a palavra-passe de administrador e o bt-sync será reiniciado."
-
-#: btsync/gui.py
-msgid "Update"
-msgstr "Atualizar"
 
 #: btsync/gui.py
 msgid "Open GitHub"
@@ -744,10 +1401,6 @@ msgstr "Autenticação cancelada ou não autorizada"
 msgid "Unexpected answer from {helper} (exit code {code})."
 msgstr "Resposta inesperada de {helper} (código de saída {code})."
 
-#: btsync/gui.py btsync/languages_qt.py
-msgid "Working…"
-msgstr "A trabalhar…"
-
 #: btsync/gui.py
 msgid "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten."
 msgstr "As chaves de {devices} diferem entre os dois sistemas.\nAs de {system} serão substituídas."
@@ -864,142 +1517,6 @@ msgstr "Importar apenas chaves novas"
 msgid "Import and overwrite"
 msgstr "Importar e substituir"
 
-#: btsync/gui.py
-msgid "System default ({language})"
-msgstr "Predefinição do sistema ({language})"
-
-#: btsync/languages_qt.py
-msgid "Get new and corrected translations from GitHub"
-msgstr "Obter traduções novas e corrigidas do GitHub"
-
-#: btsync/languages_qt.py
-msgid "Look for them now"
-msgstr "Procurar agora"
-
-#: btsync/languages_qt.py
-msgid "Add a language"
-msgstr "Adicionar um idioma"
-
-#: btsync/languages_qt.py
-msgid "New language:"
-msgstr "Novo idioma:"
-
-#: btsync/languages_qt.py
-msgid "Translated by:"
-msgstr "Traduzido por:"
-
-#: btsync/languages_qt.py
-msgid "Forget the key"
-msgstr "Esquecer a chave"
-
-#: btsync/languages_qt.py
-msgid "Get one"
-msgstr "Obter uma"
-
-#: btsync/languages_qt.py
-msgid "Your key:"
-msgstr "A sua chave:"
-
-#: btsync/languages_qt.py
-msgid "Translate and add"
-msgstr "Traduzir e adicionar"
-
-#: btsync/languages_qt.py
-msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
-msgstr "Os textos da aplicação vão para o serviço que escolher, com a sua chave: qualquer custo é da sua responsabilidade. O idioma permanece neste computador."
-
-#: btsync/languages_qt.py
-msgid "Change the key…"
-msgstr "Alterar a chave…"
-
-#: btsync/languages_qt.py
-msgid "Enter the key…"
-msgstr "Introduzir a chave…"
-
-#: btsync/languages_qt.py
-msgid "%1 (texts in English: %2)"
-msgstr "%1 (textos em inglês: %2)"
-
-#: btsync/languages_qt.py
-msgid "Complete"
-msgstr "Completar"
-
-#: btsync/languages_qt.py
-msgid "Save to a file…"
-msgstr "Guardar num ficheiro…"
-
-#: btsync/languages_qt.py
-msgid "Remove"
-msgstr "Remover"
-
-#: btsync/languages_qt.py
-msgid "The key is not valid."
-msgstr "A chave não é válida."
-
-#: btsync/languages_qt.py
-msgid "The service is overloaded: try again in a while."
-msgstr "O serviço está sobrecarregado: tente novamente mais tarde."
-
-#: btsync/languages_qt.py
-msgid "The credit is over."
-msgstr "O crédito terminou."
-
-#: btsync/languages_qt.py
-msgid "The key is missing."
-msgstr "A chave está em falta."
-
-#: btsync/languages_qt.py
-msgid "The limit of this key is reached: try again later."
-msgstr "O limite desta chave foi atingido: tente novamente mais tarde."
-
-#: btsync/languages_qt.py
-msgid "It did not work: try again, or with another service."
-msgstr "Não funcionou: tente novamente, ou com outro serviço."
-
-#: btsync/languages_qt.py
-msgid "No answer: check the connection."
-msgstr "Sem resposta: verifique a ligação."
-
-#: btsync/languages_qt.py
-msgid "Updated: %1"
-msgstr "Atualizado: %1"
-
-#: btsync/languages_qt.py
-msgid "The translations are up to date."
-msgstr "As traduções estão atualizadas."
-
-#: btsync/languages_qt.py
-msgid "%1 added. Texts still in English: %2."
-msgstr "%1 adicionado. Textos ainda em inglês: %2."
-
-#: btsync/languages_qt.py
-msgid "%1 is ready: choose it above."
-msgstr "%1 está pronto: escolha-o acima."
-
-#: btsync/languages_qt.py
-msgid "API key of %1:"
-msgstr "Chave API de %1:"
-
-#: btsync/languages_qt.py
-msgid "Key saved in the keyring."
-msgstr "Chave guardada no chaveiro."
-
-#: btsync/languages_qt.py
-msgid "There is no keyring: the key is in a file only you can read."
-msgstr "Não existe nenhum chaveiro: a chave está num ficheiro que só você pode ler."
-
-#: btsync/languages_qt.py
-msgid "Where should the language be saved?"
-msgstr "Onde deve o idioma ser guardado?"
-
-#: btsync/languages_qt.py
-msgid "Language"
-msgstr "Idioma"
-
-#: btsync/languages_qt.py
-msgid "Language saved."
-msgstr "Idioma guardado."
-
 #: btsync/selfupdate.py
 msgid "bt-sync runs from a source tree: update it with git pull."
 msgstr "O bt-sync é executado a partir de uma árvore de código fonte: atualize-o com git pull."
@@ -1091,3 +1608,31 @@ msgstr "s"
 #: btsync/selfupdate.py
 msgid "Updated to bt-sync {version}."
 msgstr "Atualizado para o bt-sync {version}."
+
+#: btsync/base/temi/allerta.json
+msgid "Red alert"
+msgstr "Alerta vermelho"
+
+#: btsync/base/temi/ambra.json
+msgid "Amber watch"
+msgstr "Vistoria âmbar"
+
+#: btsync/base/temi/fosforo.json
+msgid "Green phosphor"
+msgstr "Fósforo verde"
+
+#: btsync/base/temi/magma.json
+msgid "Purple magma"
+msgstr "Magma roxo"
+
+#: btsync/base/temi/neon-chiaro.json
+msgid "Cyberpunk light"
+msgstr "Cyberpunk claro"
+
+#: btsync/base/temi/neon.json
+msgid "Cyberpunk"
+msgstr "Cyberpunk"
+
+#: btsync/programma.json
+msgid "Sync Bluetooth pairing keys between the systems installed on this computer"
+msgstr "Sincronizar as chaves de emparelhamento Bluetooth entre os sistemas instalados neste computador"

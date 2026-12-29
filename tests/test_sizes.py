@@ -20,9 +20,9 @@ except ImportError:
 class TestSizes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        from btsync import sizes
+        from btsync.base import misure_qt
         cls.app = QApplication.instance() or QApplication(["test"])
-        sizes.install(cls.app)
+        misure_qt.applica(cls.app)
 
     def settle(self):
         for _ in range(5):

@@ -1,0 +1,1 @@
+{"slug": "bt-sync", "nome": "Bluetooth Sync", "icona": "icona.svg", "comando": "bt-sync-gui", "impostazioni": "config.json", "nel_sistema": true, "cosa": "Sync Bluetooth pairing keys between the systems installed on this computer"}

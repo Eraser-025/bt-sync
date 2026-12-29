@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.0
+
+- **New look, with themes**: Cyberpunk (the default), Cyberpunk light, four more, and the
+  colors of your desktop for those who prefer them (⚙ → *Appearance*). The theme can
+  change by itself with the time of day or with the system, and you can create your own.
+- **Protection** (off by default): opening the window can ask for a password, a FIDO2
+  security key such as a YubiKey, or both.
+- The settings are in one window with tabs. Your choices are kept; a new language is used
+  from the next time you open the app.
+- The window remembers its size and position, and a second launch always brings up the
+  one already open.
+- In Arabic the copy arrows point the right way.
+- The packages also install the Qt plugin for SVG icons.
+
 ## 1.5.2
 
 - German: the whole app now addresses you in the same informal way.

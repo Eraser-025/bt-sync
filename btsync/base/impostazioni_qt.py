@@ -1,0 +1,224 @@
+"""La finestra delle impostazioni: le schede dell'app, poi quelle comuni (Generale, Tasti, Aspetto, Protezione, Versione)."""
+from PyQt6.QtCore import QTime, QUrl
+from PyQt6.QtGui import QColor, QDesktopServices
+from PyQt6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QDialog, QGridLayout, QInputDialog, QPushButton, QScrollArea, QSpinBox,
+                             QSystemTrayIcon, QTabWidget, QTimeEdit, QVBoxLayout, QWidget)
+
+from . import NOME, RADICE, VERSIONE, accesso, impostazioni, languages_qt, temi
+from .blocco_qt import SchedaProtezione
+from .lingua import _, testi
+from .pezzi_qt import Nastro, bottone, etichetta, riga, svuota
+from .scorciatoie_qt import SchedaScorciatoie
+
+
+def casella(dove, testo, chiave, dopo=None):
+    """Una spunta legata a un'impostazione."""
+    c = QCheckBox(testo)
+    c.setChecked(impostazioni.leggi(chiave))
+    c.toggled.connect(lambda on: (impostazioni.imposta(**{chiave: on}), dopo() if dopo else None))
+    dove.addWidget(c)
+    return c
+
+
+def scelta(voci, chiave, dopo=None):
+    """Una casella di scelta legata a un'impostazione. voci: [(valore, testo)]"""
+    c = QComboBox()
+    c.setMinimumWidth(220)
+    for valore, testo in voci:
+        c.addItem(testo, valore)
+    c.setCurrentIndex(max(0, c.findData(impostazioni.leggi(chiave))))
+    c.currentIndexChanged.connect(lambda _i: (impostazioni.imposta(**{chiave: c.currentData()}), dopo() if dopo else None))
+    return c
+
+
+class SchedaGenerale(QWidget):
+    def __init__(self):
+        super().__init__()
+        q = QVBoxLayout(self)
+        q.setContentsMargins(16, 10, 16, 14)
+        q.setSpacing(10)
+        q.addWidget(etichetta(_("Opening and closing"), "sezione"))
+        c = QCheckBox(_("Start at system login (hidden in tray)"))
+        c.setChecked(accesso.attivo())
+        c.toggled.connect(accesso.imposta)
+        q.addWidget(c)
+        casella(q, _("✕ hides it in the tray instead of closing it"), "chiudi_in_tray").setEnabled(QSystemTrayIcon.isSystemTrayAvailable())
+        q.addWidget(etichetta(_("To close it for good: right-click on the icon in the tray → Exit."), "nota"))
+        q.addStretch(1)
+
+
+class SchedaAspetto(QWidget):
+    def __init__(self, finestra):
+        super().__init__()
+        self.fin = finestra
+        q = QVBoxLayout(self)
+        q.setContentsMargins(16, 10, 16, 14)
+        q.setSpacing(10)
+        q.addWidget(etichetta(_("Color theme"), "sezione"))
+        self.auto = scelta(temi.quando(), "tema_auto", self._applica)
+        riga(q, etichetta(_("Change"), None, False), self.auto)
+        self.caselle = {}
+        self.righe = {}
+        for chiave, nome in (("tema", _("Theme")), ("tema_chiaro", _("Light theme")), ("tema_scuro", _("Dark theme"))):
+            w = QWidget()
+            v = QVBoxLayout(w)
+            v.setContentsMargins(0, 0, 0, 0)
+            self.caselle[chiave] = scelta(temi.nomi(), chiave, self._applica)
+            riga(v, etichetta(nome, None, False), self.caselle[chiave])
+            self.righe[chiave] = w
+            q.addWidget(w)
+        self.ore = QWidget()
+        v = QVBoxLayout(self.ore)
+        v.setContentsMargins(0, 0, 0, 0)
+        campi = []
+        for chiave in ("scuro_dalle", "scuro_alle"):
+            c = QTimeEdit(QTime.fromString(impostazioni.leggi(chiave), "HH:mm"))
+            c.setDisplayFormat("HH:mm")
+            c.timeChanged.connect(lambda t, k=chiave: (impostazioni.imposta(**{k: t.toString("HH:mm")}), self._applica()))
+            campi.append(c)
+        riga(v, etichetta(_("Dark from"), None, False), campi[0], etichetta(_("until"), None, False), campi[1])
+        q.addWidget(self.ore)
+        riga(q, bottone(_("+ New theme from this one"), self._nuovo), bottone(_("Folder of the themes"), self._cartella))
+        self.nota = etichetta("", "nota")
+        q.addWidget(self.nota)
+        self.colori = QGridLayout()
+        q.addLayout(self.colori)
+        q.addWidget(etichetta(_("Window"), "sezione"))
+        d = QSpinBox()
+        d.setRange(12, 26)
+        d.setValue(impostazioni.leggi("dimensione"))
+        d.valueChanged.connect(lambda n: (impostazioni.imposta(dimensione=n), self._applica()))
+        riga(q, etichetta(_("Size of the text (not with the theme of the system)"), None, False), d)
+        riga(q, etichetta(_("Title bar"), None, False),
+             scelta(temi.barre(), "barra", self._applica))
+        q.addWidget(etichetta(_("Language"), "sezione"))
+        self.lingua = QComboBox()
+        self.lingua.setMinimumWidth(220)
+        self._lingue()
+        self.lingua.currentIndexChanged.connect(lambda _i: impostazioni.imposta(lingua=self.lingua.currentData()))
+        riga(q, self.lingua, bottone(_("More languages…"), self._altre_lingue, None,
+                                     _("Add a language with your own AI key, and look for corrected translations")))
+        q.addWidget(etichetta(_("Valid from the next time you open the app."), "nota"))
+        q.addStretch(1)
+        self._mostra()
+
+    def _applica(self):
+        self.fin.temi.applica()
+        self.fin.sistema_barra()
+        self._mostra()
+
+    def _in_uso(self):
+        return self.fin.temi.adesso[0]
+
+    def _mostra(self):
+        auto = impostazioni.leggi("tema_auto")
+        self.righe["tema"].setVisible(auto == "no")
+        self.righe["tema_chiaro"].setVisible(auto != "no")
+        self.righe["tema_scuro"].setVisible(auto != "no")
+        self.ore.setVisible(auto == "orario")
+        ida = self._in_uso()
+        svuota(self.colori)
+        mio = temi.dell_utente(ida)
+        self.nota.setText(_("Press a small square to change that color.") if mio else
+                          _("To change the colors create a theme of yours from this one."))
+        for i, (k, nome) in enumerate(temi.NOMI_COLORI.items() if ida != temi.SISTEMA else ()):
+            b = QPushButton()
+            b.setFixedSize(40, 24)
+            b.setStyleSheet(f"background: {temi.TEMA[k]}; border: 1px solid {temi.TEMA['testo']};")
+            b.setToolTip(f"{nome}: {temi.TEMA[k]}")
+            b.setAccessibleName(nome)
+            b.setEnabled(mio)
+            b.clicked.connect(lambda _c, k=k, nome=nome: self._colore(k, nome))
+            self.colori.addWidget(b, i // 4, (i % 4) * 2)
+            self.colori.addWidget(etichetta(nome, "nota", False), i // 4, (i % 4) * 2 + 1)
+
+    def _riempi_temi(self):
+        for chiave, c in self.caselle.items():
+            c.blockSignals(True)
+            c.clear()
+            for valore, testo in temi.nomi():
+                c.addItem(testo, valore)
+            c.setCurrentIndex(max(0, c.findData(impostazioni.leggi(chiave))))
+            c.blockSignals(False)
+
+    def _nuovo(self):
+        nome, ok = QInputDialog.getText(self, _("New theme"), _("Name of the theme:"))
+        if not ok or not nome.strip():
+            return
+        i, adesso = impostazioni.tutte(), self._in_uso()
+        chiave = "tema" if i["tema_auto"] == "no" else "tema_scuro" if i["tema_scuro"] == adesso else "tema_chiaro"
+        impostazioni.imposta(**{chiave: temi.copia_tema(adesso, nome.strip()[:40])})
+        self._riempi_temi()
+        self._applica()
+
+    def _colore(self, k, nome):
+        c = QColorDialog.getColor(QColor(temi.TEMA[k]), self, nome)
+        if c.isValid():
+            temi.cambia_colore(self._in_uso(), k, c.name())
+            self._applica()
+
+    def _cartella(self):
+        temi.cartella_utente().mkdir(parents=True, exist_ok=True)
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(temi.cartella_utente())))
+
+    def _lingue(self):
+        self.lingua.blockSignals(True)
+        self.lingua.clear()
+        self.lingua.addItem(_("Language of the system"), "")
+        for codice, nome in sorted(testi().available().items(), key=lambda x: x[1].lower()):
+            self.lingua.addItem(nome, codice)
+        self.lingua.setCurrentIndex(max(0, self.lingua.findData(impostazioni.leggi("lingua"))))
+        self.lingua.blockSignals(False)
+
+    def _altre_lingue(self):
+        d = QDialog(self)
+        d.setWindowTitle(_("Languages") + " · " + NOME)
+        d.setMinimumWidth(620)
+        v = QVBoxLayout(d)
+        p = languages_qt.LanguagePanel(testi(), impostazioni.leggi("aggiorna_lingue"))
+        p.changed.connect(self._lingue)
+        p.updates_changed.connect(lambda si: impostazioni.imposta(aggiorna_lingue=si))
+        v.addWidget(p)
+        riga(v, bottone(_("Close"), d.accept, "primario"))
+        d.exec()
+
+
+class SchedaVersione(QWidget):
+    def __init__(self, finestra):
+        super().__init__()
+        q = QVBoxLayout(self)
+        q.setContentsMargins(16, 10, 16, 14)
+        q.setSpacing(10)
+        q.addWidget(etichetta(f"{NOME} {VERSIONE}", "grande"))
+        casella(q, _("Look for a new version every time the app opens"), "cerca_aggiornamenti")
+        riga(q, bottone(_("Look for updates now"), lambda: finestra.cerca_aggiornamenti(False)))
+        if not finestra.si_aggiorna():
+            q.addWidget(etichetta(_("This copy ({cartella}) does not update itself.").format(cartella=RADICE), "nota"))
+        q.addStretch(1)
+
+
+class Impostazioni(QDialog):
+    def __init__(self, finestra, scheda=0):
+        super().__init__(finestra)
+        self.setWindowTitle(NOME + " · " + _("Settings"))
+        v = QVBoxLayout(self)
+        v.setContentsMargins(16, 12, 16, 14)
+        v.setSpacing(10)
+        v.addWidget(Nastro())
+        self.t = QTabWidget()
+        v.addWidget(self.t, 1)
+        schede = [*finestra.schede(), (_("General"), SchedaGenerale())]
+        if finestra.scorciatoie:
+            schede.append((_("Keys"), SchedaScorciatoie(finestra.scorciatoie)))
+        for nome, w in [*schede, (_("Appearance"), SchedaAspetto(finestra)), (_("Protection"), SchedaProtezione()),
+                        (_("Version"), SchedaVersione(finestra))]:
+            area = QScrollArea()
+            area.setWidgetResizable(True)
+            area.setWidget(w)
+            w.setAutoFillBackground(False)
+            area.viewport().setAutoFillBackground(False)
+            self.t.addTab(area, nome)
+        self.resize(max(820, self.t.tabBar().sizeHint().width() + 50), 720)          # tutte le schede senza frecce
+        self.t.setCurrentIndex(scheda)
+        r = riga(v)
+        r.addWidget(bottone(_("Close"), self.accept, "primario"))

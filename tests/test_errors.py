@@ -11,9 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = """
 import sys
 sys.path.insert(0, sys.argv[1])
-from btsync import errors
+from btsync import qt5
+qt5.use()
+from btsync.base import errori_qt as errors
 app = errors.QApplication([])
-errors.install(sys.argv[2])
+errors.installa("bt-sync", sys.argv[2])
 for ms in (20, 40, 60):
     errors.QTimer.singleShot(ms, lambda: 1 / 0)
 def end():
@@ -35,10 +37,10 @@ class Errors(unittest.TestCase):
             self.assertEqual(log.read_text(encoding="utf-8").count("ZeroDivisionError"), 3)
 
     def test_archive_before_the_first_scan(self):
-        script = ("import sys; sys.path.insert(0, sys.argv[1]); from btsync import gui; app = gui.QApplication([]); "
-                  "w = gui.MainWindow(app); w.archive_selected(); print('ok')")
+        script = ("import sys; sys.path.insert(0, sys.argv[1]); from btsync import gui; from PyQt6.QtWidgets import QApplication; "
+                  "app = QApplication([]); w = gui.MainWindow(gui.temi.avvia(app)); w.archive_selected(); print('ok')")
         with tempfile.TemporaryDirectory() as d:
-            env = dict(os.environ, QT_QPA_PLATFORM="offscreen", XDG_CONFIG_HOME=d, BT_SYNC_STATE=d + "/missing.json")
+            env = dict(os.environ, QT_QPA_PLATFORM="offscreen", XDG_CONFIG_HOME=d, XDG_CACHE_HOME=d, BT_SYNC_STATE=d + "/missing.json")
             r = subprocess.run([sys.executable, "-B", "-c", script, str(ROOT)], capture_output=True, text=True,
                                timeout=60, env=env)
         self.assertIn("ok", r.stdout, r.stderr)

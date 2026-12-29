@@ -5,10 +5,10 @@
 # Kinoite...) and openSUSE. One package, built on Fedora, serves them all: where
 # the names of the dependencies differ, both are accepted.
 Name:           bt-sync
-Version:        1.5.2
+Version:        1.6.0
 Release:        1%{?dist}
 Summary:        Sync Bluetooth pairing keys between Linux and Windows or other Linux
-License:        GPL-3.0-or-later
+License:        GPL-3.0-or-later AND OFL-1.1
 URL:            https://github.com/Eraser-025/bt-sync
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
@@ -20,6 +20,8 @@ BuildRequires:  systemd-rpm-macros
 Requires:       python3
 # Fedora: python3-pyqt6, openSUSE: python3-PyQt6
 Requires:       (python3-pyqt6 or python3-PyQt6)
+# The SVG icons (arrows and ticks of the themes, icon of the app)
+Requires:       (qt6-qtsvg or libQt6Svg6)
 Requires:       python3-hivex
 Requires:       bluez
 Requires:       polkit
@@ -34,6 +36,8 @@ Requires:       (ntfs-3g if suse-module-tools)
 Requires:       xdg-utils
 Requires:       systemd
 Recommends:     ntfs-3g
+# Opening the app with a security key. Fedora: fido2-tools, openSUSE: libfido2-utils
+Recommends:     (fido2-tools or libfido2-utils)
 # Fedora: qt6-qttranslations, openSUSE: qt6-translations
 Recommends:     (qt6-qttranslations or qt6-translations)
 
@@ -84,6 +88,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/polkit-1/actions/io.github.eraser025.btsync.policy
 
 %changelog
+* Tue Dec 29 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.6.0-1
+- new look with themes, protection and one settings window
+
 * Mon Dec 28 2026 Eraser-025 <349610023+Eraser-025@users.noreply.github.com> - 1.5.2-1
 - German: one informal form of address everywhere.
 

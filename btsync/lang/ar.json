@@ -1,6 +1,6 @@
 {
  "language": "ar",
- "revision": 3,
+ "revision": 6,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "يعني هذا عادةً أن نظام Windows في وضع الإسبات أو أن ميزة «الترسيم السريع» (Fast Startup) مفعلة: نفذ في Windows الأمر 'powercfg /h off' من موجه الأوامر بصلاحيات المسؤول، ثم استخدم خيار «إيقاف التشغيل» (وليس «إعادة التشغيل») قبل الإقلاع إلى Linux."
@@ -245,11 +245,353 @@
   "Aborted, nothing was changed.": [
    "تم الإلغاء، لم يتم تغيير أي شيء."
   ],
-  "Unexpected error": [
-   "خطأ غير متوقع"
+  "GitHub is not reachable: {e}": [
+   "GitHub لا يستجيب: {e}"
   ],
-  "Something went wrong, but the program keeps running.": [
-   "حدث خطأ ما، لكن البرنامج يستمر في العمل."
+  "GitHub is not reachable or access denied:": [
+   "GitHub غير قابلة للوصول أو تم رفض الوصول:"
+  ],
+  "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)": [
+   "تعذر قراءة الإصدارات على GitHub (تحتاج إلى الدعوة و «gh auth login»)"
+  ],
+  "this is the development folder: it does not update itself": [
+   "هذا مجلد التطوير: لا يتم تحديثه تلقائيًا"
+  ],
+  "the update failed:": [
+   "فشل التحديث:"
+  ],
+  "Color theme": [
+   "سمة الألوان"
+  ],
+  "Dark theme": [
+   "داكن"
+  ],
+  "Light theme": [
+   "فاتح"
+  ],
+  "Language": [
+   "اللغة"
+  ],
+  "Language of the system": [
+   "لغة النظام"
+  ],
+  "Start at system login (hidden in tray)": [
+   "الفتح عند تسجيل الدخول (مخفي في صينية النظام)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ يخفيه في علبة النظام بدلاً من إغلاقه"
+  ],
+  "Look for a new version every time the app opens": [
+   "التحقق من وجود إصدار جديد عند فتح التطبيق"
+  ],
+  "Change of theme": [
+   "تغيير المظهر"
+  ],
+  "Title bar": [
+   "شريط العنوان"
+  ],
+  "{nome} is protected: your authorization is needed to open it.": [
+   "{nome} محمي: يلزم إذنك لفتحه."
+  ],
+  "the password must have at least {MIN_PASSWORD} characters": [
+   "يجب أن تتكون كلمة المرور من {MIN_PASSWORD} أحرف على الأقل"
+  ],
+  "time's up: the key was not touched": [
+   "انتهى الوقت: لم يتم لمس المفتاح"
+  ],
+  "this key wants its PIN: write it and try again": [
+   "هذا المفتاح يحتاج إلى رقم PIN الخاص به: اكتبه وحاول مرة أخرى"
+  ],
+  "wrong PIN (after too many attempts the key locks itself)": [
+   "رقم PIN خاطئ (بعد محاولات كثيرة يتم قفل المفتاح تلقائيًا)"
+  ],
+  "PIN locked: unplug the key and plug it in again, or it has to be reset": [
+   "تم قفل رقم PIN: افصل المفتاح وأوصله مرة أخرى، أو يجب إعادة تعيينه"
+  ],
+  "this key is not among the registered ones": [
+   "هذا المفتاح ليس من بين المفاتيح المسجلة"
+  ],
+  "the key was not touched in time": [
+   "لم يتم لمس المفتاح في الوقت المناسب"
+  ],
+  "no message": [
+   "لا توجد رسالة"
+  ],
+  "the key did not reply: {x}": [
+   "لم يستجب المفتاح: {x}"
+  ],
+  "the reply of the key is not valid: {x}": [
+   "رد المفتاح غير صالح: {x}"
+  ],
+  "this key is not among the registered ones (no PIN was sent)": [
+   "هذا المفتاح ليس من بين المفاتيح المسجلة (لم يتم إرسال رقم PIN)"
+  ],
+  "the PIN of the key is needed too": [
+   "مطلوب أيضًا رقم PIN الخاص بالمفتاح"
+  ],
+  "the signature of the key is not valid": [
+   "توقيع المفتاح غير صالح"
+  ],
+  "authorization": [
+   "التفويض"
+  ],
+  "Authorization": [
+   "التفويض"
+  ],
+  "Both are needed: the password and the security key.": [
+   "كلاهما مطلوب: كلمة المرور ومفتاح الأمان."
+  ],
+  "Password": [
+   "كلمة المرور"
+  ],
+  "Unlock": [
+   "فتح القفل"
+  ],
+  "Security key": [
+   "مفتاح الأمان"
+  ],
+  "PIN of the key": [
+   "رقم PIN الخاص بالمفتاح"
+  ],
+  "Press the name of your key, then touch it when it blinks.": [
+   "اضغط على اسم مفتاحك، ثم العبث به عندما ييوميض."
+  ],
+  "↻ Look for the keys": [
+   "↻ البحث عن المفاتيح"
+  ],
+  "I lost the password or the key": [
+   "لقد فقدت كلمة المرور أو المفتاح"
+  ],
+  "Cancel": [
+   "إلغاء"
+  ],
+  "Good. Now the password.": [
+   "رائع. الآن كلمة المرور."
+  ],
+  "Good. Now the security key.": [
+   "رائع. الآن مفتاح الأمان."
+  ],
+  "No key plugged in.": [
+   "لا توجد مفاتيح متصلة."
+  ],
+  "Wrong password.": [
+   "كلمة المرور خاطئة."
+  ],
+  "Recovery code": [
+   "رمز الاسترداد"
+  ],
+  "Write the recovery code you saved when you turned the protection on:": [
+   "اكتب رمز الاسترداد الذي حفظته عند تفعيل الحماية:"
+  ],
+  "Wrong recovery code.": [
+   "رمز الاسترداد غير صحيح."
+  ],
+  "Touch the security key (it is blinking)…": [
+   "المس مفتاح الأمان (يومض)..."
+  ],
+  "Set password": [
+   "تعيين كلمة المرور"
+  ],
+  "Remove password": [
+   "إزالة كلمة المرور"
+  ],
+  "Security keys (YubiKey, Token2…)": [
+   "مفاتيح الأمان (YubiKey، Token2…)"
+  ],
+  "+ Register a key": [
+   "+ تسجيل مفتاح"
+  ],
+  "With the security key ask for the PIN too, not only the touch": [
+   "باستخدام مفتاح الأمان، اطلب رقم PIN أيضاً وليس اللمس فقط"
+  ],
+  "When and how": [
+   "متى وكيف"
+  ],
+  "Ask to open {nome}": [
+   "طلب الإذن عند فتح {nome}"
+  ],
+  "One is enough: password or key": [
+   "يكفي واحد فقط: كلمة المرور أو المفتاح"
+  ],
+  "Both are needed: password and key": [
+   "كلاهما مطلوب: كلمة المرور والمفتاح"
+  ],
+  "New recovery code": [
+   "رمز استرداد جديد"
+  ],
+  "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.": [
+   "تمنع من يستخدم حاسوبك للحظات. لا تشفّر الملفات: من يمكنه الوصول إليها يستطيع قراءتها، ويمكنه إزالة الحماية بحذف {file}."
+  ],
+  "To change the protection your authorization is needed.": [
+   "لتغيير الحماية، يلزم الحصول على إذنك."
+  ],
+  "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.": [
+   "اكتب هذا الرمز واحتفظ به في مكان آمن: فهو يفتح {nome} إذا فقدت كلمة المرور أو المفتاح. يظهر هذا الرمز الآن فقط."
+  ],
+  "Copy and close": [
+   "نسخ وإغلاق"
+  ],
+  "I wrote it down": [
+   "لقد قمت بكتابته"
+  ],
+  "No password": [
+   "بلا كلمة مرور"
+  ],
+  "Password set": [
+   "تم تعيين كلمة المرور"
+  ],
+  "Change password": [
+   "تغيير كلمة المرور"
+  ],
+  "Remove": [
+   "إزالة"
+  ],
+  "Protection off: set a password or register a key.": [
+   "الحماية معطلة: قم بتعيين كلمة مرور أو تسجيل مفتاح."
+  ],
+  "The box below is not ticked: the authorization is never asked for.": [
+   "المربع أدناه غير محدد: لن يُطلب الإذن أبدًا."
+  ],
+  "New password (at least {MIN_PASSWORD} characters):": [
+   "كلمة المرور الجديدة ({MIN_PASSWORD} أحرف على الأقل):"
+  ],
+  "Write it again:": [
+   "اكتبها مرة أخرى:"
+  ],
+  "The two passwords are different.": [
+   "كلمتا المرور غير متطابقتين."
+  ],
+  "Key": [
+   "مفتاح"
+  ],
+  "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
+   "أدوات libfido2 غير موجودة (الحزمة “libfido2” أو “fido2-tools”)."
+  ],
+  "No key plugged in: plug it in and try again.": [
+   "لا يوجد مفتاح متصل: قم بتوصيله وحاول مرة أخرى."
+  ],
+  "Register a key": [
+   "تسجيل مفتاح"
+  ],
+  "Write the PIN if the key has one, then press its name and touch it when it blinks.": [
+   "اكتب رقم PIN إذا كان المفتاح يمتلك واحداً، ثم اضغط على اسمه ولمسه عندما يومض."
+  ],
+  "PIN of the key (empty if it has none)": [
+   "رقم PIN الخاص بالمفتاح (اتركه فارغاً إذا لم يكن له رقم)"
+  ],
+  "Name to give it, for example “YubiKey of the key ring”": [
+   "الاسم المراد تعيينه، مثل “YubiKey الخاص بسلسلة المفاتيح”"
+  ],
+  "Close": [
+   "إغلاق"
+  ],
+  "Maximize / restore": [
+   "تكبير / استعادة"
+  ],
+  "Minimize": [
+   "تصغير"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: خطأ غير متوقع"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "حدث خطأ ما، لكن {nome} يظل مفتوحاً.\n\n{breve}\n\nالتفاصيل في {registro}"
+  ],
+  "⚙ Settings": [
+   "⚙ الإعدادات"
+  ],
+  "Show / hide": [
+   "إظهار / إخفاء"
+  ],
+  "Settings…": [
+   "الإعدادات…"
+  ],
+  "Exit": [
+   "خروج"
+  ],
+  "Updates": [
+   "التحديثات"
+  ],
+  "{nome} {versione} is up to date.": [
+   "{nome} {versione} محدث."
+  ],
+  "New version": [
+   "إصدار جديد"
+  ],
+  "{nome} {ultima} is available (here: {versione}).": [
+   "{nome} {ultima} متاح (هنا: {versione})."
+  ],
+  "Update": [
+   "تحديث"
+  ],
+  "updating…": [
+   "جاري التحديث…"
+  ],
+  "Done. Open {nome} again now, to use the new version?": [
+   "تم. هل تريد إعادة فتح {nome} الآن لاستخدام الإصدار الجديد؟"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "يعمل في علبة النظام: انقر على الأيقونة لإعادة الفتح، وانقر بالزر الأيمن → خروج للإغلاق."
+  ],
+  "Opening and closing": [
+   "الفتح والإغلاق"
+  ],
+  "To close it for good: right-click on the icon in the tray → Exit.": [
+   "لإغلاق التطبيق نهائيًا: انقر بالزر الأيمن على الأيقونة في علبة النظام → خروج."
+  ],
+  "Change": [
+   "تغيير"
+  ],
+  "Theme": [
+   "السمة"
+  ],
+  "Dark from": [
+   "داكن من الساعة"
+  ],
+  "until": [
+   "حتى"
+  ],
+  "+ New theme from this one": [
+   "+ سمة جديدة من هذه السمة"
+  ],
+  "Folder of the themes": [
+   "مجلد السمات"
+  ],
+  "Window": [
+   "النافذة"
+  ],
+  "Size of the text (not with the theme of the system)": [
+   "حجم النص (لا ينطبق مع سمة النظام)"
+  ],
+  "More languages…": [
+   "المزيد من اللغات…"
+  ],
+  "Add a language with your own AI key, and look for corrected translations": [
+   "إضافة لغة باستخدام مفتاح الذكاء الاصطناعي الخاص بك، والبحث عن ترجمات صحيحة"
+  ],
+  "Valid from the next time you open the app.": [
+   "يسري اعتباراً من المرة القادمة التي تفتح فيها التطبيق."
+  ],
+  "Press a small square to change that color.": [
+   "اضغط على مربع صغير لتغيير هذا اللون."
+  ],
+  "To change the colors create a theme of yours from this one.": [
+   "لتغيير الألوان، أنشئ سمة خاصة بك بناءً على هذه السمة."
+  ],
+  "Name of the theme:": [
+   "اسم السمة:"
+  ],
+  "New theme": [
+   "سمة جديدة"
+  ],
+  "Languages": [
+   "اللغات"
+  ],
+  "Look for updates now": [
+   "التحقق من وجود تحديثات الآن"
+  ],
+  "This copy ({cartella}) does not update itself.": [
+   "هذه النسخة ({cartella}) لا يتم تحديثها تلقائيًا."
   ],
   "Settings": [
    "الإعدادات"
@@ -257,35 +599,200 @@
   "General": [
    "عام"
   ],
-  "More languages…": [
-   "المزيد من اللغات…"
+  "Keys": [
+   "المفاتيح"
   ],
-  "Language:": [
-   "اللغة:"
+  "Appearance": [
+   "المظهر"
   ],
-  "Start in tray at login": [
-   "البتء في صينية النظام عند تسجيل الدخول"
+  "Protection": [
+   "الحماية"
   ],
-  "No system tray available on this desktop": [
-   "صينية النظام غير متوفرة على سطح المكتب هذا"
+  "Version": [
+   "الإصدار"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "احصل على ترجمات جديدة ومصححة من GitHub"
+  ],
+  "Look for them now": [
+   "البحث عنها الآن"
+  ],
+  "Add a language": [
+   "إضافة لغة"
+  ],
+  "New language:": [
+   "لغة جديدة:"
+  ],
+  "Translated by:": [
+   "ترجمة:"
+  ],
+  "Forget the key": [
+   "نسيان المفتاح"
+  ],
+  "Get one": [
+   "احصل على واحد"
+  ],
+  "Your key:": [
+   "مفتاحك:"
+  ],
+  "Translate and add": [
+   "ترجمة وإضافة"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "نصوص التطبيق تذهب إلى الخدمة التي تختارها، باستخدام مفتاحك: أي تكلفة تقع على عاتقك. لغة التطبيق تبقى على هذا الحاسوب."
+  ],
+  "Change the key…": [
+   "تغيير المفتاح…"
+  ],
+  "Enter the key…": [
+   "أدخل المفتاح…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (النصوص بالإنجليزية: %2)"
+  ],
+  "Complete": [
+   "إكمال"
+  ],
+  "Save to a file…": [
+   "الحفظ إلى ملف…"
+  ],
+  "The key is not valid.": [
+   "المفتاح غير صالح."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "الخدمة مشغولة جداً: حاول مرة أخرى لاحقاً."
+  ],
+  "The credit is over.": [
+   "انتهى الرصيد."
+  ],
+  "The key is missing.": [
+   "المفتاح مفقود."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "تم بلوغ الحد الأقصى لهذا المفتاح: حاول مرة أخرى لاحقاً."
+  ],
+  "It did not work: try again, or with another service.": [
+   "لم ينجح الأمر: حاول مرة أخرى، أو استخدم خدمة أخرى."
+  ],
+  "No answer: check the connection.": [
+   "لا توجد استجابة: تحقق من الاتصال."
+  ],
+  "Working…": [
+   "جاري العمل…"
+  ],
+  "Updated: %1": [
+   "المحدث: %1"
+  ],
+  "The translations are up to date.": [
+   "الترجمات محدثة."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "تمت إضافة %1. النصوص التي لا تزال بالإنجليزية: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 جاهز: اختره أعلاه."
+  ],
+  "API key of %1:": [
+   "مفتاح API الخاص بـ %1:"
+  ],
+  "Key saved in the keyring.": [
+   "تم حفظ المفتاح في سلسلة المفاتيح."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "لا توجد سلسلة مفاتيح: تم حفظ المفتاح في ملف لا يمكن لأحد سواك قراءته."
+  ],
+  "Where should the language be saved?": [
+   "أين تريد حفظ اللغة؟"
+  ],
+  "Language saved.": [
+   "تم حفظ اللغة."
+  ],
+  "invalid value for {id}: {testo}": [
+   "قيمة غير صالحة لـ {id}: {testo}"
+  ],
+  "unknown option: {a}": [
+   "خيار غير معروف: {a}"
+  ],
+  "Click a box and press the keys you want. Two for each command; Delete empties the box.": [
+   "انقر فوق مربع واضغط على المفاتيح التي تريدها. مفتاحان لكل أمر؛ زر Delete يفرغ المربع."
+  ],
+  "Command": [
+   "الأمر"
+  ],
+  "Or": [
+   "أو"
+  ],
+  "Back to the original keys": [
+   "العودة إلى المفاتيح الأصلية"
+  ],
+  "Those keys were of “{nome}”: now it does not have them any more.": [
+   "تلك المفاتيح تخص «{nome}»: لم تعد مخصصة له بعد الآن."
+  ],
+  "Background": [
+   "الخلفية"
+  ],
+  "Borders": [
+   "الحدود"
+  ],
+  "Fields": [
+   "الحقول"
+  ],
+  "Panels": [
+   "لوحات"
+  ],
+  "Primary": [
+   "أساسي"
+  ],
+  "Accent": [
+   "اللون الرئيسي"
+  ],
+  "Buttons": [
+   "الأزرار"
+  ],
+  "Danger": [
+   "خطر"
+  ],
+  "Good": [
+   "جيد"
+  ],
+  "Warning": [
+   "تحذير"
+  ],
+  "Faint text": [
+   "نص باهت"
+  ],
+  "Text": [
+   "النص"
+  ],
+  "Text on the primary color": [
+   "النص على اللون الرئيسي"
+  ],
+  "Always the same": [
+   "دائمًا نفسه"
+  ],
+  "Light or dark by the clock": [
+   "فاتح أو داكن حسب الوقت"
+  ],
+  "Light or dark like the system": [
+   "فاتح أو داكن مثل النظام"
+  ],
+  "Like the theme": [
+   "مثل السمة"
+  ],
+  "Of the app": [
+   "للتطبيق"
+  ],
+  "Of the system": [
+   "للنظام"
+  ],
+  "The one of the system": [
+   "سمة النظام"
+  ],
+  "Notifications": [
+   "الإعلامات"
   ],
   "Show desktop notifications": [
    "إظهار إشعارات سطح المكتب"
-  ],
-  "Closing the window keeps the app in the tray": [
-   "إغلاق النافذة يبقي التطبيق في صينية النظام"
-  ],
-  "Updates": [
-   "التحديثات"
-  ],
-  "Check for updates when the app starts": [
-   "التحقق من وجود تحديثات عند بدء تشغيل التطبيق"
-  ],
-  "Installed version: {version}": [
-   "الإصدار المثبت: {version}"
-  ],
-  "Check for updates": [
-   "التحقق من وجود تحديثات"
   ],
   "Pairing keys backup": [
    "نسخة احتياطية لمفاتيح الاقتران"
@@ -368,9 +875,6 @@
   "Put back": [
    "إعادة"
   ],
-  "Bluetooth devices": [
-   "أجهزة Bluetooth"
-  ],
   "Refresh": [
    "تحديث"
   ],
@@ -425,26 +929,17 @@
   "Delete the pairing of the selected devices from {system}": [
    "حذف اقتران الأجهزة المحددة من {system}"
   ],
-  "Open Bluetooth Sync": [
-   "فتح Bluetooth Sync"
-  ],
   "Refresh now": [
    "تحديث الآن"
-  ],
-  "Settings…": [
-   "الإعدادات…"
   ],
   "Check for updates…": [
    "التحقق من وجود تحديثات…"
   ],
-  "Quit": [
-   "إنهاء"
+  "Devices": [
+   "الأجهزة"
   ],
   "The background scan is not enabled, so the device lists are not updated.": [
    "الفحص في الخلفية غير مفعل، لذلك لا يتم تحديث قوائم الأجهزة."
-  ],
-  "Cannot change the login autostart:": [
-   "تعذر تغيير التشغيل التلقائي عند تسجيل الدخول:"
   ],
   "Checking GitHub for updates…": [
    "التحقق من وجود تحديثات على GitHub…"
@@ -463,9 +958,6 @@
   ],
   "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
    "التحديث الآن؟ سيطلب النظام كلمة مرور المسؤول، ثم يعاد تشغيل bt-sync."
-  ],
-  "Update": [
-   "تحديث"
   ],
   "Open GitHub": [
    "فتح GitHub"
@@ -561,9 +1053,6 @@
   ],
   "Unexpected answer from {helper} (exit code {code}).": [
    "استجابة غير متوقعة من {helper} (رمز الخروج {code})."
-  ],
-  "Working…": [
-   "جاري العمل…"
   ],
   "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
    "مفاتيح {devices} تختلف بين النظامين.\nسيتم الكتابة فوق المفاتيح الموجودة في {system}."
@@ -666,108 +1155,6 @@
   "Import and overwrite": [
    "استيراد والكتابة فوق الموجود"
   ],
-  "System default ({language})": [
-   "اللغة الافتراضية للنظام ({language})"
-  ],
-  "Get new and corrected translations from GitHub": [
-   "احصل على ترجمات جديدة ومصححة من GitHub"
-  ],
-  "Look for them now": [
-   "البحث عنها الآن"
-  ],
-  "Add a language": [
-   "إضافة لغة"
-  ],
-  "New language:": [
-   "لغة جديدة:"
-  ],
-  "Translated by:": [
-   "ترجمة:"
-  ],
-  "Forget the key": [
-   "نسيان المفتاح"
-  ],
-  "Get one": [
-   "احصل على واحد"
-  ],
-  "Your key:": [
-   "مفتاحك:"
-  ],
-  "Translate and add": [
-   "ترجمة وإضافة"
-  ],
-  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "نصوص التطبيق تذهب إلى الخدمة التي تختارها، باستخدام مفتاحك: أي تكلفة تقع على عاتقك. لغة التطبيق تبقى على هذا الحاسوب."
-  ],
-  "Change the key…": [
-   "تغيير المفتاح…"
-  ],
-  "Enter the key…": [
-   "أدخل المفتاح…"
-  ],
-  "%1 (texts in English: %2)": [
-   "%1 (النصوص بالإنجليزية: %2)"
-  ],
-  "Complete": [
-   "إكمال"
-  ],
-  "Save to a file…": [
-   "الحفظ إلى ملف…"
-  ],
-  "Remove": [
-   "إزالة"
-  ],
-  "The key is not valid.": [
-   "المفتاح غير صالح."
-  ],
-  "The service is overloaded: try again in a while.": [
-   "الخدمة مشغولة جداً: حاول مرة أخرى لاحقاً."
-  ],
-  "The credit is over.": [
-   "انتهى الرصيد."
-  ],
-  "The key is missing.": [
-   "المفتاح مفقود."
-  ],
-  "The limit of this key is reached: try again later.": [
-   "تم بلوغ الحد الأقصى لهذا المفتاح: حاول مرة أخرى لاحقاً."
-  ],
-  "It did not work: try again, or with another service.": [
-   "لم ينجح الأمر: حاول مرة أخرى، أو استخدم خدمة أخرى."
-  ],
-  "No answer: check the connection.": [
-   "لا توجد استجابة: تحقق من الاتصال."
-  ],
-  "Updated: %1": [
-   "المحدث: %1"
-  ],
-  "The translations are up to date.": [
-   "الترجمات محدثة."
-  ],
-  "%1 added. Texts still in English: %2.": [
-   "تمت إضافة %1. النصوص التي لا تزال بالإنجليزية: %2."
-  ],
-  "%1 is ready: choose it above.": [
-   "%1 جاهز: اختره أعلاه."
-  ],
-  "API key of %1:": [
-   "مفتاح API الخاص بـ %1:"
-  ],
-  "Key saved in the keyring.": [
-   "تم حفظ المفتاح في سلسلة المفاتيح."
-  ],
-  "There is no keyring: the key is in a file only you can read.": [
-   "لا توجد سلسلة مفاتيح: تم حفظ المفتاح في ملف لا يمكن لأحد سواك قراءته."
-  ],
-  "Where should the language be saved?": [
-   "أين تريد حفظ اللغة؟"
-  ],
-  "Language": [
-   "اللغة"
-  ],
-  "Language saved.": [
-   "تم حفظ اللغة."
-  ],
   "bt-sync runs from a source tree: update it with git pull.": [
    "يقيع تشغيل bt-sync من شجرة المصدر: قم بتحديثه باستخدام الأمر git pull."
   ],
@@ -836,6 +1223,27 @@
   ],
   "Updated to bt-sync {version}.": [
    "تم التحديث إلى الإصدار bt-sync {version}."
+  ],
+  "Red alert": [
+   "تنبيه أحمر"
+  ],
+  "Amber watch": [
+   "مراقبة كهرمانية"
+  ],
+  "Green phosphor": [
+   "فوسفور أخضر"
+  ],
+  "Purple magma": [
+   "صهارة بنفسجية"
+  ],
+  "Cyberpunk light": [
+   "Cyberpunk الفاتح"
+  ],
+  "Cyberpunk": [
+   "Cyberpunk"
+  ],
+  "Sync Bluetooth pairing keys between the systems installed on this computer": [
+   "مزامنة مفاتيح اقتران Bluetooth بين الأنظمة المثبتة على هذا الحاسوب"
   ]
  }
 }

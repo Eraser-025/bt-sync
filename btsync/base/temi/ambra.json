@@ -1,0 +1,16 @@
+{
+ "nome": "Amber watch",
+ "fondo": "#0b0904",
+ "pannello": "#141007",
+ "pannello2": "#1f190b",
+ "bordo": "#4b3a12",
+ "primario": "#ffc400",
+ "accento": "#ff7a00",
+ "secondario": "#ffe27a",
+ "ok": "#8dff6a",
+ "avviso": "#ff9d00",
+ "pericolo": "#ff3b1f",
+ "testo": "#fff4d6",
+ "tenue": "#a08a58",
+ "su_primario": "#140f00"
+}

@@ -1,0 +1,17 @@
+{
+ "nome": "Cyberpunk light",
+ "fondo": "#e8ecf4",
+ "pannello": "#ffffff",
+ "pannello2": "#f3f5fa",
+ "bordo": "#b9c3d8",
+ "primario": "#fcee09",
+ "accento": "#b8007a",
+ "secondario": "#00707e",
+ "ok": "#14783a",
+ "avviso": "#9a5200",
+ "pericolo": "#c41a36",
+ "testo": "#151b2e",
+ "tenue": "#566079",
+ "su_primario": "#0d1019",
+ "primario_testo": "#a3006c"
+}

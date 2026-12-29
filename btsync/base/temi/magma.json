@@ -1,0 +1,16 @@
+{
+ "nome": "Purple magma",
+ "fondo": "#0d0510",
+ "pannello": "#160a1a",
+ "pannello2": "#221028",
+ "bordo": "#4d1f4f",
+ "primario": "#ff4d6d",
+ "accento": "#c800ff",
+ "secondario": "#ffa24d",
+ "ok": "#6dffb0",
+ "avviso": "#ffa24d",
+ "pericolo": "#ff2255",
+ "testo": "#ffe8f4",
+ "tenue": "#a27a9c",
+ "su_primario": "#16000a"
+}

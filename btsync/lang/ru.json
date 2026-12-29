@@ -1,6 +1,6 @@
 {
  "language": "ru",
- "revision": 2,
+ "revision": 5,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Обычно это значит, что Windows была переведена в гибернацию или включён быстрый запуск: в Windows выполните 'powercfg /h off' в командной строке от имени администратора и используйте «Завершение работы» (а не «Перезагрузку») перед загрузкой Linux."
@@ -245,11 +245,353 @@
   "Aborted, nothing was changed.": [
    "Прервано, ничего не изменено."
   ],
-  "Unexpected error": [
-   "Непредвиденная ошибка"
+  "GitHub is not reachable: {e}": [
+   "GitHub не отвечает: {e}"
   ],
-  "Something went wrong, but the program keeps running.": [
-   "Что-то пошло не так, но программа продолжает работать."
+  "GitHub is not reachable or access denied:": [
+   "GitHub недоступен или в доступе отказано:"
+  ],
+  "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)": [
+   "не удается прочитать версии на GitHub (требуются приглашение и «gh auth login»)"
+  ],
+  "this is the development folder: it does not update itself": [
+   "это папка разработчика: она не обновляется автоматически"
+  ],
+  "the update failed:": [
+   "не удалось обновить:"
+  ],
+  "Color theme": [
+   "Цветовая тема"
+  ],
+  "Dark theme": [
+   "Темная тема"
+  ],
+  "Light theme": [
+   "Светлая тема"
+  ],
+  "Language": [
+   "Язык"
+  ],
+  "Language of the system": [
+   "Язык системы"
+  ],
+  "Start at system login (hidden in tray)": [
+   "Запускать при входе в систему (скрывать в трей)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ сворачивает в трей вместо закрытия"
+  ],
+  "Look for a new version every time the app opens": [
+   "Проверять наличие новой версии при каждом открытии"
+  ],
+  "Change of theme": [
+   "Смена темы"
+  ],
+  "Title bar": [
+   "Заголовок окна"
+  ],
+  "{nome} is protected: your authorization is needed to open it.": [
+   "{nome} защищена: для ее открытия требуется ваше разрешение."
+  ],
+  "the password must have at least {MIN_PASSWORD} characters": [
+   "пароль должен содержать не менее {MIN_PASSWORD} символов"
+  ],
+  "time's up: the key was not touched": [
+   "время вышло: ключ не был нажат"
+  ],
+  "this key wants its PIN: write it and try again": [
+   "этому ключу требуется PIN-код: введите его и попробуйте снова"
+  ],
+  "wrong PIN (after too many attempts the key locks itself)": [
+   "неверный PIN-код (после слишком многих попыток ключ заблокируется)"
+  ],
+  "PIN locked: unplug the key and plug it in again, or it has to be reset": [
+   "PIN-код заблокирован: отсоедините и снова подключите ключ либо сбросьте его настройки"
+  ],
+  "this key is not among the registered ones": [
+   "этого ключа нет среди зарегистрированных"
+  ],
+  "the key was not touched in time": [
+   "ключ не был нажат вовремя"
+  ],
+  "no message": [
+   "нет сообщений"
+  ],
+  "the key did not reply: {x}": [
+   "ключ не ответил: {x}"
+  ],
+  "the reply of the key is not valid: {x}": [
+   "ответ ключа недействителен: {x}"
+  ],
+  "this key is not among the registered ones (no PIN was sent)": [
+   "этого ключа нет среди зарегистрированных (PIN-код не отправлялся)"
+  ],
+  "the PIN of the key is needed too": [
+   "также требуется PIN-код ключа"
+  ],
+  "the signature of the key is not valid": [
+   "подпись ключа недействительна"
+  ],
+  "authorization": [
+   "разрешение"
+  ],
+  "Authorization": [
+   "Авторизация"
+  ],
+  "Both are needed: the password and the security key.": [
+   "Требуется и то, и другое: пароль и аппаратный ключ безопасности."
+  ],
+  "Password": [
+   "Пароль"
+  ],
+  "Unlock": [
+   "Разблокировать"
+  ],
+  "Security key": [
+   "Ключ безопасности"
+  ],
+  "PIN of the key": [
+   "PIN-код ключа"
+  ],
+  "Press the name of your key, then touch it when it blinks.": [
+   "Нажмите на имя вашего ключа, а затем коснитесь его, когда он замигает."
+  ],
+  "↻ Look for the keys": [
+   "↻ Найти ключи"
+  ],
+  "I lost the password or the key": [
+   "Пароль или ключ утерян"
+  ],
+  "Cancel": [
+   "Отмена"
+  ],
+  "Good. Now the password.": [
+   "Отлично. Теперь введите пароль."
+  ],
+  "Good. Now the security key.": [
+   "Отлично. Теперь используйте ключ безопасности."
+  ],
+  "No key plugged in.": [
+   "Ключ не подключен."
+  ],
+  "Wrong password.": [
+   "Неверный пароль."
+  ],
+  "Recovery code": [
+   "Код восстановления"
+  ],
+  "Write the recovery code you saved when you turned the protection on:": [
+   "Введите код восстановления, который вы сохранили при включении защиты:"
+  ],
+  "Wrong recovery code.": [
+   "Неверный код восстановления."
+  ],
+  "Touch the security key (it is blinking)…": [
+   "Коснитесь ключа безопасности (он мигает)…"
+  ],
+  "Set password": [
+   "Установить пароль"
+  ],
+  "Remove password": [
+   "Удалить пароль"
+  ],
+  "Security keys (YubiKey, Token2…)": [
+   "Ключи безопасности (YubiKey, Token2…)"
+  ],
+  "+ Register a key": [
+   "+ Зарегистрировать ключ"
+  ],
+  "With the security key ask for the PIN too, not only the touch": [
+   "Для ключа безопасности запрашивать также PIN-код, а не только касание"
+  ],
+  "When and how": [
+   "Когда и как"
+  ],
+  "Ask to open {nome}": [
+   "Запрашивать при открытии {nome}"
+  ],
+  "One is enough: password or key": [
+   "Достаточно чего-то одного: пароля или ключа"
+  ],
+  "Both are needed: password and key": [
+   "Требуется и то, и другое: пароль и ключ"
+  ],
+  "New recovery code": [
+   "Новый код восстановления"
+  ],
+  "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.": [
+   "Это защитит приложение от тех, кто на минуту воспользуется вашим компьютером. Файлы не шифруются: тот, кто сможет получить к ним доступ, все равно сможет их прочитать и удалить защиту, удалив {file}."
+  ],
+  "To change the protection your authorization is needed.": [
+   "Для изменения защиты требуется ваше разрешение."
+  ],
+  "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.": [
+   "Запишите этот код и храните его в надежном месте: он откроет {nome}, если вы потеряете пароль или ключ. Он показывается только сейчас."
+  ],
+  "Copy and close": [
+   "Скопировать и закрыть"
+  ],
+  "I wrote it down": [
+   "Код записан"
+  ],
+  "No password": [
+   "Нет пароля"
+  ],
+  "Password set": [
+   "Пароль установлен"
+  ],
+  "Change password": [
+   "Изменить пароль"
+  ],
+  "Remove": [
+   "Удалить"
+  ],
+  "Protection off: set a password or register a key.": [
+   "Защита выключена: установите пароль или зарегистрируйте ключ."
+  ],
+  "The box below is not ticked: the authorization is never asked for.": [
+   "Нижний флажок не установлен: разрешение никогда не запрашивается."
+  ],
+  "New password (at least {MIN_PASSWORD} characters):": [
+   "Новый пароль (не менее {MIN_PASSWORD} символов):"
+  ],
+  "Write it again:": [
+   "Повторите ввод:"
+  ],
+  "The two passwords are different.": [
+   "Введенные пароли не совпадают."
+  ],
+  "Key": [
+   "Ключ"
+  ],
+  "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
+   "Отсутствуют инструменты libfido2 (пакет «libfido2» или «fido2-tools»)."
+  ],
+  "No key plugged in: plug it in and try again.": [
+   "Ключ не подключен: вставьте его и повторите попытку."
+  ],
+  "Register a key": [
+   "Зарегистрировать ключ"
+  ],
+  "Write the PIN if the key has one, then press its name and touch it when it blinks.": [
+   "Введите PIN-код, если он задан на ключе, затем нажмите на его название и коснитесь ключа, когда он замигает."
+  ],
+  "PIN of the key (empty if it has none)": [
+   "PIN-код ключа (оставьте пустым, если он отсутствует)"
+  ],
+  "Name to give it, for example “YubiKey of the key ring”": [
+   "Название, например «YubiKey с брелока»"
+  ],
+  "Close": [
+   "Закрыть"
+  ],
+  "Maximize / restore": [
+   "Развернуть / восстановить"
+  ],
+  "Minimize": [
+   "Свернуть"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: непредвиденная ошибка"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "Что-то пошло не так, но {nome} остается открытым.\n\n{breve}\n\nПодробности в {registro}"
+  ],
+  "⚙ Settings": [
+   "⚙ Настройки"
+  ],
+  "Show / hide": [
+   "Показать / скрыть"
+  ],
+  "Settings…": [
+   "Настройки…"
+  ],
+  "Exit": [
+   "Выход"
+  ],
+  "Updates": [
+   "Обновления"
+  ],
+  "{nome} {versione} is up to date.": [
+   "{nome} {versione} у вас актуальна."
+  ],
+  "New version": [
+   "Новая версия"
+  ],
+  "{nome} {ultima} is available (here: {versione}).": [
+   "Доступна версия {nome} {ultima} (сейчас установлена: {versione})."
+  ],
+  "Update": [
+   "Обновить"
+  ],
+  "updating…": [
+   "обновление…"
+  ],
+  "Done. Open {nome} again now, to use the new version?": [
+   "Готово. Перезапустить {nome} сейчас, чтобы использовать новую версию?"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "Работает в трее: нажмите значок, чтобы открыть, или щелкните правой кнопкой мыши → Выход, чтобы закрыть."
+  ],
+  "Opening and closing": [
+   "Открытие и закрытие"
+  ],
+  "To close it for good: right-click on the icon in the tray → Exit.": [
+   "Чтобы закрыть окончательно: нажмите правой кнопкой мыши по значку в трее → Выход."
+  ],
+  "Change": [
+   "Смена"
+  ],
+  "Theme": [
+   "Тема"
+  ],
+  "Dark from": [
+   "Темная с"
+  ],
+  "until": [
+   "до"
+  ],
+  "+ New theme from this one": [
+   "+ Новая тема на основе этой"
+  ],
+  "Folder of the themes": [
+   "Папка тем"
+  ],
+  "Window": [
+   "Окно"
+  ],
+  "Size of the text (not with the theme of the system)": [
+   "Размер текста (не применяется с системной темой)"
+  ],
+  "More languages…": [
+   "Другие языки…"
+  ],
+  "Add a language with your own AI key, and look for corrected translations": [
+   "Добавьте язык с собственным ключом ИИ и проверьте исправленные переводы"
+  ],
+  "Valid from the next time you open the app.": [
+   "Вступит в силу при следующем открытии приложения."
+  ],
+  "Press a small square to change that color.": [
+   "Нажмите на небольшой квадрат, чтобы изменить этот цвет."
+  ],
+  "To change the colors create a theme of yours from this one.": [
+   "Чтобы изменить цвета, создайте свою тему на основе этой."
+  ],
+  "Name of the theme:": [
+   "Имя темы:"
+  ],
+  "New theme": [
+   "Новая тема"
+  ],
+  "Languages": [
+   "Языки"
+  ],
+  "Look for updates now": [
+   "Проверить обновления"
+  ],
+  "This copy ({cartella}) does not update itself.": [
+   "Эта копия ({cartella}) не обновляется автоматически."
   ],
   "Settings": [
    "Настройки"
@@ -257,35 +599,200 @@
   "General": [
    "Общие"
   ],
-  "More languages…": [
-   "Другие языки…"
+  "Keys": [
+   "Клавиши"
   ],
-  "Language:": [
-   "Язык:"
+  "Appearance": [
+   "Внешний вид"
   ],
-  "Start in tray at login": [
-   "Запускать в трее при входе в систему"
+  "Protection": [
+   "Защита"
   ],
-  "No system tray available on this desktop": [
-   "На этом рабочем столе нет системного трея"
+  "Version": [
+   "Версия"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "Получить новые и исправленные переводы с GitHub"
+  ],
+  "Look for them now": [
+   "Проверить сейчас"
+  ],
+  "Add a language": [
+   "Добавить язык"
+  ],
+  "New language:": [
+   "Новый язык:"
+  ],
+  "Translated by:": [
+   "Переводит:"
+  ],
+  "Forget the key": [
+   "Забыть ключ"
+  ],
+  "Get one": [
+   "Получить"
+  ],
+  "Your key:": [
+   "Ваш ключ:"
+  ],
+  "Translate and add": [
+   "Перевести и добавить"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "Тексты приложения отправляются в выбранный вами сервис с вашим ключом: все расходы за ваш счёт. Язык остаётся на этом компьютере."
+  ],
+  "Change the key…": [
+   "Изменить ключ…"
+  ],
+  "Enter the key…": [
+   "Введите ключ…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (тексты на английском: %2)"
+  ],
+  "Complete": [
+   "Дополнить"
+  ],
+  "Save to a file…": [
+   "Сохранить в файл…"
+  ],
+  "The key is not valid.": [
+   "Ключ недействителен."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "Служба перегружена: повторите попытку позже."
+  ],
+  "The credit is over.": [
+   "Кредит исчерпан."
+  ],
+  "The key is missing.": [
+   "Ключ отсутствует."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "Достигнут лимит этого ключа: повторите попытку позже."
+  ],
+  "It did not work: try again, or with another service.": [
+   "Не удалось выполнить: повторите попытку или воспользуйтесь другой службой."
+  ],
+  "No answer: check the connection.": [
+   "Нет ответа: проверьте подключение."
+  ],
+  "Working…": [
+   "Выполняется…"
+  ],
+  "Updated: %1": [
+   "Обновлено: %1"
+  ],
+  "The translations are up to date.": [
+   "Переводы актуальны."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "Добавлено: %1. Текстов на английском: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 готов: выберите его выше."
+  ],
+  "API key of %1:": [
+   "API-ключ для %1:"
+  ],
+  "Key saved in the keyring.": [
+   "Ключ сохранен в связке ключей."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "Связки ключей нет: ключ хранится в файле, который можете прочитать только вы."
+  ],
+  "Where should the language be saved?": [
+   "Где следует сохранить язык?"
+  ],
+  "Language saved.": [
+   "Язык сохранен."
+  ],
+  "invalid value for {id}: {testo}": [
+   "недопустимое значение для {id}: {testo}"
+  ],
+  "unknown option: {a}": [
+   "неизвестная опция: {a}"
+  ],
+  "Click a box and press the keys you want. Two for each command; Delete empties the box.": [
+   "Нажмите на поле и нажмите нужные клавиши. Две для каждой команды; Delete очищает поле."
+  ],
+  "Command": [
+   "Команда"
+  ],
+  "Or": [
+   "Или"
+  ],
+  "Back to the original keys": [
+   "Вернуть исходные клавиши"
+  ],
+  "Those keys were of “{nome}”: now it does not have them any more.": [
+   "Эти клавиши использовались в «{nome}»: теперь они больше не назначены."
+  ],
+  "Background": [
+   "Фон"
+  ],
+  "Borders": [
+   "Границы"
+  ],
+  "Fields": [
+   "Поля"
+  ],
+  "Panels": [
+   "Панели"
+  ],
+  "Primary": [
+   "Основной"
+  ],
+  "Accent": [
+   "Акцент"
+  ],
+  "Buttons": [
+   "Кнопки"
+  ],
+  "Danger": [
+   "Опасно"
+  ],
+  "Good": [
+   "Хорошо"
+  ],
+  "Warning": [
+   "Предупреждение"
+  ],
+  "Faint text": [
+   "Блеклый текст"
+  ],
+  "Text": [
+   "Текст"
+  ],
+  "Text on the primary color": [
+   "Текст на основном цвете"
+  ],
+  "Always the same": [
+   "Всегда одна и та же"
+  ],
+  "Light or dark by the clock": [
+   "Светлая или темная по времени"
+  ],
+  "Light or dark like the system": [
+   "Светлая или темная как в системе"
+  ],
+  "Like the theme": [
+   "Как в теме"
+  ],
+  "Of the app": [
+   "От приложения"
+  ],
+  "Of the system": [
+   "Системный"
+  ],
+  "The one of the system": [
+   "Как в системе"
+  ],
+  "Notifications": [
+   "Уведомления"
   ],
   "Show desktop notifications": [
    "Показывать уведомления"
-  ],
-  "Closing the window keeps the app in the tray": [
-   "При закрытии окна приложение остаётся в трее"
-  ],
-  "Updates": [
-   "Обновления"
-  ],
-  "Check for updates when the app starts": [
-   "Проверять обновления при запуске приложения"
-  ],
-  "Installed version: {version}": [
-   "Установленная версия: {version}"
-  ],
-  "Check for updates": [
-   "Проверить обновления"
   ],
   "Pairing keys backup": [
    "Резервная копия ключей сопряжения"
@@ -368,9 +875,6 @@
   "Put back": [
    "Вернуть"
   ],
-  "Bluetooth devices": [
-   "Устройства Bluetooth"
-  ],
   "Refresh": [
    "Обновить"
   ],
@@ -425,26 +929,17 @@
   "Delete the pairing of the selected devices from {system}": [
    "Удалить сопряжение выбранных устройств из {system}"
   ],
-  "Open Bluetooth Sync": [
-   "Открыть Bluetooth Sync"
-  ],
   "Refresh now": [
    "Обновить сейчас"
-  ],
-  "Settings…": [
-   "Настройки…"
   ],
   "Check for updates…": [
    "Проверить обновления…"
   ],
-  "Quit": [
-   "Выход"
+  "Devices": [
+   "Устройства"
   ],
   "The background scan is not enabled, so the device lists are not updated.": [
    "Фоновое сканирование не включено, поэтому списки устройств не обновляются."
-  ],
-  "Cannot change the login autostart:": [
-   "Не удалось изменить автозапуск при входе:"
   ],
   "Checking GitHub for updates…": [
    "Поиск обновлений на GitHub…"
@@ -463,9 +958,6 @@
   ],
   "Update now? The system will ask for the administrator password, then bt-sync restarts.": [
    "Обновить сейчас? Система запросит пароль администратора, затем bt-sync перезапустится."
-  ],
-  "Update": [
-   "Обновить"
   ],
   "Open GitHub": [
    "Открыть GitHub"
@@ -559,9 +1051,6 @@
   "Unexpected answer from {helper} (exit code {code}).": [
    "Неожиданный ответ от {helper} (код выхода {code})."
   ],
-  "Working…": [
-   "Выполняется…"
-  ],
   "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.": [
    "Ключи {devices} в двух системах различаются.\nКлючи в {system} будут перезаписаны."
   ],
@@ -651,108 +1140,6 @@
   "Import and overwrite": [
    "Импортировать и перезаписать"
   ],
-  "System default ({language})": [
-   "Как в системе ({language})"
-  ],
-  "Get new and corrected translations from GitHub": [
-   "Получить новые и исправленные переводы с GitHub"
-  ],
-  "Look for them now": [
-   "Проверить сейчас"
-  ],
-  "Add a language": [
-   "Добавить язык"
-  ],
-  "New language:": [
-   "Новый язык:"
-  ],
-  "Translated by:": [
-   "Переводит:"
-  ],
-  "Forget the key": [
-   "Забыть ключ"
-  ],
-  "Get one": [
-   "Получить"
-  ],
-  "Your key:": [
-   "Ваш ключ:"
-  ],
-  "Translate and add": [
-   "Перевести и добавить"
-  ],
-  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "Тексты приложения отправляются в выбранный вами сервис с вашим ключом: все расходы за ваш счёт. Язык остаётся на этом компьютере."
-  ],
-  "Change the key…": [
-   "Изменить ключ…"
-  ],
-  "Enter the key…": [
-   "Введите ключ…"
-  ],
-  "%1 (texts in English: %2)": [
-   "%1 (тексты на английском: %2)"
-  ],
-  "Complete": [
-   "Дополнить"
-  ],
-  "Save to a file…": [
-   "Сохранить в файл…"
-  ],
-  "Remove": [
-   "Удалить"
-  ],
-  "The key is not valid.": [
-   "Ключ недействителен."
-  ],
-  "The service is overloaded: try again in a while.": [
-   "Служба перегружена: повторите попытку позже."
-  ],
-  "The credit is over.": [
-   "Кредит исчерпан."
-  ],
-  "The key is missing.": [
-   "Ключ отсутствует."
-  ],
-  "The limit of this key is reached: try again later.": [
-   "Достигнут лимит этого ключа: повторите попытку позже."
-  ],
-  "It did not work: try again, or with another service.": [
-   "Не удалось выполнить: повторите попытку или воспользуйтесь другой службой."
-  ],
-  "No answer: check the connection.": [
-   "Нет ответа: проверьте подключение."
-  ],
-  "Updated: %1": [
-   "Обновлено: %1"
-  ],
-  "The translations are up to date.": [
-   "Переводы актуальны."
-  ],
-  "%1 added. Texts still in English: %2.": [
-   "Добавлено: %1. Текстов на английском: %2."
-  ],
-  "%1 is ready: choose it above.": [
-   "%1 готов: выберите его выше."
-  ],
-  "API key of %1:": [
-   "API-ключ для %1:"
-  ],
-  "Key saved in the keyring.": [
-   "Ключ сохранен в связке ключей."
-  ],
-  "There is no keyring: the key is in a file only you can read.": [
-   "Связки ключей нет: ключ хранится в файле, который можете прочитать только вы."
-  ],
-  "Where should the language be saved?": [
-   "Где следует сохранить язык?"
-  ],
-  "Language": [
-   "Язык"
-  ],
-  "Language saved.": [
-   "Язык сохранен."
-  ],
   "bt-sync runs from a source tree: update it with git pull.": [
    "bt-sync запущен из каталога исходного кода: обновите его командой git pull."
   ],
@@ -821,6 +1208,27 @@
   ],
   "Updated to bt-sync {version}.": [
    "Обновлено до bt-sync {version}."
+  ],
+  "Red alert": [
+   "Красная тревога"
+  ],
+  "Amber watch": [
+   "Желтый дозор"
+  ],
+  "Green phosphor": [
+   "Зелёный люминофор"
+  ],
+  "Purple magma": [
+   "Фиолетовая магма"
+  ],
+  "Cyberpunk light": [
+   "Cyberpunk светлая"
+  ],
+  "Cyberpunk": [
+   "Cyberpunk"
+  ],
+  "Sync Bluetooth pairing keys between the systems installed on this computer": [
+   "Синхронизация ключей сопряжения Bluetooth между системами, установленными на этом компьютере"
   ]
  }
 }

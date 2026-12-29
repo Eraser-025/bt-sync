@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 Eraser-025
 """The languages in the settings of a Qt app: a panel to put in a window. From the repository eraser-lingue: change it only there.
 
   panel = LanguagePanel(texts, updates=True)     texts: the Texts object of the app (languages.py, next to this file)

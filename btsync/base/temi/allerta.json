@@ -1,0 +1,16 @@
+{
+ "nome": "Red alert",
+ "fondo": "#0c0606",
+ "pannello": "#150a09",
+ "pannello2": "#20100d",
+ "bordo": "#4a1f18",
+ "primario": "#ff6a00",
+ "accento": "#ff2a2a",
+ "secondario": "#ffb000",
+ "ok": "#7dff5a",
+ "avviso": "#ffb000",
+ "pericolo": "#ff2a2a",
+ "testo": "#ffe9df",
+ "tenue": "#a3776a",
+ "su_primario": "#120500"
+}

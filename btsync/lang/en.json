@@ -326,59 +326,738 @@
    "where": "btsync/backend.py"
   },
   {
-   "text": "Unexpected error",
-   "where": "btsync/errors.py"
+   "text": "GitHub is not reachable: {e}",
+   "where": "btsync/base/aggiornamenti.py"
   },
   {
-   "text": "Something went wrong, but the program keeps running.",
-   "where": "btsync/errors.py"
+   "text": "GitHub is not reachable or access denied:",
+   "where": "btsync/base/aggiornamenti.py"
   },
   {
-   "text": "Settings",
-   "where": "btsync/gui.py"
+   "text": "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)",
+   "where": "btsync/base/aggiornamenti.py"
   },
   {
-   "text": "General",
-   "where": "btsync/gui.py"
+   "text": "this is the development folder: it does not update itself",
+   "where": "btsync/base/aggiornamenti.py"
+  },
+  {
+   "text": "the update failed:",
+   "where": "btsync/base/aggiornamenti.py"
+  },
+  {
+   "text": "Color theme",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Dark theme",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Light theme",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Language",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Language of the system",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Start at system login (hidden in tray)",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "✕ hides it in the tray instead of closing it",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Look for a new version every time the app opens",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Change of theme",
+   "where": "btsync/base/avvio.py"
+  },
+  {
+   "text": "Title bar",
+   "where": "btsync/base/avvio.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "{nome} is protected: your authorization is needed to open it.",
+   "where": "btsync/base/avvio.py btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "the password must have at least {MIN_PASSWORD} characters",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "time's up: the key was not touched",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "this key wants its PIN: write it and try again",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "wrong PIN (after too many attempts the key locks itself)",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "PIN locked: unplug the key and plug it in again, or it has to be reset",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "this key is not among the registered ones",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "the key was not touched in time",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "no message",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "the key did not reply: {x}",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "the reply of the key is not valid: {x}",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "this key is not among the registered ones (no PIN was sent)",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "the PIN of the key is needed too",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "the signature of the key is not valid",
+   "where": "btsync/base/blocco.py"
+  },
+  {
+   "text": "authorization",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Authorization",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Both are needed: the password and the security key.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Password",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Unlock",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Security key",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "PIN of the key",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Press the name of your key, then touch it when it blinks.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "↻ Look for the keys",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "I lost the password or the key",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Cancel",
+   "where": "btsync/base/blocco_qt.py btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Good. Now the password.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Good. Now the security key.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "No key plugged in.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Wrong password.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Recovery code",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Write the recovery code you saved when you turned the protection on:",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Wrong recovery code.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Touch the security key (it is blinking)…",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Set password",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Remove password",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Security keys (YubiKey, Token2…)",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "+ Register a key",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "With the security key ask for the PIN too, not only the touch",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "When and how",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Ask to open {nome}",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "One is enough: password or key",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Both are needed: password and key",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "New recovery code",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "To change the protection your authorization is needed.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Copy and close",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "I wrote it down",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "No password",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Password set",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Change password",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Remove",
+   "where": "btsync/base/blocco_qt.py btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Protection off: set a password or register a key.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "The box below is not ticked: the authorization is never asked for.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "New password (at least {MIN_PASSWORD} characters):",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Write it again:",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "The two passwords are different.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Key",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "No key plugged in: plug it in and try again.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Register a key",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Write the PIN if the key has one, then press its name and touch it when it blinks.",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "PIN of the key (empty if it has none)",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Name to give it, for example “YubiKey of the key ring”",
+   "where": "btsync/base/blocco_qt.py"
+  },
+  {
+   "text": "Close",
+   "where": "btsync/base/cornice_qt.py btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Maximize / restore",
+   "where": "btsync/base/cornice_qt.py"
+  },
+  {
+   "text": "Minimize",
+   "where": "btsync/base/cornice_qt.py"
+  },
+  {
+   "text": "{nome}: unexpected error",
+   "where": "btsync/base/errori_qt.py"
+  },
+  {
+   "text": "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}",
+   "where": "btsync/base/errori_qt.py"
+  },
+  {
+   "text": "⚙ Settings",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Show / hide",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Settings…",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Exit",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Updates",
+   "where": "btsync/base/finestra_qt.py btsync/gui.py"
+  },
+  {
+   "text": "{nome} {versione} is up to date.",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "New version",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "{nome} {ultima} is available (here: {versione}).",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Update",
+   "where": "btsync/base/finestra_qt.py btsync/gui.py"
+  },
+  {
+   "text": "updating…",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Done. Open {nome} again now, to use the new version?",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Running in the tray: click the icon to reopen, right-click → Exit to close.",
+   "where": "btsync/base/finestra_qt.py"
+  },
+  {
+   "text": "Opening and closing",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "To close it for good: right-click on the icon in the tray → Exit.",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Change",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Theme",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Dark from",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "until",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "+ New theme from this one",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Folder of the themes",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Window",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Size of the text (not with the theme of the system)",
+   "where": "btsync/base/impostazioni_qt.py"
   },
   {
    "text": "More languages…",
-   "where": "btsync/gui.py"
+   "where": "btsync/base/impostazioni_qt.py"
   },
   {
-   "text": "Language:",
-   "where": "btsync/gui.py"
+   "text": "Add a language with your own AI key, and look for corrected translations",
+   "where": "btsync/base/impostazioni_qt.py"
   },
   {
-   "text": "Start in tray at login",
-   "where": "btsync/gui.py"
+   "text": "Valid from the next time you open the app.",
+   "where": "btsync/base/impostazioni_qt.py"
   },
   {
-   "text": "No system tray available on this desktop",
+   "text": "Press a small square to change that color.",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "To change the colors create a theme of yours from this one.",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Name of the theme:",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "New theme",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Languages",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Look for updates now",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "This copy ({cartella}) does not update itself.",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Settings",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "General",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Keys",
+   "where": "btsync/base/impostazioni_qt.py btsync/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Appearance",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Protection",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Version",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Get new and corrected translations from GitHub",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Look for them now",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Add a language",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "New language:",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Translated by:",
+   "note": "followed by the name of an AI service",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Forget the key",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Get one",
+   "note": "an API key: opens the web page where it is made",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Your key:",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Translate and add",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Change the key…",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Enter the key…",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "%1 (texts in English: %2)",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Complete",
+   "note": "verb: translate the texts still missing",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Save to a file…",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "The key is not valid.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "The service is overloaded: try again in a while.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "The credit is over.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "The key is missing.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "The limit of this key is reached: try again later.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "It did not work: try again, or with another service.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "No answer: check the connection.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Working…",
+   "where": "btsync/base/languages_qt.py btsync/gui.py"
+  },
+  {
+   "text": "Updated: %1",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "The translations are up to date.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "%1 added. Texts still in English: %2.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "%1 is ready: choose it above.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "API key of %1:",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Key saved in the keyring.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "There is no keyring: the key is in a file only you can read.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Where should the language be saved?",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Language saved.",
+   "where": "btsync/base/languages_qt.py"
+  },
+  {
+   "text": "invalid value for {id}: {testo}",
+   "where": "btsync/base/opzioni.py"
+  },
+  {
+   "text": "unknown option: {a}",
+   "where": "btsync/base/opzioni.py"
+  },
+  {
+   "text": "Click a box and press the keys you want. Two for each command; Delete empties the box.",
+   "where": "btsync/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Command",
+   "where": "btsync/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Or",
+   "where": "btsync/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Back to the original keys",
+   "where": "btsync/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Those keys were of “{nome}”: now it does not have them any more.",
+   "where": "btsync/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Background",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Borders",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Fields",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Panels",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Primary",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Accent",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Buttons",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Danger",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Good",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Warning",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Faint text",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Text",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Text on the primary color",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Always the same",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Light or dark by the clock",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Light or dark like the system",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Like the theme",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Of the app",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Of the system",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "The one of the system",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Notifications",
    "where": "btsync/gui.py"
   },
   {
    "text": "Show desktop notifications",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Closing the window keeps the app in the tray",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Updates",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Check for updates when the app starts",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Installed version: {version}",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Check for updates",
    "where": "btsync/gui.py"
   },
   {
@@ -490,10 +1169,6 @@
    "where": "btsync/gui.py"
   },
   {
-   "text": "Bluetooth devices",
-   "where": "btsync/gui.py"
-  },
-  {
    "text": "Refresh",
    "where": "btsync/gui.py"
   },
@@ -566,15 +1241,7 @@
    "where": "btsync/gui.py"
   },
   {
-   "text": "Open Bluetooth Sync",
-   "where": "btsync/gui.py"
-  },
-  {
    "text": "Refresh now",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Settings…",
    "where": "btsync/gui.py"
   },
   {
@@ -582,15 +1249,11 @@
    "where": "btsync/gui.py"
   },
   {
-   "text": "Quit",
+   "text": "Devices",
    "where": "btsync/gui.py"
   },
   {
    "text": "The background scan is not enabled, so the device lists are not updated.",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Cannot change the login autostart:",
    "where": "btsync/gui.py"
   },
   {
@@ -615,10 +1278,6 @@
   },
   {
    "text": "Update now? The system will ask for the administrator password, then bt-sync restarts.",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Update",
    "where": "btsync/gui.py"
   },
   {
@@ -743,10 +1402,6 @@
    "where": "btsync/gui.py"
   },
   {
-   "text": "Working…",
-   "where": "btsync/gui.py btsync/languages_qt.py"
-  },
-  {
    "text": "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten.",
    "where": "btsync/gui.py"
   },
@@ -859,145 +1514,6 @@
    "where": "btsync/gui.py"
   },
   {
-   "text": "System default ({language})",
-   "where": "btsync/gui.py"
-  },
-  {
-   "text": "Get new and corrected translations from GitHub",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Look for them now",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Add a language",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "New language:",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Translated by:",
-   "note": "followed by the name of an AI service",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Forget the key",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Get one",
-   "note": "an API key: opens the web page where it is made",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Your key:",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Translate and add",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Change the key…",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Enter the key…",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "%1 (texts in English: %2)",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Complete",
-   "note": "verb: translate the texts still missing",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Save to a file…",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Remove",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "The key is not valid.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "The service is overloaded: try again in a while.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "The credit is over.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "The key is missing.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "The limit of this key is reached: try again later.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "It did not work: try again, or with another service.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "No answer: check the connection.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Updated: %1",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "The translations are up to date.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "%1 added. Texts still in English: %2.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "%1 is ready: choose it above.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "API key of %1:",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Key saved in the keyring.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "There is no keyring: the key is in a file only you can read.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Where should the language be saved?",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Language",
-   "where": "btsync/languages_qt.py"
-  },
-  {
-   "text": "Language saved.",
-   "where": "btsync/languages_qt.py"
-  },
-  {
    "text": "bt-sync runs from a source tree: update it with git pull.",
    "where": "btsync/selfupdate.py"
   },
@@ -1088,6 +1604,34 @@
   {
    "text": "Updated to bt-sync {version}.",
    "where": "btsync/selfupdate.py"
+  },
+  {
+   "text": "Red alert",
+   "where": "btsync/base/temi/allerta.json"
+  },
+  {
+   "text": "Amber watch",
+   "where": "btsync/base/temi/ambra.json"
+  },
+  {
+   "text": "Green phosphor",
+   "where": "btsync/base/temi/fosforo.json"
+  },
+  {
+   "text": "Purple magma",
+   "where": "btsync/base/temi/magma.json"
+  },
+  {
+   "text": "Cyberpunk light",
+   "where": "btsync/base/temi/neon-chiaro.json"
+  },
+  {
+   "text": "Cyberpunk",
+   "where": "btsync/base/temi/neon.json"
+  },
+  {
+   "text": "Sync Bluetooth pairing keys between the systems installed on this computer",
+   "where": "btsync/programma.json"
   }
  ]
 }

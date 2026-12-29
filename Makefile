@@ -34,13 +34,19 @@ all:
 
 check: all
 	python3 -m py_compile btsync/*.py && rm -rf btsync/__pycache__
+	python3 -B -c "import ast, pathlib; [ast.parse(f.read_text(encoding='utf-8')) for f in pathlib.Path('btsync/base').glob('*.py')]"
+	test "$$(cat VERSION)" = "$(VERSION)"
 	desktop-file-validate data/bt-sync.desktop
 	sh -n bt-sync-update
 
 install: all
 	install -Dm755 bt-sync     $(DESTDIR)$(BINDIR)/bt-sync
 	install -Dm755 bt-sync-gui $(DESTDIR)$(BINDIR)/bt-sync-gui
-	install -Dm644 -t $(DESTDIR)$(LIBDIR)/btsync btsync/*.py
+	install -Dm644 -t $(DESTDIR)$(LIBDIR) VERSION
+	install -Dm644 -t $(DESTDIR)$(LIBDIR)/btsync btsync/*.py btsync/icona.svg btsync/programma.json
+	install -Dm644 -t $(DESTDIR)$(LIBDIR)/btsync/base btsync/base/*.py
+	install -Dm644 -t $(DESTDIR)$(LIBDIR)/btsync/base/temi btsync/base/temi/*.json
+	install -Dm644 -t $(DESTDIR)$(LIBDIR)/btsync/base/fonts btsync/base/fonts/*
 	install -Dm644 -t $(DESTDIR)$(LIBDIR)/btsync/lang btsync/lang/*.json
 	install -dm755 $(DESTDIR)$(UNITDIR) $(DESTDIR)$(POLKITDIR)
 	$(FIXPATH) data/bt-sync-scan.service > $(DESTDIR)$(UNITDIR)/bt-sync-scan.service
@@ -54,7 +60,7 @@ install: all
 	test -e $(DESTDIR)$(SYSCONFDIR)/bt-sync.conf || \
 		install -Dm644 data/bt-sync.conf $(DESTDIR)$(SYSCONFDIR)/bt-sync.conf
 	install -Dm644 data/bt-sync.desktop    $(DESTDIR)$(DATADIR)/applications/bt-sync.desktop
-	install -Dm644 data/bt-sync.svg        $(DESTDIR)$(DATADIR)/icons/hicolor/scalable/apps/bt-sync.svg
+	install -Dm644 btsync/icona.svg        $(DESTDIR)$(DATADIR)/icons/hicolor/scalable/apps/bt-sync.svg
 	install -Dm644 README.md               $(DESTDIR)$(DATADIR)/doc/bt-sync/README.md
 
 uninstall:

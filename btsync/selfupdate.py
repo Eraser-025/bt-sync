@@ -30,6 +30,7 @@ import urllib.request
 from pathlib import Path
 
 from . import PROJECT_URL, __version__
+from .base import Errore
 from .i18n import _
 
 REPO = "Eraser-025/bt-sync"
@@ -50,7 +51,7 @@ INSTALLABLE = ("deb", "rpm", "source")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
-class UpdateError(Exception):
+class UpdateError(Errore):
     """A failure to show to the user as it is (already translated)."""
 
 

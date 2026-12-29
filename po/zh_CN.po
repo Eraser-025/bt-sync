@@ -326,61 +326,738 @@ msgstr "bt-sync：错误：{message}"
 msgid "Aborted, nothing was changed."
 msgstr "已中止，未做任何更改。"
 
-#: btsync/errors.py
-msgid "Unexpected error"
-msgstr "意外错误"
+#: btsync/base/aggiornamenti.py
+msgid "GitHub is not reachable: {e}"
+msgstr "GitHub 无法访问：{e}"
 
-#: btsync/errors.py
-msgid "Something went wrong, but the program keeps running."
-msgstr "出现了问题，但程序会继续运行。"
+#: btsync/base/aggiornamenti.py
+msgid "GitHub is not reachable or access denied:"
+msgstr "GitHub 无法访问或访问被拒绝："
 
-#: btsync/gui.py
-msgid "Settings"
-msgstr "设置"
+#: btsync/base/aggiornamenti.py
+msgid "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)"
+msgstr "无法读取 GitHub 上的版本（需要邀请和 “gh auth login”）"
 
-#: btsync/gui.py
-msgid "General"
-msgstr "常规"
+#: btsync/base/aggiornamenti.py
+msgid "this is the development folder: it does not update itself"
+msgstr "这是开发文件夹：不会自动更新"
 
-#: btsync/gui.py
+#: btsync/base/aggiornamenti.py
+msgid "the update failed:"
+msgstr "更新失败："
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Color theme"
+msgstr "颜色主题"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Dark theme"
+msgstr "深色主题"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Light theme"
+msgstr "浅色主题"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+#: btsync/base/languages_qt.py
+msgid "Language"
+msgstr "语言"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Language of the system"
+msgstr "系统语言"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Start at system login (hidden in tray)"
+msgstr "在系统登录时启动（在托盘中隐藏）"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "✕ hides it in the tray instead of closing it"
+msgstr "点击 ✕ 时最小化到系统托盘而不是关闭"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Look for a new version every time the app opens"
+msgstr "每次打开应用时检查新版本"
+
+#: btsync/base/avvio.py
+msgid "Change of theme"
+msgstr "更改主题"
+
+#: btsync/base/avvio.py btsync/base/impostazioni_qt.py
+msgid "Title bar"
+msgstr "标题栏"
+
+#: btsync/base/avvio.py btsync/base/finestra_qt.py
+msgid "{nome} is protected: your authorization is needed to open it."
+msgstr "{nome} 已受保护：需要您的授权才能打开。"
+
+#: btsync/base/blocco.py
+msgid "the password must have at least {MIN_PASSWORD} characters"
+msgstr "密码必须包含至少 {MIN_PASSWORD} 个字符"
+
+#: btsync/base/blocco.py
+msgid "time's up: the key was not touched"
+msgstr "超时：安全密钥未被触摸"
+
+#: btsync/base/blocco.py
+msgid "this key wants its PIN: write it and try again"
+msgstr "此密钥需要输入 PIN：请输入后重试"
+
+#: btsync/base/blocco.py
+msgid "wrong PIN (after too many attempts the key locks itself)"
+msgstr "PIN 错误（尝试次数过多后密钥将被锁定）"
+
+#: btsync/base/blocco.py
+msgid "PIN locked: unplug the key and plug it in again, or it has to be reset"
+msgstr "PIN 已锁定：请拔下密钥并重新插入，或者需要重置"
+
+#: btsync/base/blocco.py
+msgid "this key is not among the registered ones"
+msgstr "此密钥不在已注册的密钥列表中"
+
+#: btsync/base/blocco.py
+msgid "the key was not touched in time"
+msgstr "未能在规定时间内触摸密钥"
+
+#: btsync/base/blocco.py
+msgid "no message"
+msgstr "无消息"
+
+#: btsync/base/blocco.py
+msgid "the key did not reply: {x}"
+msgstr "密钥未响应：{x}"
+
+#: btsync/base/blocco.py
+msgid "the reply of the key is not valid: {x}"
+msgstr "密钥的回复无效：{x}"
+
+#: btsync/base/blocco.py
+msgid "this key is not among the registered ones (no PIN was sent)"
+msgstr "此密钥不在已注册的密钥列表中（未发送 PIN）"
+
+#: btsync/base/blocco.py
+msgid "the PIN of the key is needed too"
+msgstr "同时需要该密钥的 PIN"
+
+#: btsync/base/blocco.py
+msgid "the signature of the key is not valid"
+msgstr "密钥签名无效"
+
+#: btsync/base/blocco_qt.py
+msgid "authorization"
+msgstr "授权"
+
+#: btsync/base/blocco_qt.py
+msgid "Authorization"
+msgstr "授权"
+
+#: btsync/base/blocco_qt.py
+msgid "Both are needed: the password and the security key."
+msgstr "两者均必需：密码和安全密钥。"
+
+#: btsync/base/blocco_qt.py
+msgid "Password"
+msgstr "密码"
+
+#: btsync/base/blocco_qt.py
+msgid "Unlock"
+msgstr "解锁"
+
+#: btsync/base/blocco_qt.py
+msgid "Security key"
+msgstr "安全密钥"
+
+#: btsync/base/blocco_qt.py
+msgid "PIN of the key"
+msgstr "密钥的 PIN"
+
+#: btsync/base/blocco_qt.py
+msgid "Press the name of your key, then touch it when it blinks."
+msgstr "点击你的密钥名称，然后在它闪烁时触摸它。"
+
+#: btsync/base/blocco_qt.py
+msgid "↻ Look for the keys"
+msgstr "↻ 查找密钥"
+
+#: btsync/base/blocco_qt.py
+msgid "I lost the password or the key"
+msgstr "我丢失了密码或密钥"
+
+#: btsync/base/blocco_qt.py btsync/base/finestra_qt.py
+msgid "Cancel"
+msgstr "取消"
+
+#: btsync/base/blocco_qt.py
+msgid "Good. Now the password."
+msgstr "很好。现在请输入密码。"
+
+#: btsync/base/blocco_qt.py
+msgid "Good. Now the security key."
+msgstr "很好。现在请使用安全密钥。"
+
+#: btsync/base/blocco_qt.py
+msgid "No key plugged in."
+msgstr "未插入密钥。"
+
+#: btsync/base/blocco_qt.py
+msgid "Wrong password."
+msgstr "密码错误。"
+
+#: btsync/base/blocco_qt.py
+msgid "Recovery code"
+msgstr "恢复代码"
+
+#: btsync/base/blocco_qt.py
+msgid "Write the recovery code you saved when you turned the protection on:"
+msgstr "请填写您在启用保护时保存的恢复代码："
+
+#: btsync/base/blocco_qt.py
+msgid "Wrong recovery code."
+msgstr "恢复代码错误。"
+
+#: btsync/base/blocco_qt.py
+msgid "Touch the security key (it is blinking)…"
+msgstr "请触摸安全密钥（它正在闪烁）…"
+
+#: btsync/base/blocco_qt.py
+msgid "Set password"
+msgstr "设置密码"
+
+#: btsync/base/blocco_qt.py
+msgid "Remove password"
+msgstr "移除密码"
+
+#: btsync/base/blocco_qt.py
+msgid "Security keys (YubiKey, Token2…)"
+msgstr "安全密钥（YubiKey、Token2…）"
+
+#: btsync/base/blocco_qt.py
+msgid "+ Register a key"
+msgstr "+ 注册密钥"
+
+#: btsync/base/blocco_qt.py
+msgid "With the security key ask for the PIN too, not only the touch"
+msgstr "使用安全密钥时同时要求输入 PIN，而不只是触摸"
+
+#: btsync/base/blocco_qt.py
+msgid "When and how"
+msgstr "何时及如何"
+
+#: btsync/base/blocco_qt.py
+msgid "Ask to open {nome}"
+msgstr "打开 {nome} 时要求授权"
+
+#: btsync/base/blocco_qt.py
+msgid "One is enough: password or key"
+msgstr "满足一个即可：密码或密钥"
+
+#: btsync/base/blocco_qt.py
+msgid "Both are needed: password and key"
+msgstr "两者均必需：密码和密钥"
+
+#: btsync/base/blocco_qt.py
+msgid "New recovery code"
+msgstr "新恢复代码"
+
+#: btsync/base/blocco_qt.py
+msgid "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}."
+msgstr "这可以防止他人趁您离开电脑时临时访问。它不会加密文件：能够访问文件的人仍然可以读取它们，并且可以通过删除 {file} 来解除保护。"
+
+#: btsync/base/blocco_qt.py
+msgid "To change the protection your authorization is needed."
+msgstr "更改此保护需要您的授权。"
+
+#: btsync/base/blocco_qt.py
+msgid "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now."
+msgstr "请记下此代码并妥善保管：如果您丢失了密码或密钥，可以用它来打开 {nome}。此代码仅显示这一次。"
+
+#: btsync/base/blocco_qt.py
+msgid "Copy and close"
+msgstr "复制并关闭"
+
+#: btsync/base/blocco_qt.py
+msgid "I wrote it down"
+msgstr "我已记录"
+
+#: btsync/base/blocco_qt.py
+msgid "No password"
+msgstr "无密码"
+
+#: btsync/base/blocco_qt.py
+msgid "Password set"
+msgstr "已设置密码"
+
+#: btsync/base/blocco_qt.py
+msgid "Change password"
+msgstr "更改密码"
+
+#: btsync/base/blocco_qt.py btsync/base/languages_qt.py
+msgid "Remove"
+msgstr "移除"
+
+#: btsync/base/blocco_qt.py
+msgid "Protection off: set a password or register a key."
+msgstr "保护已关闭：请设置密码或注册密钥。"
+
+#: btsync/base/blocco_qt.py
+msgid "The box below is not ticked: the authorization is never asked for."
+msgstr "未勾选下方的复选框：将从不询问授权。"
+
+#: btsync/base/blocco_qt.py
+msgid "New password (at least {MIN_PASSWORD} characters):"
+msgstr "新密码（至少 {MIN_PASSWORD} 个字符）："
+
+#: btsync/base/blocco_qt.py
+msgid "Write it again:"
+msgstr "请再次输入："
+
+#: btsync/base/blocco_qt.py
+msgid "The two passwords are different."
+msgstr "两次输入的密码不一致。"
+
+#: btsync/base/blocco_qt.py
+msgid "Key"
+msgstr "密钥"
+
+#: btsync/base/blocco_qt.py
+msgid "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”)."
+msgstr "缺少 libfido2 工具（软件包“libfido2”或“fido2-tools”）。"
+
+#: btsync/base/blocco_qt.py
+msgid "No key plugged in: plug it in and try again."
+msgstr "未插入密钥：请插入密钥后重试。"
+
+#: btsync/base/blocco_qt.py
+msgid "Register a key"
+msgstr "注册密钥"
+
+#: btsync/base/blocco_qt.py
+msgid "Write the PIN if the key has one, then press its name and touch it when it blinks."
+msgstr "如果密钥有 PIN 码请输入，然后点击其名称并在闪烁时触摸它。"
+
+#: btsync/base/blocco_qt.py
+msgid "PIN of the key (empty if it has none)"
+msgstr "密钥的 PIN 码（如果没有则留空）"
+
+#: btsync/base/blocco_qt.py
+msgid "Name to give it, for example “YubiKey of the key ring”"
+msgstr "为此密钥起个名字，例如“钥匙串上的 YubiKey”"
+
+#: btsync/base/cornice_qt.py btsync/base/impostazioni_qt.py
+msgid "Close"
+msgstr "关闭"
+
+#: btsync/base/cornice_qt.py
+msgid "Maximize / restore"
+msgstr "最大化 / 还原"
+
+#: btsync/base/cornice_qt.py
+msgid "Minimize"
+msgstr "最小化"
+
+#: btsync/base/errori_qt.py
+msgid "{nome}: unexpected error"
+msgstr "{nome}：发生意外错误"
+
+#: btsync/base/errori_qt.py
+msgid "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}"
+msgstr "出错了，但 {nome} 保持打开状态。\n\n{breve}\n\n详细信息请参见 {registro}"
+
+#: btsync/base/finestra_qt.py
+msgid "⚙ Settings"
+msgstr "⚙ 设置"
+
+#: btsync/base/finestra_qt.py
+msgid "Show / hide"
+msgstr "显示 / 隐藏"
+
+#: btsync/base/finestra_qt.py
+msgid "Settings…"
+msgstr "设置…"
+
+#: btsync/base/finestra_qt.py
+msgid "Exit"
+msgstr "退出"
+
+#: btsync/base/finestra_qt.py btsync/gui.py
+msgid "Updates"
+msgstr "更新"
+
+#: btsync/base/finestra_qt.py
+msgid "{nome} {versione} is up to date."
+msgstr "{nome} {versione} 已是最新版本。"
+
+#: btsync/base/finestra_qt.py
+msgid "New version"
+msgstr "新版本"
+
+#: btsync/base/finestra_qt.py
+msgid "{nome} {ultima} is available (here: {versione})."
+msgstr "{nome} {ultima} 可用（当前版本：{versione}）。"
+
+#: btsync/base/finestra_qt.py btsync/gui.py
+msgid "Update"
+msgstr "更新"
+
+#: btsync/base/finestra_qt.py
+msgid "updating…"
+msgstr "正在更新…"
+
+#: btsync/base/finestra_qt.py
+msgid "Done. Open {nome} again now, to use the new version?"
+msgstr "完成。现在重新打开 {nome} 以使用新版本吗？"
+
+#: btsync/base/finestra_qt.py
+msgid "Running in the tray: click the icon to reopen, right-click → Exit to close."
+msgstr "正在系统托盘运行：点击图标重新打开，右键点击 → 退出以关闭。"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Opening and closing"
+msgstr "打开和关闭"
+
+#: btsync/base/impostazioni_qt.py
+msgid "To close it for good: right-click on the icon in the tray → Exit."
+msgstr "彻底关闭：右键点击托盘图标 → 退出。"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Change"
+msgstr "更改"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Theme"
+msgstr "主题"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Dark from"
+msgstr "深色模式开始时间"
+
+#: btsync/base/impostazioni_qt.py
+msgid "until"
+msgstr "到"
+
+#: btsync/base/impostazioni_qt.py
+msgid "+ New theme from this one"
+msgstr "+ 基于此主题创建新主题"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Folder of the themes"
+msgstr "主题文件夹"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Window"
+msgstr "窗口"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Size of the text (not with the theme of the system)"
+msgstr "文字大小（对系统主题无效）"
+
+#: btsync/base/impostazioni_qt.py
 msgid "More languages…"
 msgstr "更多语言…"
 
-#: btsync/gui.py
-msgid "Language:"
-msgstr "语言："
+#: btsync/base/impostazioni_qt.py
+msgid "Add a language with your own AI key, and look for corrected translations"
+msgstr "使用您自己的 AI 密钥添加语言，并查找更正后的翻译"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Valid from the next time you open the app."
+msgstr "自下次打开应用时生效。"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Press a small square to change that color."
+msgstr "点击一个小方块以更改该颜色。"
+
+#: btsync/base/impostazioni_qt.py
+msgid "To change the colors create a theme of yours from this one."
+msgstr "若要更改颜色，请基于当前主题创建您自己的主题。"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Name of the theme:"
+msgstr "主题名称："
+
+#: btsync/base/impostazioni_qt.py
+msgid "New theme"
+msgstr "新主题"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Languages"
+msgstr "语言"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Look for updates now"
+msgstr "立即检查更新"
+
+#: btsync/base/impostazioni_qt.py
+msgid "This copy ({cartella}) does not update itself."
+msgstr "此副本 ({cartella}) 不会自动更新。"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Settings"
+msgstr "设置"
+
+#: btsync/base/impostazioni_qt.py
+msgid "General"
+msgstr "常规"
+
+#: btsync/base/impostazioni_qt.py btsync/base/scorciatoie_qt.py
+msgid "Keys"
+msgstr "快捷键"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Appearance"
+msgstr "外观"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Protection"
+msgstr "保护"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Version"
+msgstr "版本"
+
+#: btsync/base/languages_qt.py
+msgid "Get new and corrected translations from GitHub"
+msgstr "从 GitHub 获取最新及更正的翻译"
+
+#: btsync/base/languages_qt.py
+msgid "Look for them now"
+msgstr "立即检查"
+
+#: btsync/base/languages_qt.py
+msgid "Add a language"
+msgstr "添加语言"
+
+#: btsync/base/languages_qt.py
+msgid "New language:"
+msgstr "新语言："
+
+#: btsync/base/languages_qt.py
+msgid "Translated by:"
+msgstr "翻译者："
+
+#: btsync/base/languages_qt.py
+msgid "Forget the key"
+msgstr "清除密钥"
+
+#: btsync/base/languages_qt.py
+msgid "Get one"
+msgstr "获取密钥"
+
+#: btsync/base/languages_qt.py
+msgid "Your key:"
+msgstr "您的密钥："
+
+#: btsync/base/languages_qt.py
+msgid "Translate and add"
+msgstr "翻译并添加"
+
+#: btsync/base/languages_qt.py
+msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
+msgstr "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
+
+#: btsync/base/languages_qt.py
+msgid "Change the key…"
+msgstr "更改密钥…"
+
+#: btsync/base/languages_qt.py
+msgid "Enter the key…"
+msgstr "输入密钥…"
+
+#: btsync/base/languages_qt.py
+msgid "%1 (texts in English: %2)"
+msgstr "%1（英文文本：%2）"
+
+#: btsync/base/languages_qt.py
+msgid "Complete"
+msgstr "补全"
+
+#: btsync/base/languages_qt.py
+msgid "Save to a file…"
+msgstr "保存到文件…"
+
+#: btsync/base/languages_qt.py
+msgid "The key is not valid."
+msgstr "密钥无效。"
+
+#: btsync/base/languages_qt.py
+msgid "The service is overloaded: try again in a while."
+msgstr "服务负载过高：请稍后重试。"
+
+#: btsync/base/languages_qt.py
+msgid "The credit is over."
+msgstr "额度已用完。"
+
+#: btsync/base/languages_qt.py
+msgid "The key is missing."
+msgstr "缺少密钥。"
+
+#: btsync/base/languages_qt.py
+msgid "The limit of this key is reached: try again later."
+msgstr "此密钥已达到使用限制：请稍后重试。"
+
+#: btsync/base/languages_qt.py
+msgid "It did not work: try again, or with another service."
+msgstr "操作失败：请重试，或更换其他服务。"
+
+#: btsync/base/languages_qt.py
+msgid "No answer: check the connection."
+msgstr "无响应：请检查网络连接。"
+
+#: btsync/base/languages_qt.py btsync/gui.py
+msgid "Working…"
+msgstr "处理中…"
+
+#: btsync/base/languages_qt.py
+msgid "Updated: %1"
+msgstr "已更新：%1"
+
+#: btsync/base/languages_qt.py
+msgid "The translations are up to date."
+msgstr "翻译已是最新。"
+
+#: btsync/base/languages_qt.py
+msgid "%1 added. Texts still in English: %2."
+msgstr "已添加 %1。仍为英文的文本：%2。"
+
+#: btsync/base/languages_qt.py
+msgid "%1 is ready: choose it above."
+msgstr "%1 已就绪：请在上方选择。"
+
+#: btsync/base/languages_qt.py
+msgid "API key of %1:"
+msgstr "%1 的 API 密钥："
+
+#: btsync/base/languages_qt.py
+msgid "Key saved in the keyring."
+msgstr "密钥已保存在密钥环中。"
+
+#: btsync/base/languages_qt.py
+msgid "There is no keyring: the key is in a file only you can read."
+msgstr "未找到密钥环：密钥已保存在仅您可读的文件中。"
+
+#: btsync/base/languages_qt.py
+msgid "Where should the language be saved?"
+msgstr "语言文件应保存到哪里？"
+
+#: btsync/base/languages_qt.py
+msgid "Language saved."
+msgstr "语言已保存。"
+
+#: btsync/base/opzioni.py
+msgid "invalid value for {id}: {testo}"
+msgstr "{id} 的值无效：{testo}"
+
+#: btsync/base/opzioni.py
+msgid "unknown option: {a}"
+msgstr "未知选项：{a}"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Click a box and press the keys you want. Two for each command; Delete empties the box."
+msgstr "点击一个框并按下您想要的按键。每个命令两个按键；按 Delete 键可清空。"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Command"
+msgstr "命令"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Or"
+msgstr "或"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Back to the original keys"
+msgstr "恢复默认快捷键"
+
+#: btsync/base/scorciatoie_qt.py
+msgid "Those keys were of “{nome}”: now it does not have them any more."
+msgstr "这些按键原属于 “{nome}”：现在它不再拥有这些按键了。"
+
+#: btsync/base/temi.py
+msgid "Background"
+msgstr "背景"
+
+#: btsync/base/temi.py
+msgid "Borders"
+msgstr "边框"
+
+#: btsync/base/temi.py
+msgid "Fields"
+msgstr "字段"
+
+#: btsync/base/temi.py
+msgid "Panels"
+msgstr "面板"
+
+#: btsync/base/temi.py
+msgid "Primary"
+msgstr "主要"
+
+#: btsync/base/temi.py
+msgid "Accent"
+msgstr "强调色"
+
+#: btsync/base/temi.py
+msgid "Buttons"
+msgstr "按钮"
+
+#: btsync/base/temi.py
+msgid "Danger"
+msgstr "危险"
+
+#: btsync/base/temi.py
+msgid "Good"
+msgstr "好"
+
+#: btsync/base/temi.py
+msgid "Warning"
+msgstr "警告"
+
+#: btsync/base/temi.py
+msgid "Faint text"
+msgstr "淡色文本"
+
+#: btsync/base/temi.py
+msgid "Text"
+msgstr "文本"
+
+#: btsync/base/temi.py
+msgid "Text on the primary color"
+msgstr "主要颜色上的文本"
+
+#: btsync/base/temi.py
+msgid "Always the same"
+msgstr "始终保持一致"
+
+#: btsync/base/temi.py
+msgid "Light or dark by the clock"
+msgstr "根据时间自动切换浅色或深色"
+
+#: btsync/base/temi.py
+msgid "Light or dark like the system"
+msgstr "跟随系统自动切换浅色或深色"
+
+#: btsync/base/temi.py
+msgid "Like the theme"
+msgstr "跟随主题"
+
+#: btsync/base/temi.py
+msgid "Of the app"
+msgstr "应用自带"
+
+#: btsync/base/temi.py
+msgid "Of the system"
+msgstr "系统自带"
+
+#: btsync/base/temi.py
+msgid "The one of the system"
+msgstr "系统默认"
 
 #: btsync/gui.py
-msgid "Start in tray at login"
-msgstr "登录时在托盘中启动"
-
-#: btsync/gui.py
-msgid "No system tray available on this desktop"
-msgstr "此桌面没有系统托盘"
+msgid "Notifications"
+msgstr "通知"
 
 #: btsync/gui.py
 msgid "Show desktop notifications"
 msgstr "显示桌面通知"
-
-#: btsync/gui.py
-msgid "Closing the window keeps the app in the tray"
-msgstr "关闭窗口后应用保留在托盘中"
-
-#: btsync/gui.py
-msgid "Updates"
-msgstr "更新"
-
-#: btsync/gui.py
-msgid "Check for updates when the app starts"
-msgstr "应用启动时检查更新"
-
-#: btsync/gui.py
-msgid "Installed version: {version}"
-msgstr "已安装版本：{version}"
-
-#: btsync/gui.py
-msgid "Check for updates"
-msgstr "检查更新"
 
 #: btsync/gui.py
 msgid "Pairing keys backup"
@@ -491,10 +1168,6 @@ msgid "Put back"
 msgstr "恢复"
 
 #: btsync/gui.py
-msgid "Bluetooth devices"
-msgstr "蓝牙设备"
-
-#: btsync/gui.py
 msgid "Refresh"
 msgstr "刷新"
 
@@ -567,32 +1240,20 @@ msgid "Delete the pairing of the selected devices from {system}"
 msgstr "从 {system} 删除所选设备的配对"
 
 #: btsync/gui.py
-msgid "Open Bluetooth Sync"
-msgstr "打开 Bluetooth Sync"
-
-#: btsync/gui.py
 msgid "Refresh now"
 msgstr "立即刷新"
-
-#: btsync/gui.py
-msgid "Settings…"
-msgstr "设置…"
 
 #: btsync/gui.py
 msgid "Check for updates…"
 msgstr "检查更新…"
 
 #: btsync/gui.py
-msgid "Quit"
-msgstr "退出"
+msgid "Devices"
+msgstr "设备"
 
 #: btsync/gui.py
 msgid "The background scan is not enabled, so the device lists are not updated."
 msgstr "后台扫描未启用，因此设备列表不会更新。"
-
-#: btsync/gui.py
-msgid "Cannot change the login autostart:"
-msgstr "无法更改登录时自动启动："
 
 #: btsync/gui.py
 msgid "Checking GitHub for updates…"
@@ -617,10 +1278,6 @@ msgstr "bt-sync {latest} 已发布（已安装：{installed}）。"
 #: btsync/gui.py
 msgid "Update now? The system will ask for the administrator password, then bt-sync restarts."
 msgstr "现在更新吗？系统会要求输入管理员密码，然后 bt-sync 将重新启动。"
-
-#: btsync/gui.py
-msgid "Update"
-msgstr "更新"
 
 #: btsync/gui.py
 msgid "Open GitHub"
@@ -743,10 +1400,6 @@ msgstr "认证已取消或未获授权"
 msgid "Unexpected answer from {helper} (exit code {code})."
 msgstr "{helper} 返回了意外结果（退出码 {code}）。"
 
-#: btsync/gui.py btsync/languages_qt.py
-msgid "Working…"
-msgstr "处理中…"
-
 #: btsync/gui.py
 msgid "The keys of {devices} differ between the two systems.\nThe ones on {system} will be overwritten."
 msgstr "{devices} 的密钥在两个系统上不同。\n{system} 上的密钥将被覆盖。"
@@ -859,142 +1512,6 @@ msgstr "仅导入新密钥"
 msgid "Import and overwrite"
 msgstr "导入并覆盖"
 
-#: btsync/gui.py
-msgid "System default ({language})"
-msgstr "系统默认（{language}）"
-
-#: btsync/languages_qt.py
-msgid "Get new and corrected translations from GitHub"
-msgstr "从 GitHub 获取最新及更正的翻译"
-
-#: btsync/languages_qt.py
-msgid "Look for them now"
-msgstr "立即检查"
-
-#: btsync/languages_qt.py
-msgid "Add a language"
-msgstr "添加语言"
-
-#: btsync/languages_qt.py
-msgid "New language:"
-msgstr "新语言："
-
-#: btsync/languages_qt.py
-msgid "Translated by:"
-msgstr "翻译者："
-
-#: btsync/languages_qt.py
-msgid "Forget the key"
-msgstr "清除密钥"
-
-#: btsync/languages_qt.py
-msgid "Get one"
-msgstr "获取密钥"
-
-#: btsync/languages_qt.py
-msgid "Your key:"
-msgstr "您的密钥："
-
-#: btsync/languages_qt.py
-msgid "Translate and add"
-msgstr "翻译并添加"
-
-#: btsync/languages_qt.py
-msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
-msgstr "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
-
-#: btsync/languages_qt.py
-msgid "Change the key…"
-msgstr "更改密钥…"
-
-#: btsync/languages_qt.py
-msgid "Enter the key…"
-msgstr "输入密钥…"
-
-#: btsync/languages_qt.py
-msgid "%1 (texts in English: %2)"
-msgstr "%1（英文文本：%2）"
-
-#: btsync/languages_qt.py
-msgid "Complete"
-msgstr "补全"
-
-#: btsync/languages_qt.py
-msgid "Save to a file…"
-msgstr "保存到文件…"
-
-#: btsync/languages_qt.py
-msgid "Remove"
-msgstr "移除"
-
-#: btsync/languages_qt.py
-msgid "The key is not valid."
-msgstr "密钥无效。"
-
-#: btsync/languages_qt.py
-msgid "The service is overloaded: try again in a while."
-msgstr "服务负载过高：请稍后重试。"
-
-#: btsync/languages_qt.py
-msgid "The credit is over."
-msgstr "额度已用完。"
-
-#: btsync/languages_qt.py
-msgid "The key is missing."
-msgstr "缺少密钥。"
-
-#: btsync/languages_qt.py
-msgid "The limit of this key is reached: try again later."
-msgstr "此密钥已达到使用限制：请稍后重试。"
-
-#: btsync/languages_qt.py
-msgid "It did not work: try again, or with another service."
-msgstr "操作失败：请重试，或更换其他服务。"
-
-#: btsync/languages_qt.py
-msgid "No answer: check the connection."
-msgstr "无响应：请检查网络连接。"
-
-#: btsync/languages_qt.py
-msgid "Updated: %1"
-msgstr "已更新：%1"
-
-#: btsync/languages_qt.py
-msgid "The translations are up to date."
-msgstr "翻译已是最新。"
-
-#: btsync/languages_qt.py
-msgid "%1 added. Texts still in English: %2."
-msgstr "已添加 %1。仍为英文的文本：%2。"
-
-#: btsync/languages_qt.py
-msgid "%1 is ready: choose it above."
-msgstr "%1 已就绪：请在上方选择。"
-
-#: btsync/languages_qt.py
-msgid "API key of %1:"
-msgstr "%1 的 API 密钥："
-
-#: btsync/languages_qt.py
-msgid "Key saved in the keyring."
-msgstr "密钥已保存在密钥环中。"
-
-#: btsync/languages_qt.py
-msgid "There is no keyring: the key is in a file only you can read."
-msgstr "未找到密钥环：密钥已保存在仅您可读的文件中。"
-
-#: btsync/languages_qt.py
-msgid "Where should the language be saved?"
-msgstr "语言文件应保存到哪里？"
-
-#: btsync/languages_qt.py
-msgid "Language"
-msgstr "语言"
-
-#: btsync/languages_qt.py
-msgid "Language saved."
-msgstr "语言已保存。"
-
 #: btsync/selfupdate.py
 msgid "bt-sync runs from a source tree: update it with git pull."
 msgstr "bt-sync 从源代码目录运行：请用 git pull 更新。"
@@ -1086,3 +1603,31 @@ msgstr "y"
 #: btsync/selfupdate.py
 msgid "Updated to bt-sync {version}."
 msgstr "已更新到 bt-sync {version}。"
+
+#: btsync/base/temi/allerta.json
+msgid "Red alert"
+msgstr "红色警报"
+
+#: btsync/base/temi/ambra.json
+msgid "Amber watch"
+msgstr "琥珀色警示"
+
+#: btsync/base/temi/fosforo.json
+msgid "Green phosphor"
+msgstr "绿色荧光"
+
+#: btsync/base/temi/magma.json
+msgid "Purple magma"
+msgstr "紫色岩浆"
+
+#: btsync/base/temi/neon-chiaro.json
+msgid "Cyberpunk light"
+msgstr "Cyberpunk 浅色"
+
+#: btsync/base/temi/neon.json
+msgid "Cyberpunk"
+msgstr "Cyberpunk"
+
+#: btsync/programma.json
+msgid "Sync Bluetooth pairing keys between the systems installed on this computer"
+msgstr "在此计算机安装的系统之间同步 Bluetooth 配对密钥"

@@ -1,0 +1,16 @@
+{
+ "nome": "Green phosphor",
+ "fondo": "#030a05",
+ "pannello": "#07130a",
+ "pannello2": "#0c1f11",
+ "bordo": "#1b4a2a",
+ "primario": "#39ff6a",
+ "accento": "#ff2f9e",
+ "secondario": "#b4ff3c",
+ "ok": "#39ff6a",
+ "avviso": "#ffb000",
+ "pericolo": "#ff4d4d",
+ "testo": "#d2ffdc",
+ "tenue": "#6ba37b",
+ "su_primario": "#021206"
+}
