@@ -191,6 +191,9 @@ class FinestraBase(QMainWindow):
         if impostazioni.leggi("cerca_aggiornamenti") and self.si_aggiorna():
             dopo(self, 2500, lambda: self.cerca_aggiornamenti(True))
 
+    def uscita(self):
+        """Il programma sta per finire, la finestra è già chiusa: qui l'app aspetta o ferma i suoi processi."""
+
     # ---------------------------------------------------------------- mostrare, nascondere, uscire
     def mostra(self):
         """In primo piano. Se era nella tray e l'app è protetta, prima chiede l'autorizzazione. → si vede?"""

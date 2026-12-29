@@ -9,11 +9,23 @@ VOCE = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "aut
 LANCIO = f"{COMANDO} --tray" if NEL_SISTEMA else f"sh -c 'exec \"$HOME/.local/bin/{COMANDO}\" --tray'"
 
 
+_dell_app = None
+
+
+def usa(attivo_, imposta_):
+    """Per le app che hanno già una loro voce di avvio (per esempio quella del pacchetto, in /etc/xdg/autostart)."""
+    global _dell_app
+    _dell_app = attivo_, imposta_
+
+
 def attivo():
-    return VOCE.exists()
+    return _dell_app[0]() if _dell_app else VOCE.exists()
 
 
 def imposta(si):
+    if _dell_app:
+        _dell_app[1](si)
+        return
     if not si:
         VOCE.unlink(missing_ok=True)
         return

@@ -17,6 +17,7 @@ _blocco = threading.RLock()
 _lette = None                # si rilegge solo quando il file cambia
 _quando = None
 _conversioni: list = []
+_altrove: list = []          # (chiavi, leggi, scrivi)
 
 
 def predefinite(**valori):
@@ -28,6 +29,12 @@ def da_vecchie(converti):
     global _lette
     _conversioni.append(converti)
     _lette = None
+
+
+def altrove(chiavi, leggi_, scrivi):
+    """Queste impostazioni stanno in un altro file dell'app, che usano anche altri suoi programmi.
+    leggi_() → {chiave: valore} di quelle scritte; scrivi({chiave: valore}) → Errore se non riesce."""
+    _altrove.append((frozenset(chiavi), leggi_, scrivi))
 
 
 def _segno():
@@ -54,6 +61,8 @@ def tutte():
                 raise Errore(f"{FILE}: {e}") from None
             _lette, _quando = d, segno
         r = copy.deepcopy({**PREDEFINITE, **_lette})
+        for _chiavi, leggi_, _scrivi in _altrove:
+            r.update(leggi_())
         # un valore di tipo sbagliato (file toccato a mano) torna quello predefinito
         for k, v in PREDEFINITE.items():
             if type(r[k]) is not type(v):
@@ -70,6 +79,11 @@ def imposta(**valori):
     global _lette, _quando
     with _blocco:
         tutte()
+        for chiavi, _leggi, scrivi in _altrove:
+            if sue := {k: valori.pop(k) for k in chiavi & valori.keys()}:
+                scrivi(sue)
+        if not valori:
+            return
         nuove = {**_lette, **copy.deepcopy(valori)}
         FILE.parent.mkdir(parents=True, exist_ok=True)
         tmp = FILE.with_name(f"{FILE.name}.{os.getpid()}.tmp")

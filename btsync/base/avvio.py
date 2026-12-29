@@ -10,7 +10,7 @@ import signal
 import sys
 import time
 
-from . import ICONA, NOME, REGISTRO, SLUG, VERSIONE, Errore, accesso, impostazioni
+from . import DESKTOP, ICONA, NOME, REGISTRO, SLUG, VERSIONE, Errore, accesso, impostazioni
 
 
 def voci_opzioni(finestra=None):
@@ -27,6 +27,29 @@ def voci_opzioni(finestra=None):
             voce("tema_auto", _("Change of theme"), temi.quando()), *colori,
             voce("barra", _("Title bar"), temi.barre()),
             *(finestra.voci_opzioni() if finestra else [])]
+
+
+def prepara(app):
+    """Nome, icona, lingua, errori, misure e tema di una QApplication: anche per le finestre che non sono FinestraBase. → il gestore dei temi"""
+    from PyQt6.QtCore import QLibraryInfo, QLocale, QTranslator
+    from PyQt6.QtGui import QIcon
+
+    from . import cornice_qt, errori_qt, misure_qt, temi
+    from .finestra_qt import direzione
+    from .lingua import _, testi
+    app.setApplicationName(SLUG)
+    app.setApplicationDisplayName(NOME)
+    app.setDesktopFileName(DESKTOP)
+    app.setWindowIcon(QIcon(str(ICONA)))
+    codice = testi().code
+    cornice_qt.traduci = errori_qt.traduci = _
+    direzione(app, codice)
+    traduttore = QTranslator(app)               # i pulsanti e le finestre di Qt
+    if codice != "en" and traduttore.load(QLocale(codice), "qtbase", "_", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
+        app.installTranslator(traduttore)
+    errori_qt.installa(NOME, REGISTRO)
+    misure_qt.applica(app)
+    return temi.avvia(app)
 
 
 def main(finestra, argomenti=None):
@@ -49,29 +72,15 @@ def main(finestra, argomenti=None):
     if unica_qt.chiama("impostazioni" if pannello else "niente" if nella_tray else "mostra", a):
         return 0
 
-    from PyQt6.QtCore import QLibraryInfo, QLocale, QTimer, QTranslator
-    from PyQt6.QtGui import QIcon
+    from PyQt6.QtCore import QEvent, QTimer
     from PyQt6.QtWidgets import QApplication, QMessageBox, QSystemTrayIcon
 
-    from . import blocco, cornice_qt, errori_qt, languages_qt, misure_qt, temi
+    from . import blocco, languages_qt
     from .blocco_qt import autorizza
-    from .finestra_qt import direzione
     from .lingua import _, testi
     app = QApplication([SLUG])
-    app.setApplicationName(SLUG)
-    app.setApplicationDisplayName(NOME)
-    app.setDesktopFileName(SLUG)
-    app.setWindowIcon(QIcon(str(ICONA)))
-    codice = testi().code
-    cornice_qt.traduci = errori_qt.traduci = _
-    direzione(app, codice)
-    traduttore = QTranslator(app)               # i pulsanti e le finestre di Qt
-    if codice != "en" and traduttore.load(QLocale(codice), "qtbase", "_", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
-        app.installTranslator(traduttore)
-    errori_qt.installa(NOME, REGISTRO)
-    misure_qt.applica(app)
     try:
-        gestore = temi.avvia(app)
+        gestore = prepara(app)
         app.setQuitOnLastWindowClosed(False)    # si esce solo con FinestraBase.esci
         limite = time.monotonic() + 20
         while nella_tray and not QSystemTrayIcon.isSystemTrayAvailable() and time.monotonic() < limite:
@@ -96,4 +105,11 @@ def main(finestra, argomenti=None):
     if not nella_tray:
         w.richiesta("impostazioni" if pannello else "mostra", a)
     w.avviata()
-    return app.exec()
+    codice = app.exec()
+    w.uscita()
+    # Finestre ancora vive a Python già spento fanno cadere il programma (Debian 13): si smontano qui
+    for aperta in QApplication.topLevelWidgets():
+        aperta.deleteLater()
+    tipo = QEvent.Type.DeferredDelete
+    app.sendPostedEvents(None, getattr(tipo, "value", tipo))    # in PyQt5 è già un numero
+    return codice

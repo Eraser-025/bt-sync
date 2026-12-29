@@ -5,7 +5,8 @@ Sta dentro il pacchetto dell'app, nella cartella «base». Chi è l'app lo dice 
 Facoltativi, per le app nate prima della base: "repo" (nome del repository e della cartella in ~/.local/src, se non è lo slug),
 "comando" (chi apre la finestra, se lo slug è un altro programma), "impostazioni" (il file delle impostazioni, in ~/.config/<slug>),
 "nel_sistema" (la installa il pacchetto della distribuzione: il comando si trova da solo, non è in ~/.local/bin).
-Il numero di versione è nel file VERSION, in cima al repository.
+"desktop" (il file .desktop della finestra, se non si chiama come lo slug).
+Il numero di versione è nel file VERSION: in cima al repository, o dentro il pacchetto se finisce fra i moduli di Python.
 """
 import json
 import os
@@ -19,7 +20,8 @@ ICONA = PACCHETTO / _dati.get("icona", "icona.svg")
 ICONA_MENU = _dati.get("icona_menu", SLUG)            # il nome con cui l'installatore la dà al sistema
 REPO, COMANDO = _dati.get("repo", SLUG), _dati.get("comando", SLUG)
 NEL_SISTEMA = bool(_dati.get("nel_sistema"))
-VERSIONE = (RADICE / "VERSION").read_text(encoding="utf-8").strip()
+DESKTOP = _dati.get("desktop", SLUG)
+VERSIONE = next(f for f in (PACCHETTO / "VERSION", RADICE / "VERSION") if f.exists()).read_text(encoding="utf-8").strip()
 CONF = Path(os.environ.get(SLUG.upper().replace("-", "_") + "_CONF")
             or Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / SLUG)
 CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / SLUG

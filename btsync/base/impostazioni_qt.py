@@ -218,6 +218,7 @@ class Impostazioni(QDialog):
             w.setAutoFillBackground(False)
             area.viewport().setAutoFillBackground(False)
             self.t.addTab(area, nome)
+        self.t.tabBar().ensurePolished()
         self.resize(max(820, self.t.tabBar().sizeHint().width() + 50), 720)          # tutte le schede senza frecce
         self.t.setCurrentIndex(scheda)
         r = riga(v)

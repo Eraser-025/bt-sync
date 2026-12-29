@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1
+
+- **Closing no longer crashes**: on some systems (seen on Debian 13) the program could crash
+  right while closing.
+- Updated the common base of our apps (windows, settings, themes).
+
 ## 1.6.0
 
 - **New look, with themes**: Cyberpunk (the default), Cyberpunk light, four more, and the
