@@ -326,7 +326,7 @@ msgstr "bt-sync: خطأ: {message}"
 msgid "Aborted, nothing was changed."
 msgstr "تم الإلغاء، لم يتم تغيير أي شيء."
 
-#: btsync/base/aggiornamenti.py
+#: btsync/base/aggiornamenti.py btsync/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr "GitHub لا يستجيب: {e}"
 
@@ -747,6 +747,14 @@ msgstr "+ سمة جديدة من هذه السمة"
 msgid "Folder of the themes"
 msgstr "مجلد السمات"
 
+#: btsync/base/impostazioni_qt.py btsync/base/languages_qt.py
+msgid "Look for them now"
+msgstr "البحث عنها الآن"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr "جلب السمات الجديدة من GitHub"
+
 #: btsync/base/impostazioni_qt.py
 msgid "Window"
 msgstr "النافذة"
@@ -774,6 +782,14 @@ msgstr "اضغط على مربع صغير لتغيير هذا اللون."
 #: btsync/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
 msgstr "لتغيير الألوان، أنشئ سمة خاصة بك بناءً على هذه السمة."
+
+#: btsync/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr "السمات الجديدة: {nomi}"
+
+#: btsync/base/impostazioni_qt.py
+msgid "No new themes."
+msgstr "لا توجد سمات جديدة."
 
 #: btsync/base/impostazioni_qt.py
 msgid "Name of the theme:"
@@ -822,10 +838,6 @@ msgstr "الإصدار"
 #: btsync/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
 msgstr "احصل على ترجمات جديدة ومصححة من GitHub"
-
-#: btsync/base/languages_qt.py
-msgid "Look for them now"
-msgstr "البحث عنها الآن"
 
 #: btsync/base/languages_qt.py
 msgid "Add a language"
@@ -1633,6 +1645,14 @@ msgstr "y"
 msgid "Updated to bt-sync {version}."
 msgstr "تم التحديث إلى الإصدار bt-sync {version}."
 
+#: btsync/base/temi/acqua.json
+msgid "Aqua"
+msgstr "أكوا"
+
+#: btsync/base/temi/alieno.json
+msgid "Alien"
+msgstr "فضائي"
+
 #: btsync/base/temi/allerta.json
 msgid "Red alert"
 msgstr "تنبيه أحمر"
@@ -1640,6 +1660,22 @@ msgstr "تنبيه أحمر"
 #: btsync/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "مراقبة كهرمانية"
+
+#: btsync/base/temi/boreale.json
+msgid "Northern lights"
+msgstr "الشفق القطبي"
+
+#: btsync/base/temi/cielo.json
+msgid "Clear sky"
+msgstr "سماء صافية"
+
+#: btsync/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr "هولوغرام Y2K"
+
+#: btsync/base/temi/cromo.json
+msgid "Y2K chrome"
+msgstr "كروم Y2K"
 
 #: btsync/base/temi/fosforo.json
 msgid "Green phosphor"
@@ -1656,6 +1692,18 @@ msgstr "Cyberpunk الفاتح"
 #: btsync/base/temi/neon.json
 msgid "Cyberpunk"
 msgstr "Cyberpunk"
+
+#: btsync/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr "الأفق"
+
+#: btsync/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr "زجاج أسود"
+
+#: btsync/base/temi/vista.json
+msgid "Vista glass"
+msgstr "زجاج Vista"
 
 #: btsync/programma.json
 msgid "Sync Bluetooth pairing keys between the systems installed on this computer"

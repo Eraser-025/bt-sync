@@ -1,0 +1,18 @@
+{
+ "nome": "Y2K chrome",
+ "stile": "cromo",
+ "fondo": "#cfd8e6",
+ "pannello": "#f4f7fc",
+ "pannello2": "#e6ecf6",
+ "bordo": "#a3b1c9",
+ "primario": "#2a45d8",
+ "accento": "#8a1fb8",
+ "secondario": "#1d3fae",
+ "ok": "#0c5e35",
+ "avviso": "#7a3d00",
+ "pericolo": "#a3122e",
+ "testo": "#0e1530",
+ "tenue": "#3c4966",
+ "su_primario": "#ffffff",
+ "primario_testo": "#2a3bb0"
+}

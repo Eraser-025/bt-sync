@@ -326,7 +326,7 @@ msgstr ""
 msgid "Aborted, nothing was changed."
 msgstr ""
 
-#: btsync/base/aggiornamenti.py
+#: btsync/base/aggiornamenti.py btsync/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr ""
 
@@ -747,6 +747,14 @@ msgstr ""
 msgid "Folder of the themes"
 msgstr ""
 
+#: btsync/base/impostazioni_qt.py btsync/base/languages_qt.py
+msgid "Look for them now"
+msgstr ""
+
+#: btsync/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr ""
+
 #: btsync/base/impostazioni_qt.py
 msgid "Window"
 msgstr ""
@@ -773,6 +781,14 @@ msgstr ""
 
 #: btsync/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
+msgstr ""
+
+#: btsync/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr ""
+
+#: btsync/base/impostazioni_qt.py
+msgid "No new themes."
 msgstr ""
 
 #: btsync/base/impostazioni_qt.py
@@ -821,10 +837,6 @@ msgstr ""
 
 #: btsync/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
-msgstr ""
-
-#: btsync/base/languages_qt.py
-msgid "Look for them now"
 msgstr ""
 
 #: btsync/base/languages_qt.py
@@ -1613,12 +1625,36 @@ msgstr ""
 msgid "Updated to bt-sync {version}."
 msgstr ""
 
+#: btsync/base/temi/acqua.json
+msgid "Aqua"
+msgstr ""
+
+#: btsync/base/temi/alieno.json
+msgid "Alien"
+msgstr ""
+
 #: btsync/base/temi/allerta.json
 msgid "Red alert"
 msgstr ""
 
 #: btsync/base/temi/ambra.json
 msgid "Amber watch"
+msgstr ""
+
+#: btsync/base/temi/boreale.json
+msgid "Northern lights"
+msgstr ""
+
+#: btsync/base/temi/cielo.json
+msgid "Clear sky"
+msgstr ""
+
+#: btsync/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr ""
+
+#: btsync/base/temi/cromo.json
+msgid "Y2K chrome"
 msgstr ""
 
 #: btsync/base/temi/fosforo.json
@@ -1635,6 +1671,18 @@ msgstr ""
 
 #: btsync/base/temi/neon.json
 msgid "Cyberpunk"
+msgstr ""
+
+#: btsync/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr ""
+
+#: btsync/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr ""
+
+#: btsync/base/temi/vista.json
+msgid "Vista glass"
 msgstr ""
 
 #: btsync/programma.json

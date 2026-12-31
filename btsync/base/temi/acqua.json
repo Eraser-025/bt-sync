@@ -1,0 +1,17 @@
+{
+ "nome": "Aqua",
+ "stile": "acqua",
+ "fondo": "#e3e9f0",
+ "pannello": "#ffffff",
+ "pannello2": "#f0f4f9",
+ "bordo": "#a9b8c9",
+ "primario": "#1a63cf",
+ "accento": "#0f7a8c",
+ "secondario": "#1b4f96",
+ "ok": "#1c6b2a",
+ "avviso": "#7a4300",
+ "pericolo": "#b01a22",
+ "testo": "#10161f",
+ "tenue": "#465364",
+ "su_primario": "#ffffff"
+}

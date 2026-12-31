@@ -77,7 +77,7 @@ def main(finestra, argomenti=None):
     from PyQt6.QtCore import QEvent, QTimer
     from PyQt6.QtWidgets import QApplication, QMessageBox, QSystemTrayIcon
 
-    from . import blocco, languages_qt
+    from . import blocco, languages_qt, temi_rete
     from .blocco_qt import autorizza
     from .lingua import _, testi
     app = QApplication([SLUG])
@@ -93,6 +93,7 @@ def main(finestra, argomenti=None):
             return 0
         if impostazioni.leggi("aggiorna_lingue"):
             languages_qt.look_for_news(testi(), lambda: None)       # si vedono alla prossima apertura
+        temi_rete.in_silenzio()
         w = finestra(gestore)
     except Errore as e:
         QMessageBox.critical(None, NOME, str(e))

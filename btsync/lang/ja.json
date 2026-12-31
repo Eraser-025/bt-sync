@@ -1,6 +1,6 @@
 {
  "language": "ja",
- "revision": 6,
+ "revision": 8,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "通常、Windows が休止状態になっているか高速スタートアップが有効になっています。Windows の管理者コマンドプロンプトで 'powercfg /h off' を実行し、Linux を起動する前に「再起動」ではなく「シャットダウン」を使ってください。"
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "テーマのフォルダ"
   ],
+  "Look for them now": [
+   "今すぐ確認する"
+  ],
+  "Get new themes from GitHub": [
+   "GitHub から新しいテーマを取得する"
+  ],
   "Window": [
    "ウィンドウ"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "色を変更するには、現在のテーマを元にして独自のテーマを作成してください。"
+  ],
+  "New themes: {nomi}": [
+   "新しいテーマ: {nomi}"
+  ],
+  "No new themes.": [
+   "新しいテーマはありません。"
   ],
   "Name of the theme:": [
    "テーマの名前:"
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "GitHubから新しい修正された翻訳を取得する"
-  ],
-  "Look for them now": [
-   "今すぐ確認する"
   ],
   "Add a language": [
    "言語を追加"
@@ -1202,11 +1211,29 @@
   "Updated to bt-sync {version}.": [
    "bt-sync {version} にアップデートしました。"
   ],
+  "Aqua": [
+   "アクア"
+  ],
+  "Alien": [
+   "エイリアン"
+  ],
   "Red alert": [
    "レッドアラート"
   ],
   "Amber watch": [
    "アンバーウォッチ"
+  ],
+  "Northern lights": [
+   "オーロラ"
+  ],
+  "Clear sky": [
+   "クリアスカイ"
+  ],
+  "Y2K hologram": [
+   "Y2K ホログラム"
+  ],
+  "Y2K chrome": [
+   "Y2K クローム"
   ],
   "Green phosphor": [
    "グリーン蛍光"
@@ -1219,6 +1246,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "地平線"
+  ],
+  "Black glass": [
+   "ブラックグラス"
+  ],
+  "Vista glass": [
+   "Vista ガラス"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "このコンピューターにインストールされているシステム間でBluetoothペアリングキーを同期する"

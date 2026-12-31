@@ -1,6 +1,6 @@
 {
  "language": "pt",
- "revision": 6,
+ "revision": 8,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Isto significa habitualmente que o Windows entrou em hibernação ou que o Início Rápido está ativo: no Windows, execute 'powercfg /h off' a partir de uma linha de comandos de administrador e, em seguida, utilize Encerrar (não Reiniciar) antes de iniciar o Linux."
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "Pasta dos temas"
   ],
+  "Look for them now": [
+   "Procurar agora"
+  ],
+  "Get new themes from GitHub": [
+   "Obter novos temas do GitHub"
+  ],
   "Window": [
    "Janela"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "Para alterar as cores, crie o seu próprio tema a partir deste."
+  ],
+  "New themes: {nomi}": [
+   "Novos temas: {nomi}"
+  ],
+  "No new themes.": [
+   "Não há temas novos."
   ],
   "Name of the theme:": [
    "Nome do tema:"
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "Obter traduções novas e corrigidas do GitHub"
-  ],
-  "Look for them now": [
-   "Procurar agora"
   ],
   "Add a language": [
    "Adicionar um idioma"
@@ -1207,11 +1216,29 @@
   "Updated to bt-sync {version}.": [
    "Atualizado para o bt-sync {version}."
   ],
+  "Aqua": [
+   "Água"
+  ],
+  "Alien": [
+   "Alien"
+  ],
   "Red alert": [
    "Alerta vermelho"
   ],
   "Amber watch": [
    "Vistoria âmbar"
+  ],
+  "Northern lights": [
+   "Luzes do norte"
+  ],
+  "Clear sky": [
+   "Céu limpo"
+  ],
+  "Y2K hologram": [
+   "Holograma Y2K"
+  ],
+  "Y2K chrome": [
+   "Crómio Y2K"
   ],
   "Green phosphor": [
    "Fósforo verde"
@@ -1224,6 +1251,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "Horizonte"
+  ],
+  "Black glass": [
+   "Vidro preto"
+  ],
+  "Vista glass": [
+   "Vidro Vista"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "Sincronizar as chaves de emparelhamento Bluetooth entre os sistemas instalados neste computador"

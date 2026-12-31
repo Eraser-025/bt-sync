@@ -1,0 +1,17 @@
+{
+ "nome": "Alien",
+ "stile": "alieno",
+ "fondo": "#060b0a",
+ "pannello": "#0b1512",
+ "pannello2": "#10211b",
+ "bordo": "#25493b",
+ "primario": "#b6ff3c",
+ "accento": "#a45cff",
+ "secondario": "#4dffc3",
+ "ok": "#7dff6a",
+ "avviso": "#ffc24d",
+ "pericolo": "#ff6f91",
+ "testo": "#e6fff3",
+ "tenue": "#86b09f",
+ "su_primario": "#0a1400"
+}

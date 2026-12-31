@@ -1,6 +1,6 @@
 {
  "language": "ar",
- "revision": 7,
+ "revision": 9,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "يعني هذا عادةً أن نظام Windows في وضع الإسبات أو أن ميزة «الترسيم السريع» (Fast Startup) مفعلة: نفذ في Windows الأمر 'powercfg /h off' من موجه الأوامر بصلاحيات المسؤول، ثم استخدم خيار «إيقاف التشغيل» (وليس «إعادة التشغيل») قبل الإقلاع إلى Linux."
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "مجلد السمات"
   ],
+  "Look for them now": [
+   "البحث عنها الآن"
+  ],
+  "Get new themes from GitHub": [
+   "جلب السمات الجديدة من GitHub"
+  ],
   "Window": [
    "النافذة"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "لتغيير الألوان، أنشئ سمة خاصة بك بناءً على هذه السمة."
+  ],
+  "New themes: {nomi}": [
+   "السمات الجديدة: {nomi}"
+  ],
+  "No new themes.": [
+   "لا توجد سمات جديدة."
   ],
   "Name of the theme:": [
    "اسم السمة:"
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "احصل على ترجمات جديدة ومصححة من GitHub"
-  ],
-  "Look for them now": [
-   "البحث عنها الآن"
   ],
   "Add a language": [
    "إضافة لغة"
@@ -1227,11 +1236,29 @@
   "Updated to bt-sync {version}.": [
    "تم التحديث إلى الإصدار bt-sync {version}."
   ],
+  "Aqua": [
+   "أكوا"
+  ],
+  "Alien": [
+   "فضائي"
+  ],
   "Red alert": [
    "تنبيه أحمر"
   ],
   "Amber watch": [
    "مراقبة كهرمانية"
+  ],
+  "Northern lights": [
+   "الشفق القطبي"
+  ],
+  "Clear sky": [
+   "سماء صافية"
+  ],
+  "Y2K hologram": [
+   "هولوغرام Y2K"
+  ],
+  "Y2K chrome": [
+   "كروم Y2K"
   ],
   "Green phosphor": [
    "فوسفور أخضر"
@@ -1244,6 +1271,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "الأفق"
+  ],
+  "Black glass": [
+   "زجاج أسود"
+  ],
+  "Vista glass": [
+   "زجاج Vista"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "مزامنة مفاتيح اقتران Bluetooth بين الأنظمة المثبتة على هذا الحاسوب"

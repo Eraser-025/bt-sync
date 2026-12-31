@@ -1,6 +1,6 @@
 {
  "language": "it",
- "revision": 6,
+ "revision": 7,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Di solito succede perché Windows è stato ibernato o l'avvio rapido è attivo: in Windows esegui 'powercfg /h off' da un prompt come amministratore, poi usa Arresta il sistema (non Riavvia) prima di avviare Linux."
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "Cartella dei temi"
   ],
+  "Look for them now": [
+   "Cerca adesso"
+  ],
+  "Get new themes from GitHub": [
+   "Prendi i temi nuovi da GitHub"
+  ],
   "Window": [
    "Finestra"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "Per cambiare i colori crea un tema tuo partendo da questo."
+  ],
+  "New themes: {nomi}": [
+   "Temi nuovi: {nomi}"
+  ],
+  "No new themes.": [
+   "Nessun tema nuovo."
   ],
   "Name of the theme:": [
    "Nome del tema:"
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "Prendi da GitHub le traduzioni nuove e corrette"
-  ],
-  "Look for them now": [
-   "Cerca adesso"
   ],
   "Add a language": [
    "Aggiungi una lingua"
@@ -1207,11 +1216,29 @@
   "Updated to bt-sync {version}.": [
    "Aggiornato a bt-sync {version}."
   ],
+  "Aqua": [
+   "Acqua"
+  ],
+  "Alien": [
+   "Alieno"
+  ],
   "Red alert": [
    "Allerta rossa"
   ],
   "Amber watch": [
    "Ambra di guardia"
+  ],
+  "Northern lights": [
+   "Aurora boreale"
+  ],
+  "Clear sky": [
+   "Cielo limpido"
+  ],
+  "Y2K hologram": [
+   "Y2K olografico"
+  ],
+  "Y2K chrome": [
+   "Y2K cromato"
   ],
   "Green phosphor": [
    "Fosfori verdi"
@@ -1224,6 +1251,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "Orizzonte"
+  ],
+  "Black glass": [
+   "Vetro nero"
+  ],
+  "Vista glass": [
+   "Vetro Vista"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "Sincronizza le chiavi di pairing Bluetooth tra i sistemi installati su questo computer"

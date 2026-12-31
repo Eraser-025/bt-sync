@@ -1,0 +1,16 @@
+{
+ "nome": "Northern lights",
+ "fondo": "#081120",
+ "pannello": "#0d1a2e",
+ "pannello2": "#13243d",
+ "bordo": "#29456b",
+ "primario": "#5df2c1",
+ "accento": "#8f6bff",
+ "secondario": "#7cc7ff",
+ "ok": "#5df28a",
+ "avviso": "#ffc166",
+ "pericolo": "#ff7a90",
+ "testo": "#eaf4ff",
+ "tenue": "#8ea6c4",
+ "su_primario": "#04150f"
+}

@@ -5,7 +5,7 @@ from PyQt6.QtCore import QObject, QPointF, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QPainter, QPolygonF
 from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QWidget
 
-from . import Errore, temi
+from . import Errore, stili, temi
 
 
 class Ponte(QObject):
@@ -92,6 +92,9 @@ class Nastro(QWidget):
             p.fillRect(0, 3, self.width(), 1, temi.colore("bordo"))
             return
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        if stili.quale():
+            stili.nastro(p, self.width(), self.height())
+            return
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(temi.colore("primario"))
         a = self.height()

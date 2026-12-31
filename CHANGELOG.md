@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.4
+
+- **Nove temi in più**: Aurora boreale, Orizzonte, Y2K cromato, Y2K olografico, Alieno, Vetro Vista, Cielo limpido, Vetro nero e Acqua. Alcuni cambiano anche la forma di pulsanti e pannelli, non solo i colori.
+- **I temi nuovi arrivano da soli**, come le lingue: una volta al giorno, o subito da Impostazioni → Aspetto → «Cerca adesso». Si può spegnere.
+- Cambiando tema l'app non rischia più di chiudersi di colpo.
+
 ## 1.6.3
 
 - Corretto: cambiando tema l'app poteva chiudersi di colpo.

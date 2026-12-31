@@ -1,0 +1,17 @@
+{
+ "nome": "Y2K hologram",
+ "stile": "olo",
+ "fondo": "#130f1e",
+ "pannello": "#191428",
+ "pannello2": "#29223f",
+ "bordo": "#6a6490",
+ "primario": "#7df0ff",
+ "accento": "#ff7ad9",
+ "secondario": "#d9c8ff",
+ "ok": "#a6ff9e",
+ "avviso": "#ffd27a",
+ "pericolo": "#ff8f9f",
+ "testo": "#f8f5ff",
+ "tenue": "#b3a9cf",
+ "su_primario": "#0b1020"
+}

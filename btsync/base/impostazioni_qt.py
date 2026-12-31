@@ -4,10 +4,10 @@ from PyQt6.QtGui import QColor, QDesktopServices
 from PyQt6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QDialog, QGridLayout, QInputDialog, QPushButton, QScrollArea, QSpinBox,
                              QSystemTrayIcon, QTabWidget, QTimeEdit, QVBoxLayout, QWidget)
 
-from . import NOME, RADICE, VERSIONE, accesso, impostazioni, languages_qt, temi
+from . import NOME, RADICE, VERSIONE, accesso, impostazioni, languages_qt, temi, temi_rete
 from .blocco_qt import SchedaProtezione
 from .lingua import _, testi
-from .pezzi_qt import Nastro, bottone, etichetta, riga, svuota
+from .pezzi_qt import Nastro, Ponte, bottone, etichetta, riga, svuota
 from .scorciatoie_qt import SchedaScorciatoie
 
 
@@ -79,6 +79,10 @@ class SchedaAspetto(QWidget):
         riga(v, etichetta(_("Dark from"), None, False), campi[0], etichetta(_("until"), None, False), campi[1])
         q.addWidget(self.ore)
         riga(q, bottone(_("+ New theme from this one"), self._nuovo), bottone(_("Folder of the themes"), self._cartella))
+        self.ponte = Ponte()
+        self.b_nuovi = bottone(_("Look for them now"), self._cerca_temi)
+        casella(q, _("Get new themes from GitHub"), "aggiorna_temi")
+        riga(q, self.b_nuovi)
         self.nota = etichetta("", "nota")
         q.addWidget(self.nota)
         self.colori = QGridLayout()
@@ -131,6 +135,20 @@ class SchedaAspetto(QWidget):
             b.clicked.connect(lambda _c, k=k, nome=nome: self._colore(k, nome))
             self.colori.addWidget(b, i // 4, (i % 4) * 2)
             self.colori.addWidget(etichetta(nome, "nota", False), i // 4, (i % 4) * 2 + 1)
+
+    def _cerca_temi(self):
+        self.b_nuovi.setEnabled(False)
+
+        def fine(testo):
+            self.b_nuovi.setEnabled(True)
+            self.nota.setText(testo)
+
+        def arrivati(nomi):
+            if nomi:
+                self._riempi_temi()
+                self._applica()
+            fine(_("New themes: {nomi}").format(nomi=", ".join(nomi)) if nomi else _("No new themes."))
+        self.ponte.lavora(lambda: temi_rete.aggiorna(True), arrivati, lambda _e: fine(_("GitHub is not reachable: {e}").format(e=temi_rete.FONTE)))
 
     def _riempi_temi(self):
         for chiave, c in self.caselle.items():
@@ -191,7 +209,7 @@ class SchedaVersione(QWidget):
         q.setSpacing(10)
         q.addWidget(etichetta(f"{NOME} {VERSIONE}", "grande"))
         casella(q, _("Look for a new version every time the app opens"), "cerca_aggiornamenti")
-        riga(q, bottone(_("Look for updates now"), lambda: finestra.cerca_aggiornamenti(False)))
+        riga(q, bottone(_("Look for updates now"), lambda: (temi_rete.in_silenzio(True), finestra.cerca_aggiornamenti(False))))
         if not finestra.si_aggiorna():
             q.addWidget(etichetta(_("This copy ({cartella}) does not update itself.").format(cartella=RADICE), "nota"))
         q.addStretch(1)

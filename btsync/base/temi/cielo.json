@@ -1,0 +1,17 @@
+{
+ "nome": "Clear sky",
+ "stile": "vista",
+ "fondo": "#d9e9f6",
+ "pannello": "#ffffff",
+ "pannello2": "#edf5fc",
+ "bordo": "#9bbbd6",
+ "primario": "#1467b3",
+ "accento": "#0a6fae",
+ "secondario": "#0f5a94",
+ "ok": "#1c6b2a",
+ "avviso": "#7a4300",
+ "pericolo": "#a81a1a",
+ "testo": "#0b2036",
+ "tenue": "#3a546c",
+ "su_primario": "#ffffff"
+}

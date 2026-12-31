@@ -10,7 +10,7 @@ from . import Errore
 
 PREDEFINITE: dict = {
     "tema": "neon", "tema_auto": "no", "tema_chiaro": "neon-chiaro", "tema_scuro": "neon", "scuro_dalle": "20:00", "scuro_alle": "07:00",
-    "dimensione": 16, "barra": "auto", "lingua": "", "aggiorna_lingue": True, "cerca_aggiornamenti": True, "scorciatoie": {}, "geometria": "",
+    "dimensione": 16, "barra": "auto", "lingua": "", "aggiorna_lingue": True, "aggiorna_temi": True, "cerca_aggiornamenti": True, "scorciatoie": {}, "geometria": "",
     "chiudi_in_tray": True, "avvisato_tray": False,
     "blocco": {"password": None, "chiavi": [], "recupero": None, "pin": False, "modo": "uno", "avvio": True},
 }
@@ -46,8 +46,8 @@ def _segno():
         return None
 
 
-def tutte():
-    """Una copia di tutte le impostazioni. Un file illeggibile è un errore: buttarlo toglierebbe anche la protezione."""
+def _aggiorna():
+    """Rilegge il file se è cambiato. Uno illeggibile è un errore: buttarlo toglierebbe anche la protezione."""
     global _lette, _quando
     with _blocco:
         segno = _segno()
@@ -61,6 +61,12 @@ def tutte():
             except (OSError, ValueError) as e:
                 raise Errore(f"{FILE}: {e}") from None
             _lette, _quando = d, segno
+
+
+def tutte():
+    """Una copia di tutte le impostazioni."""
+    with _blocco:
+        _aggiorna()
         r = copy.deepcopy({**PREDEFINITE, **_lette})
         for _chiavi, leggi_, _scrivi in _altrove:
             r.update(leggi_())
@@ -73,7 +79,15 @@ def tutte():
 
 
 def leggi(chiave):
-    return tutte()[chiave]
+    """Una sola, senza copiare le altre: si chiama a ogni immagine e a ogni passo."""
+    with _blocco:
+        if chiave == "blocco" or any(chiave in chiavi for chiavi, _leggi, _scrivi in _altrove):
+            return tutte()[chiave]
+        _aggiorna()
+        if chiave not in PREDEFINITE:
+            return copy.deepcopy(_lette[chiave])
+        v, solita = _lette.get(chiave, PREDEFINITE[chiave]), PREDEFINITE[chiave]
+        return copy.deepcopy(v if type(v) is type(solita) else solita)
 
 
 def imposta(**valori):

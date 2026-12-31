@@ -1,0 +1,18 @@
+{
+ "nome": "Horizon",
+ "stile": "futuro",
+ "fondo": "#e9eef5",
+ "pannello": "#ffffff",
+ "pannello2": "#f4f7fb",
+ "bordo": "#ccd6e4",
+ "primario": "#1f5eff",
+ "accento": "#7a3cf0",
+ "secondario": "#1a4fd6",
+ "ok": "#0f7a4a",
+ "avviso": "#8f4c00",
+ "pericolo": "#c01f3a",
+ "testo": "#101828",
+ "tenue": "#4d5b73",
+ "su_primario": "#ffffff",
+ "primario_testo": "#1a4fd6"
+}

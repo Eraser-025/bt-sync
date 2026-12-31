@@ -1,6 +1,6 @@
 {
  "language": "fr",
- "revision": 6,
+ "revision": 8,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Cela signifie généralement que Windows a été mis en veille prolongée ou que le démarrage rapide est activé : dans Windows, exécutez 'powercfg /h off' dans une invite de commandes administrateur, puis utilisez Arrêter (et non Redémarrer) avant de démarrer Linux."
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "Dossier des thèmes"
   ],
+  "Look for them now": [
+   "Rechercher maintenant"
+  ],
+  "Get new themes from GitHub": [
+   "Récupérer les nouveaux thèmes sur GitHub"
+  ],
   "Window": [
    "Fenêtre"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "Pour changer les couleurs, créez votre propre thème à partir de celui-ci."
+  ],
+  "New themes: {nomi}": [
+   "Nouveaux thèmes : {nomi}"
+  ],
+  "No new themes.": [
+   "Aucun nouveau thème."
   ],
   "Name of the theme:": [
    "Nom du thème :"
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "Obtenir des traductions nouvelles et corrigées depuis GitHub"
-  ],
-  "Look for them now": [
-   "Rechercher maintenant"
   ],
   "Add a language": [
    "Ajouter une langue"
@@ -1207,11 +1216,29 @@
   "Updated to bt-sync {version}.": [
    "Mis à jour vers bt-sync {version}."
   ],
+  "Aqua": [
+   "Aqua"
+  ],
+  "Alien": [
+   "Alien"
+  ],
   "Red alert": [
    "Alerte rouge"
   ],
   "Amber watch": [
    "Surveillance orange"
+  ],
+  "Northern lights": [
+   "Aurore boréale"
+  ],
+  "Clear sky": [
+   "Ciel dégagé"
+  ],
+  "Y2K hologram": [
+   "Hologramme Y2K"
+  ],
+  "Y2K chrome": [
+   "Chrome Y2K"
   ],
   "Green phosphor": [
    "Phosphore vert"
@@ -1224,6 +1251,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "Horizon"
+  ],
+  "Black glass": [
+   "Verre noir"
+  ],
+  "Vista glass": [
+   "Verre Vista"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "Synchroniser les clés d'association Bluetooth entre les systèmes installés sur cet ordinateur"

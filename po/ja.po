@@ -326,7 +326,7 @@ msgstr "bt-sync: エラー: {message}"
 msgid "Aborted, nothing was changed."
 msgstr "中止しました。何も変更していません。"
 
-#: btsync/base/aggiornamenti.py
+#: btsync/base/aggiornamenti.py btsync/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr "GitHubに接続できません：{e}"
 
@@ -747,6 +747,14 @@ msgstr "+ このテーマを元に新しいテーマを作成"
 msgid "Folder of the themes"
 msgstr "テーマのフォルダ"
 
+#: btsync/base/impostazioni_qt.py btsync/base/languages_qt.py
+msgid "Look for them now"
+msgstr "今すぐ確認する"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr "GitHub から新しいテーマを取得する"
+
 #: btsync/base/impostazioni_qt.py
 msgid "Window"
 msgstr "ウィンドウ"
@@ -774,6 +782,14 @@ msgstr "色を変更するには、小さな四角形をクリックしてくだ
 #: btsync/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
 msgstr "色を変更するには、現在のテーマを元にして独自のテーマを作成してください。"
+
+#: btsync/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr "新しいテーマ: {nomi}"
+
+#: btsync/base/impostazioni_qt.py
+msgid "No new themes."
+msgstr "新しいテーマはありません。"
 
 #: btsync/base/impostazioni_qt.py
 msgid "Name of the theme:"
@@ -822,10 +838,6 @@ msgstr "バージョン"
 #: btsync/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
 msgstr "GitHubから新しい修正された翻訳を取得する"
-
-#: btsync/base/languages_qt.py
-msgid "Look for them now"
-msgstr "今すぐ確認する"
 
 #: btsync/base/languages_qt.py
 msgid "Add a language"
@@ -1608,6 +1620,14 @@ msgstr "y"
 msgid "Updated to bt-sync {version}."
 msgstr "bt-sync {version} にアップデートしました。"
 
+#: btsync/base/temi/acqua.json
+msgid "Aqua"
+msgstr "アクア"
+
+#: btsync/base/temi/alieno.json
+msgid "Alien"
+msgstr "エイリアン"
+
 #: btsync/base/temi/allerta.json
 msgid "Red alert"
 msgstr "レッドアラート"
@@ -1615,6 +1635,22 @@ msgstr "レッドアラート"
 #: btsync/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "アンバーウォッチ"
+
+#: btsync/base/temi/boreale.json
+msgid "Northern lights"
+msgstr "オーロラ"
+
+#: btsync/base/temi/cielo.json
+msgid "Clear sky"
+msgstr "クリアスカイ"
+
+#: btsync/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr "Y2K ホログラム"
+
+#: btsync/base/temi/cromo.json
+msgid "Y2K chrome"
+msgstr "Y2K クローム"
 
 #: btsync/base/temi/fosforo.json
 msgid "Green phosphor"
@@ -1631,6 +1667,18 @@ msgstr "Cyberpunk light"
 #: btsync/base/temi/neon.json
 msgid "Cyberpunk"
 msgstr "Cyberpunk"
+
+#: btsync/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr "地平線"
+
+#: btsync/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr "ブラックグラス"
+
+#: btsync/base/temi/vista.json
+msgid "Vista glass"
+msgstr "Vista ガラス"
 
 #: btsync/programma.json
 msgid "Sync Bluetooth pairing keys between the systems installed on this computer"

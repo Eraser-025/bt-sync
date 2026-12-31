@@ -1,6 +1,6 @@
 {
  "language": "zh_CN",
- "revision": 6,
+ "revision": 8,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "这通常表示 Windows 处于休眠状态或启用了快速启动：请在 Windows 的管理员命令提示符中运行 'powercfg /h off'，然后在启动 Linux 前使用“关机”（而不是“重启”）。"
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "主题文件夹"
   ],
+  "Look for them now": [
+   "立即检查"
+  ],
+  "Get new themes from GitHub": [
+   "从 GitHub 获取新主题"
+  ],
   "Window": [
    "窗口"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "若要更改颜色，请基于当前主题创建您自己的主题。"
+  ],
+  "New themes: {nomi}": [
+   "新主题：{nomi}"
+  ],
+  "No new themes.": [
+   "没有新主题。"
   ],
   "Name of the theme:": [
    "主题名称："
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "从 GitHub 获取最新及更正的翻译"
-  ],
-  "Look for them now": [
-   "立即检查"
   ],
   "Add a language": [
    "添加语言"
@@ -1202,11 +1211,29 @@
   "Updated to bt-sync {version}.": [
    "已更新到 bt-sync {version}。"
   ],
+  "Aqua": [
+   "水蓝"
+  ],
+  "Alien": [
+   "外星人"
+  ],
   "Red alert": [
    "红色警报"
   ],
   "Amber watch": [
    "琥珀色警示"
+  ],
+  "Northern lights": [
+   "极光"
+  ],
+  "Clear sky": [
+   "晴空"
+  ],
+  "Y2K hologram": [
+   "Y2K 全息"
+  ],
+  "Y2K chrome": [
+   "Y2K 金属"
   ],
   "Green phosphor": [
    "绿色荧光"
@@ -1219,6 +1246,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "地平线"
+  ],
+  "Black glass": [
+   "黑色玻璃"
+  ],
+  "Vista glass": [
+   "Vista 玻璃"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "在此计算机安装的系统之间同步 Bluetooth 配对密钥"

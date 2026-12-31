@@ -1,5 +1,5 @@
-"""I temi. Uno è un file JSON con tredici colori: quelli comuni stanno in base/temi, quelli dell'utente in ~/.config/<app>/temi
-(stesso nome = vince quello dell'utente). «sistema» non è un file: usa stile, colori e caratteri del desktop.
+"""I temi. Uno è un file JSON con tredici colori e, se vuole, uno "stile" (le forme: stili.py): quelli comuni stanno in base/temi, i nuovi li scarica
+temi_rete.py, quelli dell'utente stanno in ~/.config/<app>/temi (stesso nome = vince quello dell'utente). «sistema» non è un file: usa stile, colori e caratteri del desktop.
 
   gestore = temi.avvia(app)          una volta, all'inizio: applica la scelta e segue orario e sistema
   temi.TEMA["primario"]              i colori di adesso, da leggere ogni volta che si disegna
@@ -15,8 +15,8 @@ from pathlib import Path
 from PyQt6.QtCore import QObject, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QColor, QFont, QFontDatabase, QPalette
 
-from . import CACHE, CONF, cornice_qt, impostazioni
-from .lingua import _
+from . import CACHE, CONF, cornice_qt, impostazioni, stili
+from .lingua import _, testi
 
 QUI = Path(__file__).resolve().parent
 SISTEMA, PREDEFINITO = "sistema", "neon"
@@ -24,15 +24,29 @@ NOMI_COLORI = {"fondo": _("Background"), "pannello": _("Panels"), "pannello2": _
                "accento": _("Accent"), "secondario": _("Buttons"), "ok": _("Good"), "avviso": _("Warning"), "pericolo": _("Danger"),
                "testo": _("Text"), "tenue": _("Faint text"), "su_primario": _("Text on the primary color")}
 COLORI = tuple(NOMI_COLORI)
-ORDINE = ("neon", "neon-chiaro", "allerta", "ambra", "magma", "fosforo")
+ORDINE = ("neon", "neon-chiaro", "allerta", "ambra", "magma", "fosforo", "boreale", "orizzonte", "cromo", "cromo-notte", "alieno", "vista", "cielo", "ossidiana", "acqua")
 TITOLO, UI, MONO = "Orbitron", "Rajdhani", "Hack"
 SCALA = 16 / 15
 TEMA: dict = {}
 _aggiunte: list = []
+_presenti: set = set()         # i caratteri che ci sono
 
 
 def cartella_utente():
     return CONF / "temi"
+
+
+def cartella_scaricati():
+    return testi().app.data.parent / "themes"
+
+
+def numero(f):
+    """La revisione di un tema: 0 se il file non c'è, 1 se non la dice."""
+    try:
+        n = json.loads(f.read_text(encoding="utf-8")).get("revisione", 1)
+    except (OSError, ValueError, AttributeError):
+        return 0
+    return n if type(n) is int else 0
 
 
 def aggiunte(foglio_app):
@@ -41,7 +55,8 @@ def aggiunte(foglio_app):
         _aggiunte.append(foglio_app)
 
 
-def _leggi(f):
+def leggi(f):
+    """Il tema di un file; None se non è un tema."""
     try:
         d = json.loads(f.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -50,16 +65,27 @@ def _leggi(f):
         return None
     if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(d.get("primario_testo", d["primario"]))):
         del d["primario_testo"]
+    if d.get("stile") not in stili.STILI:           # un nome sbagliato, o di una versione più nuova: restano i colori
+        d.pop("stile", None)
     # il giallo pieno su bianco non si legge: chi vuole dà il colore delle scritte a parte
     return {"primario_testo": d["primario"], **d, "nome": str(d.get("nome") or f.stem)[:40]}
 
 
+def nome(tema):
+    """Quello da mostrare: un tema scaricato porta con sé le sue traduzioni."""
+    suoi = tema.get("nomi")
+    suo = suoi.get(testi().code) if isinstance(suoi, dict) else None
+    return suo[:40] if isinstance(suo, str) and suo else _(tema["nome"])
+
+
 def temi():
-    """{id: tema}: quelli comuni (nell'ordine di qui sopra), poi quelli dell'utente. I file sbagliati si saltano."""
+    """{id: tema}: quelli comuni (nell'ordine di qui sopra), i nuovi, poi quelli dell'utente. I file sbagliati si saltano."""
     r = {}
-    for cartella in (QUI / "temi", cartella_utente()):
+    for cartella in (QUI / "temi", cartella_scaricati(), cartella_utente()):
         for f in sorted(cartella.glob("*.json"), key=lambda f: (ORDINE.index(f.stem) if f.stem in ORDINE else 99, f.stem)):
-            if (d := _leggi(f)) and f.stem != SISTEMA:
+            if cartella == cartella_scaricati() and numero(f) <= numero(QUI / "temi" / f.name):
+                continue                        # l'app aggiornata ne ha già uno uguale o più nuovo
+            if (d := leggi(f)) and f.stem != SISTEMA:
                 r[f.stem] = d
     return r
 
@@ -74,22 +100,22 @@ def barre():
 
 def nomi():
     """[(id, nome da mostrare)], per le caselle di scelta"""
-    return [*((k, _(d["nome"])) for k, d in temi().items()), (SISTEMA, _("The one of the system"))]
+    return [*((k, nome(d)) for k, d in temi().items()), (SISTEMA, _("The one of the system"))]
 
 
 def dell_utente(ida):
     return (cartella_utente() / f"{ida}.json").exists()
 
 
-def copia_tema(ida, nome):
+def copia_tema(ida, come):
     """Tema nuovo dell'utente, partendo da uno esistente (o dai colori del sistema). Ritorna il suo id."""
     tutti = temi()
-    base = re.sub(r"[^a-z0-9]+", "-", nome.lower()).strip("-") or "tema"
+    base = re.sub(r"[^a-z0-9]+", "-", come.lower()).strip("-") or "tema"
     idn, n = base, 2
     while idn in tutti or idn == SISTEMA:
         idn, n = f"{base}-{n}", n + 1
     da = tutti.get(ida) or TEMA
-    _salva(idn, {"nome": nome, **{k: da[k] for k in (*COLORI, "primario_testo")}})
+    _salva(idn, {"nome": come, **{k: da[k] for k in (*COLORI, "primario_testo", "stile") if k in da}})
     return idn
 
 
@@ -140,13 +166,21 @@ def su(c):
 
 
 def carica_caratteri():
-    global TITOLO, UI, MONO
+    global MONO
     for f in sorted((QUI / "fonts").glob("*.ttf")):
         QFontDatabase.addApplicationFont(str(f))
     tutte = set(QFontDatabase.families())
-    TITOLO = "Orbitron" if "Orbitron" in tutte else "Noto Sans Mono"
-    UI = "Rajdhani" if "Rajdhani" in tutte else "Noto Sans"
+    _presenti.update(tutte)
+    _scegli_caratteri()
     MONO = next((m for m in ("Hack", "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Cascadia Mono", "Consolas") if m in tutte), "Monospace")
+
+
+def _scegli_caratteri():
+    """Titoli e testi: quelli dello stile, se ci sono."""
+    global TITOLO, UI
+    s = stili.forma()
+    TITOLO = next((x for x in s.get("titolo", ("Orbitron",)) if x in _presenti), "Noto Sans Mono")
+    UI = next((x for x in s.get("testo", ("Rajdhani",)) if x in _presenti), "Noto Sans")
 
 
 # ---------------------------------------------------------------- quale tema, adesso
@@ -237,8 +271,10 @@ class Gestore(QObject):
             if prima is None or prima[0] == SISTEMA:
                 self.app.setStyle("Fusion")
             self.app.setPalette(_tavolozza())
-            self.app.setStyleSheet(foglio() + "".join(f(False) for f in _aggiunte))
+            _scegli_caratteri()
+            self.app.setStyleSheet(foglio() + stili.foglio() + "".join(f(False) for f in _aggiunte))
         cornice_qt.CIANO, cornice_qt.GIALLO = TEMA["secondario"], TEMA["primario"]
+        cornice_qt.RAGGIO, cornice_qt.LUCIDO = min(9, stili.forma()["raggio"]), stili.forma()["lucido"]
         cornice_qt.ROSSO, cornice_qt.TESTO = TEMA["pericolo"], TEMA["testo"]
         for w in self.app.allWidgets():
             w.update()

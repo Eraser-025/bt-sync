@@ -1,6 +1,6 @@
 {
  "language": "ru",
- "revision": 6,
+ "revision": 8,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Обычно это значит, что Windows была переведена в гибернацию или включён быстрый запуск: в Windows выполните 'powercfg /h off' в командной строке от имени администратора и используйте «Завершение работы» (а не «Перезагрузку») перед загрузкой Linux."
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "Папка тем"
   ],
+  "Look for them now": [
+   "Проверить сейчас"
+  ],
+  "Get new themes from GitHub": [
+   "Загружать новые темы с GitHub"
+  ],
   "Window": [
    "Окно"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "Чтобы изменить цвета, создайте свою тему на основе этой."
+  ],
+  "New themes: {nomi}": [
+   "Новые темы: {nomi}"
+  ],
+  "No new themes.": [
+   "Новых тем нет."
   ],
   "Name of the theme:": [
    "Имя темы:"
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "Получить новые и исправленные переводы с GitHub"
-  ],
-  "Look for them now": [
-   "Проверить сейчас"
   ],
   "Add a language": [
    "Добавить язык"
@@ -1212,11 +1221,29 @@
   "Updated to bt-sync {version}.": [
    "Обновлено до bt-sync {version}."
   ],
+  "Aqua": [
+   "Аква"
+  ],
+  "Alien": [
+   "Чужой"
+  ],
   "Red alert": [
    "Красная тревога"
   ],
   "Amber watch": [
    "Желтый дозор"
+  ],
+  "Northern lights": [
+   "Северное сияние"
+  ],
+  "Clear sky": [
+   "Ясное небо"
+  ],
+  "Y2K hologram": [
+   "Голограмма Y2K"
+  ],
+  "Y2K chrome": [
+   "Y2K хром"
   ],
   "Green phosphor": [
    "Зелёный люминофор"
@@ -1229,6 +1256,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "Горизонт"
+  ],
+  "Black glass": [
+   "Черное стекло"
+  ],
+  "Vista glass": [
+   "Стекло Vista"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "Синхронизация ключей сопряжения Bluetooth между системами, установленными на этом компьютере"

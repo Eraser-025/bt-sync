@@ -326,7 +326,7 @@ msgstr "bt-sync: ошибка: {message}"
 msgid "Aborted, nothing was changed."
 msgstr "Прервано, ничего не изменено."
 
-#: btsync/base/aggiornamenti.py
+#: btsync/base/aggiornamenti.py btsync/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr "GitHub не отвечает: {e}"
 
@@ -747,6 +747,14 @@ msgstr "+ Новая тема на основе этой"
 msgid "Folder of the themes"
 msgstr "Папка тем"
 
+#: btsync/base/impostazioni_qt.py btsync/base/languages_qt.py
+msgid "Look for them now"
+msgstr "Проверить сейчас"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr "Загружать новые темы с GitHub"
+
 #: btsync/base/impostazioni_qt.py
 msgid "Window"
 msgstr "Окно"
@@ -774,6 +782,14 @@ msgstr "Нажмите на небольшой квадрат, чтобы изм
 #: btsync/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
 msgstr "Чтобы изменить цвета, создайте свою тему на основе этой."
+
+#: btsync/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr "Новые темы: {nomi}"
+
+#: btsync/base/impostazioni_qt.py
+msgid "No new themes."
+msgstr "Новых тем нет."
 
 #: btsync/base/impostazioni_qt.py
 msgid "Name of the theme:"
@@ -822,10 +838,6 @@ msgstr "Версия"
 #: btsync/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
 msgstr "Получить новые и исправленные переводы с GitHub"
-
-#: btsync/base/languages_qt.py
-msgid "Look for them now"
-msgstr "Проверить сейчас"
 
 #: btsync/base/languages_qt.py
 msgid "Add a language"
@@ -1618,6 +1630,14 @@ msgstr "д"
 msgid "Updated to bt-sync {version}."
 msgstr "Обновлено до bt-sync {version}."
 
+#: btsync/base/temi/acqua.json
+msgid "Aqua"
+msgstr "Аква"
+
+#: btsync/base/temi/alieno.json
+msgid "Alien"
+msgstr "Чужой"
+
 #: btsync/base/temi/allerta.json
 msgid "Red alert"
 msgstr "Красная тревога"
@@ -1625,6 +1645,22 @@ msgstr "Красная тревога"
 #: btsync/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "Желтый дозор"
+
+#: btsync/base/temi/boreale.json
+msgid "Northern lights"
+msgstr "Северное сияние"
+
+#: btsync/base/temi/cielo.json
+msgid "Clear sky"
+msgstr "Ясное небо"
+
+#: btsync/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr "Голограмма Y2K"
+
+#: btsync/base/temi/cromo.json
+msgid "Y2K chrome"
+msgstr "Y2K хром"
 
 #: btsync/base/temi/fosforo.json
 msgid "Green phosphor"
@@ -1641,6 +1677,18 @@ msgstr "Cyberpunk светлая"
 #: btsync/base/temi/neon.json
 msgid "Cyberpunk"
 msgstr "Cyberpunk"
+
+#: btsync/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr "Горизонт"
+
+#: btsync/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr "Черное стекло"
+
+#: btsync/base/temi/vista.json
+msgid "Vista glass"
+msgstr "Стекло Vista"
 
 #: btsync/programma.json
 msgid "Sync Bluetooth pairing keys between the systems installed on this computer"

@@ -1,0 +1,17 @@
+{
+ "nome": "Vista glass",
+ "stile": "vista",
+ "fondo": "#0a2233",
+ "pannello": "#0c1b28",
+ "pannello2": "#14303f",
+ "bordo": "#3d6b80",
+ "primario": "#5cc8f2",
+ "accento": "#2f9fd6",
+ "secondario": "#a9e2fb",
+ "ok": "#8fe36b",
+ "avviso": "#ffcb70",
+ "pericolo": "#ff9a94",
+ "testo": "#f4fbff",
+ "tenue": "#a6c4d2",
+ "su_primario": "#04202e"
+}

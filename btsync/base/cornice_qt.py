@@ -13,7 +13,7 @@ Viene da App Base. I colori li mette temi.py a ogni cambio di tema.
 """
 
 from PyQt6.QtCore import QEvent, QObject, QRectF, QSize, Qt
-from PyQt6.QtGui import QColor, QCursor, QPainter, QPen
+from PyQt6.QtGui import QColor, QCursor, QLinearGradient, QPainter, QPen
 from PyQt6.QtWidgets import QAbstractButton, QApplication, QHBoxLayout, QWidget
 
 BORDO = 6            # px sensibili per ridimensionare
@@ -30,6 +30,7 @@ def _(testo):
 traduci = str
 
 CIANO, GIALLO, ROSSO, TESTO = "#00f0ff", "#fcee09", "#ff3355", "#e6ecff"
+RAGGIO, LUCIDO = 0, False            # angoli dei pulsanti e riflesso di vetro, secondo lo stile del tema
 
 
 def margine():
@@ -61,6 +62,22 @@ class Pulsante(QAbstractButton):
     def sizeHint(self):
         return QSize(LARGHEZZA, ALTEZZA)
 
+    @staticmethod
+    def _riempi(p, r, colore):
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(colore)
+        p.drawRoundedRect(r, RAGGIO, RAGGIO)
+
+    def _vetro(self, p, r, sopra):
+        """Pulsante sempre visibile, col riflesso a metà; il chiudi è rosso anche a riposo."""
+        g = QLinearGradient(r.topLeft(), r.bottomLeft())
+        tinta = QColor(ROSSO) if self.tipo == "chiudi" else QColor(TESTO)
+        for dove, alfa in ((0, 110), (0.48, 60), (0.5, 25), (1, 70)):
+            c = QColor(tinta)
+            c.setAlpha(min(255, alfa + (40 if sopra else 0)))
+            g.setColorAt(dove, c)
+        self._riempi(p, r, g)
+
     def paintEvent(self, _e):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -68,18 +85,22 @@ class Pulsante(QAbstractButton):
         premuto = self.isDown()
         accento = QColor(ROSSO if self.tipo == "chiudi" else CIANO)
         r = QRectF(self.rect()).adjusted(1, 1, -1, -1)
+        if LUCIDO:
+            self._vetro(p, r, sopra)
         if premuto or (sopra and self.tipo == "chiudi"):
             fondo = QColor(accento)
             fondo.setAlpha(230 if premuto else 200)
-            p.fillRect(r, fondo)
+            self._riempi(p, r, fondo)
         elif sopra:
             fondo = QColor(accento)
             fondo.setAlpha(40)
-            p.fillRect(r, fondo)
+            self._riempi(p, r, fondo)
+            p.setBrush(Qt.BrushStyle.NoBrush)
             p.setPen(QPen(accento, 1))
-            p.drawRect(r)
+            p.drawRoundedRect(r, RAGGIO, RAGGIO)
         col = QColor("#000000") if (premuto or (sopra and self.tipo == "chiudi")) else \
             (accento if sopra else QColor(TESTO))
+        p.setBrush(Qt.BrushStyle.NoBrush)
         p.setPen(QPen(col, 1.6))
         cx, cy, s = r.center().x(), r.center().y(), 5.5
         if self.tipo == "riduci":
@@ -96,7 +117,7 @@ class Pulsante(QAbstractButton):
             p.drawLine(int(cx - s), int(cy - s), int(cx + s), int(cy + s))
             p.drawLine(int(cx - s), int(cy + s), int(cx + s), int(cy - s))
         # angolino giallo, come le card
-        if sopra and self.tipo != "chiudi":
+        if sopra and self.tipo != "chiudi" and not RAGGIO:
             p.setPen(QPen(QColor(GIALLO), 2))
             p.drawLine(int(r.right() - 6), int(r.top() + 1), int(r.right()), int(r.top() + 1))
 

@@ -1,6 +1,6 @@
 {
  "language": "de",
- "revision": 7,
+ "revision": 9,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Das bedeutet meist, dass Windows im Ruhezustand ist oder der Schnellstart aktiviert ist: Führe in Windows 'powercfg /h off' in einer Administrator-Eingabeaufforderung aus und verwende dann Herunterfahren (nicht Neu starten), bevor du Linux startest."
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "Ordner der Designs"
   ],
+  "Look for them now": [
+   "Jetzt suchen"
+  ],
+  "Get new themes from GitHub": [
+   "Neue Designs von GitHub holen"
+  ],
   "Window": [
    "Fenster"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "Um die Farben zu ändern, erstelle basierend auf diesem Thema dein eigenes."
+  ],
+  "New themes: {nomi}": [
+   "Neue Designs: {nomi}"
+  ],
+  "No new themes.": [
+   "Keine neuen Designs."
   ],
   "Name of the theme:": [
    "Name des Designs:"
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "Neue und korrigierte Übersetzungen von GitHub abrufen"
-  ],
-  "Look for them now": [
-   "Jetzt suchen"
   ],
   "Add a language": [
    "Sprache hinzufügen"
@@ -1207,11 +1216,29 @@
   "Updated to bt-sync {version}.": [
    "Auf bt-sync {version} aktualisiert."
   ],
+  "Aqua": [
+   "Aqua"
+  ],
+  "Alien": [
+   "Alien"
+  ],
   "Red alert": [
    "Roter Alarm"
   ],
   "Amber watch": [
    "Bernsteinfarbene Überwachung"
+  ],
+  "Northern lights": [
+   "Nordlichter"
+  ],
+  "Clear sky": [
+   "Klarer Himmel"
+  ],
+  "Y2K hologram": [
+   "Y2K-Hologramm"
+  ],
+  "Y2K chrome": [
+   "Y2K-Chrom"
   ],
   "Green phosphor": [
    "Grüner Phosphor"
@@ -1224,6 +1251,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "Horizont"
+  ],
+  "Black glass": [
+   "Schwarzes Glas"
+  ],
+  "Vista glass": [
+   "Vista-Glas"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "Bluetooth-Kopplungsschlüssel zwischen den auf diesem Computer installierten Systemen synchronisieren"

@@ -1,0 +1,17 @@
+{
+ "nome": "Black glass",
+ "stile": "vista",
+ "fondo": "#0d0f14",
+ "pannello": "#12151c",
+ "pannello2": "#1e232d",
+ "bordo": "#4a5262",
+ "primario": "#b79cff",
+ "accento": "#7f6bff",
+ "secondario": "#d5c8ff",
+ "ok": "#5fe0d0",
+ "avviso": "#ffcb70",
+ "pericolo": "#ff8f96",
+ "testo": "#f6f7fb",
+ "tenue": "#a9b0c0",
+ "su_primario": "#150c30"
+}

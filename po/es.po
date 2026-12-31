@@ -326,7 +326,7 @@ msgstr "bt-sync: error: {message}"
 msgid "Aborted, nothing was changed."
 msgstr "Cancelado, no se cambió nada."
 
-#: btsync/base/aggiornamenti.py
+#: btsync/base/aggiornamenti.py btsync/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr "GitHub no responde: {e}"
 
@@ -747,6 +747,14 @@ msgstr "+ Nuevo tema a partir de este"
 msgid "Folder of the themes"
 msgstr "Carpeta de los temas"
 
+#: btsync/base/impostazioni_qt.py btsync/base/languages_qt.py
+msgid "Look for them now"
+msgstr "Buscar ahora"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr "Obtener temas nuevos de GitHub"
+
 #: btsync/base/impostazioni_qt.py
 msgid "Window"
 msgstr "Ventana"
@@ -774,6 +782,14 @@ msgstr "Pulsa un cuadrado pequeño para cambiar ese color."
 #: btsync/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
 msgstr "Para cambiar los colores, crea un tema propio a partir de este."
+
+#: btsync/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr "Temas nuevos: {nomi}"
+
+#: btsync/base/impostazioni_qt.py
+msgid "No new themes."
+msgstr "No hay temas nuevos."
 
 #: btsync/base/impostazioni_qt.py
 msgid "Name of the theme:"
@@ -822,10 +838,6 @@ msgstr "Versión"
 #: btsync/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
 msgstr "Obtener traducciones nuevas y corregidas de GitHub"
-
-#: btsync/base/languages_qt.py
-msgid "Look for them now"
-msgstr "Buscar ahora"
 
 #: btsync/base/languages_qt.py
 msgid "Add a language"
@@ -1613,6 +1625,14 @@ msgstr "s"
 msgid "Updated to bt-sync {version}."
 msgstr "Actualizado a bt-sync {version}."
 
+#: btsync/base/temi/acqua.json
+msgid "Aqua"
+msgstr "Aqua"
+
+#: btsync/base/temi/alieno.json
+msgid "Alien"
+msgstr "Alien"
+
 #: btsync/base/temi/allerta.json
 msgid "Red alert"
 msgstr "Alerta roja"
@@ -1620,6 +1640,22 @@ msgstr "Alerta roja"
 #: btsync/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "Vigía ámbar"
+
+#: btsync/base/temi/boreale.json
+msgid "Northern lights"
+msgstr "Aurora boreal"
+
+#: btsync/base/temi/cielo.json
+msgid "Clear sky"
+msgstr "Cielo despejado"
+
+#: btsync/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr "Holograma Y2K"
+
+#: btsync/base/temi/cromo.json
+msgid "Y2K chrome"
+msgstr "Cromo Y2K"
 
 #: btsync/base/temi/fosforo.json
 msgid "Green phosphor"
@@ -1636,6 +1672,18 @@ msgstr "Cyberpunk claro"
 #: btsync/base/temi/neon.json
 msgid "Cyberpunk"
 msgstr "Cyberpunk"
+
+#: btsync/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr "Horizonte"
+
+#: btsync/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr "Vidrio negro"
+
+#: btsync/base/temi/vista.json
+msgid "Vista glass"
+msgstr "Vidrio Vista"
 
 #: btsync/programma.json
 msgid "Sync Bluetooth pairing keys between the systems installed on this computer"

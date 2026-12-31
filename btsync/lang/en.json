@@ -327,7 +327,7 @@
   },
   {
    "text": "GitHub is not reachable: {e}",
-   "where": "btsync/base/aggiornamenti.py"
+   "where": "btsync/base/aggiornamenti.py btsync/base/impostazioni_qt.py"
   },
   {
    "text": "GitHub is not reachable or access denied:",
@@ -746,6 +746,14 @@
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
+   "text": "Look for them now",
+   "where": "btsync/base/impostazioni_qt.py btsync/base/languages_qt.py"
+  },
+  {
+   "text": "Get new themes from GitHub",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
    "text": "Window",
    "where": "btsync/base/impostazioni_qt.py"
   },
@@ -771,6 +779,14 @@
   },
   {
    "text": "To change the colors create a theme of yours from this one.",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "New themes: {nomi}",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "No new themes.",
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
@@ -819,10 +835,6 @@
   },
   {
    "text": "Get new and corrected translations from GitHub",
-   "where": "btsync/base/languages_qt.py"
-  },
-  {
-   "text": "Look for them now",
    "where": "btsync/base/languages_qt.py"
   },
   {
@@ -1610,12 +1622,36 @@
    "where": "btsync/selfupdate.py"
   },
   {
+   "text": "Aqua",
+   "where": "btsync/base/temi/acqua.json"
+  },
+  {
+   "text": "Alien",
+   "where": "btsync/base/temi/alieno.json"
+  },
+  {
    "text": "Red alert",
    "where": "btsync/base/temi/allerta.json"
   },
   {
    "text": "Amber watch",
    "where": "btsync/base/temi/ambra.json"
+  },
+  {
+   "text": "Northern lights",
+   "where": "btsync/base/temi/boreale.json"
+  },
+  {
+   "text": "Clear sky",
+   "where": "btsync/base/temi/cielo.json"
+  },
+  {
+   "text": "Y2K hologram",
+   "where": "btsync/base/temi/cromo-notte.json"
+  },
+  {
+   "text": "Y2K chrome",
+   "where": "btsync/base/temi/cromo.json"
   },
   {
    "text": "Green phosphor",
@@ -1632,6 +1668,18 @@
   {
    "text": "Cyberpunk",
    "where": "btsync/base/temi/neon.json"
+  },
+  {
+   "text": "Horizon",
+   "where": "btsync/base/temi/orizzonte.json"
+  },
+  {
+   "text": "Black glass",
+   "where": "btsync/base/temi/ossidiana.json"
+  },
+  {
+   "text": "Vista glass",
+   "where": "btsync/base/temi/vista.json"
   },
   {
    "text": "Sync Bluetooth pairing keys between the systems installed on this computer",

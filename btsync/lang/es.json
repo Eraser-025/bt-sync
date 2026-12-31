@@ -1,6 +1,6 @@
 {
  "language": "es",
- "revision": 6,
+ "revision": 8,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Normalmente significa que Windows se hibernó o que el inicio rápido está activado: en Windows ejecuta 'powercfg /h off' desde un símbolo del sistema como administrador y usa Apagar (no Reiniciar) antes de arrancar Linux."
@@ -560,6 +560,12 @@
   "Folder of the themes": [
    "Carpeta de los temas"
   ],
+  "Look for them now": [
+   "Buscar ahora"
+  ],
+  "Get new themes from GitHub": [
+   "Obtener temas nuevos de GitHub"
+  ],
   "Window": [
    "Ventana"
   ],
@@ -580,6 +586,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "Para cambiar los colores, crea un tema propio a partir de este."
+  ],
+  "New themes: {nomi}": [
+   "Temas nuevos: {nomi}"
+  ],
+  "No new themes.": [
+   "No hay temas nuevos."
   ],
   "Name of the theme:": [
    "Nombre del tema:"
@@ -616,9 +628,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "Obtener traducciones nuevas y corregidas de GitHub"
-  ],
-  "Look for them now": [
-   "Buscar ahora"
   ],
   "Add a language": [
    "Añadir un idioma"
@@ -1207,11 +1216,29 @@
   "Updated to bt-sync {version}.": [
    "Actualizado a bt-sync {version}."
   ],
+  "Aqua": [
+   "Aqua"
+  ],
+  "Alien": [
+   "Alien"
+  ],
   "Red alert": [
    "Alerta roja"
   ],
   "Amber watch": [
    "Vigía ámbar"
+  ],
+  "Northern lights": [
+   "Aurora boreal"
+  ],
+  "Clear sky": [
+   "Cielo despejado"
+  ],
+  "Y2K hologram": [
+   "Holograma Y2K"
+  ],
+  "Y2K chrome": [
+   "Cromo Y2K"
   ],
   "Green phosphor": [
    "Fósforo verde"
@@ -1224,6 +1251,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "Horizonte"
+  ],
+  "Black glass": [
+   "Vidrio negro"
+  ],
+  "Vista glass": [
+   "Vidrio Vista"
   ],
   "Sync Bluetooth pairing keys between the systems installed on this computer": [
    "Sincronizar las claves de emparejamiento de Bluetooth entre los sistemas instalados en este equipo"
