@@ -20,9 +20,9 @@ def casella(dove, testo, chiave, dopo=None):
     return c
 
 
-def scelta(voci, chiave, dopo=None):
+def scelta(voci, chiave, dopo=None, tipo=QComboBox):
     """Una casella di scelta legata a un'impostazione. voci: [(valore, testo)]"""
-    c = QComboBox()
+    c = tipo()
     c.setMinimumWidth(220)
     for valore, testo in voci:
         c.addItem(testo, valore)
@@ -63,7 +63,7 @@ class SchedaAspetto(QWidget):
             w = QWidget()
             v = QVBoxLayout(w)
             v.setContentsMargins(0, 0, 0, 0)
-            self.caselle[chiave] = scelta(temi.nomi(chiave), chiave, self._applica)
+            self.caselle[chiave] = scelta(temi.nomi(chiave), chiave, self._applica, temi_qt.ScegliTema)
             riga(v, etichetta(nome, None, False), self.caselle[chiave])
             self.righe[chiave] = w
             q.addWidget(w)

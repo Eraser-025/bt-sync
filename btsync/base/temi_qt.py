@@ -1,6 +1,7 @@
 """Le finestre dei temi: la galleria per sceglierne uno, l'editor per farne uno proprio. Mentre si guarda, tutta l'app prende quel tema.
 
   galleria(finestra), editor(finestra)  la aprono accanto alla finestra dell'app, che intanto si usa
+  ScegliTema()                         una casella di scelta come le altre, ma si apre su tre colonne con i colori di ogni tema
   Galleria(gestore, parent)            → .scelto: l'id, dopo «Usa questo»
   Editor(gestore, ida, parent)         → .salvato: l'id del tema scritto (un tema dell'utente si modifica, degli altri nasce una copia)
 """
@@ -29,11 +30,12 @@ def quadretto(tema):
 
 class ConAnteprima(QDialog):
     """Una finestra che fa vedere un tema a tutta l'app, e alla fine rimette le cose com'erano."""
+    ATTESA = 120                                # millisecondi: un cursore trascinato non ridisegna l'app a ogni passo
 
     def __init__(self, gestore, parent):
         super().__init__(parent)
-        self.gestore = gestore
-        self.attesa = QTimer(self, singleShot=True, interval=120)
+        self.gestore, self.in_uso = gestore, gestore.adesso[0]
+        self.attesa = QTimer(self, singleShot=True, interval=self.ATTESA)
         self.attesa.timeout.connect(self._mostra)
         self.da_mostrare = None
 
@@ -52,11 +54,14 @@ class ConAnteprima(QDialog):
     def done(self, r):
         self.attesa.stop()
         self.gestore.anteprima = None
-        self.gestore.applica()
+        if not r:                               # se è stato scelto lo mette «usa»: tornare prima a quello vecchio sarebbe un cambio in più
+            self.gestore.applica()
         super().done(r)
 
 
 class Galleria(ConAnteprima):
+    ATTESA = 15
+
     def __init__(self, gestore, parent=None):
         super().__init__(gestore, parent)
         self.scelto = ""
@@ -122,9 +127,9 @@ class Galleria(ConAnteprima):
             self.accept()
 
 
-def usa(finestra, ida):
-    """Lo mette al posto di quello che si vede adesso: l'unico, il chiaro o lo scuro."""
-    i, adesso = impostazioni.tutte(), finestra.temi.adesso[0]
+def usa(finestra, ida, adesso=None):
+    """Lo mette al posto di quello in uso (adesso): l'unico, il chiaro o lo scuro."""
+    i, adesso = impostazioni.tutte(), adesso or finestra.temi.adesso[0]
     impostazioni.imposta(**{"tema" if i["tema_auto"] == "no" else "tema_scuro" if i["tema_scuro"] == adesso else "tema_chiaro": ida})
     finestra.temi.applica()
     finestra.sistema_barra()
@@ -143,7 +148,7 @@ def _accanto(finestra, d, scelto):
     def finita(r):
         finestra._temi_aperta = None
         if r:
-            usa(finestra, scelto())
+            usa(finestra, scelto(), d.in_uso)
         d.deleteLater()
     d.finished.connect(finita)
     d.setModal(False)
@@ -161,6 +166,100 @@ def editor(finestra):
     chiudi(finestra)
     d = Editor(finestra.temi, finestra.temi.adesso[0], finestra)
     return _accanto(finestra, d, lambda: d.salvato)
+
+
+class ScegliTema(QComboBox):
+    """La casella di un tema. Con decine di temi l'elenco usciva dallo schermo: qui si aprono tutti insieme, su tre colonne, divisi per famiglia."""
+    COLONNE = 3
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.pannello = None
+
+    def wheelEvent(self, e):
+        e.ignore()                              # la rotella scorre la pagina, non cambia tema per sbaglio
+
+    def _voci(self):
+        """[(famiglia o "", [indici])]: prima le voci che non sono temi («Quello del sistema»…)"""
+        tutti, per = temi.temi(), {k: [] for k in ("", *temi.gruppi())}
+        for i in range(self.count()):
+            k = self.itemData(i)
+            per[temi.gruppo(k, tutti[k]) if k in tutti else ""].append(i)
+        return [(temi.gruppi().get(k, ""), v) for k, v in per.items() if v], tutti
+
+    def showPopup(self):
+        self.hidePopup()                        # quello chiuso premendo fuori
+        gruppi, tutti = self._voci()
+        p = self.pannello = QFrame(self, Qt.WindowType.Popup)
+        p.setObjectName("sceglitema")
+        c, scelto = temi.TEMA, None
+        p.setStyleSheet(f"""QFrame#sceglitema {{ background: {c['pannello2']}; border: 1px solid {c['secondario']}; }}
+QFrame#sceglitema QLabel {{ background: transparent; color: {c['primario_testo']}; font-weight: bold; padding: 5px 6px 1px 6px; }}
+QFrame#sceglitema QPushButton {{ background: transparent; color: {c['testo']}; border: 1px solid transparent; border-radius: 3px; padding: 2px 8px 2px 4px; margin: 0;
+  text-align: left; text-transform: none; font-weight: normal; letter-spacing: 0px; min-height: 18px; min-width: 0; }}
+QFrame#sceglitema QPushButton:hover, QFrame#sceglitema QPushButton:focus {{ border-color: {c['secondario']}; background: {c['fondo']}; color: {c['testo']}; }}
+QFrame#sceglitema QPushButton:checked {{ background: {c['accento']}; color: {temi.su(c['accento'])}; }}""")
+        g = QGridLayout(p)
+        g.setContentsMargins(8, 8, 8, 8)
+        g.setHorizontalSpacing(10)
+        g.setVerticalSpacing(0)
+        righe = [(nome, i) for nome, indici in gruppi for i in ((None, *indici) if nome else indici)]       # None: il titolo della famiglia
+        alte = -(-len(righe) // self.COLONNE)
+        r = q = 0
+        for n, (nome, i) in enumerate(righe):
+            if r >= alte and q < self.COLONNE - 1 or i is None and r == alte - 1 and n and q < self.COLONNE - 1:       # mai un titolo da solo in fondo
+                r, q = 0, q + 1
+            if i is None:
+                g.addWidget(QLabel(nome), r, q)
+            else:
+                b = QPushButton(self.itemText(i))
+                b.setCheckable(True)
+                b.setChecked(i == self.currentIndex())
+                b.setIconSize(QSize(34, 16))
+                if self.itemData(i) in tutti:
+                    b.setIcon(_tinte(tutti[self.itemData(i)]))
+                b.clicked.connect(lambda _c, i=i: self._preso(i))
+                scelto = b if i == self.currentIndex() else scelto
+                g.addWidget(b, r, q)
+            r += 1
+        for k in range(self.COLONNE):
+            g.setColumnStretch(k, 1)
+        for w in p.findChildren(QWidget):       # senza, le misure sono quelle di prima del foglio di stile e i nomi restano tagliati
+            w.ensurePolished()
+            w.setMinimumSize(w.sizeHint())
+        p.adjustSize()
+        area, qui = self.screen().availableGeometry(), self.mapToGlobal(self.rect().bottomLeft())
+        p.move(max(area.left(), min(qui.x(), area.right() - p.width())), max(area.top(), min(qui.y(), area.bottom() - p.height())))
+        p.show()
+        if scelto:
+            scelto.setFocus()
+
+    def hidePopup(self):
+        p, self.pannello = self.pannello, None
+        if p is not None:
+            p.close()
+            p.deleteLater()
+        super().hidePopup()
+
+    def _preso(self, i):
+        self.hidePopup()
+        self.setCurrentIndex(i)
+
+
+def _tinte(tema):
+    """Tre colori del tema, per riconoscerlo nell'elenco: fondo, principale, accento."""
+    f = QPixmap(68, 32)
+    f.fill(QColor(tema["fondo"]))
+    p = QPainter(f)
+    p.fillRect(30, 0, 19, 32, QColor(tema["primario"]))
+    p.fillRect(49, 0, 19, 32, QColor(tema["accento"]))
+    p.setPen(QColor(tema["bordo"]))
+    p.drawRect(0, 0, 67, 31)
+    p.end()
+    x = QIcon()
+    for modo in (QIcon.Mode.Normal, QIcon.Mode.Selected):
+        x.addPixmap(f, modo)
+    return x
 
 
 class Campione(QFrame):

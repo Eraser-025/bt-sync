@@ -11,7 +11,7 @@ import subprocess
 import threading
 import time
 
-from . import APP, Errore, impostazioni, languages, sistema, stili, temi, temi_regole
+from . import APP, VERSIONE, Errore, impostazioni, languages, sistema, stili, temi, temi_regole
 from .lingua import testi
 
 FONTE, CARTELLA = "eraser-launcher/eraser-languages", "themes"
@@ -30,10 +30,11 @@ def aggiorna(subito=False):
     """Scarica i temi nuovi o corretti. → i loro nomi; None se non era ora di guardare. Errore se GitHub non risponde."""
     dove = temi.cartella_scaricati()
     segno = dove / "checked"
-    if not subito and segno.is_file() and 0 <= time.time() - segno.stat().st_mtime < GIORNO:
+    # l'app appena aggiornata guarda subito: spesso i temi nuovi escono insieme a lei
+    if not subito and segno.is_file() and 0 <= time.time() - segno.stat().st_mtime < GIORNO and segno.read_text(encoding="utf-8") == VERSIONE:
         return None
     dove.mkdir(parents=True, exist_ok=True)
-    segno.touch()
+    segno.write_text(VERSIONE, encoding="utf-8")
     elenco = (_prendi("index.json") or {}).get("themes")
     if not isinstance(elenco, dict):
         raise Errore("themes")

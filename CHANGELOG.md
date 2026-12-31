@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.1
+
+- **Cambio di tema molto più veloce**, anche dalla galleria.
+- **La scelta del tema** si apre in un pannello a tre colonne, divise per famiglia e con i colori di ogni tema: prima l'elenco usciva dallo schermo.
+- Dopo un aggiornamento l'app cerca subito i temi nuovi, senza aspettare il giorno dopo.
+
 ## 1.7.0
 
 - **Galleria dei temi** con le figure (Impostazioni → Aspetto): un clic e il tema si vede su tutta l'app, che intanto si continua a usare.

@@ -57,7 +57,7 @@ class Pannello(QDialog):
         self.t.setVerticalHeaderItem(0, QTableWidgetItem(_("Standard theme")))
         self.standard = {}
         for j, slug in enumerate(self.colonne):
-            c = QComboBox()
+            c = temi_qt.ScegliTema()
             c.addItem(_("The one of the app") if not slug else _("Like all the apps"), "")
             for k, d in self.tutti.items():
                 c.addItem(temi.nome(d), k)

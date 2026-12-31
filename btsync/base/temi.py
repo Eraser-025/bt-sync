@@ -343,6 +343,8 @@ class Gestore(QObject):
         if nuovo == self.adesso and not per_forza:
             return
         prima, self.adesso = self.adesso, nuovo
+        if prima is not None and prima[1:] == nuovo[1:] and SISTEMA not in (prima[0], ida) and not per_forza:
+            return                                  # l'anteprima scelta: è già sullo schermo
         SCALA = max(12, min(26, i["dimensione"])) / 15
         TEMA.clear()
         if ida == SISTEMA:
@@ -359,6 +361,7 @@ class Gestore(QObject):
                 self.app.setStyle("Fusion")
             self.app.setPalette(_tavolozza())
             _scegli_caratteri()
+            self.app.setStyleSheet("")              # sostituire un foglio con un altro costa a Qt quattro volte di più che svuotarlo e rimetterlo
             self.app.setStyleSheet(foglio() + stili.foglio() + "".join(f(False) for f in _aggiunte))
         forma = stili.forma()
         sopra = (forma.get("testata") or {}).get("testo")       # i pulsanti della finestra stanno sulla fascia della testata

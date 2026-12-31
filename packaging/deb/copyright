@@ -7,9 +7,14 @@ Copyright: 2026 Eraser-025
 License: GPL-3.0-or-later
 
 Files: usr/lib/bt-sync/btsync/base/fonts/*
-Copyright: The Orbitron Project Authors, Indian Type Foundry (Rajdhani)
+Copyright: 2018 The Orbitron Project Authors
+ 2014 Indian Type Foundry (Rajdhani)
+ 2013 The Antonio Project Authors
+ 2012 Brian J. Bonislawsky DBA Astigmatic (Audiowide)
+ 2001 The Silkscreen Project Authors
+ 2011 The VT323 Project Authors
 License: OFL-1.1
- The full text is next to the fonts, in OFL-Orbitron.txt and OFL-Rajdhani.txt.
+ The full text is next to the fonts, in the OFL-*.txt files.
 
 License: GPL-3.0-or-later
  On Debian systems, the full text of the GNU General Public License

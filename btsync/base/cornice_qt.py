@@ -153,6 +153,10 @@ def alterna_ingrandita(w):
         w.showMaximized()
 
 
+GUARDATI = frozenset((QEvent.Type.Resize, QEvent.Type.Show, QEvent.Type.WindowStateChange, QEvent.Type.Leave, QEvent.Type.MouseMove,
+                      QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonDblClick))
+
+
 class _Cornice(QObject):
     """Sposta (dalla testata), ridimensiona (dai bordi) e tiene i pulsanti al loro posto."""
 
@@ -207,9 +211,9 @@ class _Cornice(QObject):
             self.cursore = False
 
     def eventFilter(self, ogg, ev):
-        if self.w is None or not self.accesa:
-            return False
         t = ev.type()
+        if t not in GUARDATI or self.w is None or not self.accesa:       # a ogni cambio di tema passano di qui decine di migliaia di eventi
+            return False
         if ogg is self.w:
             if t in (QEvent.Type.Resize, QEvent.Type.Show):
                 self.pulsanti.colloca()
