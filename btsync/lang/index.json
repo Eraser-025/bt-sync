@@ -44,15 +44,15 @@
   "eraser-launcher/eraser-languages"
  ],
  "languages": {
-  "ar": 9,
-  "de": 9,
-  "es": 8,
-  "fr": 8,
-  "it": 7,
-  "ja": 8,
-  "pt": 8,
-  "pt_BR": 7,
-  "ru": 8,
-  "zh_CN": 8
+  "ar": 11,
+  "de": 11,
+  "es": 10,
+  "fr": 10,
+  "it": 9,
+  "ja": 10,
+  "pt": 10,
+  "pt_BR": 9,
+  "ru": 10,
+  "zh_CN": 10
  }
 }

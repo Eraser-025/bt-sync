@@ -90,6 +90,13 @@ def leggi(chiave):
         return copy.deepcopy(v if type(v) is type(solita) else solita)
 
 
+def scelta_dall_utente(chiave):
+    """L'ha impostata lui, o vale ancora quella di partenza?"""
+    with _blocco:
+        _aggiorna()
+        return chiave in _lette
+
+
 def imposta(**valori):
     global _lette, _quando
     with _blocco:

@@ -1,16 +1,42 @@
 {
  "nome": "Northern lights",
- "fondo": "#081120",
- "pannello": "#0d1a2e",
- "pannello2": "#13243d",
- "bordo": "#29456b",
+ "stile": "libero",
+ "gruppo": "natura",
+ "fondo": "#071426",
+ "pannello": "#0b1b2e",
+ "pannello2": "#12283f",
+ "bordo": "#27506a",
  "primario": "#5df2c1",
+ "primario_testo": "#5df2c1",
  "accento": "#8f6bff",
  "secondario": "#7cc7ff",
  "ok": "#5df28a",
- "avviso": "#ffc166",
- "pericolo": "#ff7a90",
+ "avviso": "#ffc24d",
+ "pericolo": "#ff7888",
  "testo": "#eaf4ff",
- "tenue": "#8ea6c4",
- "su_primario": "#04150f"
+ "tenue": "#afbac7",
+ "su_primario": "#0b0d14",
+ "forma": {
+  "cielo": [
+   "#040914",
+   "#08203a",
+   "#0a3b42"
+  ],
+  "verso": "giu",
+  "disegno": "veli",
+  "tinte": [
+   "#3dffb0",
+   "#9a5cff"
+  ],
+  "forza": 62,
+  "vetro": 190,
+  "raggio": 10,
+  "bottone": "8px",
+  "materiale": "vetro",
+  "nastro": "luce",
+  "titolo": "Rajdhani",
+  "testo": "Rajdhani",
+  "corpo": 15,
+  "spazio": 1
+ }
 }

@@ -7,10 +7,10 @@ tema_cambiato(), voci_opzioni() → [opzioni.voce(…)] da mostrare anche in Era
 import sys
 
 from PyQt6.QtCore import QByteArray, QEvent, QProcess, Qt
-from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QApplication, QHBoxLayout, QLabel, QMainWindow, QMenu, QMessageBox, QSystemTrayIcon, QVBoxLayout, QWidget
+from PyQt6.QtGui import QIcon, QPainter
+from PyQt6.QtWidgets import QAbstractButton, QApplication, QHBoxLayout, QLabel, QMainWindow, QMenu, QMessageBox, QSystemTrayIcon, QVBoxLayout, QWidget
 
-from . import COMANDO, ICONA, NOME, RADICE, VERSIONE, aggiornamenti, blocco, cornice_qt, impostazioni, sistema
+from . import COMANDO, ICONA, NOME, RADICE, VERSIONE, aggiornamenti, blocco, cornice_qt, impostazioni, sistema, stili
 from .lingua import _
 from .pezzi_qt import Nastro, Ponte, bottone, dopo, etichetta
 
@@ -20,6 +20,7 @@ class Testata(QWidget):
 
     def __init__(self, finestra):
         super().__init__()
+        self.setObjectName("testata")
         self.setMinimumHeight(40)
         self.r = QHBoxLayout(self)
         self.r.setSpacing(10)
@@ -35,11 +36,24 @@ class Testata(QWidget):
         self.margini()
 
     def aggiungi(self, w):
-        """Un pulsante dell'app, prima di quello delle impostazioni."""
+        """Un pulsante dell'app, prima di quello delle impostazioni. Le scritte hanno i colori dei pannelli: sulla fascia colorata di un tema
+        stanno in una finestrella (stili.foglio), o non si leggerebbero."""
+        if not isinstance(w, QAbstractButton):
+            w.setProperty("incasso", True)
+            w.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
         self.r.insertWidget(self.r.count() - 1, w)
 
     def margini(self):
         self.r.setContentsMargins(*cornice_qt.margini(0, cornice_qt.margine()))
+
+
+class Centro(QWidget):
+    """Il corpo della finestra. Dietro la testata disegna la fascia del tema, da un bordo all'altro."""
+    testata = None
+
+    def paintEvent(self, _e):
+        if self.testata and self.testata.isVisible():
+            stili.testata(QPainter(self), self.width(), self.testata.geometry().bottom() + 5)
 
 
 class FinestraBase(QMainWindow):
@@ -60,12 +74,13 @@ class FinestraBase(QMainWindow):
         self.setWindowTitle(NOME)
         self.setMinimumSize(*minima)
         self.resize(*misura)
-        centro = QWidget()
+        centro = Centro()
         self.setCentralWidget(centro)
         v = QVBoxLayout(centro)
         v.setContentsMargins(*self.MARGINI)
         v.setSpacing(8)
-        self.testata, self.nastro = Testata(self), Nastro()
+        self.testata = centro.testata = Testata(self)
+        self.nastro = Nastro()
         v.addWidget(self.testata)
         v.addWidget(self.nastro)
         self.corpo = QVBoxLayout()

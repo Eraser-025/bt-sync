@@ -1,6 +1,7 @@
 {
  "nome": "Y2K chrome",
  "stile": "cromo",
+ "gruppo": "anni2000",
  "fondo": "#cfd8e6",
  "pannello": "#f4f7fc",
  "pannello2": "#e6ecf6",

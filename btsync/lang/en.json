@@ -483,7 +483,7 @@
   },
   {
    "text": "Cancel",
-   "where": "btsync/base/blocco_qt.py btsync/base/finestra_qt.py"
+   "where": "btsync/base/blocco_qt.py btsync/base/finestra_qt.py btsync/base/temi_qt.py"
   },
   {
    "text": "Good. Now the password.",
@@ -647,7 +647,7 @@
   },
   {
    "text": "Close",
-   "where": "btsync/base/cornice_qt.py btsync/base/impostazioni_qt.py"
+   "where": "btsync/base/cornice_qt.py btsync/base/impostazioni_qt.py btsync/base/temi_pannello_qt.py"
   },
   {
    "text": "Maximize / restore",
@@ -738,11 +738,27 @@
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
-   "text": "+ New theme from this one",
+   "text": "Gallery of the themes…",
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
-   "text": "Folder of the themes",
+   "text": "Colors, shapes and background, seeing them right away",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Create or change a theme…",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Delete this theme",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Themes of all the apps…",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Which themes each app offers, and the standard one",
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
@@ -751,6 +767,10 @@
   },
   {
    "text": "Get new themes from GitHub",
+   "where": "btsync/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Folder of the themes",
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
@@ -774,14 +794,6 @@
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
-   "text": "Press a small square to change that color.",
-   "where": "btsync/base/impostazioni_qt.py"
-  },
-  {
-   "text": "To change the colors create a theme of yours from this one.",
-   "where": "btsync/base/impostazioni_qt.py"
-  },
-  {
    "text": "New themes: {nomi}",
    "where": "btsync/base/impostazioni_qt.py"
   },
@@ -790,11 +802,7 @@
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
-   "text": "Name of the theme:",
-   "where": "btsync/base/impostazioni_qt.py"
-  },
-  {
-   "text": "New theme",
+   "text": "Delete the theme «{nome}»? It disappears from all the apps.",
    "where": "btsync/base/impostazioni_qt.py"
   },
   {
@@ -989,8 +997,204 @@
    "where": "btsync/base/scorciatoie_qt.py"
   },
   {
+   "text": "Flat",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Gel drops",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Glass",
+   "where": "btsync/base/stili.py btsync/base/temi.py"
+  },
+  {
+   "text": "Outline",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Shiny plastic",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Solid color",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Alien skin",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Brushed metal",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Chrome",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Holographic film",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Neon tube",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Raised",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Clouds",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Green hills",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "None",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Rays of light",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Veils of light",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Water waves",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Grooves",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Northern lights",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Thin lines",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Wide curves",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Carbon fiber",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Grid to the horizon",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Hexagons",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Music bars",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Striped sun",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Circuits",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Contour lines",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Graph paper",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Triangles",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Visor",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Hazard stripes",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Living cells",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Old screen",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Rain of signs",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Stars",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Holographic wave",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Liquid metal",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Light",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Line",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Rainbow",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Stripes",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Twisted threads",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Small lights",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Diagonal",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Downwards",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "From a corner",
+   "where": "btsync/base/stili.py"
+  },
+  {
+   "text": "Sideways",
+   "where": "btsync/base/stili.py"
+  },
+  {
    "text": "Background",
-   "where": "btsync/base/temi.py"
+   "where": "btsync/base/temi.py btsync/base/temi_qt.py"
   },
   {
    "text": "Borders",
@@ -1067,6 +1271,318 @@
   {
    "text": "The one of the system",
    "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Cyberpunk and neon",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Sky, water, nature",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "The early 2000s",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Science fiction",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Simple",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Video games",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Yours",
+   "where": "btsync/base/temi.py"
+  },
+  {
+   "text": "Themes of all the apps",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it.",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "All the themes",
+   "where": "btsync/base/temi_pannello_qt.py btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Turn off the ones shown",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Turn on the ones shown",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "All the apps",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Standard theme",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Like all the apps",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "The one of the app",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Checking your GitHub account…",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Apply on this computer",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Publish for everyone",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Everything on",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends.",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes.",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "{app} would have no themes left: leave at least one on.",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Done: the apps of this computer follow these choices, the open ones within a few seconds.",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Send these choices to all the apps, also the ones of your friends?",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Published: every app receives them within a day.",
+   "where": "btsync/base/temi_pannello_qt.py"
+  },
+  {
+   "text": "Themes",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Click a theme and try the app: this window can stay open next to it.",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Use this theme",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Title of the window",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Button",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Delete",
+   "where": "btsync/base/temi_qt.py btsync/gui.py"
+  },
+  {
+   "text": "Main button",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "A section",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "A smaller note",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Normal text, like the one of the app.",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "A box",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "A field to write in",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "A choice",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Name",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Value",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "A warning",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "An error",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Title strip",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Theme editor",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Press a part of the window to change its color. The whole app changes with it.",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "My theme",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Name of the theme",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Colors",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Shape",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Buttons made of",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Corners of the panels",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Corners of the buttons",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "How solid the panels are",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Font of the titles",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Font of the text",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Size of the text",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Buttons in capital letters",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Glossy window buttons",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Direction",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Drawing",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "How visible it is",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Colored strip behind the title",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "With grooves, like the old music players",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Line under the title",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Lightens or darkens only the colors of the texts, as little as needed",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Make it readable",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Undo",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Save",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Color {n}",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "One more color",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "One color less",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "First color of the drawing",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Second color of the drawing",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Bottom",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Top",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Writing",
+   "where": "btsync/base/temi_qt.py"
+  },
+  {
+   "text": "Hard to read: {cosa}",
+   "where": "btsync/base/temi_qt.py"
   },
   {
    "text": "Notifications",
@@ -1466,10 +1982,6 @@
    "where": "btsync/gui.py"
   },
   {
-   "text": "Delete",
-   "where": "btsync/gui.py"
-  },
-  {
    "text": "Done:",
    "where": "btsync/gui.py"
   },
@@ -1636,10 +2148,6 @@
   {
    "text": "Amber watch",
    "where": "btsync/base/temi/ambra.json"
-  },
-  {
-   "text": "Northern lights",
-   "where": "btsync/base/temi/boreale.json"
   },
   {
    "text": "Clear sky",

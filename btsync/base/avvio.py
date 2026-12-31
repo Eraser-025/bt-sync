@@ -18,8 +18,8 @@ def voci_opzioni(finestra=None):
     from . import temi
     from .lingua import _, testi
     from .opzioni import Voce, voce
-    colori = [voce("tema", _("Color theme"), temi.nomi())] if impostazioni.leggi("tema_auto") == "no" else [
-        voce("tema_chiaro", _("Light theme"), temi.nomi()), voce("tema_scuro", _("Dark theme"), temi.nomi())]
+    colori = [Voce("tema", _("Color theme"), lambda: temi.scelta(impostazioni.tutte(), "tema"), lambda v: impostazioni.imposta(tema=v), temi.nomi("tema"))] if impostazioni.leggi("tema_auto") == "no" else [
+        voce("tema_chiaro", _("Light theme"), temi.nomi("tema_chiaro")), voce("tema_scuro", _("Dark theme"), temi.nomi("tema_scuro"))]
     return [voce("lingua", _("Language"), [("", _("Language of the system")), *sorted(testi().available().items(), key=lambda x: x[1].lower())]),
             Voce("avvio", _("Start at system login (hidden in tray)"), accesso.attivo, accesso.imposta),
             voce("chiudi_in_tray", _("✕ hides it in the tray instead of closing it")),

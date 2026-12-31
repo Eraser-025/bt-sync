@@ -1,17 +1,30 @@
 {
  "nome": "Clear sky",
  "stile": "vista",
- "fondo": "#d9e9f6",
+ "gruppo": "natura",
+ "fondo": "#8fcaf6",
  "pannello": "#ffffff",
- "pannello2": "#edf5fc",
- "bordo": "#9bbbd6",
+ "pannello2": "#e4f3fe",
+ "bordo": "#4f9bd6",
  "primario": "#1467b3",
+ "primario_testo": "#0b3962",
  "accento": "#0a6fae",
- "secondario": "#0f5a94",
- "ok": "#1c6b2a",
- "avviso": "#7a4300",
- "pericolo": "#a81a1a",
- "testo": "#0b2036",
- "tenue": "#3a546c",
- "su_primario": "#ffffff"
+ "secondario": "#0b3c66",
+ "ok": "#12441b",
+ "avviso": "#552f00",
+ "pericolo": "#711116",
+ "testo": "#06182a",
+ "tenue": "#243c51",
+ "su_primario": "#ffffff",
+ "forma": {
+  "cielo": [
+   "#5cb0f0",
+   "#94cdf7",
+   "#d9effd"
+  ],
+  "verso": "giu",
+  "disegno": "nuvole",
+  "vetro": 200,
+  "forza": 100
+ }
 }

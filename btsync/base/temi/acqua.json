@@ -1,17 +1,33 @@
 {
  "nome": "Aqua",
  "stile": "acqua",
- "fondo": "#e3e9f0",
- "pannello": "#ffffff",
- "pannello2": "#f0f4f9",
- "bordo": "#a9b8c9",
- "primario": "#1a63cf",
- "accento": "#0f7a8c",
- "secondario": "#1b4f96",
- "ok": "#1c6b2a",
- "avviso": "#7a4300",
- "pericolo": "#b01a22",
- "testo": "#10161f",
- "tenue": "#465364",
- "su_primario": "#ffffff"
+ "gruppo": "natura",
+ "fondo": "#7fdcea",
+ "pannello": "#f1fcff",
+ "pannello2": "#d5f4fa",
+ "bordo": "#2f9fbb",
+ "primario": "#08739a",
+ "primario_testo": "#05465e",
+ "accento": "#0b6f8f",
+ "secondario": "#054960",
+ "ok": "#144e1f",
+ "avviso": "#643700",
+ "pericolo": "#86141a",
+ "testo": "#04222e",
+ "tenue": "#204854",
+ "su_primario": "#ffffff",
+ "forma": {
+  "cielo": [
+   "#b4f1f7",
+   "#7fdcea",
+   "#57c3dc"
+  ],
+  "verso": "giu",
+  "disegno": "onde",
+  "tinte": [
+   "#0a8fc0",
+   "#12b5c9"
+  ],
+  "vetro": 205
+ }
 }

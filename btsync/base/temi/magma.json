@@ -1,16 +1,40 @@
 {
  "nome": "Purple magma",
- "fondo": "#0d0510",
- "pannello": "#160a1a",
- "pannello2": "#221028",
- "bordo": "#4d1f4f",
- "primario": "#ff4d6d",
- "accento": "#c800ff",
+ "stile": "libero",
+ "gruppo": "cyber",
+ "fondo": "#1a0716",
+ "pannello": "#220a1c",
+ "pannello2": "#331028",
+ "bordo": "#6b2350",
+ "primario": "#ff5a3c",
+ "primario_testo": "#ff694e",
+ "accento": "#d13bff",
  "secondario": "#ffa24d",
- "ok": "#6dffb0",
- "avviso": "#ffa24d",
- "pericolo": "#ff2255",
- "testo": "#ffe8f4",
- "tenue": "#a27a9c",
- "su_primario": "#16000a"
+ "ok": "#5df28a",
+ "avviso": "#ffc24d",
+ "pericolo": "#ff6f80",
+ "testo": "#ffeef2",
+ "tenue": "#c3b2b9",
+ "su_primario": "#0b0d14",
+ "forma": {
+  "cielo": [
+   "#0f0410",
+   "#33092a",
+   "#5a121c"
+  ],
+  "verso": "giu",
+  "disegno": "fette",
+  "tinte": [
+   "#ff5a1f",
+   "#d100b8"
+  ],
+  "vetro": 195,
+  "raggio": 4,
+  "bottone": "3px 14px 3px 14px",
+  "materiale": "neon",
+  "titolo": "Orbitron",
+  "testo": "Rajdhani",
+  "corpo": 15,
+  "spazio": 1
+ }
 }

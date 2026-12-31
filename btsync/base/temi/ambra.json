@@ -1,16 +1,38 @@
 {
  "nome": "Amber watch",
- "fondo": "#0b0904",
- "pannello": "#141007",
- "pannello2": "#1f190b",
- "bordo": "#4b3a12",
- "primario": "#ffc400",
- "accento": "#ff7a00",
- "secondario": "#ffe27a",
- "ok": "#8dff6a",
- "avviso": "#ff9d00",
- "pericolo": "#ff3b1f",
- "testo": "#fff4d6",
- "tenue": "#a08a58",
- "su_primario": "#140f00"
+ "stile": "libero",
+ "gruppo": "cyber",
+ "fondo": "#120b02",
+ "pannello": "#1a1004",
+ "pannello2": "#261807",
+ "bordo": "#6b4708",
+ "primario": "#ffb000",
+ "primario_testo": "#ffb000",
+ "accento": "#ff8a00",
+ "secondario": "#ffc44d",
+ "ok": "#ffd76a",
+ "avviso": "#ffc24d",
+ "pericolo": "#ff6f80",
+ "testo": "#ffdf9e",
+ "tenue": "#c1a875",
+ "su_primario": "#0b0d14",
+ "forma": {
+  "disegno": "scansione",
+  "tinte": [
+   "#ffb000"
+  ],
+  "raggio": 2,
+  "bottone": "2px",
+  "materiale": "contorno",
+  "titolo": "VT323",
+  "testo": "VT323",
+  "corpo": 18,
+  "spazio": 1,
+  "cielo": [
+   "#2a1a04",
+   "#120b02"
+  ],
+  "verso": "tondo",
+  "nastro": "linea"
+ }
 }

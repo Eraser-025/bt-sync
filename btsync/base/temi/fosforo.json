@@ -1,16 +1,38 @@
 {
  "nome": "Green phosphor",
- "fondo": "#030a05",
- "pannello": "#07130a",
- "pannello2": "#0c1f11",
- "bordo": "#1b4a2a",
+ "stile": "libero",
+ "gruppo": "cyber",
+ "fondo": "#021006",
+ "pannello": "#03170a",
+ "pannello2": "#072410",
+ "bordo": "#14602c",
  "primario": "#39ff6a",
- "accento": "#ff2f9e",
- "secondario": "#b4ff3c",
- "ok": "#39ff6a",
- "avviso": "#ffb000",
- "pericolo": "#ff4d4d",
- "testo": "#d2ffdc",
- "tenue": "#6ba37b",
- "su_primario": "#021206"
+ "primario_testo": "#39ff6a",
+ "accento": "#1fae4a",
+ "secondario": "#6dff94",
+ "ok": "#b4ff3c",
+ "avviso": "#ffc24d",
+ "pericolo": "#ff6f80",
+ "testo": "#c4ffd2",
+ "tenue": "#92c19d",
+ "su_primario": "#0b0d14",
+ "forma": {
+  "disegno": "scansione",
+  "tinte": [
+   "#39ff6a"
+  ],
+  "raggio": 2,
+  "bottone": "2px",
+  "materiale": "contorno",
+  "titolo": "VT323",
+  "testo": "VT323",
+  "corpo": 18,
+  "spazio": 1,
+  "cielo": [
+   "#05290f",
+   "#021006"
+  ],
+  "verso": "tondo",
+  "nastro": "linea"
+ }
 }

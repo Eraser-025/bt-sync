@@ -1,6 +1,6 @@
 {
  "language": "it",
- "revision": 7,
+ "revision": 9,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Di solito succede perché Windows è stato ibernato o l'avvio rapido è attivo: in Windows esegui 'powercfg /h off' da un prompt come amministratore, poi usa Arresta il sistema (non Riavvia) prima di avviare Linux."
@@ -554,17 +554,32 @@
   "until": [
    "alle"
   ],
-  "+ New theme from this one": [
-   "+ Nuovo tema da questo"
+  "Gallery of the themes…": [
+   "Galleria dei temi…"
   ],
-  "Folder of the themes": [
-   "Cartella dei temi"
+  "Colors, shapes and background, seeing them right away": [
+   "Colori, forme e sfondo, vedendoli subito"
+  ],
+  "Create or change a theme…": [
+   "Crea o modifica un tema…"
+  ],
+  "Delete this theme": [
+   "Elimina questo tema"
+  ],
+  "Themes of all the apps…": [
+   "Temi di tutte le app…"
+  ],
+  "Which themes each app offers, and the standard one": [
+   "Quali temi offre ogni app, e quello standard"
   ],
   "Look for them now": [
    "Cerca adesso"
   ],
   "Get new themes from GitHub": [
    "Prendi i temi nuovi da GitHub"
+  ],
+  "Folder of the themes": [
+   "Cartella dei temi"
   ],
   "Window": [
    "Finestra"
@@ -581,23 +596,14 @@
   "Valid from the next time you open the app.": [
    "Vale dalla prossima apertura dell'app."
   ],
-  "Press a small square to change that color.": [
-   "Premi un quadratino per cambiare quel colore."
-  ],
-  "To change the colors create a theme of yours from this one.": [
-   "Per cambiare i colori crea un tema tuo partendo da questo."
-  ],
   "New themes: {nomi}": [
    "Temi nuovi: {nomi}"
   ],
   "No new themes.": [
    "Nessun tema nuovo."
   ],
-  "Name of the theme:": [
-   "Nome del tema:"
-  ],
-  "New theme": [
-   "Nuovo tema"
+  "Delete the theme «{nome}»? It disappears from all the apps.": [
+   "Eliminare il tema «{nome}»? Sparisce da tutte le app."
   ],
   "Languages": [
    "Lingue"
@@ -740,6 +746,153 @@
   "Those keys were of “{nome}”: now it does not have them any more.": [
    "Quei tasti erano di «{nome}»: ora non li ha più."
   ],
+  "Flat": [
+   "Piatto"
+  ],
+  "Gel drops": [
+   "Gocce di gel"
+  ],
+  "Glass": [
+   "Vetro"
+  ],
+  "Outline": [
+   "Contorno"
+  ],
+  "Shiny plastic": [
+   "Plastica lucida"
+  ],
+  "Solid color": [
+   "Tinta unita"
+  ],
+  "Alien skin": [
+   "Pelle aliena"
+  ],
+  "Brushed metal": [
+   "Metallo spazzolato"
+  ],
+  "Chrome": [
+   "Cromo"
+  ],
+  "Holographic film": [
+   "Pellicola olografica"
+  ],
+  "Neon tube": [
+   "Tubo al neon"
+  ],
+  "Raised": [
+   "In rilievo"
+  ],
+  "Clouds": [
+   "Nuvole"
+  ],
+  "Green hills": [
+   "Colline verdi"
+  ],
+  "None": [
+   "Nessuno"
+  ],
+  "Rays of light": [
+   "Raggi di luce"
+  ],
+  "Veils of light": [
+   "Veli di luce"
+  ],
+  "Water waves": [
+   "Onde d'acqua"
+  ],
+  "Grooves": [
+   "Scanalature"
+  ],
+  "Northern lights": [
+   "Aurora boreale"
+  ],
+  "Thin lines": [
+   "Linee sottili"
+  ],
+  "Wide curves": [
+   "Curve ampie"
+  ],
+  "Carbon fiber": [
+   "Fibra di carbonio"
+  ],
+  "Grid to the horizon": [
+   "Griglia fino all'orizzonte"
+  ],
+  "Hexagons": [
+   "Esagoni"
+  ],
+  "Music bars": [
+   "Barre della musica"
+  ],
+  "Striped sun": [
+   "Sole a strisce"
+  ],
+  "Circuits": [
+   "Circuiti"
+  ],
+  "Contour lines": [
+   "Curve di livello"
+  ],
+  "Graph paper": [
+   "Carta millimetrata"
+  ],
+  "Triangles": [
+   "Triangoli"
+  ],
+  "Visor": [
+   "Visore"
+  ],
+  "Hazard stripes": [
+   "Strisce di pericolo"
+  ],
+  "Living cells": [
+   "Cellule vive"
+  ],
+  "Old screen": [
+   "Vecchio schermo"
+  ],
+  "Rain of signs": [
+   "Pioggia di segni"
+  ],
+  "Stars": [
+   "Stelle"
+  ],
+  "Holographic wave": [
+   "Onda olografica"
+  ],
+  "Liquid metal": [
+   "Metallo liquido"
+  ],
+  "Light": [
+   "Luce"
+  ],
+  "Line": [
+   "Linea"
+  ],
+  "Rainbow": [
+   "Arcobaleno"
+  ],
+  "Stripes": [
+   "Strisce"
+  ],
+  "Twisted threads": [
+   "Fili intrecciati"
+  ],
+  "Small lights": [
+   "Lucine"
+  ],
+  "Diagonal": [
+   "In diagonale"
+  ],
+  "Downwards": [
+   "Verso il basso"
+  ],
+  "From a corner": [
+   "Da un angolo"
+  ],
+  "Sideways": [
+   "In orizzontale"
+  ],
   "Background": [
    "Sfondo"
   ],
@@ -799,6 +952,240 @@
   ],
   "The one of the system": [
    "Quello del sistema"
+  ],
+  "Cyberpunk and neon": [
+   "Cyberpunk e neon"
+  ],
+  "Sky, water, nature": [
+   "Cielo, acqua, natura"
+  ],
+  "The early 2000s": [
+   "Primi anni 2000"
+  ],
+  "Science fiction": [
+   "Fantascienza"
+  ],
+  "Simple": [
+   "Semplici"
+  ],
+  "Video games": [
+   "Videogiochi"
+  ],
+  "Yours": [
+   "I tuoi"
+  ],
+  "Themes of all the apps": [
+   "Temi di tutte le app"
+  ],
+  "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it.": [
+   "Scegli quali temi offre ogni app. Un tema spento sparisce dagli elenchi; chi lo sta già usando lo tiene."
+  ],
+  "All the themes": [
+   "Tutti i temi"
+  ],
+  "Turn off the ones shown": [
+   "Spegni quelli mostrati"
+  ],
+  "Turn on the ones shown": [
+   "Accendi quelli mostrati"
+  ],
+  "All the apps": [
+   "Tutte le app"
+  ],
+  "Standard theme": [
+   "Tema standard"
+  ],
+  "Like all the apps": [
+   "Come tutte le app"
+  ],
+  "The one of the app": [
+   "Quello dell'app"
+  ],
+  "Checking your GitHub account…": [
+   "Controllo il tuo account GitHub…"
+  ],
+  "Apply on this computer": [
+   "Applica su questo computer"
+  ],
+  "Publish for everyone": [
+   "Pubblica per tutti"
+  ],
+  "Everything on": [
+   "Accendi tutto"
+  ],
+  "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends.": [
+   "Il tuo account decide per tutti: «Pubblica per tutti» manda queste scelte a tutte le app, anche a quelle dei tuoi amici."
+  ],
+  "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes.": [
+   "Le tue scelte valgono su questo computer. Le caselle grigie le ha spente chi pubblica i temi."
+  ],
+  "{app} would have no themes left: leave at least one on.": [
+   "{app} resterebbe senza temi: lasciane acceso almeno uno."
+  ],
+  "Done: the apps of this computer follow these choices, the open ones within a few seconds.": [
+   "Fatto: le app di questo computer seguono queste scelte, quelle aperte entro pochi secondi."
+  ],
+  "Send these choices to all the apps, also the ones of your friends?": [
+   "Mandare queste scelte a tutte le app, anche a quelle dei tuoi amici?"
+  ],
+  "Published: every app receives them within a day.": [
+   "Pubblicate: ogni app le riceve entro un giorno."
+  ],
+  "Themes": [
+   "Temi"
+  ],
+  "Click a theme and try the app: this window can stay open next to it.": [
+   "Fai clic su un tema e prova l'app: questa finestra può restare aperta lì accanto."
+  ],
+  "Use this theme": [
+   "Usa questo tema"
+  ],
+  "Title of the window": [
+   "Titolo della finestra"
+  ],
+  "Button": [
+   "Pulsante"
+  ],
+  "Delete": [
+   "Elimina"
+  ],
+  "Main button": [
+   "Pulsante principale"
+  ],
+  "A section": [
+   "Una sezione"
+  ],
+  "A smaller note": [
+   "Una nota più piccola"
+  ],
+  "Normal text, like the one of the app.": [
+   "Testo normale, come quello dell'app."
+  ],
+  "A box": [
+   "Una casella"
+  ],
+  "A field to write in": [
+   "Un campo"
+  ],
+  "A choice": [
+   "Una scelta"
+  ],
+  "Name": [
+   "Nome"
+  ],
+  "Value": [
+   "Valore"
+  ],
+  "A warning": [
+   "Un avviso"
+  ],
+  "An error": [
+   "Un errore"
+  ],
+  "Title strip": [
+   "Testata"
+  ],
+  "Theme editor": [
+   "Editor dei temi"
+  ],
+  "Press a part of the window to change its color. The whole app changes with it.": [
+   "Premi una parte della finestra per cambiarle colore. Cambia insieme tutta l'app."
+  ],
+  "My theme": [
+   "Il mio tema"
+  ],
+  "Name of the theme": [
+   "Nome del tema"
+  ],
+  "Colors": [
+   "Colori"
+  ],
+  "Shape": [
+   "Forma"
+  ],
+  "Buttons made of": [
+   "Pulsanti fatti di"
+  ],
+  "Corners of the panels": [
+   "Angoli dei riquadri"
+  ],
+  "Corners of the buttons": [
+   "Angoli dei pulsanti"
+  ],
+  "How solid the panels are": [
+   "Quanto sono pieni i riquadri"
+  ],
+  "Font of the titles": [
+   "Carattere dei titoli"
+  ],
+  "Font of the text": [
+   "Carattere del testo"
+  ],
+  "Size of the text": [
+   "Grandezza del testo"
+  ],
+  "Buttons in capital letters": [
+   "Pulsanti in maiuscolo"
+  ],
+  "Glossy window buttons": [
+   "Pulsanti della finestra lucidi"
+  ],
+  "Direction": [
+   "Direzione"
+  ],
+  "Drawing": [
+   "Disegno"
+  ],
+  "How visible it is": [
+   "Quanto si vede"
+  ],
+  "Colored strip behind the title": [
+   "Fascia colorata dietro il titolo"
+  ],
+  "With grooves, like the old music players": [
+   "Con le scanalature, come i vecchi lettori musicali"
+  ],
+  "Line under the title": [
+   "Linea sotto il titolo"
+  ],
+  "Lightens or darkens only the colors of the texts, as little as needed": [
+   "Schiarisce o scurisce solo i colori dei testi, il meno possibile"
+  ],
+  "Make it readable": [
+   "Rendilo leggibile"
+  ],
+  "Undo": [
+   "Annulla modifica"
+  ],
+  "Save": [
+   "Salva"
+  ],
+  "Color {n}": [
+   "Colore {n}"
+  ],
+  "One more color": [
+   "Un colore in più"
+  ],
+  "One color less": [
+   "Un colore in meno"
+  ],
+  "First color of the drawing": [
+   "Primo colore del disegno"
+  ],
+  "Second color of the drawing": [
+   "Secondo colore del disegno"
+  ],
+  "Bottom": [
+   "In basso"
+  ],
+  "Top": [
+   "In alto"
+  ],
+  "Writing": [
+   "Scritta"
+  ],
+  "Hard to read: {cosa}": [
+   "Si legge male: {cosa}"
   ],
   "Notifications": [
    "Notifiche"
@@ -1098,9 +1485,6 @@
   "Delete the pairing?": [
    "Eliminare l'abbinamento?"
   ],
-  "Delete": [
-   "Elimina"
-  ],
   "Done:": [
    "Fatto:"
   ],
@@ -1227,9 +1611,6 @@
   ],
   "Amber watch": [
    "Ambra di guardia"
-  ],
-  "Northern lights": [
-   "Aurora boreale"
   ],
   "Clear sky": [
    "Cielo limpido"

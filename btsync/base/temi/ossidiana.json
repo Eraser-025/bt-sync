@@ -1,6 +1,7 @@
 {
  "nome": "Black glass",
  "stile": "vista",
+ "gruppo": "vetro",
  "fondo": "#0d0f14",
  "pannello": "#12151c",
  "pannello2": "#1e232d",
@@ -13,5 +14,13 @@
  "pericolo": "#ff8f96",
  "testo": "#f6f7fb",
  "tenue": "#a9b0c0",
- "su_primario": "#150c30"
+ "su_primario": "#150c30",
+ "forma": {
+  "disegno": "fette",
+  "tinte": [
+   "#ffffff",
+   "#8a7cff"
+  ],
+  "forza": 50
+ }
 }

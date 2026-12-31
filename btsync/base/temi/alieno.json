@@ -1,6 +1,7 @@
 {
  "nome": "Alien",
  "stile": "alieno",
+ "gruppo": "fantascienza",
  "fondo": "#060b0a",
  "pannello": "#0b1512",
  "pannello2": "#10211b",

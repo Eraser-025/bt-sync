@@ -1,16 +1,39 @@
 {
  "nome": "Red alert",
- "fondo": "#0c0606",
- "pannello": "#150a09",
- "pannello2": "#20100d",
- "bordo": "#4a1f18",
- "primario": "#ff6a00",
- "accento": "#ff2a2a",
- "secondario": "#ffb000",
- "ok": "#7dff5a",
- "avviso": "#ffb000",
- "pericolo": "#ff2a2a",
- "testo": "#ffe9df",
- "tenue": "#a3776a",
- "su_primario": "#120500"
+ "stile": "libero",
+ "gruppo": "cyber",
+ "fondo": "#170404",
+ "pannello": "#1f0706",
+ "pannello2": "#2d0c0a",
+ "bordo": "#7a1d16",
+ "primario": "#ff3b1f",
+ "primario_testo": "#ff3b1f",
+ "accento": "#ff7a00",
+ "secondario": "#ff8a6a",
+ "ok": "#5df28a",
+ "avviso": "#ffc24d",
+ "pericolo": "#ff6f80",
+ "testo": "#ffece6",
+ "tenue": "#c3b0ab",
+ "su_primario": "#0b0d14",
+ "forma": {
+  "cielo": [
+   "#2e0605",
+   "#0f0303"
+  ],
+  "verso": "giu",
+  "disegno": "cantiere",
+  "tinte": [
+   "#ff3b1f"
+  ],
+  "raggio": 0,
+  "bottone": "0px",
+  "materiale": "contorno",
+  "nastro": "strisce",
+  "maiuscole": true,
+  "titolo": "Orbitron",
+  "testo": "Rajdhani",
+  "corpo": 15,
+  "spazio": 2
+ }
 }

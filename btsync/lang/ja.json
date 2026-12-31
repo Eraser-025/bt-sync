@@ -1,6 +1,6 @@
 {
  "language": "ja",
- "revision": 8,
+ "revision": 10,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "通常、Windows が休止状態になっているか高速スタートアップが有効になっています。Windows の管理者コマンドプロンプトで 'powercfg /h off' を実行し、Linux を起動する前に「再起動」ではなく「シャットダウン」を使ってください。"
@@ -554,17 +554,32 @@
   "until": [
    "終了時刻"
   ],
-  "+ New theme from this one": [
-   "+ このテーマを元に新しいテーマを作成"
+  "Gallery of the themes…": [
+   "テーマのギャラリー…"
   ],
-  "Folder of the themes": [
-   "テーマのフォルダ"
+  "Colors, shapes and background, seeing them right away": [
+   "色、形、背景をすぐに確認"
+  ],
+  "Create or change a theme…": [
+   "テーマの作成または変更…"
+  ],
+  "Delete this theme": [
+   "このテーマを削除"
+  ],
+  "Themes of all the apps…": [
+   "すべてのアプリのテーマ…"
+  ],
+  "Which themes each app offers, and the standard one": [
+   "各アプリが提供するテーマと標準テーマ"
   ],
   "Look for them now": [
    "今すぐ確認する"
   ],
   "Get new themes from GitHub": [
    "GitHub から新しいテーマを取得する"
+  ],
+  "Folder of the themes": [
+   "テーマのフォルダ"
   ],
   "Window": [
    "ウィンドウ"
@@ -581,23 +596,14 @@
   "Valid from the next time you open the app.": [
    "アプリを次に開いたときから有効になります。"
   ],
-  "Press a small square to change that color.": [
-   "色を変更するには、小さな四角形をクリックしてください。"
-  ],
-  "To change the colors create a theme of yours from this one.": [
-   "色を変更するには、現在のテーマを元にして独自のテーマを作成してください。"
-  ],
   "New themes: {nomi}": [
    "新しいテーマ: {nomi}"
   ],
   "No new themes.": [
    "新しいテーマはありません。"
   ],
-  "Name of the theme:": [
-   "テーマの名前:"
-  ],
-  "New theme": [
-   "新しいテーマ"
+  "Delete the theme «{nome}»? It disappears from all the apps.": [
+   "テーマ「{nome}」を削除しますか？すべてのアプリから削除されます。"
   ],
   "Languages": [
    "言語"
@@ -740,6 +746,153 @@
   "Those keys were of “{nome}”: now it does not have them any more.": [
    "これらのキーは「{nome}」に割り当てられていましたが、現在は割り当てが解除されています。"
   ],
+  "Flat": [
+   "フラット"
+  ],
+  "Gel drops": [
+   "ジェル ドロップ"
+  ],
+  "Glass": [
+   "ガラス"
+  ],
+  "Outline": [
+   "アウトライン"
+  ],
+  "Shiny plastic": [
+   "光沢プラスチック"
+  ],
+  "Solid color": [
+   "単色"
+  ],
+  "Alien skin": [
+   "エイリアン スキン"
+  ],
+  "Brushed metal": [
+   "ヘアライン加工金属"
+  ],
+  "Chrome": [
+   "クローム"
+  ],
+  "Holographic film": [
+   "ホログラム"
+  ],
+  "Neon tube": [
+   "ネオン管"
+  ],
+  "Raised": [
+   "浮き出し"
+  ],
+  "Clouds": [
+   "雲"
+  ],
+  "Green hills": [
+   "緑の丘"
+  ],
+  "None": [
+   "なし"
+  ],
+  "Rays of light": [
+   "光線"
+  ],
+  "Veils of light": [
+   "光のベール"
+  ],
+  "Water waves": [
+   "水面波"
+  ],
+  "Grooves": [
+   "溝"
+  ],
+  "Northern lights": [
+   "オーロラ"
+  ],
+  "Thin lines": [
+   "細い線"
+  ],
+  "Wide curves": [
+   "大きな曲線"
+  ],
+  "Carbon fiber": [
+   "カーボンファイバー"
+  ],
+  "Grid to the horizon": [
+   "地平線へのグリッド"
+  ],
+  "Hexagons": [
+   "六角形"
+  ],
+  "Music bars": [
+   "音楽バー"
+  ],
+  "Striped sun": [
+   "ストライプの太陽"
+  ],
+  "Circuits": [
+   "回路"
+  ],
+  "Contour lines": [
+   "等高線"
+  ],
+  "Graph paper": [
+   "方眼紙"
+  ],
+  "Triangles": [
+   "三角形"
+  ],
+  "Visor": [
+   "バイザー"
+  ],
+  "Hazard stripes": [
+   "警戒色ストライプ"
+  ],
+  "Living cells": [
+   "生体細胞"
+  ],
+  "Old screen": [
+   "古い画面"
+  ],
+  "Rain of signs": [
+   "記号の雨"
+  ],
+  "Stars": [
+   "星"
+  ],
+  "Holographic wave": [
+   "ホログラフィックウェーブ"
+  ],
+  "Liquid metal": [
+   "液体金属"
+  ],
+  "Light": [
+   "光"
+  ],
+  "Line": [
+   "直線"
+  ],
+  "Rainbow": [
+   "レインボー"
+  ],
+  "Stripes": [
+   "ストライプ"
+  ],
+  "Twisted threads": [
+   "ねじれた糸"
+  ],
+  "Small lights": [
+   "小さなライト"
+  ],
+  "Diagonal": [
+   "斜め"
+  ],
+  "Downwards": [
+   "下向き"
+  ],
+  "From a corner": [
+   "角から"
+  ],
+  "Sideways": [
+   "横方向"
+  ],
   "Background": [
    "背景"
   ],
@@ -799,6 +952,240 @@
   ],
   "The one of the system": [
    "システムのもの"
+  ],
+  "Cyberpunk and neon": [
+   "サイバーパンクとネオン"
+  ],
+  "Sky, water, nature": [
+   "空、水、自然"
+  ],
+  "The early 2000s": [
+   "2000年代初頭"
+  ],
+  "Science fiction": [
+   "SF"
+  ],
+  "Simple": [
+   "シンプル"
+  ],
+  "Video games": [
+   "ビデオゲーム"
+  ],
+  "Yours": [
+   "カスタム"
+  ],
+  "Themes of all the apps": [
+   "すべてのアプリのテーマ"
+  ],
+  "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it.": [
+   "各アプリが提供するテーマを選択します。オフにしたテーマは一覧から消えますが、現在使用中のユーザーはそのまま保持できます。"
+  ],
+  "All the themes": [
+   "すべてのテーマ"
+  ],
+  "Turn off the ones shown": [
+   "表示されているものをオフにする"
+  ],
+  "Turn on the ones shown": [
+   "表示されているものをオンにする"
+  ],
+  "All the apps": [
+   "すべてのアプリ"
+  ],
+  "Standard theme": [
+   "標準テーマ"
+  ],
+  "Like all the apps": [
+   "すべてのアプリと同様"
+  ],
+  "The one of the app": [
+   "アプリのもの"
+  ],
+  "Checking your GitHub account…": [
+   "GitHub アカウントを確認中…"
+  ],
+  "Apply on this computer": [
+   "このコンピューターに適用"
+  ],
+  "Publish for everyone": [
+   "全員向けに公開"
+  ],
+  "Everything on": [
+   "すべてオン"
+  ],
+  "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends.": [
+   "あなたのアカウントの設定が全員に適用されます。「全員向けに公開」を選択すると、これらの選択内容が友人を含むすべてのアプリに送信されます。"
+  ],
+  "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes.": [
+   "選択内容は、このコンピューター上で有効です。灰色のボックスは、テーマの公開者によってオフにされています。"
+  ],
+  "{app} would have no themes left: leave at least one on.": [
+   "{app} にテーマが残らなくなります。少なくとも1つはオンにしてください。"
+  ],
+  "Done: the apps of this computer follow these choices, the open ones within a few seconds.": [
+   "完了しました。このコンピューター上のアプリはこれらの選択に従い、起動中のアプリも数秒以内に反映されます。"
+  ],
+  "Send these choices to all the apps, also the ones of your friends?": [
+   "これらの選択内容を友人を含むすべてのアプリに送信しますか？"
+  ],
+  "Published: every app receives them within a day.": [
+   "公開しました。各アプリに1日以内に反映されます。"
+  ],
+  "Themes": [
+   "テーマ"
+  ],
+  "Click a theme and try the app: this window can stay open next to it.": [
+   "テーマをクリックしてアプリを試してみてください。このウィンドウは横に開いたままにしておくことができます。"
+  ],
+  "Use this theme": [
+   "このテーマを使用"
+  ],
+  "Title of the window": [
+   "ウィンドウのタイトル"
+  ],
+  "Button": [
+   "ボタン"
+  ],
+  "Delete": [
+   "削除"
+  ],
+  "Main button": [
+   "メインボタン"
+  ],
+  "A section": [
+   "セクション"
+  ],
+  "A smaller note": [
+   "小さめのメモ"
+  ],
+  "Normal text, like the one of the app.": [
+   "アプリのような通常テキスト。"
+  ],
+  "A box": [
+   "チェックボックス"
+  ],
+  "A field to write in": [
+   "入力フィールド"
+  ],
+  "A choice": [
+   "選択"
+  ],
+  "Name": [
+   "名前"
+  ],
+  "Value": [
+   "値"
+  ],
+  "A warning": [
+   "警告"
+  ],
+  "An error": [
+   "エラー"
+  ],
+  "Title strip": [
+   "タイトル帯"
+  ],
+  "Theme editor": [
+   "テーマエディター"
+  ],
+  "Press a part of the window to change its color. The whole app changes with it.": [
+   "ウィンドウの一部を押すと色を変更できます。アプリ全体が同時に変更されます。"
+  ],
+  "My theme": [
+   "マイテーマ"
+  ],
+  "Name of the theme": [
+   "テーマの名前"
+  ],
+  "Colors": [
+   "色"
+  ],
+  "Shape": [
+   "形状"
+  ],
+  "Buttons made of": [
+   "ボタンの素材"
+  ],
+  "Corners of the panels": [
+   "パネルの角"
+  ],
+  "Corners of the buttons": [
+   "ボタンの角"
+  ],
+  "How solid the panels are": [
+   "パネルの不透明度"
+  ],
+  "Font of the titles": [
+   "タイトルのフォント"
+  ],
+  "Font of the text": [
+   "テキストのフォント"
+  ],
+  "Size of the text": [
+   "テキストのサイズ"
+  ],
+  "Buttons in capital letters": [
+   "ボタンを大文字にする"
+  ],
+  "Glossy window buttons": [
+   "光沢のあるウィンドウボタン"
+  ],
+  "Direction": [
+   "方向"
+  ],
+  "Drawing": [
+   "デザイン"
+  ],
+  "How visible it is": [
+   "表示の濃さ"
+  ],
+  "Colored strip behind the title": [
+   "タイトルの後ろのカラー帯"
+  ],
+  "With grooves, like the old music players": [
+   "古い音楽プレーヤーのような溝付き"
+  ],
+  "Line under the title": [
+   "タイトルの下の線"
+  ],
+  "Lightens or darkens only the colors of the texts, as little as needed": [
+   "テキストの色のみを必要最小限に明るくまたは暗くする"
+  ],
+  "Make it readable": [
+   "読みやすくする"
+  ],
+  "Undo": [
+   "元に戻す"
+  ],
+  "Save": [
+   "保存"
+  ],
+  "Color {n}": [
+   "色 {n}"
+  ],
+  "One more color": [
+   "色を追加"
+  ],
+  "One color less": [
+   "色を削除"
+  ],
+  "First color of the drawing": [
+   "デザインの1つ目の色"
+  ],
+  "Second color of the drawing": [
+   "デザインの2つ目の色"
+  ],
+  "Bottom": [
+   "下"
+  ],
+  "Top": [
+   "上"
+  ],
+  "Writing": [
+   "文字"
+  ],
+  "Hard to read: {cosa}": [
+   "読みにくい箇所: {cosa}"
   ],
   "Notifications": [
    "通知"
@@ -1097,9 +1484,6 @@
   "Delete the pairing?": [
    "ペアリングを削除しますか？"
   ],
-  "Delete": [
-   "削除"
-  ],
   "Done:": [
    "完了:"
   ],
@@ -1222,9 +1606,6 @@
   ],
   "Amber watch": [
    "アンバーウォッチ"
-  ],
-  "Northern lights": [
-   "オーロラ"
   ],
   "Clear sky": [
    "クリアスカイ"

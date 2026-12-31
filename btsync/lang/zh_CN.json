@@ -1,6 +1,6 @@
 {
  "language": "zh_CN",
- "revision": 8,
+ "revision": 10,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "这通常表示 Windows 处于休眠状态或启用了快速启动：请在 Windows 的管理员命令提示符中运行 'powercfg /h off'，然后在启动 Linux 前使用“关机”（而不是“重启”）。"
@@ -554,17 +554,32 @@
   "until": [
    "到"
   ],
-  "+ New theme from this one": [
-   "+ 基于此主题创建新主题"
+  "Gallery of the themes…": [
+   "主题图库…"
   ],
-  "Folder of the themes": [
-   "主题文件夹"
+  "Colors, shapes and background, seeing them right away": [
+   "颜色、形状和背景，即时预览"
+  ],
+  "Create or change a theme…": [
+   "创建或修改主题…"
+  ],
+  "Delete this theme": [
+   "删除此主题"
+  ],
+  "Themes of all the apps…": [
+   "所有应用的主题…"
+  ],
+  "Which themes each app offers, and the standard one": [
+   "各应用提供的主题及标准主题"
   ],
   "Look for them now": [
    "立即检查"
   ],
   "Get new themes from GitHub": [
    "从 GitHub 获取新主题"
+  ],
+  "Folder of the themes": [
+   "主题文件夹"
   ],
   "Window": [
    "窗口"
@@ -581,23 +596,14 @@
   "Valid from the next time you open the app.": [
    "自下次打开应用时生效。"
   ],
-  "Press a small square to change that color.": [
-   "点击一个小方块以更改该颜色。"
-  ],
-  "To change the colors create a theme of yours from this one.": [
-   "若要更改颜色，请基于当前主题创建您自己的主题。"
-  ],
   "New themes: {nomi}": [
    "新主题：{nomi}"
   ],
   "No new themes.": [
    "没有新主题。"
   ],
-  "Name of the theme:": [
-   "主题名称："
-  ],
-  "New theme": [
-   "新主题"
+  "Delete the theme «{nome}»? It disappears from all the apps.": [
+   "要删除主题 «{nome}» 吗？它将从所有应用中消失。"
   ],
   "Languages": [
    "语言"
@@ -740,6 +746,153 @@
   "Those keys were of “{nome}”: now it does not have them any more.": [
    "这些按键原属于 “{nome}”：现在它不再拥有这些按键了。"
   ],
+  "Flat": [
+   "扁平"
+  ],
+  "Gel drops": [
+   "凝胶水滴"
+  ],
+  "Glass": [
+   "玻璃"
+  ],
+  "Outline": [
+   "轮廓"
+  ],
+  "Shiny plastic": [
+   "光泽塑料"
+  ],
+  "Solid color": [
+   "纯色"
+  ],
+  "Alien skin": [
+   "异星皮肤"
+  ],
+  "Brushed metal": [
+   "拉丝金属"
+  ],
+  "Chrome": [
+   "铬"
+  ],
+  "Holographic film": [
+   "全息膜"
+  ],
+  "Neon tube": [
+   "霓虹管"
+  ],
+  "Raised": [
+   "浮雕"
+  ],
+  "Clouds": [
+   "云"
+  ],
+  "Green hills": [
+   "青山"
+  ],
+  "None": [
+   "无"
+  ],
+  "Rays of light": [
+   "光芒"
+  ],
+  "Veils of light": [
+   "光纱"
+  ],
+  "Water waves": [
+   "水波"
+  ],
+  "Grooves": [
+   "凹槽"
+  ],
+  "Northern lights": [
+   "极光"
+  ],
+  "Thin lines": [
+   "细线"
+  ],
+  "Wide curves": [
+   "宽曲线"
+  ],
+  "Carbon fiber": [
+   "碳纤维"
+  ],
+  "Grid to the horizon": [
+   "地平线网格"
+  ],
+  "Hexagons": [
+   "六边形"
+  ],
+  "Music bars": [
+   "音乐条"
+  ],
+  "Striped sun": [
+   "条纹太阳"
+  ],
+  "Circuits": [
+   "电路"
+  ],
+  "Contour lines": [
+   "等高线"
+  ],
+  "Graph paper": [
+   "坐标纸"
+  ],
+  "Triangles": [
+   "三角形"
+  ],
+  "Visor": [
+   "面罩"
+  ],
+  "Hazard stripes": [
+   "危险条纹"
+  ],
+  "Living cells": [
+   "活细胞"
+  ],
+  "Old screen": [
+   "旧屏幕"
+  ],
+  "Rain of signs": [
+   "符号雨"
+  ],
+  "Stars": [
+   "星星"
+  ],
+  "Holographic wave": [
+   "全息波"
+  ],
+  "Liquid metal": [
+   "液态金属"
+  ],
+  "Light": [
+   "光"
+  ],
+  "Line": [
+   "线条"
+  ],
+  "Rainbow": [
+   "彩虹"
+  ],
+  "Stripes": [
+   "条纹"
+  ],
+  "Twisted threads": [
+   "交织线"
+  ],
+  "Small lights": [
+   "小灯"
+  ],
+  "Diagonal": [
+   "对角"
+  ],
+  "Downwards": [
+   "向下"
+  ],
+  "From a corner": [
+   "自一角"
+  ],
+  "Sideways": [
+   "横向"
+  ],
   "Background": [
    "背景"
   ],
@@ -799,6 +952,240 @@
   ],
   "The one of the system": [
    "系统默认"
+  ],
+  "Cyberpunk and neon": [
+   "赛博朋克与霓虹"
+  ],
+  "Sky, water, nature": [
+   "天空、水体、自然"
+  ],
+  "The early 2000s": [
+   "2000年代初"
+  ],
+  "Science fiction": [
+   "科幻"
+  ],
+  "Simple": [
+   "简约"
+  ],
+  "Video games": [
+   "电子游戏"
+  ],
+  "Yours": [
+   "你的主题"
+  ],
+  "Themes of all the apps": [
+   "所有应用的主题"
+  ],
+  "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it.": [
+   "选择每个应用提供的主题。关闭的主题会从列表中消失；正在使用它的人可以继续保留。"
+  ],
+  "All the themes": [
+   "全部主题"
+  ],
+  "Turn off the ones shown": [
+   "关闭显示的主题"
+  ],
+  "Turn on the ones shown": [
+   "开启显示的主题"
+  ],
+  "All the apps": [
+   "所有应用"
+  ],
+  "Standard theme": [
+   "标准主题"
+  ],
+  "Like all the apps": [
+   "与所有应用相同"
+  ],
+  "The one of the app": [
+   "应用自身的主题"
+  ],
+  "Checking your GitHub account…": [
+   "正在检查你的 GitHub 账户…"
+  ],
+  "Apply on this computer": [
+   "在此计算机上应用"
+  ],
+  "Publish for everyone": [
+   "为所有人发布"
+  ],
+  "Everything on": [
+   "全部开启"
+  ],
+  "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends.": [
+   "你的账户将为所有人做决定：「为所有人发布」会把这些选择发送给所有应用，包括你朋友的应用。"
+  ],
+  "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes.": [
+   "你的选择仅在此计算机上生效。灰色方框由主题发布者关闭。"
+  ],
+  "{app} would have no themes left: leave at least one on.": [
+   "{app} 将不剩任何主题：请至少保留一个开启。"
+  ],
+  "Done: the apps of this computer follow these choices, the open ones within a few seconds.": [
+   "完成：此计算机上的应用将遵循这些选择，已打开的应用会在几秒钟内更新。"
+  ],
+  "Send these choices to all the apps, also the ones of your friends?": [
+   "是否将这些选择发送给所有应用，包括你朋友的应用？"
+  ],
+  "Published: every app receives them within a day.": [
+   "已发布：每个应用将在一天内收到更新。"
+  ],
+  "Themes": [
+   "主题"
+  ],
+  "Click a theme and try the app: this window can stay open next to it.": [
+   "点击一个主题并试用应用：此窗口可以保持在它旁边打开。"
+  ],
+  "Use this theme": [
+   "使用此主题"
+  ],
+  "Title of the window": [
+   "窗口标题"
+  ],
+  "Button": [
+   "按钮"
+  ],
+  "Delete": [
+   "删除"
+  ],
+  "Main button": [
+   "主按钮"
+  ],
+  "A section": [
+   "一个部分"
+  ],
+  "A smaller note": [
+   "较小的注释"
+  ],
+  "Normal text, like the one of the app.": [
+   "普通文本，如应用中的文本。"
+  ],
+  "A box": [
+   "一个复选框"
+  ],
+  "A field to write in": [
+   "输入字段"
+  ],
+  "A choice": [
+   "一个选择"
+  ],
+  "Name": [
+   "名称"
+  ],
+  "Value": [
+   "值"
+  ],
+  "A warning": [
+   "一条警告"
+  ],
+  "An error": [
+   "一个错误"
+  ],
+  "Title strip": [
+   "标题栏"
+  ],
+  "Theme editor": [
+   "主题编辑器"
+  ],
+  "Press a part of the window to change its color. The whole app changes with it.": [
+   "点击窗口的某一部分来更改其颜色。整个应用将随之改变。"
+  ],
+  "My theme": [
+   "我的主题"
+  ],
+  "Name of the theme": [
+   "主题名称"
+  ],
+  "Colors": [
+   "颜色"
+  ],
+  "Shape": [
+   "形状"
+  ],
+  "Buttons made of": [
+   "按钮材质"
+  ],
+  "Corners of the panels": [
+   "面板圆角"
+  ],
+  "Corners of the buttons": [
+   "按钮圆角"
+  ],
+  "How solid the panels are": [
+   "面板实心度"
+  ],
+  "Font of the titles": [
+   "标题字体"
+  ],
+  "Font of the text": [
+   "正文字体"
+  ],
+  "Size of the text": [
+   "文字大小"
+  ],
+  "Buttons in capital letters": [
+   "大写按钮文字"
+  ],
+  "Glossy window buttons": [
+   "光泽窗口按钮"
+  ],
+  "Direction": [
+   "方向"
+  ],
+  "Drawing": [
+   "图案"
+  ],
+  "How visible it is": [
+   "可见度"
+  ],
+  "Colored strip behind the title": [
+   "标题背后的色带"
+  ],
+  "With grooves, like the old music players": [
+   "带凹槽，类似老式音乐播放器"
+  ],
+  "Line under the title": [
+   "标题下方的线条"
+  ],
+  "Lightens or darkens only the colors of the texts, as little as needed": [
+   "仅在必要时尽少调亮或调暗文本颜色"
+  ],
+  "Make it readable": [
+   "使其易于阅读"
+  ],
+  "Undo": [
+   "撤销"
+  ],
+  "Save": [
+   "保存"
+  ],
+  "Color {n}": [
+   "颜色 {n}"
+  ],
+  "One more color": [
+   "增加一种颜色"
+  ],
+  "One color less": [
+   "减少一种颜色"
+  ],
+  "First color of the drawing": [
+   "图案的第一种颜色"
+  ],
+  "Second color of the drawing": [
+   "图案的第二种颜色"
+  ],
+  "Bottom": [
+   "底部"
+  ],
+  "Top": [
+   "顶部"
+  ],
+  "Writing": [
+   "文字"
+  ],
+  "Hard to read: {cosa}": [
+   "难以阅读：{cosa}"
   ],
   "Notifications": [
    "通知"
@@ -1097,9 +1484,6 @@
   "Delete the pairing?": [
    "删除配对？"
   ],
-  "Delete": [
-   "删除"
-  ],
   "Done:": [
    "已完成："
   ],
@@ -1222,9 +1606,6 @@
   ],
   "Amber watch": [
    "琥珀色警示"
-  ],
-  "Northern lights": [
-   "极光"
   ],
   "Clear sky": [
    "晴空"

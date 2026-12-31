@@ -1,6 +1,6 @@
 {
  "language": "de",
- "revision": 9,
+ "revision": 11,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Das bedeutet meist, dass Windows im Ruhezustand ist oder der Schnellstart aktiviert ist: Führe in Windows 'powercfg /h off' in einer Administrator-Eingabeaufforderung aus und verwende dann Herunterfahren (nicht Neu starten), bevor du Linux startest."
@@ -554,17 +554,32 @@
   "until": [
    "bis"
   ],
-  "+ New theme from this one": [
-   "+ Neues Design aus diesem erstellen"
+  "Gallery of the themes…": [
+   "Galerie der Designs…"
   ],
-  "Folder of the themes": [
-   "Ordner der Designs"
+  "Colors, shapes and background, seeing them right away": [
+   "Farben, Formen und Hintergrund sofort sehen"
+  ],
+  "Create or change a theme…": [
+   "Ein Design erstellen oder ändern…"
+  ],
+  "Delete this theme": [
+   "Dieses Design löschen"
+  ],
+  "Themes of all the apps…": [
+   "Designs aller Apps…"
+  ],
+  "Which themes each app offers, and the standard one": [
+   "Welche Designs jede App bietet und das Standarddesign"
   ],
   "Look for them now": [
    "Jetzt suchen"
   ],
   "Get new themes from GitHub": [
    "Neue Designs von GitHub holen"
+  ],
+  "Folder of the themes": [
+   "Ordner der Designs"
   ],
   "Window": [
    "Fenster"
@@ -581,23 +596,14 @@
   "Valid from the next time you open the app.": [
    "Gültig ab dem nächsten Öffnen der App."
   ],
-  "Press a small square to change that color.": [
-   "Klicke auf ein kleines Quadrat, um diese Farbe zu ändern."
-  ],
-  "To change the colors create a theme of yours from this one.": [
-   "Um die Farben zu ändern, erstelle basierend auf diesem Thema dein eigenes."
-  ],
   "New themes: {nomi}": [
    "Neue Designs: {nomi}"
   ],
   "No new themes.": [
    "Keine neuen Designs."
   ],
-  "Name of the theme:": [
-   "Name des Designs:"
-  ],
-  "New theme": [
-   "Neues Design"
+  "Delete the theme «{nome}»? It disappears from all the apps.": [
+   "Das Design «{nome}» löschen? Es verschwindet aus allen Apps."
   ],
   "Languages": [
    "Sprachen"
@@ -740,6 +746,153 @@
   "Those keys were of “{nome}”: now it does not have them any more.": [
    "Diese Tasten gehörten zu „{nome}“: Jetzt sind sie dort nicht mehr belegt."
   ],
+  "Flat": [
+   "Flach"
+  ],
+  "Gel drops": [
+   "Gel-Tropfen"
+  ],
+  "Glass": [
+   "Glas"
+  ],
+  "Outline": [
+   "Kontur"
+  ],
+  "Shiny plastic": [
+   "Glänzender Kunststoff"
+  ],
+  "Solid color": [
+   "Einfarbig"
+  ],
+  "Alien skin": [
+   "Alienhaut"
+  ],
+  "Brushed metal": [
+   "Gebürstetes Metall"
+  ],
+  "Chrome": [
+   "Chrom"
+  ],
+  "Holographic film": [
+   "Holografische Folie"
+  ],
+  "Neon tube": [
+   "Neonröhre"
+  ],
+  "Raised": [
+   "Erhaben"
+  ],
+  "Clouds": [
+   "Wolken"
+  ],
+  "Green hills": [
+   "Grüne Hügel"
+  ],
+  "None": [
+   "Keine"
+  ],
+  "Rays of light": [
+   "Lichtstrahlen"
+  ],
+  "Veils of light": [
+   "Lichtschleier"
+  ],
+  "Water waves": [
+   "Wasserwellen"
+  ],
+  "Grooves": [
+   "Rillen"
+  ],
+  "Northern lights": [
+   "Nordlichter"
+  ],
+  "Thin lines": [
+   "Dünne Linien"
+  ],
+  "Wide curves": [
+   "Weite Kurven"
+  ],
+  "Carbon fiber": [
+   "Kohlefaser"
+  ],
+  "Grid to the horizon": [
+   "Gitter zum Horizont"
+  ],
+  "Hexagons": [
+   "Sechsecke"
+  ],
+  "Music bars": [
+   "Musikbalken"
+  ],
+  "Striped sun": [
+   "Gestreifte Sonne"
+  ],
+  "Circuits": [
+   "Schaltkreise"
+  ],
+  "Contour lines": [
+   "Höhenlinien"
+  ],
+  "Graph paper": [
+   "Millimeterpapier"
+  ],
+  "Triangles": [
+   "Dreiecke"
+  ],
+  "Visor": [
+   "Visier"
+  ],
+  "Hazard stripes": [
+   "Gefahrenstreifen"
+  ],
+  "Living cells": [
+   "Lebende Zellen"
+  ],
+  "Old screen": [
+   "Alter Bildschirm"
+  ],
+  "Rain of signs": [
+   "Regen aus Zeichen"
+  ],
+  "Stars": [
+   "Sterne"
+  ],
+  "Holographic wave": [
+   "Holografische Welle"
+  ],
+  "Liquid metal": [
+   "Flüssigmetall"
+  ],
+  "Light": [
+   "Licht"
+  ],
+  "Line": [
+   "Linie"
+  ],
+  "Rainbow": [
+   "Regenbogen"
+  ],
+  "Stripes": [
+   "Streifen"
+  ],
+  "Twisted threads": [
+   "Verschlungene Fäden"
+  ],
+  "Small lights": [
+   "Kleine Lichter"
+  ],
+  "Diagonal": [
+   "Diagonal"
+  ],
+  "Downwards": [
+   "Nach unten"
+  ],
+  "From a corner": [
+   "Aus einer Ecke"
+  ],
+  "Sideways": [
+   "Seitlich"
+  ],
   "Background": [
    "Hintergrund"
   ],
@@ -799,6 +952,240 @@
   ],
   "The one of the system": [
    "Das des Systems"
+  ],
+  "Cyberpunk and neon": [
+   "Cyberpunk und Neon"
+  ],
+  "Sky, water, nature": [
+   "Himmel, Wasser, Natur"
+  ],
+  "The early 2000s": [
+   "Die frühen 2000er"
+  ],
+  "Science fiction": [
+   "Science-Fiction"
+  ],
+  "Simple": [
+   "Einfach"
+  ],
+  "Video games": [
+   "Videospiele"
+  ],
+  "Yours": [
+   "Deine"
+  ],
+  "Themes of all the apps": [
+   "Designs aller Apps"
+  ],
+  "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it.": [
+   "Wähle aus, welche Designs jede App bietet. Ein deaktiviertes Design verschwindet aus den Listen; wer es bereits verwendet, behält es."
+  ],
+  "All the themes": [
+   "Alle Designs"
+  ],
+  "Turn off the ones shown": [
+   "Angezeigte ausschalten"
+  ],
+  "Turn on the ones shown": [
+   "Angezeigte einschalten"
+  ],
+  "All the apps": [
+   "Alle Apps"
+  ],
+  "Standard theme": [
+   "Standarddesign"
+  ],
+  "Like all the apps": [
+   "Wie alle Apps"
+  ],
+  "The one of the app": [
+   "Das der App"
+  ],
+  "Checking your GitHub account…": [
+   "GitHub-Konto wird überprüft…"
+  ],
+  "Apply on this computer": [
+   "Auf diesem Computer anwenden"
+  ],
+  "Publish for everyone": [
+   "Für alle veröffentlichen"
+  ],
+  "Everything on": [
+   "Alles einschalten"
+  ],
+  "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends.": [
+   "Dein Konto entscheidet für alle: «Für alle veröffentlichen» sendet diese Auswahlen an alle Apps, auch an die deiner Freunde."
+  ],
+  "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes.": [
+   "Deine Auswahlen gelten auf diesem Computer. Die grauen Felder wurden von demjenigen deaktiviert, der die Designs veröffentlicht."
+  ],
+  "{app} would have no themes left: leave at least one on.": [
+   "{app} hätte keine Designs mehr übrig: Lass mindestens eines eingeschaltet."
+  ],
+  "Done: the apps of this computer follow these choices, the open ones within a few seconds.": [
+   "Fertig: Die Apps dieses Computers folgen diesen Auswahlen, geöffnete innerhalb weniger Sekunden."
+  ],
+  "Send these choices to all the apps, also the ones of your friends?": [
+   "Diese Auswahlen an alle Apps senden, auch an die deiner Freunde?"
+  ],
+  "Published: every app receives them within a day.": [
+   "Veröffentlicht: Jede App erhält sie innerhalb eines Tages."
+  ],
+  "Themes": [
+   "Designs"
+  ],
+  "Click a theme and try the app: this window can stay open next to it.": [
+   "Klicke auf ein Design und probiere die App aus: Dieses Fenster kann daneben geöffnet bleiben."
+  ],
+  "Use this theme": [
+   "Dieses Design verwenden"
+  ],
+  "Title of the window": [
+   "Fenstertitel"
+  ],
+  "Button": [
+   "Schaltfläche"
+  ],
+  "Delete": [
+   "Löschen"
+  ],
+  "Main button": [
+   "Hauptschaltfläche"
+  ],
+  "A section": [
+   "Ein Abschnitt"
+  ],
+  "A smaller note": [
+   "Eine kleinere Notiz"
+  ],
+  "Normal text, like the one of the app.": [
+   "Normaler Text, wie der der App."
+  ],
+  "A box": [
+   "Ein Kästchen"
+  ],
+  "A field to write in": [
+   "Ein Eingabefeld"
+  ],
+  "A choice": [
+   "Eine Auswahl"
+  ],
+  "Name": [
+   "Name"
+  ],
+  "Value": [
+   "Wert"
+  ],
+  "A warning": [
+   "Eine Warnung"
+  ],
+  "An error": [
+   "Ein Fehler"
+  ],
+  "Title strip": [
+   "Titelkopf"
+  ],
+  "Theme editor": [
+   "Design-Editor"
+  ],
+  "Press a part of the window to change its color. The whole app changes with it.": [
+   "Klicke auf einen Teil des Fensters, um dessen Farbe zu ändern. Die gesamte App ändert sich entsprechend."
+  ],
+  "My theme": [
+   "Mein Design"
+  ],
+  "Name of the theme": [
+   "Name des Designs"
+  ],
+  "Colors": [
+   "Farben"
+  ],
+  "Shape": [
+   "Form"
+  ],
+  "Buttons made of": [
+   "Schaltflächen aus"
+  ],
+  "Corners of the panels": [
+   "Ecken der Bereiche"
+  ],
+  "Corners of the buttons": [
+   "Ecken der Schaltflächen"
+  ],
+  "How solid the panels are": [
+   "Deckkraft der Bereiche"
+  ],
+  "Font of the titles": [
+   "Schriftart der Titel"
+  ],
+  "Font of the text": [
+   "Schriftart des Textes"
+  ],
+  "Size of the text": [
+   "Größe des Textes"
+  ],
+  "Buttons in capital letters": [
+   "Schaltflächen in Großbuchstaben"
+  ],
+  "Glossy window buttons": [
+   "Glänzende Fensterschaltflächen"
+  ],
+  "Direction": [
+   "Richtung"
+  ],
+  "Drawing": [
+   "Zeichnung"
+  ],
+  "How visible it is": [
+   "Sichtbarkeit"
+  ],
+  "Colored strip behind the title": [
+   "Farbiger Streifen hinter dem Titel"
+  ],
+  "With grooves, like the old music players": [
+   "Mit Rillen, wie alte Musikplayer"
+  ],
+  "Line under the title": [
+   "Linie unter dem Titel"
+  ],
+  "Lightens or darkens only the colors of the texts, as little as needed": [
+   "Hellt oder verdunkelt nur die Textfarben, so wenig wie nötig"
+  ],
+  "Make it readable": [
+   "Lesbar machen"
+  ],
+  "Undo": [
+   "Rückgängig"
+  ],
+  "Save": [
+   "Speichern"
+  ],
+  "Color {n}": [
+   "Farbe {n}"
+  ],
+  "One more color": [
+   "Eine Farbe mehr"
+  ],
+  "One color less": [
+   "Eine Farbe weniger"
+  ],
+  "First color of the drawing": [
+   "Erste Farbe der Zeichnung"
+  ],
+  "Second color of the drawing": [
+   "Zweite Farbe der Zeichnung"
+  ],
+  "Bottom": [
+   "Unten"
+  ],
+  "Top": [
+   "Oben"
+  ],
+  "Writing": [
+   "Beschriftung"
+  ],
+  "Hard to read: {cosa}": [
+   "Schlecht lesbar: {cosa}"
   ],
   "Notifications": [
    "Benachrichtigungen"
@@ -1098,9 +1485,6 @@
   "Delete the pairing?": [
    "Kopplung löschen?"
   ],
-  "Delete": [
-   "Löschen"
-  ],
   "Done:": [
    "Erledigt:"
   ],
@@ -1227,9 +1611,6 @@
   ],
   "Amber watch": [
    "Bernsteinfarbene Überwachung"
-  ],
-  "Northern lights": [
-   "Nordlichter"
   ],
   "Clear sky": [
    "Klarer Himmel"

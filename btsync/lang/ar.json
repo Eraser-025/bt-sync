@@ -1,6 +1,6 @@
 {
  "language": "ar",
- "revision": 9,
+ "revision": 11,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "يعني هذا عادةً أن نظام Windows في وضع الإسبات أو أن ميزة «الترسيم السريع» (Fast Startup) مفعلة: نفذ في Windows الأمر 'powercfg /h off' من موجه الأوامر بصلاحيات المسؤول، ثم استخدم خيار «إيقاف التشغيل» (وليس «إعادة التشغيل») قبل الإقلاع إلى Linux."
@@ -554,17 +554,32 @@
   "until": [
    "حتى"
   ],
-  "+ New theme from this one": [
-   "+ سمة جديدة من هذه السمة"
+  "Gallery of the themes…": [
+   "معرض السمات…"
   ],
-  "Folder of the themes": [
-   "مجلد السمات"
+  "Colors, shapes and background, seeing them right away": [
+   "الألوان والأشكال والخلفية، مع المعاينة الفورية"
+  ],
+  "Create or change a theme…": [
+   "إنشاء أو تعديل سمة…"
+  ],
+  "Delete this theme": [
+   "حذف هذه السمة"
+  ],
+  "Themes of all the apps…": [
+   "سمات جميع التطبيقات…"
+  ],
+  "Which themes each app offers, and the standard one": [
+   "السمات التي يقدمها كل تطبيق، والسمة القياسية"
   ],
   "Look for them now": [
    "البحث عنها الآن"
   ],
   "Get new themes from GitHub": [
    "جلب السمات الجديدة من GitHub"
+  ],
+  "Folder of the themes": [
+   "مجلد السمات"
   ],
   "Window": [
    "النافذة"
@@ -581,23 +596,14 @@
   "Valid from the next time you open the app.": [
    "يسري اعتباراً من المرة القادمة التي تفتح فيها التطبيق."
   ],
-  "Press a small square to change that color.": [
-   "اضغط على مربع صغير لتغيير هذا اللون."
-  ],
-  "To change the colors create a theme of yours from this one.": [
-   "لتغيير الألوان، أنشئ سمة خاصة بك بناءً على هذه السمة."
-  ],
   "New themes: {nomi}": [
    "السمات الجديدة: {nomi}"
   ],
   "No new themes.": [
    "لا توجد سمات جديدة."
   ],
-  "Name of the theme:": [
-   "اسم السمة:"
-  ],
-  "New theme": [
-   "سمة جديدة"
+  "Delete the theme «{nome}»? It disappears from all the apps.": [
+   "هل تريد حذف السمة «{nome}»؟ ستختفي من جميع التطبيقات."
   ],
   "Languages": [
    "اللغات"
@@ -740,6 +746,153 @@
   "Those keys were of “{nome}”: now it does not have them any more.": [
    "تلك المفاتيح تخص «{nome}»: لم تعد مخصصة له بعد الآن."
   ],
+  "Flat": [
+   "مسطح"
+  ],
+  "Gel drops": [
+   "قطرات جل"
+  ],
+  "Glass": [
+   "زجاج"
+  ],
+  "Outline": [
+   "مخطط"
+  ],
+  "Shiny plastic": [
+   "بلاستيك لامع"
+  ],
+  "Solid color": [
+   "لون واحد"
+  ],
+  "Alien skin": [
+   "جلد فضائي"
+  ],
+  "Brushed metal": [
+   "معدن مصقول"
+  ],
+  "Chrome": [
+   "كروم"
+  ],
+  "Holographic film": [
+   "فيلم هولوغرافي"
+  ],
+  "Neon tube": [
+   "أنبوب نيون"
+  ],
+  "Raised": [
+   "بارز"
+  ],
+  "Clouds": [
+   "الغيوم"
+  ],
+  "Green hills": [
+   "تلال خضراء"
+  ],
+  "None": [
+   "لا يوجد"
+  ],
+  "Rays of light": [
+   "أشعة الضوء"
+  ],
+  "Veils of light": [
+   "أحجاب الضوء"
+  ],
+  "Water waves": [
+   "أمواج الماء"
+  ],
+  "Grooves": [
+   "حزوز"
+  ],
+  "Northern lights": [
+   "الشفق القطبي"
+  ],
+  "Thin lines": [
+   "خطوط رفيعة"
+  ],
+  "Wide curves": [
+   "منحنيات واسعة"
+  ],
+  "Carbon fiber": [
+   "ألياف الكربون"
+  ],
+  "Grid to the horizon": [
+   "شبكة حتى الأفق"
+  ],
+  "Hexagons": [
+   "سداسيات"
+  ],
+  "Music bars": [
+   "أشرطة موسيقى"
+  ],
+  "Striped sun": [
+   "شمس مقلمة"
+  ],
+  "Circuits": [
+   "دوائر إلكترونية"
+  ],
+  "Contour lines": [
+   "خطوط الكونتور"
+  ],
+  "Graph paper": [
+   "ورق رسم بياني"
+  ],
+  "Triangles": [
+   "مثلثات"
+  ],
+  "Visor": [
+   "قناع"
+  ],
+  "Hazard stripes": [
+   "خطوط تحذيرية"
+  ],
+  "Living cells": [
+   "خلايا حية"
+  ],
+  "Old screen": [
+   "شاشة قديمة"
+  ],
+  "Rain of signs": [
+   "مطر الرموز"
+  ],
+  "Stars": [
+   "النجوم"
+  ],
+  "Holographic wave": [
+   "موجة هولوغرافية"
+  ],
+  "Liquid metal": [
+   "معدن سائل"
+  ],
+  "Light": [
+   "الضوء"
+  ],
+  "Line": [
+   "خط"
+  ],
+  "Rainbow": [
+   "قوس قزح"
+  ],
+  "Stripes": [
+   "خطوط"
+  ],
+  "Twisted threads": [
+   "خيوط مجدولة"
+  ],
+  "Small lights": [
+   "أضواء صغيرة"
+  ],
+  "Diagonal": [
+   "قُطري"
+  ],
+  "Downwards": [
+   "إلى الأسفل"
+  ],
+  "From a corner": [
+   "من الزاوية"
+  ],
+  "Sideways": [
+   "جانبي"
+  ],
   "Background": [
    "الخلفية"
   ],
@@ -799,6 +952,240 @@
   ],
   "The one of the system": [
    "سمة النظام"
+  ],
+  "Cyberpunk and neon": [
+   "سايبربانك ونيون"
+  ],
+  "Sky, water, nature": [
+   "سماء، ماء، طبيعة"
+  ],
+  "The early 2000s": [
+   "بداية الألفينات"
+  ],
+  "Science fiction": [
+   "خيال علمي"
+  ],
+  "Simple": [
+   "بسيطة"
+  ],
+  "Video games": [
+   "ألعاب فيديو"
+  ],
+  "Yours": [
+   "سماتك"
+  ],
+  "Themes of all the apps": [
+   "سمات جميع التطبيقات"
+  ],
+  "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it.": [
+   "اختر السمات التي يقدمها كل تطبيق. السمة المعطلة تختفي من القوائم؛ أما من يستخدِمها فسيبقى محتفظاً بها."
+  ],
+  "All the themes": [
+   "كل السمات"
+  ],
+  "Turn off the ones shown": [
+   "إيقاف المعروضة"
+  ],
+  "Turn on the ones shown": [
+   "تشغيل المعروضة"
+  ],
+  "All the apps": [
+   "كل التطبيقات"
+  ],
+  "Standard theme": [
+   "السمة القياسية"
+  ],
+  "Like all the apps": [
+   "مثل كل التطبيقات"
+  ],
+  "The one of the app": [
+   "سمة التطبيق"
+  ],
+  "Checking your GitHub account…": [
+   "جاري التحقق من حساب GitHub الخاص بك…"
+  ],
+  "Apply on this computer": [
+   "تطبيق على هذا الكمبيوتر"
+  ],
+  "Publish for everyone": [
+   "نشر للجميع"
+  ],
+  "Everything on": [
+   "تشغيل الكل"
+  ],
+  "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends.": [
+   "حسابك يتحكم بالجميع: «نشر للجميع» يرسل هذه الخيارات إلى جميع التطبيقات، بما في ذلك تطبيقات أصدقائك."
+  ],
+  "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes.": [
+   "خياراتك سارية المفعول على هذا الكمبيوتر. المربعات الرمادية تم إيقافها من قِبل ناشر السمات."
+  ],
+  "{app} would have no themes left: leave at least one on.": [
+   "سيبقى {app} بلا سمات: اترك واحداً على الأقل قيد التشغيل."
+  ],
+  "Done: the apps of this computer follow these choices, the open ones within a few seconds.": [
+   "تم: ستتبع تطبيقات هذا الكمبيوتر هذه الخيارات، وستتطابق التطبيقات المفتوحة خلال ثوانٍ معدودة."
+  ],
+  "Send these choices to all the apps, also the ones of your friends?": [
+   "هل تريد إرسال هذه الخيارات إلى جميع التطبيقات، بما فيها تطبيقات أصدقائك؟"
+  ],
+  "Published: every app receives them within a day.": [
+   "تم النشر: سيتلقاها كل تطبيق خلال يوم."
+  ],
+  "Themes": [
+   "السمات"
+  ],
+  "Click a theme and try the app: this window can stay open next to it.": [
+   "انقر فوق سمة وجرّب التطبيق: يمكن إبقاء هذه النافذة مفتوحة بجانبه."
+  ],
+  "Use this theme": [
+   "استخدام هذه السمة"
+  ],
+  "Title of the window": [
+   "عنوان النافذة"
+  ],
+  "Button": [
+   "زر"
+  ],
+  "Delete": [
+   "حذف"
+  ],
+  "Main button": [
+   "الزر الرئيسي"
+  ],
+  "A section": [
+   "قسم"
+  ],
+  "A smaller note": [
+   "ملاحظة أصغر"
+  ],
+  "Normal text, like the one of the app.": [
+   "نص عادي، مثل نص التطبيق."
+  ],
+  "A box": [
+   "خانة اختيار"
+  ],
+  "A field to write in": [
+   "حقل كتابة"
+  ],
+  "A choice": [
+   "خيار"
+  ],
+  "Name": [
+   "الاسم"
+  ],
+  "Value": [
+   "القيمة"
+  ],
+  "A warning": [
+   "تحذير"
+  ],
+  "An error": [
+   "خطأ"
+  ],
+  "Title strip": [
+   "شريط العنوان"
+  ],
+  "Theme editor": [
+   "محرر السمات"
+  ],
+  "Press a part of the window to change its color. The whole app changes with it.": [
+   "اضغط على جزء من النافذة لتغيير لونه. سيتغير التطبيق بأكمله معه."
+  ],
+  "My theme": [
+   "سمتي"
+  ],
+  "Name of the theme": [
+   "اسم السمة"
+  ],
+  "Colors": [
+   "الألوان"
+  ],
+  "Shape": [
+   "الشكل"
+  ],
+  "Buttons made of": [
+   "أزرار مصنوعة من"
+  ],
+  "Corners of the panels": [
+   "زوايا اللوحات"
+  ],
+  "Corners of the buttons": [
+   "زوايا الأزرار"
+  ],
+  "How solid the panels are": [
+   "درجة تعتيم اللوحات"
+  ],
+  "Font of the titles": [
+   "خط العناوين"
+  ],
+  "Font of the text": [
+   "خط النص"
+  ],
+  "Size of the text": [
+   "حجم النص"
+  ],
+  "Buttons in capital letters": [
+   "أزرار بأحرف كبيرة"
+  ],
+  "Glossy window buttons": [
+   "أزرار نافذة لامعة"
+  ],
+  "Direction": [
+   "الاتجاه"
+  ],
+  "Drawing": [
+   "رسم"
+  ],
+  "How visible it is": [
+   "درجة الوضوح"
+  ],
+  "Colored strip behind the title": [
+   "شريط ملون خلف العنوان"
+  ],
+  "With grooves, like the old music players": [
+   "مع حزوز، مثل مشغلات الموسيقى القديمة"
+  ],
+  "Line under the title": [
+   "خط تحت العنوان"
+  ],
+  "Lightens or darkens only the colors of the texts, as little as needed": [
+   "يفتح أو يُغمق ألوان النصوص فقط، بالقدر اللازم فقط"
+  ],
+  "Make it readable": [
+   "جعله مقروءاً"
+  ],
+  "Undo": [
+   "تراجع"
+  ],
+  "Save": [
+   "حفظ"
+  ],
+  "Color {n}": [
+   "اللون {n}"
+  ],
+  "One more color": [
+   "لون إضافي"
+  ],
+  "One color less": [
+   "تقليل لون واحد"
+  ],
+  "First color of the drawing": [
+   "اللون الأول للرسم"
+  ],
+  "Second color of the drawing": [
+   "اللون الثاني للرسم"
+  ],
+  "Bottom": [
+   "أسفل"
+  ],
+  "Top": [
+   "أعلى"
+  ],
+  "Writing": [
+   "كتابة"
+  ],
+  "Hard to read: {cosa}": [
+   "صعب القراءة: {cosa}"
   ],
   "Notifications": [
    "الإعلامات"
@@ -1102,9 +1489,6 @@
   "Delete the pairing?": [
    "حذف الاقتران؟"
   ],
-  "Delete": [
-   "حذف"
-  ],
   "Done:": [
    "تم:"
   ],
@@ -1247,9 +1631,6 @@
   ],
   "Amber watch": [
    "مراقبة كهرمانية"
-  ],
-  "Northern lights": [
-   "الشفق القطبي"
   ],
   "Clear sky": [
    "سماء صافية"

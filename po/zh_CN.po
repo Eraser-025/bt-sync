@@ -483,7 +483,7 @@ msgstr "↻ 查找密钥"
 msgid "I lost the password or the key"
 msgstr "我丢失了密码或密钥"
 
-#: btsync/base/blocco_qt.py btsync/base/finestra_qt.py
+#: btsync/base/blocco_qt.py btsync/base/finestra_qt.py btsync/base/temi_qt.py
 msgid "Cancel"
 msgstr "取消"
 
@@ -648,6 +648,7 @@ msgid "Name to give it, for example “YubiKey of the key ring”"
 msgstr "为此密钥起个名字，例如“钥匙串上的 YubiKey”"
 
 #: btsync/base/cornice_qt.py btsync/base/impostazioni_qt.py
+#: btsync/base/temi_pannello_qt.py
 msgid "Close"
 msgstr "关闭"
 
@@ -740,12 +741,28 @@ msgid "until"
 msgstr "到"
 
 #: btsync/base/impostazioni_qt.py
-msgid "+ New theme from this one"
-msgstr "+ 基于此主题创建新主题"
+msgid "Gallery of the themes…"
+msgstr "主题图库…"
 
 #: btsync/base/impostazioni_qt.py
-msgid "Folder of the themes"
-msgstr "主题文件夹"
+msgid "Colors, shapes and background, seeing them right away"
+msgstr "颜色、形状和背景，即时预览"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Create or change a theme…"
+msgstr "创建或修改主题…"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Delete this theme"
+msgstr "删除此主题"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Themes of all the apps…"
+msgstr "所有应用的主题…"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Which themes each app offers, and the standard one"
+msgstr "各应用提供的主题及标准主题"
 
 #: btsync/base/impostazioni_qt.py btsync/base/languages_qt.py
 msgid "Look for them now"
@@ -754,6 +771,10 @@ msgstr "立即检查"
 #: btsync/base/impostazioni_qt.py
 msgid "Get new themes from GitHub"
 msgstr "从 GitHub 获取新主题"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Folder of the themes"
+msgstr "主题文件夹"
 
 #: btsync/base/impostazioni_qt.py
 msgid "Window"
@@ -776,14 +797,6 @@ msgid "Valid from the next time you open the app."
 msgstr "自下次打开应用时生效。"
 
 #: btsync/base/impostazioni_qt.py
-msgid "Press a small square to change that color."
-msgstr "点击一个小方块以更改该颜色。"
-
-#: btsync/base/impostazioni_qt.py
-msgid "To change the colors create a theme of yours from this one."
-msgstr "若要更改颜色，请基于当前主题创建您自己的主题。"
-
-#: btsync/base/impostazioni_qt.py
 msgid "New themes: {nomi}"
 msgstr "新主题：{nomi}"
 
@@ -792,12 +805,8 @@ msgid "No new themes."
 msgstr "没有新主题。"
 
 #: btsync/base/impostazioni_qt.py
-msgid "Name of the theme:"
-msgstr "主题名称："
-
-#: btsync/base/impostazioni_qt.py
-msgid "New theme"
-msgstr "新主题"
+msgid "Delete the theme «{nome}»? It disappears from all the apps."
+msgstr "要删除主题 «{nome}» 吗？它将从所有应用中消失。"
 
 #: btsync/base/impostazioni_qt.py
 msgid "Languages"
@@ -987,7 +996,203 @@ msgstr "恢复默认快捷键"
 msgid "Those keys were of “{nome}”: now it does not have them any more."
 msgstr "这些按键原属于 “{nome}”：现在它不再拥有这些按键了。"
 
-#: btsync/base/temi.py
+#: btsync/base/stili.py
+msgid "Flat"
+msgstr "扁平"
+
+#: btsync/base/stili.py
+msgid "Gel drops"
+msgstr "凝胶水滴"
+
+#: btsync/base/stili.py btsync/base/temi.py
+msgid "Glass"
+msgstr "玻璃"
+
+#: btsync/base/stili.py
+msgid "Outline"
+msgstr "轮廓"
+
+#: btsync/base/stili.py
+msgid "Shiny plastic"
+msgstr "光泽塑料"
+
+#: btsync/base/stili.py
+msgid "Solid color"
+msgstr "纯色"
+
+#: btsync/base/stili.py
+msgid "Alien skin"
+msgstr "异星皮肤"
+
+#: btsync/base/stili.py
+msgid "Brushed metal"
+msgstr "拉丝金属"
+
+#: btsync/base/stili.py
+msgid "Chrome"
+msgstr "铬"
+
+#: btsync/base/stili.py
+msgid "Holographic film"
+msgstr "全息膜"
+
+#: btsync/base/stili.py
+msgid "Neon tube"
+msgstr "霓虹管"
+
+#: btsync/base/stili.py
+msgid "Raised"
+msgstr "浮雕"
+
+#: btsync/base/stili.py
+msgid "Clouds"
+msgstr "云"
+
+#: btsync/base/stili.py
+msgid "Green hills"
+msgstr "青山"
+
+#: btsync/base/stili.py
+msgid "None"
+msgstr "无"
+
+#: btsync/base/stili.py
+msgid "Rays of light"
+msgstr "光芒"
+
+#: btsync/base/stili.py
+msgid "Veils of light"
+msgstr "光纱"
+
+#: btsync/base/stili.py
+msgid "Water waves"
+msgstr "水波"
+
+#: btsync/base/stili.py
+msgid "Grooves"
+msgstr "凹槽"
+
+#: btsync/base/stili.py
+msgid "Northern lights"
+msgstr "极光"
+
+#: btsync/base/stili.py
+msgid "Thin lines"
+msgstr "细线"
+
+#: btsync/base/stili.py
+msgid "Wide curves"
+msgstr "宽曲线"
+
+#: btsync/base/stili.py
+msgid "Carbon fiber"
+msgstr "碳纤维"
+
+#: btsync/base/stili.py
+msgid "Grid to the horizon"
+msgstr "地平线网格"
+
+#: btsync/base/stili.py
+msgid "Hexagons"
+msgstr "六边形"
+
+#: btsync/base/stili.py
+msgid "Music bars"
+msgstr "音乐条"
+
+#: btsync/base/stili.py
+msgid "Striped sun"
+msgstr "条纹太阳"
+
+#: btsync/base/stili.py
+msgid "Circuits"
+msgstr "电路"
+
+#: btsync/base/stili.py
+msgid "Contour lines"
+msgstr "等高线"
+
+#: btsync/base/stili.py
+msgid "Graph paper"
+msgstr "坐标纸"
+
+#: btsync/base/stili.py
+msgid "Triangles"
+msgstr "三角形"
+
+#: btsync/base/stili.py
+msgid "Visor"
+msgstr "面罩"
+
+#: btsync/base/stili.py
+msgid "Hazard stripes"
+msgstr "危险条纹"
+
+#: btsync/base/stili.py
+msgid "Living cells"
+msgstr "活细胞"
+
+#: btsync/base/stili.py
+msgid "Old screen"
+msgstr "旧屏幕"
+
+#: btsync/base/stili.py
+msgid "Rain of signs"
+msgstr "符号雨"
+
+#: btsync/base/stili.py
+msgid "Stars"
+msgstr "星星"
+
+#: btsync/base/stili.py
+msgid "Holographic wave"
+msgstr "全息波"
+
+#: btsync/base/stili.py
+msgid "Liquid metal"
+msgstr "液态金属"
+
+#: btsync/base/stili.py
+msgid "Light"
+msgstr "光"
+
+#: btsync/base/stili.py
+msgid "Line"
+msgstr "线条"
+
+#: btsync/base/stili.py
+msgid "Rainbow"
+msgstr "彩虹"
+
+#: btsync/base/stili.py
+msgid "Stripes"
+msgstr "条纹"
+
+#: btsync/base/stili.py
+msgid "Twisted threads"
+msgstr "交织线"
+
+#: btsync/base/stili.py
+msgid "Small lights"
+msgstr "小灯"
+
+#: btsync/base/stili.py
+msgid "Diagonal"
+msgstr "对角"
+
+#: btsync/base/stili.py
+msgid "Downwards"
+msgstr "向下"
+
+#: btsync/base/stili.py
+msgid "From a corner"
+msgstr "自一角"
+
+#: btsync/base/stili.py
+msgid "Sideways"
+msgstr "横向"
+
+#: btsync/base/temi.py btsync/base/temi_qt.py
 msgid "Background"
 msgstr "背景"
 
@@ -1066,6 +1271,318 @@ msgstr "系统自带"
 #: btsync/base/temi.py
 msgid "The one of the system"
 msgstr "系统默认"
+
+#: btsync/base/temi.py
+msgid "Cyberpunk and neon"
+msgstr "赛博朋克与霓虹"
+
+#: btsync/base/temi.py
+msgid "Sky, water, nature"
+msgstr "天空、水体、自然"
+
+#: btsync/base/temi.py
+msgid "The early 2000s"
+msgstr "2000年代初"
+
+#: btsync/base/temi.py
+msgid "Science fiction"
+msgstr "科幻"
+
+#: btsync/base/temi.py
+msgid "Simple"
+msgstr "简约"
+
+#: btsync/base/temi.py
+msgid "Video games"
+msgstr "电子游戏"
+
+#: btsync/base/temi.py
+msgid "Yours"
+msgstr "你的主题"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Themes of all the apps"
+msgstr "所有应用的主题"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it."
+msgstr "选择每个应用提供的主题。关闭的主题会从列表中消失；正在使用它的人可以继续保留。"
+
+#: btsync/base/temi_pannello_qt.py btsync/base/temi_qt.py
+msgid "All the themes"
+msgstr "全部主题"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Turn off the ones shown"
+msgstr "关闭显示的主题"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Turn on the ones shown"
+msgstr "开启显示的主题"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "All the apps"
+msgstr "所有应用"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Standard theme"
+msgstr "标准主题"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Like all the apps"
+msgstr "与所有应用相同"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "The one of the app"
+msgstr "应用自身的主题"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Checking your GitHub account…"
+msgstr "正在检查你的 GitHub 账户…"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Apply on this computer"
+msgstr "在此计算机上应用"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Publish for everyone"
+msgstr "为所有人发布"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Everything on"
+msgstr "全部开启"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends."
+msgstr "你的账户将为所有人做决定：「为所有人发布」会把这些选择发送给所有应用，包括你朋友的应用。"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes."
+msgstr "你的选择仅在此计算机上生效。灰色方框由主题发布者关闭。"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "{app} would have no themes left: leave at least one on."
+msgstr "{app} 将不剩任何主题：请至少保留一个开启。"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Done: the apps of this computer follow these choices, the open ones within a few seconds."
+msgstr "完成：此计算机上的应用将遵循这些选择，已打开的应用会在几秒钟内更新。"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Send these choices to all the apps, also the ones of your friends?"
+msgstr "是否将这些选择发送给所有应用，包括你朋友的应用？"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Published: every app receives them within a day."
+msgstr "已发布：每个应用将在一天内收到更新。"
+
+#: btsync/base/temi_qt.py
+msgid "Themes"
+msgstr "主题"
+
+#: btsync/base/temi_qt.py
+msgid "Click a theme and try the app: this window can stay open next to it."
+msgstr "点击一个主题并试用应用：此窗口可以保持在它旁边打开。"
+
+#: btsync/base/temi_qt.py
+msgid "Use this theme"
+msgstr "使用此主题"
+
+#: btsync/base/temi_qt.py
+msgid "Title of the window"
+msgstr "窗口标题"
+
+#: btsync/base/temi_qt.py
+msgid "Button"
+msgstr "按钮"
+
+#: btsync/base/temi_qt.py btsync/gui.py
+msgid "Delete"
+msgstr "删除"
+
+#: btsync/base/temi_qt.py
+msgid "Main button"
+msgstr "主按钮"
+
+#: btsync/base/temi_qt.py
+msgid "A section"
+msgstr "一个部分"
+
+#: btsync/base/temi_qt.py
+msgid "A smaller note"
+msgstr "较小的注释"
+
+#: btsync/base/temi_qt.py
+msgid "Normal text, like the one of the app."
+msgstr "普通文本，如应用中的文本。"
+
+#: btsync/base/temi_qt.py
+msgid "A box"
+msgstr "一个复选框"
+
+#: btsync/base/temi_qt.py
+msgid "A field to write in"
+msgstr "输入字段"
+
+#: btsync/base/temi_qt.py
+msgid "A choice"
+msgstr "一个选择"
+
+#: btsync/base/temi_qt.py
+msgid "Name"
+msgstr "名称"
+
+#: btsync/base/temi_qt.py
+msgid "Value"
+msgstr "值"
+
+#: btsync/base/temi_qt.py
+msgid "A warning"
+msgstr "一条警告"
+
+#: btsync/base/temi_qt.py
+msgid "An error"
+msgstr "一个错误"
+
+#: btsync/base/temi_qt.py
+msgid "Title strip"
+msgstr "标题栏"
+
+#: btsync/base/temi_qt.py
+msgid "Theme editor"
+msgstr "主题编辑器"
+
+#: btsync/base/temi_qt.py
+msgid "Press a part of the window to change its color. The whole app changes with it."
+msgstr "点击窗口的某一部分来更改其颜色。整个应用将随之改变。"
+
+#: btsync/base/temi_qt.py
+msgid "My theme"
+msgstr "我的主题"
+
+#: btsync/base/temi_qt.py
+msgid "Name of the theme"
+msgstr "主题名称"
+
+#: btsync/base/temi_qt.py
+msgid "Colors"
+msgstr "颜色"
+
+#: btsync/base/temi_qt.py
+msgid "Shape"
+msgstr "形状"
+
+#: btsync/base/temi_qt.py
+msgid "Buttons made of"
+msgstr "按钮材质"
+
+#: btsync/base/temi_qt.py
+msgid "Corners of the panels"
+msgstr "面板圆角"
+
+#: btsync/base/temi_qt.py
+msgid "Corners of the buttons"
+msgstr "按钮圆角"
+
+#: btsync/base/temi_qt.py
+msgid "How solid the panels are"
+msgstr "面板实心度"
+
+#: btsync/base/temi_qt.py
+msgid "Font of the titles"
+msgstr "标题字体"
+
+#: btsync/base/temi_qt.py
+msgid "Font of the text"
+msgstr "正文字体"
+
+#: btsync/base/temi_qt.py
+msgid "Size of the text"
+msgstr "文字大小"
+
+#: btsync/base/temi_qt.py
+msgid "Buttons in capital letters"
+msgstr "大写按钮文字"
+
+#: btsync/base/temi_qt.py
+msgid "Glossy window buttons"
+msgstr "光泽窗口按钮"
+
+#: btsync/base/temi_qt.py
+msgid "Direction"
+msgstr "方向"
+
+#: btsync/base/temi_qt.py
+msgid "Drawing"
+msgstr "图案"
+
+#: btsync/base/temi_qt.py
+msgid "How visible it is"
+msgstr "可见度"
+
+#: btsync/base/temi_qt.py
+msgid "Colored strip behind the title"
+msgstr "标题背后的色带"
+
+#: btsync/base/temi_qt.py
+msgid "With grooves, like the old music players"
+msgstr "带凹槽，类似老式音乐播放器"
+
+#: btsync/base/temi_qt.py
+msgid "Line under the title"
+msgstr "标题下方的线条"
+
+#: btsync/base/temi_qt.py
+msgid "Lightens or darkens only the colors of the texts, as little as needed"
+msgstr "仅在必要时尽少调亮或调暗文本颜色"
+
+#: btsync/base/temi_qt.py
+msgid "Make it readable"
+msgstr "使其易于阅读"
+
+#: btsync/base/temi_qt.py
+msgid "Undo"
+msgstr "撤销"
+
+#: btsync/base/temi_qt.py
+msgid "Save"
+msgstr "保存"
+
+#: btsync/base/temi_qt.py
+msgid "Color {n}"
+msgstr "颜色 {n}"
+
+#: btsync/base/temi_qt.py
+msgid "One more color"
+msgstr "增加一种颜色"
+
+#: btsync/base/temi_qt.py
+msgid "One color less"
+msgstr "减少一种颜色"
+
+#: btsync/base/temi_qt.py
+msgid "First color of the drawing"
+msgstr "图案的第一种颜色"
+
+#: btsync/base/temi_qt.py
+msgid "Second color of the drawing"
+msgstr "图案的第二种颜色"
+
+#: btsync/base/temi_qt.py
+msgid "Bottom"
+msgstr "底部"
+
+#: btsync/base/temi_qt.py
+msgid "Top"
+msgstr "顶部"
+
+#: btsync/base/temi_qt.py
+msgid "Writing"
+msgstr "文字"
+
+#: btsync/base/temi_qt.py
+msgid "Hard to read: {cosa}"
+msgstr "难以阅读：{cosa}"
 
 #: btsync/gui.py
 msgid "Notifications"
@@ -1465,10 +1982,6 @@ msgid "Delete the pairing?"
 msgstr "删除配对？"
 
 #: btsync/gui.py
-msgid "Delete"
-msgstr "删除"
-
-#: btsync/gui.py
 msgid "Done:"
 msgstr "已完成："
 
@@ -1635,10 +2148,6 @@ msgstr "红色警报"
 #: btsync/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "琥珀色警示"
-
-#: btsync/base/temi/boreale.json
-msgid "Northern lights"
-msgstr "极光"
 
 #: btsync/base/temi/cielo.json
 msgid "Clear sky"

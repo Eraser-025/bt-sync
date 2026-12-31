@@ -483,7 +483,7 @@ msgstr "↻ البحث عن المفاتيح"
 msgid "I lost the password or the key"
 msgstr "لقد فقدت كلمة المرور أو المفتاح"
 
-#: btsync/base/blocco_qt.py btsync/base/finestra_qt.py
+#: btsync/base/blocco_qt.py btsync/base/finestra_qt.py btsync/base/temi_qt.py
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -648,6 +648,7 @@ msgid "Name to give it, for example “YubiKey of the key ring”"
 msgstr "الاسم المراد تعيينه، مثل “YubiKey الخاص بسلسلة المفاتيح”"
 
 #: btsync/base/cornice_qt.py btsync/base/impostazioni_qt.py
+#: btsync/base/temi_pannello_qt.py
 msgid "Close"
 msgstr "إغلاق"
 
@@ -740,12 +741,28 @@ msgid "until"
 msgstr "حتى"
 
 #: btsync/base/impostazioni_qt.py
-msgid "+ New theme from this one"
-msgstr "+ سمة جديدة من هذه السمة"
+msgid "Gallery of the themes…"
+msgstr "معرض السمات…"
 
 #: btsync/base/impostazioni_qt.py
-msgid "Folder of the themes"
-msgstr "مجلد السمات"
+msgid "Colors, shapes and background, seeing them right away"
+msgstr "الألوان والأشكال والخلفية، مع المعاينة الفورية"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Create or change a theme…"
+msgstr "إنشاء أو تعديل سمة…"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Delete this theme"
+msgstr "حذف هذه السمة"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Themes of all the apps…"
+msgstr "سمات جميع التطبيقات…"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Which themes each app offers, and the standard one"
+msgstr "السمات التي يقدمها كل تطبيق، والسمة القياسية"
 
 #: btsync/base/impostazioni_qt.py btsync/base/languages_qt.py
 msgid "Look for them now"
@@ -754,6 +771,10 @@ msgstr "البحث عنها الآن"
 #: btsync/base/impostazioni_qt.py
 msgid "Get new themes from GitHub"
 msgstr "جلب السمات الجديدة من GitHub"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Folder of the themes"
+msgstr "مجلد السمات"
 
 #: btsync/base/impostazioni_qt.py
 msgid "Window"
@@ -776,14 +797,6 @@ msgid "Valid from the next time you open the app."
 msgstr "يسري اعتباراً من المرة القادمة التي تفتح فيها التطبيق."
 
 #: btsync/base/impostazioni_qt.py
-msgid "Press a small square to change that color."
-msgstr "اضغط على مربع صغير لتغيير هذا اللون."
-
-#: btsync/base/impostazioni_qt.py
-msgid "To change the colors create a theme of yours from this one."
-msgstr "لتغيير الألوان، أنشئ سمة خاصة بك بناءً على هذه السمة."
-
-#: btsync/base/impostazioni_qt.py
 msgid "New themes: {nomi}"
 msgstr "السمات الجديدة: {nomi}"
 
@@ -792,12 +805,8 @@ msgid "No new themes."
 msgstr "لا توجد سمات جديدة."
 
 #: btsync/base/impostazioni_qt.py
-msgid "Name of the theme:"
-msgstr "اسم السمة:"
-
-#: btsync/base/impostazioni_qt.py
-msgid "New theme"
-msgstr "سمة جديدة"
+msgid "Delete the theme «{nome}»? It disappears from all the apps."
+msgstr "هل تريد حذف السمة «{nome}»؟ ستختفي من جميع التطبيقات."
 
 #: btsync/base/impostazioni_qt.py
 msgid "Languages"
@@ -987,7 +996,203 @@ msgstr "العودة إلى المفاتيح الأصلية"
 msgid "Those keys were of “{nome}”: now it does not have them any more."
 msgstr "تلك المفاتيح تخص «{nome}»: لم تعد مخصصة له بعد الآن."
 
-#: btsync/base/temi.py
+#: btsync/base/stili.py
+msgid "Flat"
+msgstr "مسطح"
+
+#: btsync/base/stili.py
+msgid "Gel drops"
+msgstr "قطرات جل"
+
+#: btsync/base/stili.py btsync/base/temi.py
+msgid "Glass"
+msgstr "زجاج"
+
+#: btsync/base/stili.py
+msgid "Outline"
+msgstr "مخطط"
+
+#: btsync/base/stili.py
+msgid "Shiny plastic"
+msgstr "بلاستيك لامع"
+
+#: btsync/base/stili.py
+msgid "Solid color"
+msgstr "لون واحد"
+
+#: btsync/base/stili.py
+msgid "Alien skin"
+msgstr "جلد فضائي"
+
+#: btsync/base/stili.py
+msgid "Brushed metal"
+msgstr "معدن مصقول"
+
+#: btsync/base/stili.py
+msgid "Chrome"
+msgstr "كروم"
+
+#: btsync/base/stili.py
+msgid "Holographic film"
+msgstr "فيلم هولوغرافي"
+
+#: btsync/base/stili.py
+msgid "Neon tube"
+msgstr "أنبوب نيون"
+
+#: btsync/base/stili.py
+msgid "Raised"
+msgstr "بارز"
+
+#: btsync/base/stili.py
+msgid "Clouds"
+msgstr "الغيوم"
+
+#: btsync/base/stili.py
+msgid "Green hills"
+msgstr "تلال خضراء"
+
+#: btsync/base/stili.py
+msgid "None"
+msgstr "لا يوجد"
+
+#: btsync/base/stili.py
+msgid "Rays of light"
+msgstr "أشعة الضوء"
+
+#: btsync/base/stili.py
+msgid "Veils of light"
+msgstr "أحجاب الضوء"
+
+#: btsync/base/stili.py
+msgid "Water waves"
+msgstr "أمواج الماء"
+
+#: btsync/base/stili.py
+msgid "Grooves"
+msgstr "حزوز"
+
+#: btsync/base/stili.py
+msgid "Northern lights"
+msgstr "الشفق القطبي"
+
+#: btsync/base/stili.py
+msgid "Thin lines"
+msgstr "خطوط رفيعة"
+
+#: btsync/base/stili.py
+msgid "Wide curves"
+msgstr "منحنيات واسعة"
+
+#: btsync/base/stili.py
+msgid "Carbon fiber"
+msgstr "ألياف الكربون"
+
+#: btsync/base/stili.py
+msgid "Grid to the horizon"
+msgstr "شبكة حتى الأفق"
+
+#: btsync/base/stili.py
+msgid "Hexagons"
+msgstr "سداسيات"
+
+#: btsync/base/stili.py
+msgid "Music bars"
+msgstr "أشرطة موسيقى"
+
+#: btsync/base/stili.py
+msgid "Striped sun"
+msgstr "شمس مقلمة"
+
+#: btsync/base/stili.py
+msgid "Circuits"
+msgstr "دوائر إلكترونية"
+
+#: btsync/base/stili.py
+msgid "Contour lines"
+msgstr "خطوط الكونتور"
+
+#: btsync/base/stili.py
+msgid "Graph paper"
+msgstr "ورق رسم بياني"
+
+#: btsync/base/stili.py
+msgid "Triangles"
+msgstr "مثلثات"
+
+#: btsync/base/stili.py
+msgid "Visor"
+msgstr "قناع"
+
+#: btsync/base/stili.py
+msgid "Hazard stripes"
+msgstr "خطوط تحذيرية"
+
+#: btsync/base/stili.py
+msgid "Living cells"
+msgstr "خلايا حية"
+
+#: btsync/base/stili.py
+msgid "Old screen"
+msgstr "شاشة قديمة"
+
+#: btsync/base/stili.py
+msgid "Rain of signs"
+msgstr "مطر الرموز"
+
+#: btsync/base/stili.py
+msgid "Stars"
+msgstr "النجوم"
+
+#: btsync/base/stili.py
+msgid "Holographic wave"
+msgstr "موجة هولوغرافية"
+
+#: btsync/base/stili.py
+msgid "Liquid metal"
+msgstr "معدن سائل"
+
+#: btsync/base/stili.py
+msgid "Light"
+msgstr "الضوء"
+
+#: btsync/base/stili.py
+msgid "Line"
+msgstr "خط"
+
+#: btsync/base/stili.py
+msgid "Rainbow"
+msgstr "قوس قزح"
+
+#: btsync/base/stili.py
+msgid "Stripes"
+msgstr "خطوط"
+
+#: btsync/base/stili.py
+msgid "Twisted threads"
+msgstr "خيوط مجدولة"
+
+#: btsync/base/stili.py
+msgid "Small lights"
+msgstr "أضواء صغيرة"
+
+#: btsync/base/stili.py
+msgid "Diagonal"
+msgstr "قُطري"
+
+#: btsync/base/stili.py
+msgid "Downwards"
+msgstr "إلى الأسفل"
+
+#: btsync/base/stili.py
+msgid "From a corner"
+msgstr "من الزاوية"
+
+#: btsync/base/stili.py
+msgid "Sideways"
+msgstr "جانبي"
+
+#: btsync/base/temi.py btsync/base/temi_qt.py
 msgid "Background"
 msgstr "الخلفية"
 
@@ -1066,6 +1271,318 @@ msgstr "للنظام"
 #: btsync/base/temi.py
 msgid "The one of the system"
 msgstr "سمة النظام"
+
+#: btsync/base/temi.py
+msgid "Cyberpunk and neon"
+msgstr "سايبربانك ونيون"
+
+#: btsync/base/temi.py
+msgid "Sky, water, nature"
+msgstr "سماء، ماء، طبيعة"
+
+#: btsync/base/temi.py
+msgid "The early 2000s"
+msgstr "بداية الألفينات"
+
+#: btsync/base/temi.py
+msgid "Science fiction"
+msgstr "خيال علمي"
+
+#: btsync/base/temi.py
+msgid "Simple"
+msgstr "بسيطة"
+
+#: btsync/base/temi.py
+msgid "Video games"
+msgstr "ألعاب فيديو"
+
+#: btsync/base/temi.py
+msgid "Yours"
+msgstr "سماتك"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Themes of all the apps"
+msgstr "سمات جميع التطبيقات"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it."
+msgstr "اختر السمات التي يقدمها كل تطبيق. السمة المعطلة تختفي من القوائم؛ أما من يستخدِمها فسيبقى محتفظاً بها."
+
+#: btsync/base/temi_pannello_qt.py btsync/base/temi_qt.py
+msgid "All the themes"
+msgstr "كل السمات"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Turn off the ones shown"
+msgstr "إيقاف المعروضة"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Turn on the ones shown"
+msgstr "تشغيل المعروضة"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "All the apps"
+msgstr "كل التطبيقات"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Standard theme"
+msgstr "السمة القياسية"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Like all the apps"
+msgstr "مثل كل التطبيقات"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "The one of the app"
+msgstr "سمة التطبيق"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Checking your GitHub account…"
+msgstr "جاري التحقق من حساب GitHub الخاص بك…"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Apply on this computer"
+msgstr "تطبيق على هذا الكمبيوتر"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Publish for everyone"
+msgstr "نشر للجميع"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Everything on"
+msgstr "تشغيل الكل"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends."
+msgstr "حسابك يتحكم بالجميع: «نشر للجميع» يرسل هذه الخيارات إلى جميع التطبيقات، بما في ذلك تطبيقات أصدقائك."
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes."
+msgstr "خياراتك سارية المفعول على هذا الكمبيوتر. المربعات الرمادية تم إيقافها من قِبل ناشر السمات."
+
+#: btsync/base/temi_pannello_qt.py
+msgid "{app} would have no themes left: leave at least one on."
+msgstr "سيبقى {app} بلا سمات: اترك واحداً على الأقل قيد التشغيل."
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Done: the apps of this computer follow these choices, the open ones within a few seconds."
+msgstr "تم: ستتبع تطبيقات هذا الكمبيوتر هذه الخيارات، وستتطابق التطبيقات المفتوحة خلال ثوانٍ معدودة."
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Send these choices to all the apps, also the ones of your friends?"
+msgstr "هل تريد إرسال هذه الخيارات إلى جميع التطبيقات، بما فيها تطبيقات أصدقائك؟"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Published: every app receives them within a day."
+msgstr "تم النشر: سيتلقاها كل تطبيق خلال يوم."
+
+#: btsync/base/temi_qt.py
+msgid "Themes"
+msgstr "السمات"
+
+#: btsync/base/temi_qt.py
+msgid "Click a theme and try the app: this window can stay open next to it."
+msgstr "انقر فوق سمة وجرّب التطبيق: يمكن إبقاء هذه النافذة مفتوحة بجانبه."
+
+#: btsync/base/temi_qt.py
+msgid "Use this theme"
+msgstr "استخدام هذه السمة"
+
+#: btsync/base/temi_qt.py
+msgid "Title of the window"
+msgstr "عنوان النافذة"
+
+#: btsync/base/temi_qt.py
+msgid "Button"
+msgstr "زر"
+
+#: btsync/base/temi_qt.py btsync/gui.py
+msgid "Delete"
+msgstr "حذف"
+
+#: btsync/base/temi_qt.py
+msgid "Main button"
+msgstr "الزر الرئيسي"
+
+#: btsync/base/temi_qt.py
+msgid "A section"
+msgstr "قسم"
+
+#: btsync/base/temi_qt.py
+msgid "A smaller note"
+msgstr "ملاحظة أصغر"
+
+#: btsync/base/temi_qt.py
+msgid "Normal text, like the one of the app."
+msgstr "نص عادي، مثل نص التطبيق."
+
+#: btsync/base/temi_qt.py
+msgid "A box"
+msgstr "خانة اختيار"
+
+#: btsync/base/temi_qt.py
+msgid "A field to write in"
+msgstr "حقل كتابة"
+
+#: btsync/base/temi_qt.py
+msgid "A choice"
+msgstr "خيار"
+
+#: btsync/base/temi_qt.py
+msgid "Name"
+msgstr "الاسم"
+
+#: btsync/base/temi_qt.py
+msgid "Value"
+msgstr "القيمة"
+
+#: btsync/base/temi_qt.py
+msgid "A warning"
+msgstr "تحذير"
+
+#: btsync/base/temi_qt.py
+msgid "An error"
+msgstr "خطأ"
+
+#: btsync/base/temi_qt.py
+msgid "Title strip"
+msgstr "شريط العنوان"
+
+#: btsync/base/temi_qt.py
+msgid "Theme editor"
+msgstr "محرر السمات"
+
+#: btsync/base/temi_qt.py
+msgid "Press a part of the window to change its color. The whole app changes with it."
+msgstr "اضغط على جزء من النافذة لتغيير لونه. سيتغير التطبيق بأكمله معه."
+
+#: btsync/base/temi_qt.py
+msgid "My theme"
+msgstr "سمتي"
+
+#: btsync/base/temi_qt.py
+msgid "Name of the theme"
+msgstr "اسم السمة"
+
+#: btsync/base/temi_qt.py
+msgid "Colors"
+msgstr "الألوان"
+
+#: btsync/base/temi_qt.py
+msgid "Shape"
+msgstr "الشكل"
+
+#: btsync/base/temi_qt.py
+msgid "Buttons made of"
+msgstr "أزرار مصنوعة من"
+
+#: btsync/base/temi_qt.py
+msgid "Corners of the panels"
+msgstr "زوايا اللوحات"
+
+#: btsync/base/temi_qt.py
+msgid "Corners of the buttons"
+msgstr "زوايا الأزرار"
+
+#: btsync/base/temi_qt.py
+msgid "How solid the panels are"
+msgstr "درجة تعتيم اللوحات"
+
+#: btsync/base/temi_qt.py
+msgid "Font of the titles"
+msgstr "خط العناوين"
+
+#: btsync/base/temi_qt.py
+msgid "Font of the text"
+msgstr "خط النص"
+
+#: btsync/base/temi_qt.py
+msgid "Size of the text"
+msgstr "حجم النص"
+
+#: btsync/base/temi_qt.py
+msgid "Buttons in capital letters"
+msgstr "أزرار بأحرف كبيرة"
+
+#: btsync/base/temi_qt.py
+msgid "Glossy window buttons"
+msgstr "أزرار نافذة لامعة"
+
+#: btsync/base/temi_qt.py
+msgid "Direction"
+msgstr "الاتجاه"
+
+#: btsync/base/temi_qt.py
+msgid "Drawing"
+msgstr "رسم"
+
+#: btsync/base/temi_qt.py
+msgid "How visible it is"
+msgstr "درجة الوضوح"
+
+#: btsync/base/temi_qt.py
+msgid "Colored strip behind the title"
+msgstr "شريط ملون خلف العنوان"
+
+#: btsync/base/temi_qt.py
+msgid "With grooves, like the old music players"
+msgstr "مع حزوز، مثل مشغلات الموسيقى القديمة"
+
+#: btsync/base/temi_qt.py
+msgid "Line under the title"
+msgstr "خط تحت العنوان"
+
+#: btsync/base/temi_qt.py
+msgid "Lightens or darkens only the colors of the texts, as little as needed"
+msgstr "يفتح أو يُغمق ألوان النصوص فقط، بالقدر اللازم فقط"
+
+#: btsync/base/temi_qt.py
+msgid "Make it readable"
+msgstr "جعله مقروءاً"
+
+#: btsync/base/temi_qt.py
+msgid "Undo"
+msgstr "تراجع"
+
+#: btsync/base/temi_qt.py
+msgid "Save"
+msgstr "حفظ"
+
+#: btsync/base/temi_qt.py
+msgid "Color {n}"
+msgstr "اللون {n}"
+
+#: btsync/base/temi_qt.py
+msgid "One more color"
+msgstr "لون إضافي"
+
+#: btsync/base/temi_qt.py
+msgid "One color less"
+msgstr "تقليل لون واحد"
+
+#: btsync/base/temi_qt.py
+msgid "First color of the drawing"
+msgstr "اللون الأول للرسم"
+
+#: btsync/base/temi_qt.py
+msgid "Second color of the drawing"
+msgstr "اللون الثاني للرسم"
+
+#: btsync/base/temi_qt.py
+msgid "Bottom"
+msgstr "أسفل"
+
+#: btsync/base/temi_qt.py
+msgid "Top"
+msgstr "أعلى"
+
+#: btsync/base/temi_qt.py
+msgid "Writing"
+msgstr "كتابة"
+
+#: btsync/base/temi_qt.py
+msgid "Hard to read: {cosa}"
+msgstr "صعب القراءة: {cosa}"
 
 #: btsync/gui.py
 msgid "Notifications"
@@ -1470,10 +1987,6 @@ msgid "Delete the pairing?"
 msgstr "حذف الاقتران؟"
 
 #: btsync/gui.py
-msgid "Delete"
-msgstr "حذف"
-
-#: btsync/gui.py
 msgid "Done:"
 msgstr "تم:"
 
@@ -1660,10 +2173,6 @@ msgstr "تنبيه أحمر"
 #: btsync/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "مراقبة كهرمانية"
-
-#: btsync/base/temi/boreale.json
-msgid "Northern lights"
-msgstr "الشفق القطبي"
 
 #: btsync/base/temi/cielo.json
 msgid "Clear sky"

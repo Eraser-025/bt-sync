@@ -483,7 +483,7 @@ msgstr "↻ キーを検索"
 msgid "I lost the password or the key"
 msgstr "パスワードまたはキーを紛失しました"
 
-#: btsync/base/blocco_qt.py btsync/base/finestra_qt.py
+#: btsync/base/blocco_qt.py btsync/base/finestra_qt.py btsync/base/temi_qt.py
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -648,6 +648,7 @@ msgid "Name to give it, for example “YubiKey of the key ring”"
 msgstr "キーに付ける名前（例：「キーホルダーの YubiKey」）"
 
 #: btsync/base/cornice_qt.py btsync/base/impostazioni_qt.py
+#: btsync/base/temi_pannello_qt.py
 msgid "Close"
 msgstr "閉じる"
 
@@ -740,12 +741,28 @@ msgid "until"
 msgstr "終了時刻"
 
 #: btsync/base/impostazioni_qt.py
-msgid "+ New theme from this one"
-msgstr "+ このテーマを元に新しいテーマを作成"
+msgid "Gallery of the themes…"
+msgstr "テーマのギャラリー…"
 
 #: btsync/base/impostazioni_qt.py
-msgid "Folder of the themes"
-msgstr "テーマのフォルダ"
+msgid "Colors, shapes and background, seeing them right away"
+msgstr "色、形、背景をすぐに確認"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Create or change a theme…"
+msgstr "テーマの作成または変更…"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Delete this theme"
+msgstr "このテーマを削除"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Themes of all the apps…"
+msgstr "すべてのアプリのテーマ…"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Which themes each app offers, and the standard one"
+msgstr "各アプリが提供するテーマと標準テーマ"
 
 #: btsync/base/impostazioni_qt.py btsync/base/languages_qt.py
 msgid "Look for them now"
@@ -754,6 +771,10 @@ msgstr "今すぐ確認する"
 #: btsync/base/impostazioni_qt.py
 msgid "Get new themes from GitHub"
 msgstr "GitHub から新しいテーマを取得する"
+
+#: btsync/base/impostazioni_qt.py
+msgid "Folder of the themes"
+msgstr "テーマのフォルダ"
 
 #: btsync/base/impostazioni_qt.py
 msgid "Window"
@@ -776,14 +797,6 @@ msgid "Valid from the next time you open the app."
 msgstr "アプリを次に開いたときから有効になります。"
 
 #: btsync/base/impostazioni_qt.py
-msgid "Press a small square to change that color."
-msgstr "色を変更するには、小さな四角形をクリックしてください。"
-
-#: btsync/base/impostazioni_qt.py
-msgid "To change the colors create a theme of yours from this one."
-msgstr "色を変更するには、現在のテーマを元にして独自のテーマを作成してください。"
-
-#: btsync/base/impostazioni_qt.py
 msgid "New themes: {nomi}"
 msgstr "新しいテーマ: {nomi}"
 
@@ -792,12 +805,8 @@ msgid "No new themes."
 msgstr "新しいテーマはありません。"
 
 #: btsync/base/impostazioni_qt.py
-msgid "Name of the theme:"
-msgstr "テーマの名前:"
-
-#: btsync/base/impostazioni_qt.py
-msgid "New theme"
-msgstr "新しいテーマ"
+msgid "Delete the theme «{nome}»? It disappears from all the apps."
+msgstr "テーマ「{nome}」を削除しますか？すべてのアプリから削除されます。"
 
 #: btsync/base/impostazioni_qt.py
 msgid "Languages"
@@ -987,7 +996,203 @@ msgstr "元のキーに戻す"
 msgid "Those keys were of “{nome}”: now it does not have them any more."
 msgstr "これらのキーは「{nome}」に割り当てられていましたが、現在は割り当てが解除されています。"
 
-#: btsync/base/temi.py
+#: btsync/base/stili.py
+msgid "Flat"
+msgstr "フラット"
+
+#: btsync/base/stili.py
+msgid "Gel drops"
+msgstr "ジェル ドロップ"
+
+#: btsync/base/stili.py btsync/base/temi.py
+msgid "Glass"
+msgstr "ガラス"
+
+#: btsync/base/stili.py
+msgid "Outline"
+msgstr "アウトライン"
+
+#: btsync/base/stili.py
+msgid "Shiny plastic"
+msgstr "光沢プラスチック"
+
+#: btsync/base/stili.py
+msgid "Solid color"
+msgstr "単色"
+
+#: btsync/base/stili.py
+msgid "Alien skin"
+msgstr "エイリアン スキン"
+
+#: btsync/base/stili.py
+msgid "Brushed metal"
+msgstr "ヘアライン加工金属"
+
+#: btsync/base/stili.py
+msgid "Chrome"
+msgstr "クローム"
+
+#: btsync/base/stili.py
+msgid "Holographic film"
+msgstr "ホログラム"
+
+#: btsync/base/stili.py
+msgid "Neon tube"
+msgstr "ネオン管"
+
+#: btsync/base/stili.py
+msgid "Raised"
+msgstr "浮き出し"
+
+#: btsync/base/stili.py
+msgid "Clouds"
+msgstr "雲"
+
+#: btsync/base/stili.py
+msgid "Green hills"
+msgstr "緑の丘"
+
+#: btsync/base/stili.py
+msgid "None"
+msgstr "なし"
+
+#: btsync/base/stili.py
+msgid "Rays of light"
+msgstr "光線"
+
+#: btsync/base/stili.py
+msgid "Veils of light"
+msgstr "光のベール"
+
+#: btsync/base/stili.py
+msgid "Water waves"
+msgstr "水面波"
+
+#: btsync/base/stili.py
+msgid "Grooves"
+msgstr "溝"
+
+#: btsync/base/stili.py
+msgid "Northern lights"
+msgstr "オーロラ"
+
+#: btsync/base/stili.py
+msgid "Thin lines"
+msgstr "細い線"
+
+#: btsync/base/stili.py
+msgid "Wide curves"
+msgstr "大きな曲線"
+
+#: btsync/base/stili.py
+msgid "Carbon fiber"
+msgstr "カーボンファイバー"
+
+#: btsync/base/stili.py
+msgid "Grid to the horizon"
+msgstr "地平線へのグリッド"
+
+#: btsync/base/stili.py
+msgid "Hexagons"
+msgstr "六角形"
+
+#: btsync/base/stili.py
+msgid "Music bars"
+msgstr "音楽バー"
+
+#: btsync/base/stili.py
+msgid "Striped sun"
+msgstr "ストライプの太陽"
+
+#: btsync/base/stili.py
+msgid "Circuits"
+msgstr "回路"
+
+#: btsync/base/stili.py
+msgid "Contour lines"
+msgstr "等高線"
+
+#: btsync/base/stili.py
+msgid "Graph paper"
+msgstr "方眼紙"
+
+#: btsync/base/stili.py
+msgid "Triangles"
+msgstr "三角形"
+
+#: btsync/base/stili.py
+msgid "Visor"
+msgstr "バイザー"
+
+#: btsync/base/stili.py
+msgid "Hazard stripes"
+msgstr "警戒色ストライプ"
+
+#: btsync/base/stili.py
+msgid "Living cells"
+msgstr "生体細胞"
+
+#: btsync/base/stili.py
+msgid "Old screen"
+msgstr "古い画面"
+
+#: btsync/base/stili.py
+msgid "Rain of signs"
+msgstr "記号の雨"
+
+#: btsync/base/stili.py
+msgid "Stars"
+msgstr "星"
+
+#: btsync/base/stili.py
+msgid "Holographic wave"
+msgstr "ホログラフィックウェーブ"
+
+#: btsync/base/stili.py
+msgid "Liquid metal"
+msgstr "液体金属"
+
+#: btsync/base/stili.py
+msgid "Light"
+msgstr "光"
+
+#: btsync/base/stili.py
+msgid "Line"
+msgstr "直線"
+
+#: btsync/base/stili.py
+msgid "Rainbow"
+msgstr "レインボー"
+
+#: btsync/base/stili.py
+msgid "Stripes"
+msgstr "ストライプ"
+
+#: btsync/base/stili.py
+msgid "Twisted threads"
+msgstr "ねじれた糸"
+
+#: btsync/base/stili.py
+msgid "Small lights"
+msgstr "小さなライト"
+
+#: btsync/base/stili.py
+msgid "Diagonal"
+msgstr "斜め"
+
+#: btsync/base/stili.py
+msgid "Downwards"
+msgstr "下向き"
+
+#: btsync/base/stili.py
+msgid "From a corner"
+msgstr "角から"
+
+#: btsync/base/stili.py
+msgid "Sideways"
+msgstr "横方向"
+
+#: btsync/base/temi.py btsync/base/temi_qt.py
 msgid "Background"
 msgstr "背景"
 
@@ -1066,6 +1271,318 @@ msgstr "システムのもの"
 #: btsync/base/temi.py
 msgid "The one of the system"
 msgstr "システムのもの"
+
+#: btsync/base/temi.py
+msgid "Cyberpunk and neon"
+msgstr "サイバーパンクとネオン"
+
+#: btsync/base/temi.py
+msgid "Sky, water, nature"
+msgstr "空、水、自然"
+
+#: btsync/base/temi.py
+msgid "The early 2000s"
+msgstr "2000年代初頭"
+
+#: btsync/base/temi.py
+msgid "Science fiction"
+msgstr "SF"
+
+#: btsync/base/temi.py
+msgid "Simple"
+msgstr "シンプル"
+
+#: btsync/base/temi.py
+msgid "Video games"
+msgstr "ビデオゲーム"
+
+#: btsync/base/temi.py
+msgid "Yours"
+msgstr "カスタム"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Themes of all the apps"
+msgstr "すべてのアプリのテーマ"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it."
+msgstr "各アプリが提供するテーマを選択します。オフにしたテーマは一覧から消えますが、現在使用中のユーザーはそのまま保持できます。"
+
+#: btsync/base/temi_pannello_qt.py btsync/base/temi_qt.py
+msgid "All the themes"
+msgstr "すべてのテーマ"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Turn off the ones shown"
+msgstr "表示されているものをオフにする"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Turn on the ones shown"
+msgstr "表示されているものをオンにする"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "All the apps"
+msgstr "すべてのアプリ"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Standard theme"
+msgstr "標準テーマ"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Like all the apps"
+msgstr "すべてのアプリと同様"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "The one of the app"
+msgstr "アプリのもの"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Checking your GitHub account…"
+msgstr "GitHub アカウントを確認中…"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Apply on this computer"
+msgstr "このコンピューターに適用"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Publish for everyone"
+msgstr "全員向けに公開"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Everything on"
+msgstr "すべてオン"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends."
+msgstr "あなたのアカウントの設定が全員に適用されます。「全員向けに公開」を選択すると、これらの選択内容が友人を含むすべてのアプリに送信されます。"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes."
+msgstr "選択内容は、このコンピューター上で有効です。灰色のボックスは、テーマの公開者によってオフにされています。"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "{app} would have no themes left: leave at least one on."
+msgstr "{app} にテーマが残らなくなります。少なくとも1つはオンにしてください。"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Done: the apps of this computer follow these choices, the open ones within a few seconds."
+msgstr "完了しました。このコンピューター上のアプリはこれらの選択に従い、起動中のアプリも数秒以内に反映されます。"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Send these choices to all the apps, also the ones of your friends?"
+msgstr "これらの選択内容を友人を含むすべてのアプリに送信しますか？"
+
+#: btsync/base/temi_pannello_qt.py
+msgid "Published: every app receives them within a day."
+msgstr "公開しました。各アプリに1日以内に反映されます。"
+
+#: btsync/base/temi_qt.py
+msgid "Themes"
+msgstr "テーマ"
+
+#: btsync/base/temi_qt.py
+msgid "Click a theme and try the app: this window can stay open next to it."
+msgstr "テーマをクリックしてアプリを試してみてください。このウィンドウは横に開いたままにしておくことができます。"
+
+#: btsync/base/temi_qt.py
+msgid "Use this theme"
+msgstr "このテーマを使用"
+
+#: btsync/base/temi_qt.py
+msgid "Title of the window"
+msgstr "ウィンドウのタイトル"
+
+#: btsync/base/temi_qt.py
+msgid "Button"
+msgstr "ボタン"
+
+#: btsync/base/temi_qt.py btsync/gui.py
+msgid "Delete"
+msgstr "削除"
+
+#: btsync/base/temi_qt.py
+msgid "Main button"
+msgstr "メインボタン"
+
+#: btsync/base/temi_qt.py
+msgid "A section"
+msgstr "セクション"
+
+#: btsync/base/temi_qt.py
+msgid "A smaller note"
+msgstr "小さめのメモ"
+
+#: btsync/base/temi_qt.py
+msgid "Normal text, like the one of the app."
+msgstr "アプリのような通常テキスト。"
+
+#: btsync/base/temi_qt.py
+msgid "A box"
+msgstr "チェックボックス"
+
+#: btsync/base/temi_qt.py
+msgid "A field to write in"
+msgstr "入力フィールド"
+
+#: btsync/base/temi_qt.py
+msgid "A choice"
+msgstr "選択"
+
+#: btsync/base/temi_qt.py
+msgid "Name"
+msgstr "名前"
+
+#: btsync/base/temi_qt.py
+msgid "Value"
+msgstr "値"
+
+#: btsync/base/temi_qt.py
+msgid "A warning"
+msgstr "警告"
+
+#: btsync/base/temi_qt.py
+msgid "An error"
+msgstr "エラー"
+
+#: btsync/base/temi_qt.py
+msgid "Title strip"
+msgstr "タイトル帯"
+
+#: btsync/base/temi_qt.py
+msgid "Theme editor"
+msgstr "テーマエディター"
+
+#: btsync/base/temi_qt.py
+msgid "Press a part of the window to change its color. The whole app changes with it."
+msgstr "ウィンドウの一部を押すと色を変更できます。アプリ全体が同時に変更されます。"
+
+#: btsync/base/temi_qt.py
+msgid "My theme"
+msgstr "マイテーマ"
+
+#: btsync/base/temi_qt.py
+msgid "Name of the theme"
+msgstr "テーマの名前"
+
+#: btsync/base/temi_qt.py
+msgid "Colors"
+msgstr "色"
+
+#: btsync/base/temi_qt.py
+msgid "Shape"
+msgstr "形状"
+
+#: btsync/base/temi_qt.py
+msgid "Buttons made of"
+msgstr "ボタンの素材"
+
+#: btsync/base/temi_qt.py
+msgid "Corners of the panels"
+msgstr "パネルの角"
+
+#: btsync/base/temi_qt.py
+msgid "Corners of the buttons"
+msgstr "ボタンの角"
+
+#: btsync/base/temi_qt.py
+msgid "How solid the panels are"
+msgstr "パネルの不透明度"
+
+#: btsync/base/temi_qt.py
+msgid "Font of the titles"
+msgstr "タイトルのフォント"
+
+#: btsync/base/temi_qt.py
+msgid "Font of the text"
+msgstr "テキストのフォント"
+
+#: btsync/base/temi_qt.py
+msgid "Size of the text"
+msgstr "テキストのサイズ"
+
+#: btsync/base/temi_qt.py
+msgid "Buttons in capital letters"
+msgstr "ボタンを大文字にする"
+
+#: btsync/base/temi_qt.py
+msgid "Glossy window buttons"
+msgstr "光沢のあるウィンドウボタン"
+
+#: btsync/base/temi_qt.py
+msgid "Direction"
+msgstr "方向"
+
+#: btsync/base/temi_qt.py
+msgid "Drawing"
+msgstr "デザイン"
+
+#: btsync/base/temi_qt.py
+msgid "How visible it is"
+msgstr "表示の濃さ"
+
+#: btsync/base/temi_qt.py
+msgid "Colored strip behind the title"
+msgstr "タイトルの後ろのカラー帯"
+
+#: btsync/base/temi_qt.py
+msgid "With grooves, like the old music players"
+msgstr "古い音楽プレーヤーのような溝付き"
+
+#: btsync/base/temi_qt.py
+msgid "Line under the title"
+msgstr "タイトルの下の線"
+
+#: btsync/base/temi_qt.py
+msgid "Lightens or darkens only the colors of the texts, as little as needed"
+msgstr "テキストの色のみを必要最小限に明るくまたは暗くする"
+
+#: btsync/base/temi_qt.py
+msgid "Make it readable"
+msgstr "読みやすくする"
+
+#: btsync/base/temi_qt.py
+msgid "Undo"
+msgstr "元に戻す"
+
+#: btsync/base/temi_qt.py
+msgid "Save"
+msgstr "保存"
+
+#: btsync/base/temi_qt.py
+msgid "Color {n}"
+msgstr "色 {n}"
+
+#: btsync/base/temi_qt.py
+msgid "One more color"
+msgstr "色を追加"
+
+#: btsync/base/temi_qt.py
+msgid "One color less"
+msgstr "色を削除"
+
+#: btsync/base/temi_qt.py
+msgid "First color of the drawing"
+msgstr "デザインの1つ目の色"
+
+#: btsync/base/temi_qt.py
+msgid "Second color of the drawing"
+msgstr "デザインの2つ目の色"
+
+#: btsync/base/temi_qt.py
+msgid "Bottom"
+msgstr "下"
+
+#: btsync/base/temi_qt.py
+msgid "Top"
+msgstr "上"
+
+#: btsync/base/temi_qt.py
+msgid "Writing"
+msgstr "文字"
+
+#: btsync/base/temi_qt.py
+msgid "Hard to read: {cosa}"
+msgstr "読みにくい箇所: {cosa}"
 
 #: btsync/gui.py
 msgid "Notifications"
@@ -1465,10 +1982,6 @@ msgid "Delete the pairing?"
 msgstr "ペアリングを削除しますか？"
 
 #: btsync/gui.py
-msgid "Delete"
-msgstr "削除"
-
-#: btsync/gui.py
 msgid "Done:"
 msgstr "完了:"
 
@@ -1635,10 +2148,6 @@ msgstr "レッドアラート"
 #: btsync/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "アンバーウォッチ"
-
-#: btsync/base/temi/boreale.json
-msgid "Northern lights"
-msgstr "オーロラ"
 
 #: btsync/base/temi/cielo.json
 msgid "Clear sky"

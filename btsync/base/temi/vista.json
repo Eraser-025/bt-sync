@@ -1,6 +1,7 @@
 {
  "nome": "Vista glass",
  "stile": "vista",
+ "gruppo": "vetro",
  "fondo": "#0a2233",
  "pannello": "#0c1b28",
  "pannello2": "#14303f",

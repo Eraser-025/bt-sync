@@ -1,13 +1,13 @@
 """La finestra delle impostazioni: le schede dell'app, poi quelle comuni (Generale, Tasti, Aspetto, Protezione, Versione)."""
 from PyQt6.QtCore import QTime, QUrl
-from PyQt6.QtGui import QColor, QDesktopServices
-from PyQt6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QDialog, QGridLayout, QInputDialog, QPushButton, QScrollArea, QSpinBox,
-                             QSystemTrayIcon, QTabWidget, QTimeEdit, QVBoxLayout, QWidget)
+from PyQt6.QtGui import QDesktopServices
+from PyQt6.QtWidgets import (QCheckBox, QComboBox, QDialog, QMessageBox, QScrollArea, QSpinBox, QSystemTrayIcon, QTabWidget, QTimeEdit,
+                             QVBoxLayout, QWidget)
 
-from . import NOME, RADICE, VERSIONE, accesso, impostazioni, languages_qt, temi, temi_rete
+from . import APP, NOME, RADICE, VERSIONE, accesso, impostazioni, languages_qt, temi, temi_qt, temi_rete
 from .blocco_qt import SchedaProtezione
 from .lingua import _, testi
-from .pezzi_qt import Nastro, Ponte, bottone, etichetta, riga, svuota
+from .pezzi_qt import Nastro, Ponte, bottone, dopo, etichetta, riga
 from .scorciatoie_qt import SchedaScorciatoie
 
 
@@ -63,10 +63,11 @@ class SchedaAspetto(QWidget):
             w = QWidget()
             v = QVBoxLayout(w)
             v.setContentsMargins(0, 0, 0, 0)
-            self.caselle[chiave] = scelta(temi.nomi(), chiave, self._applica)
+            self.caselle[chiave] = scelta(temi.nomi(chiave), chiave, self._applica)
             riga(v, etichetta(nome, None, False), self.caselle[chiave])
             self.righe[chiave] = w
             q.addWidget(w)
+        self._riempi_temi()
         self.ore = QWidget()
         v = QVBoxLayout(self.ore)
         v.setContentsMargins(0, 0, 0, 0)
@@ -78,15 +79,18 @@ class SchedaAspetto(QWidget):
             campi.append(c)
         riga(v, etichetta(_("Dark from"), None, False), campi[0], etichetta(_("until"), None, False), campi[1])
         q.addWidget(self.ore)
-        riga(q, bottone(_("+ New theme from this one"), self._nuovo), bottone(_("Folder of the themes"), self._cartella))
+        self.b_galleria = bottone(_("Gallery of the themes…"), self._galleria, "primario")
+        self.b_editor = bottone(_("Create or change a theme…"), self._editor, None, _("Colors, shapes and background, seeing them right away"))
+        self.b_cancella = bottone(_("Delete this theme"), self._cancella)
+        riga(q, self.b_galleria, self.b_editor, self.b_cancella)
+        if APP:                                 # Eraser Launcher: qui si decide per tutte
+            riga(q, bottone(_("Themes of all the apps…"), self._pannello, None, _("Which themes each app offers, and the standard one")))
         self.ponte = Ponte()
         self.b_nuovi = bottone(_("Look for them now"), self._cerca_temi)
         casella(q, _("Get new themes from GitHub"), "aggiorna_temi")
-        riga(q, self.b_nuovi)
+        riga(q, self.b_nuovi, bottone(_("Folder of the themes"), self._cartella))
         self.nota = etichetta("", "nota")
         q.addWidget(self.nota)
-        self.colori = QGridLayout()
-        q.addLayout(self.colori)
         q.addWidget(etichetta(_("Window"), "sezione"))
         d = QSpinBox()
         d.setRange(12, 26)
@@ -120,21 +124,8 @@ class SchedaAspetto(QWidget):
         self.righe["tema_chiaro"].setVisible(auto != "no")
         self.righe["tema_scuro"].setVisible(auto != "no")
         self.ore.setVisible(auto == "orario")
-        ida = self._in_uso()
-        svuota(self.colori)
-        mio = temi.dell_utente(ida)
-        self.nota.setText(_("Press a small square to change that color.") if mio else
-                          _("To change the colors create a theme of yours from this one."))
-        for i, (k, nome) in enumerate(temi.NOMI_COLORI.items() if ida != temi.SISTEMA else ()):
-            b = QPushButton()
-            b.setFixedSize(40, 24)
-            b.setStyleSheet(f"background: {temi.TEMA[k]}; border: 1px solid {temi.TEMA['testo']};")
-            b.setToolTip(f"{nome}: {temi.TEMA[k]}")
-            b.setAccessibleName(nome)
-            b.setEnabled(mio)
-            b.clicked.connect(lambda _c, k=k, nome=nome: self._colore(k, nome))
-            self.colori.addWidget(b, i // 4, (i % 4) * 2)
-            self.colori.addWidget(etichetta(nome, "nota", False), i // 4, (i % 4) * 2 + 1)
+        self.b_cancella.setVisible(temi.dell_utente(self._in_uso()))
+        self.b_editor.setEnabled(self._in_uso() != temi.SISTEMA)
 
     def _cerca_temi(self):
         self.b_nuovi.setEnabled(False)
@@ -154,26 +145,39 @@ class SchedaAspetto(QWidget):
         for chiave, c in self.caselle.items():
             c.blockSignals(True)
             c.clear()
-            for valore, testo in temi.nomi():
+            for valore, testo in temi.nomi(chiave):
                 c.addItem(testo, valore)
-            c.setCurrentIndex(max(0, c.findData(impostazioni.leggi(chiave))))
+            c.setCurrentIndex(max(0, c.findData(temi.scelta(impostazioni.tutte(), chiave))))
             c.blockSignals(False)
 
-    def _nuovo(self):
-        nome, ok = QInputDialog.getText(self, _("New theme"), _("Name of the theme:"))
-        if not ok or not nome.strip():
-            return
-        i, adesso = impostazioni.tutte(), self._in_uso()
-        chiave = "tema" if i["tema_auto"] == "no" else "tema_scuro" if i["tema_scuro"] == adesso else "tema_chiaro"
-        impostazioni.imposta(**{chiave: temi.copia_tema(adesso, nome.strip()[:40])})
+    def _usa(self, ida):
+        temi_qt.usa(self.fin, ida)
+        self._riempi_temi()
+        self._mostra()
+
+    def _accanto(self, apri):
+        """Le impostazioni si chiudono: tengono ferma l'app, e il tema si prova usandola."""
+        self.window().close()
+        dopo(self.fin, 0, lambda: apri(self.fin))
+
+    def _galleria(self):
+        self._accanto(temi_qt.galleria)
+
+    def _editor(self):
+        self._accanto(temi_qt.editor)
+
+    def _cancella(self):
+        ida = self._in_uso()
+        if QMessageBox.question(self, _("Delete this theme"), _("Delete the theme «{nome}»? It disappears from all the apps.").format(nome=temi.nome(temi.TEMA))) \
+                == QMessageBox.StandardButton.Yes:
+            temi.cancella(ida)
+            self._usa(temi.PREDEFINITO if ida not in temi.temi() else ida)
+
+    def _pannello(self):
+        from .temi_pannello_qt import Pannello
+        Pannello(self).exec()
         self._riempi_temi()
         self._applica()
-
-    def _colore(self, k, nome):
-        c = QColorDialog.getColor(QColor(temi.TEMA[k]), self, nome)
-        if c.isValid():
-            temi.cambia_colore(self._in_uso(), k, c.name())
-            self._applica()
 
     def _cartella(self):
         temi.cartella_utente().mkdir(parents=True, exist_ok=True)
@@ -217,6 +221,7 @@ class SchedaVersione(QWidget):
 
 class Impostazioni(QDialog):
     def __init__(self, finestra, scheda=0):
+        temi_qt.chiudi(finestra)
         super().__init__(finestra)
         self.setWindowTitle(NOME + " · " + _("Settings"))
         v = QVBoxLayout(self)

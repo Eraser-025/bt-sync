@@ -1,6 +1,6 @@
 {
  "language": "ru",
- "revision": 8,
+ "revision": 10,
  "texts": {
   "This usually means Windows was hibernated or Fast Startup is enabled: in Windows run 'powercfg /h off' from an administrator prompt, then use Shut down (not Restart) before booting Linux.": [
    "Обычно это значит, что Windows была переведена в гибернацию или включён быстрый запуск: в Windows выполните 'powercfg /h off' в командной строке от имени администратора и используйте «Завершение работы» (а не «Перезагрузку») перед загрузкой Linux."
@@ -554,17 +554,32 @@
   "until": [
    "до"
   ],
-  "+ New theme from this one": [
-   "+ Новая тема на основе этой"
+  "Gallery of the themes…": [
+   "Галерея тем…"
   ],
-  "Folder of the themes": [
-   "Папка тем"
+  "Colors, shapes and background, seeing them right away": [
+   "Цвета, формы и фон с мгновенным предпросмотром"
+  ],
+  "Create or change a theme…": [
+   "Создать или изменить тему…"
+  ],
+  "Delete this theme": [
+   "Удалить эту тему"
+  ],
+  "Themes of all the apps…": [
+   "Темы всех приложений…"
+  ],
+  "Which themes each app offers, and the standard one": [
+   "Какие темы предлагает каждое приложение и стандартная тема"
   ],
   "Look for them now": [
    "Проверить сейчас"
   ],
   "Get new themes from GitHub": [
    "Загружать новые темы с GitHub"
+  ],
+  "Folder of the themes": [
+   "Папка тем"
   ],
   "Window": [
    "Окно"
@@ -581,23 +596,14 @@
   "Valid from the next time you open the app.": [
    "Вступит в силу при следующем открытии приложения."
   ],
-  "Press a small square to change that color.": [
-   "Нажмите на небольшой квадрат, чтобы изменить этот цвет."
-  ],
-  "To change the colors create a theme of yours from this one.": [
-   "Чтобы изменить цвета, создайте свою тему на основе этой."
-  ],
   "New themes: {nomi}": [
    "Новые темы: {nomi}"
   ],
   "No new themes.": [
    "Новых тем нет."
   ],
-  "Name of the theme:": [
-   "Имя темы:"
-  ],
-  "New theme": [
-   "Новая тема"
+  "Delete the theme «{nome}»? It disappears from all the apps.": [
+   "Удалить тему «{nome}»? Она исчезнет во всех приложениях."
   ],
   "Languages": [
    "Языки"
@@ -740,6 +746,153 @@
   "Those keys were of “{nome}”: now it does not have them any more.": [
    "Эти клавиши использовались в «{nome}»: теперь они больше не назначены."
   ],
+  "Flat": [
+   "Плоские"
+  ],
+  "Gel drops": [
+   "Гелевые капли"
+  ],
+  "Glass": [
+   "Стекло"
+  ],
+  "Outline": [
+   "Контурные"
+  ],
+  "Shiny plastic": [
+   "Глянцевый пластик"
+  ],
+  "Solid color": [
+   "Сплошной цвет"
+  ],
+  "Alien skin": [
+   "Инопланетная кожа"
+  ],
+  "Brushed metal": [
+   "Шлифованный металл"
+  ],
+  "Chrome": [
+   "Хром"
+  ],
+  "Holographic film": [
+   "Голографическая пленка"
+  ],
+  "Neon tube": [
+   "Неоновая трубка"
+  ],
+  "Raised": [
+   "Объемные"
+  ],
+  "Clouds": [
+   "Облака"
+  ],
+  "Green hills": [
+   "Зеленые холмы"
+  ],
+  "None": [
+   "Нет"
+  ],
+  "Rays of light": [
+   "Лучи света"
+  ],
+  "Veils of light": [
+   "Вуали света"
+  ],
+  "Water waves": [
+   "Водные волны"
+  ],
+  "Grooves": [
+   "Желобки"
+  ],
+  "Northern lights": [
+   "Северное сияние"
+  ],
+  "Thin lines": [
+   "Тонкие линии"
+  ],
+  "Wide curves": [
+   "Широкие кривые"
+  ],
+  "Carbon fiber": [
+   "Углеродное волокно"
+  ],
+  "Grid to the horizon": [
+   "Сетка до горизонта"
+  ],
+  "Hexagons": [
+   "Шестиугольники"
+  ],
+  "Music bars": [
+   "Полосы эквалайзера"
+  ],
+  "Striped sun": [
+   "Полосатое солнце"
+  ],
+  "Circuits": [
+   "Электронные схемы"
+  ],
+  "Contour lines": [
+   "Горизонтали"
+  ],
+  "Graph paper": [
+   "Миллиметровая бумага"
+  ],
+  "Triangles": [
+   "Треугольники"
+  ],
+  "Visor": [
+   "Визор"
+  ],
+  "Hazard stripes": [
+   "Предупреждающие полосы"
+  ],
+  "Living cells": [
+   "Живые клетки"
+  ],
+  "Old screen": [
+   "Старый экран"
+  ],
+  "Rain of signs": [
+   "Дождь из знаков"
+  ],
+  "Stars": [
+   "Звезды"
+  ],
+  "Holographic wave": [
+   "Голографическая волна"
+  ],
+  "Liquid metal": [
+   "Жидкий металл"
+  ],
+  "Light": [
+   "Свет"
+  ],
+  "Line": [
+   "Линия"
+  ],
+  "Rainbow": [
+   "Радуга"
+  ],
+  "Stripes": [
+   "Полосы"
+  ],
+  "Twisted threads": [
+   "Переплетенные нити"
+  ],
+  "Small lights": [
+   "Огоньки"
+  ],
+  "Diagonal": [
+   "По диагонали"
+  ],
+  "Downwards": [
+   "Сверху вниз"
+  ],
+  "From a corner": [
+   "Из угла"
+  ],
+  "Sideways": [
+   "Сбоку"
+  ],
   "Background": [
    "Фон"
   ],
@@ -799,6 +952,240 @@
   ],
   "The one of the system": [
    "Как в системе"
+  ],
+  "Cyberpunk and neon": [
+   "Киберпанк и неон"
+  ],
+  "Sky, water, nature": [
+   "Небо, вода, природа"
+  ],
+  "The early 2000s": [
+   "Ранние 2000-е"
+  ],
+  "Science fiction": [
+   "Научная фантастика"
+  ],
+  "Simple": [
+   "Простые"
+  ],
+  "Video games": [
+   "Видеоигры"
+  ],
+  "Yours": [
+   "Ваши"
+  ],
+  "Themes of all the apps": [
+   "Темы всех приложений"
+  ],
+  "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it.": [
+   "Выберите темы, которые предлагает каждое приложение. Отключенная тема исчезает из списков; те, кто уже использует её, сохраняют её."
+  ],
+  "All the themes": [
+   "Все темы"
+  ],
+  "Turn off the ones shown": [
+   "Отключить показанные"
+  ],
+  "Turn on the ones shown": [
+   "Включить показанные"
+  ],
+  "All the apps": [
+   "Все приложения"
+  ],
+  "Standard theme": [
+   "Стандартная тема"
+  ],
+  "Like all the apps": [
+   "Как у всех приложений"
+  ],
+  "The one of the app": [
+   "Тема приложения"
+  ],
+  "Checking your GitHub account…": [
+   "Проверка вашей учетной записи GitHub…"
+  ],
+  "Apply on this computer": [
+   "Применить на этом компьютере"
+  ],
+  "Publish for everyone": [
+   "Опубликовать для всех"
+  ],
+  "Everything on": [
+   "Включить всё"
+  ],
+  "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends.": [
+   "Ваша учетная запись решает за всех: «Опубликовать для всех» отправляет эти настройки во все приложения, в том числе приложениям ваших друзей."
+  ],
+  "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes.": [
+   "Ваши настройки действуют на этом компьютере. Серые поля были отключены тем, кто публикует темы."
+  ],
+  "{app} would have no themes left: leave at least one on.": [
+   "У {app} не останется тем: оставьте включенной хотя бы одну."
+  ],
+  "Done: the apps of this computer follow these choices, the open ones within a few seconds.": [
+   "Готово: приложения на этом компьютере применяют эти настройки (открытые — в течение нескольких секунд)."
+  ],
+  "Send these choices to all the apps, also the ones of your friends?": [
+   "Отправить эти настройки во все приложения, в том числе приложениям ваших друзей?"
+  ],
+  "Published: every app receives them within a day.": [
+   "Опубликовано: каждое приложение получает их в течение дня."
+  ],
+  "Themes": [
+   "Темы"
+  ],
+  "Click a theme and try the app: this window can stay open next to it.": [
+   "Нажмите на тему, чтобы опробовать приложение: это окно может оставаться открытым рядом."
+  ],
+  "Use this theme": [
+   "Использовать эту тему"
+  ],
+  "Title of the window": [
+   "Заголовок окна"
+  ],
+  "Button": [
+   "Кнопка"
+  ],
+  "Delete": [
+   "Удалить"
+  ],
+  "Main button": [
+   "Главная кнопка"
+  ],
+  "A section": [
+   "Раздел"
+  ],
+  "A smaller note": [
+   "Примечание поменьше"
+  ],
+  "Normal text, like the one of the app.": [
+   "Обычный текст, как в приложении."
+  ],
+  "A box": [
+   "Флажок"
+  ],
+  "A field to write in": [
+   "Поле ввода"
+  ],
+  "A choice": [
+   "Выбор"
+  ],
+  "Name": [
+   "Имя"
+  ],
+  "Value": [
+   "Значение"
+  ],
+  "A warning": [
+   "Предупреждение"
+  ],
+  "An error": [
+   "Ошибка"
+  ],
+  "Title strip": [
+   "Панель заголовка"
+  ],
+  "Theme editor": [
+   "Редактор тем"
+  ],
+  "Press a part of the window to change its color. The whole app changes with it.": [
+   "Щелкните по части окна, чтобы изменить ее цвет. Изменится оформление всего приложения."
+  ],
+  "My theme": [
+   "Моя тема"
+  ],
+  "Name of the theme": [
+   "Название темы"
+  ],
+  "Colors": [
+   "Цвета"
+  ],
+  "Shape": [
+   "Форма"
+  ],
+  "Buttons made of": [
+   "Кнопки из"
+  ],
+  "Corners of the panels": [
+   "Углы панелей"
+  ],
+  "Corners of the buttons": [
+   "Углы кнопок"
+  ],
+  "How solid the panels are": [
+   "Плотность панелей"
+  ],
+  "Font of the titles": [
+   "Шрифт заголовков"
+  ],
+  "Font of the text": [
+   "Шрифт текста"
+  ],
+  "Size of the text": [
+   "Размер текста"
+  ],
+  "Buttons in capital letters": [
+   "Кнопки в верхнем регистре"
+  ],
+  "Glossy window buttons": [
+   "Глянцевые кнопки окна"
+  ],
+  "Direction": [
+   "Направление"
+  ],
+  "Drawing": [
+   "Узор"
+  ],
+  "How visible it is": [
+   "Видимость"
+  ],
+  "Colored strip behind the title": [
+   "Цветная полоса за заголовком"
+  ],
+  "With grooves, like the old music players": [
+   "С желобками, как у старых музыкальных плееров"
+  ],
+  "Line under the title": [
+   "Линия под заголовком"
+  ],
+  "Lightens or darkens only the colors of the texts, as little as needed": [
+   "Светлеет или темнеет только текст — ровно настолько, насколько нужно"
+  ],
+  "Make it readable": [
+   "Сделать читаемым"
+  ],
+  "Undo": [
+   "Отменить"
+  ],
+  "Save": [
+   "Сохранить"
+  ],
+  "Color {n}": [
+   "Цвет {n}"
+  ],
+  "One more color": [
+   "Добавить цвет"
+  ],
+  "One color less": [
+   "Убрать цвет"
+  ],
+  "First color of the drawing": [
+   "Первый цвет узора"
+  ],
+  "Second color of the drawing": [
+   "Второй цвет узора"
+  ],
+  "Bottom": [
+   "Внизу"
+  ],
+  "Top": [
+   "Вверху"
+  ],
+  "Writing": [
+   "Надпись"
+  ],
+  "Hard to read: {cosa}": [
+   "Трудно читать: {cosa}"
   ],
   "Notifications": [
    "Уведомления"
@@ -1099,9 +1486,6 @@
   "Delete the pairing?": [
    "Удалить сопряжение?"
   ],
-  "Delete": [
-   "Удалить"
-  ],
   "Done:": [
    "Готово:"
   ],
@@ -1232,9 +1616,6 @@
   ],
   "Amber watch": [
    "Желтый дозор"
-  ],
-  "Northern lights": [
-   "Северное сияние"
   ],
   "Clear sky": [
    "Ясное небо"

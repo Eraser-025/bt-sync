@@ -1,5 +1,7 @@
-"""I temi. Uno è un file JSON con tredici colori e, se vuole, uno "stile" (le forme: stili.py): quelli comuni stanno in base/temi, i nuovi li scarica
-temi_rete.py, quelli dell'utente stanno in ~/.config/<app>/temi (stesso nome = vince quello dell'utente). «sistema» non è un file: usa stile, colori e caratteri del desktop.
+"""I temi. Uno è un file JSON con tredici colori e, se vuole, "stile" e "forma" (le forme: stili.py): quelli comuni stanno in base/temi, i nuovi li scarica
+temi_rete.py, quelli dell'utente stanno in ~/.config/eraser-temi/temi e valgono per tutte le app (stesso nome = vince quello dell'utente; quelli fatti
+prima stanno in ~/.config/<app>/temi). «sistema» non è un file: usa stile, colori e caratteri del desktop.
+Quali temi un'app mostra e con quale parte lo dicono le regole (temi_regole.py), decise dal pannello di Eraser Launcher.
 
   gestore = temi.avvia(app)          una volta, all'inizio: applica la scelta e segue orario e sistema
   temi.TEMA["primario"]              i colori di adesso, da leggere ogni volta che si disegna
@@ -15,7 +17,7 @@ from pathlib import Path
 from PyQt6.QtCore import QObject, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QColor, QFont, QFontDatabase, QPalette
 
-from . import CACHE, CONF, cornice_qt, impostazioni, stili
+from . import CACHE, CONF, cornice_qt, impostazioni, stili, temi_regole
 from .lingua import _, testi
 
 QUI = Path(__file__).resolve().parent
@@ -33,6 +35,12 @@ _presenti: set = set()         # i caratteri che ci sono
 
 
 def cartella_utente():
+    """Una per tutte le app: un tema fatto in una si trova anche nelle altre."""
+    return temi_regole.CARTELLA / "temi"
+
+
+def cartella_app():
+    """Dove li metteva ogni app per conto suo."""
     return CONF / "temi"
 
 
@@ -67,6 +75,11 @@ def leggi(f):
         del d["primario_testo"]
     if d.get("stile") not in stili.STILI:           # un nome sbagliato, o di una versione più nuova: restano i colori
         d.pop("stile", None)
+    d["forma"] = stili.pulisci(d.get("forma"))
+    if not d["forma"]:
+        del d["forma"]
+    elif "stile" not in d:
+        d["stile"] = "libero"
     # il giallo pieno su bianco non si legge: chi vuole dà il colore delle scritte a parte
     return {"primario_testo": d["primario"], **d, "nome": str(d.get("nome") or f.stem)[:40]}
 
@@ -81,7 +94,7 @@ def nome(tema):
 def temi():
     """{id: tema}: quelli comuni (nell'ordine di qui sopra), i nuovi, poi quelli dell'utente. I file sbagliati si saltano."""
     r = {}
-    for cartella in (QUI / "temi", cartella_scaricati(), cartella_utente()):
+    for cartella in (QUI / "temi", cartella_scaricati(), cartella_app(), cartella_utente()):
         for f in sorted(cartella.glob("*.json"), key=lambda f: (ORDINE.index(f.stem) if f.stem in ORDINE else 99, f.stem)):
             if cartella == cartella_scaricati() and numero(f) <= numero(QUI / "temi" / f.name):
                 continue                        # l'app aggiornata ne ha già uno uguale o più nuovo
@@ -98,37 +111,64 @@ def barre():
     return [("auto", _("Like the theme")), ("app", _("Of the app")), ("sistema", _("Of the system"))]
 
 
-def nomi():
+def da_mostrare(chiave=""):
+    """I temi che quest'app può proporre: le regole ne tolgono qualcuno, mai quelli dell'utente né quello in uso.
+    chiave: solo per quella casella (tema, tema_chiaro, tema_scuro), dove quello in uso è il suo."""
+    via, i = temi_regole.nascosti(), impostazioni.tutte()
+    usati = {scelta(i, k) for k in ([chiave] if chiave else ["tema"] if i["tema_auto"] == "no" else ["tema_chiaro", "tema_scuro"])}
+    return {k: d for k, d in temi().items() if k not in via or k in usati or dell_utente(k)}
+
+
+def nomi(chiave=""):
     """[(id, nome da mostrare)], per le caselle di scelta"""
-    return [*((k, nome(d)) for k, d in temi().items()), (SISTEMA, _("The one of the system"))]
+    return [*((k, nome(d)) for k, d in da_mostrare(chiave).items()), (SISTEMA, _("The one of the system"))]
+
+
+def gruppi():
+    """{chiave: nome}: le famiglie della galleria"""
+    return {"cyber": _("Cyberpunk and neon"), "anni2000": _("The early 2000s"), "vetro": _("Glass"), "natura": _("Sky, water, nature"),
+            "fantascienza": _("Science fiction"), "giochi": _("Video games"), "semplici": _("Simple"), "tuoi": _("Yours")}
+
+
+def gruppo(ida, tema):
+    return "tuoi" if dell_utente(ida) else tema.get("gruppo") if tema.get("gruppo") in gruppi() else "semplici"
+
+
+def _suo_file(ida):
+    """Il file di un tema dell'utente; quello comune a tutte le app se non c'è ancora."""
+    suoi = [c / f"{ida}.json" for c in (cartella_utente(), cartella_app())]
+    return next((f for f in suoi if f.exists()), suoi[0])
 
 
 def dell_utente(ida):
-    return (cartella_utente() / f"{ida}.json").exists()
+    return _suo_file(ida).exists()
 
 
-def copia_tema(ida, come):
-    """Tema nuovo dell'utente, partendo da uno esistente (o dai colori del sistema). Ritorna il suo id."""
+def salva(ida, d):
+    """Un tema dell'utente, valido per tutte le app. ida vuoto: è nuovo, l'id viene dal nome. → il suo id"""
+    d = {k: d[k] for k in ("nome", *COLORI, "primario_testo", "stile", "forma") if k in d}
+    if ida:
+        _salva(ida, d)
+        return ida
     tutti = temi()
-    base = re.sub(r"[^a-z0-9]+", "-", come.lower()).strip("-") or "tema"
+    base = re.sub(r"[^a-z0-9]+", "-", d["nome"].lower()).strip("-")[:50] or "tema"
     idn, n = base, 2
     while idn in tutti or idn == SISTEMA:
         idn, n = f"{base}-{n}", n + 1
-    da = tutti.get(ida) or TEMA
-    _salva(idn, {"nome": come, **{k: da[k] for k in (*COLORI, "primario_testo", "stile") if k in da}})
+    _salva(idn, d)
     return idn
 
 
-def cambia_colore(ida, quale, valore):
-    d = temi()[ida]
-    if quale == "primario":
-        d["primario_testo"] = valore
-    _salva(ida, {**d, quale: valore})
-
-
 def _salva(ida, d):
-    cartella_utente().mkdir(parents=True, exist_ok=True)
-    (cartella_utente() / f"{ida}.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+    f = _suo_file(ida)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def cancella(ida):
+    """Solo un tema dell'utente: chi lo stava usando torna a quello di partenza."""
+    for c in (cartella_utente(), cartella_app()):
+        (c / f"{ida}.json").unlink(missing_ok=True)
 
 
 # ---------------------------------------------------------------- colori e misure
@@ -179,8 +219,47 @@ def _scegli_caratteri():
     """Titoli e testi: quelli dello stile, se ci sono."""
     global TITOLO, UI
     s = stili.forma()
-    TITOLO = next((x for x in s.get("titolo", ("Orbitron",)) if x in _presenti), "Noto Sans Mono")
-    UI = next((x for x in s.get("testo", ("Rajdhani",)) if x in _presenti), "Noto Sans")
+    TITOLO = next((x for x in s["titolo"] if x in _presenti), "Noto Sans Mono")
+    UI = next((x for x in s["testo"] if x in _presenti), "Noto Sans")
+    if TITOLO == "Silkscreen":                      # solo per il nome della finestra (stili.foglio)
+        TITOLO = UI
+
+
+# ---------------------------------------------------------------- si legge?
+
+LEGGIBILE = (("testo", "fondo", 7), ("testo", "pannello", 7), ("testo", "pannello2", 7), ("tenue", "fondo", 4.5), ("tenue", "pannello", 4.5),
+             ("primario_testo", "fondo", 4.5), ("secondario", "fondo", 4.5), ("avviso", "fondo", 4.5), ("pericolo", "fondo", 4.5), ("su_primario", "primario", 4.5))
+SULLO_SFONDO = (("testo", 7), ("tenue", 4.5), ("secondario", 4.5), ("primario_testo", 4.5))
+
+
+def poco_leggibili(solo_nomi=False):
+    """Ciò che nel tema in uso non si legge abbastanza: [(chi, dove, quanto, quanto serve)]."""
+    r = [(chi, fondo, contrasto(TEMA[chi], TEMA[fondo]), minimo) for chi, fondo, minimo in LEGGIBILE]
+    if stili.quale():                               # lo sfondo sfumato: si legge da un capo all'altro
+        r += [(chi, punto, contrasto(TEMA[chi], punto), minimo) for punto in stili.tappe() for chi, minimo in SULLO_SFONDO]
+        if t := stili.forma().get("testata"):
+            r += [("testata", c, contrasto(t["testo"], c), 4.5) for c in t["tinte"]]
+    r.append(("accento", "accento", contrasto(su(TEMA["accento"]), TEMA["accento"]), 4.5))
+    r = [x for x in r if x[2] < x[3]]
+    return sorted({x[0] for x in r}) if solo_nomi else r
+
+
+def aggiustato():
+    """Il tema in uso con le scritte schiarite o scurite quanto basta per leggersi; i colori dei fondi restano."""
+    d, sfondi = dict(TEMA), [TEMA["fondo"], TEMA["pannello"], TEMA["pannello2"], *stili.tappe()]
+    chiaro = sum(map(luminosita, sfondi)) / len(sfondi) > 0.18
+
+    def verso(c, fondi, minimo):
+        punta = "#000000" if chiaro else "#ffffff"
+        return next((x for x in (_mescola(c, punta, q / 25) for q in range(26)) if min(contrasto(x, f) for f in fondi) >= minimo), punta)
+    for k, minimo in (("testo", 7.1), ("tenue", 4.6), ("primario_testo", 4.6), ("secondario", 4.6), ("ok", 4.6), ("avviso", 4.6), ("pericolo", 4.6)):
+        d[k] = verso(d[k], sfondi, minimo)
+    if contrasto(d["su_primario"], d["primario"]) < 4.5:
+        d["su_primario"] = su(d["primario"])
+    if (t := d.get("forma", {}).get("testata")) and min(contrasto(t["testo"], c) for c in t["tinte"]) < 4.5:
+        meglio = max(("#ffffff", "#0b0d14"), key=lambda x: min(contrasto(x, c) for c in t["tinte"]))
+        d["forma"] = {**d["forma"], "testata": {**t, "testo": meglio}}
+    return d
 
 
 # ---------------------------------------------------------------- quale tema, adesso
@@ -194,10 +273,15 @@ def scuro_adesso(sistema_scuro, i=None, ora=None):
     return dalle <= ora < alle if dalle <= alle else ora >= dalle or ora < alle          # di solito passa la mezzanotte
 
 
+def scelta(i, chiave):
+    """Il tema scelto dall'utente; se non ne ha mai scelto uno, quello standard delle regole."""
+    return i[chiave] if chiave != "tema" or impostazioni.scelta_dall_utente("tema") else temi_regole.standard() or i["tema"]
+
+
 def scelto(sistema_scuro, i=None):
     i = i or impostazioni.tutte()
     if i["tema_auto"] == "no":
-        return i["tema"]
+        return scelta(i, "tema")
     return i["tema_scuro"] if scuro_adesso(sistema_scuro, i) else i["tema_chiaro"]
 
 
@@ -223,6 +307,7 @@ class Gestore(QObject):
         self.app = app
         self.stile, self.carattere = app.style().objectName(), QFont(app.font())      # quelli del desktop, per tornarci
         self.adesso = None
+        self.anteprima = None                       # un tema mostrato senza sceglierlo: lo usano l'editor e la galleria
         carica_caratteri()
         if hasattr(app.styleHints(), "colorSchemeChanged"):          # da Qt 6.5: con uno più vecchio ci pensa il timer
             app.styleHints().colorSchemeChanged.connect(lambda _s: self.applica(True))
@@ -250,7 +335,9 @@ class Gestore(QObject):
         global SCALA
         i = impostazioni.tutte()
         ida, tutti = scelto(self.sistema_scuro(), i), temi()
-        if ida != SISTEMA and ida not in tutti:
+        if self.anteprima is not None:
+            ida, tutti = "", {"": self.anteprima}
+        elif ida != SISTEMA and ida not in tutti:
             ida = PREDEFINITO
         nuovo = (ida, i["dimensione"], json.dumps(tutti.get(ida)))
         if nuovo == self.adesso and not per_forza:
@@ -273,9 +360,11 @@ class Gestore(QObject):
             self.app.setPalette(_tavolozza())
             _scegli_caratteri()
             self.app.setStyleSheet(foglio() + stili.foglio() + "".join(f(False) for f in _aggiunte))
-        cornice_qt.CIANO, cornice_qt.GIALLO = TEMA["secondario"], TEMA["primario"]
-        cornice_qt.RAGGIO, cornice_qt.LUCIDO = min(9, stili.forma()["raggio"]), stili.forma()["lucido"]
-        cornice_qt.ROSSO, cornice_qt.TESTO = TEMA["pericolo"], TEMA["testo"]
+        forma = stili.forma()
+        sopra = (forma.get("testata") or {}).get("testo")       # i pulsanti della finestra stanno sulla fascia della testata
+        cornice_qt.CIANO, cornice_qt.GIALLO = sopra or TEMA["secondario"], TEMA["primario"]
+        cornice_qt.RAGGIO, cornice_qt.LUCIDO = min(9, forma["raggio"]), forma["lucido"]
+        cornice_qt.ROSSO, cornice_qt.TESTO = TEMA["pericolo"], sopra or TEMA["testo"]
         for w in self.app.allWidgets():
             w.update()
         self.cambiato.emit()

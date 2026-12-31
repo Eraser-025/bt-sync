@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0
+
+- **Galleria dei temi** con le figure (Impostazioni → Aspetto): un clic e il tema si vede su tutta l'app, che intanto si continua a usare.
+- **Editor dei temi**: premi un pezzo della finestra e ne cambi il colore; si scelgono anche forma dei pulsanti, caratteri, sfondo e testata. Avvisa se una scritta si legge male e sa correggerla. Un tema fatto in un'app vale per tutte.
+- **Temi rifatti** perché somiglino al nome: Acqua, Cielo limpido, Aurora boreale, Magma viola, Allerta rossa, Ambra, Fosfori verdi, Orizzonte e Vetro nero.
+- **45 temi nuovi** che arrivano da soli: primi anni 2000, vetro colorato, fantascienza e videogiochi.
+
 ## 1.6.4
 
 - **Nove temi in più**: Aurora boreale, Orizzonte, Y2K cromato, Y2K olografico, Alieno, Vetro Vista, Cielo limpido, Vetro nero e Acqua. Alcuni cambiano anche la forma di pulsanti e pannelli, non solo i colori.
